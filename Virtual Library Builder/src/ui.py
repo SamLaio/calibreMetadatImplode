@@ -48,7 +48,7 @@ class BuilderAction(InterfaceAction):
             dialog.showNormal()
             dialog.raise_()
             dialog.activateWindow()
-            return
+            return dialog
         if dialog is not None:
             dialog.close()
             dialog.deleteLater()
@@ -56,6 +56,7 @@ class BuilderAction(InterfaceAction):
         self.search_filter_dialog.show()
         self.search_filter_dialog.raise_()
         self.search_filter_dialog.activateWindow()
+        return self.search_filter_dialog
 
     def show_find(self):
         if self.gui.current_view() is not self.gui.library_view:
@@ -90,7 +91,7 @@ class BuilderDialog(QDialog):
         self.rows = []
         self.editing = None
         self.loaded_search = None
-        self.setWindowTitle(tr('Library Builder 0.1.14'))
+        self.setWindowTitle(tr('Library Builder 0.1.19'))
         action = getattr(gui, 'iactions', {}).get('Virtual Library Builder')
         if action is not None:
             self.setWindowIcon(action.qaction.icon())
@@ -147,7 +148,7 @@ class BuilderDialog(QDialog):
         self.editor_stack.addWidget(basic_page)
         self.editor_stack.addWidget(advanced_page)
         self.conditions = ConditionsTable(self.metadata)
-        basic_layout.addWidget(QLabel(tr('Combine rows from top to bottom. Each AND/OR applies to the preceding result; the first row needs no operator.')))
+        basic_layout.addWidget(QLabel(tr('Each condition is parenthesized. Use Start group and End group for grouping; AND/OR connects conditions or groups.')))
         basic_layout.addWidget(self.conditions, 1)
         self.form_search = QPlainTextEdit()
         self.form_search.setReadOnly(True)

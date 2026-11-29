@@ -9,9 +9,9 @@
 | 項目 | 說明 |
 | --- | --- |
 | 專案來源 | [SamLaio/calibreMetadatImplode](https://github.com/SamLaio/calibreMetadatImplode)，本倉庫為整合與修訂來源；各外掛的原作者及授權保留於各自目錄。 |
-| 整合發行版號 | **[v1.3.43（2026-11-29）](https://github.com/SamLaio/calibreMetadatImplode/releases/tag/v1.3.43)**。這是整套發行附件的版號，與各外掛在 calibre 顯示的版號分開管理。 |
+| 整合發行版號 | **[v1.3.44（2026-11-29）](https://github.com/SamLaio/calibreMetadatImplode/releases/tag/v1.3.44)**。這是整套發行附件的版號，與各外掛在 calibre 顯示的版號分開管理。 |
 | 專案層修改 | 將外掛整理為各自的 `src/`，使用 `build_release.py` 統一輸出二十八個獨立安裝包到 `dist/`；排除隱藏檔、快取、`.po` 及自研外掛的 `messages.pot` 翻譯來源。有語言包的外掛均在打包時編譯 `.po`，這 10 支自研外掛的語言包只包含 `.mo`，其餘外掛維持既有封裝。 |
-| 本次變更 | Virtual Library Builder 0.1.14：快速尋找預設改為全部欄位搜尋；清空後再搜尋即可取消搜尋篩選，保留目前虛擬書庫範圍。其餘 27 支外掛不變。 |
+| 本次變更 | Virtual Library Builder 0.1.19：搜尋式可直接編輯並作為套用搜尋及建庫依據；一般條件平鋪，群組由開始／結束群組控制，移除原搜尋合併選單；快速尋找可轉至條件篩選器。其餘 27 支外掛不變。 |
 
 
 
@@ -47,7 +47,7 @@
 | [Tag Cloud](./Tag%20Cloud/README.md) | 側欄／浮動書目詞雲，支援欄位勾選、點選篩書、已選詞置前與自訂配色。 | 本倉庫自行開發，SamLiao & Codex；無獨立上游。 | **0.1.8**；語言包抽離。 |
 | [Toolbar Manager](./Toolbar%20Manager/README.md) | 右鍵調整工具列按鈕，開啟外掛首頁、選項或移除外掛。 | 本倉庫自行開發；SamLiao & Codex。 | **1.0.1**；語言包抽離。 |
 | [Traditional Chinese Supplement](./Traditional%20Chinese%20Supplement/README.md) | 補齊指定官方與第三方外掛視窗的正體中文顯示文字。 | 本倉庫自行開發；SamLiao & Codex，核對 calibre 9.18／9.19 與相關外掛介面。 | **1.2.1**；補齊主視窗資料夾／書本詳細資料選單，保留偏好設定、動態視窗、快捷鍵、範本與書本檢查翻譯，無額外工具列按鈕。 |
-| [Virtual Library Builder](./Virtual%20Library%20Builder/README.md) | 建立、修改及刪除原生虛擬書庫，支援進階條件、整庫預覽與批次建立。 | 本倉庫自行開發，SamLiao & Codex；無獨立上游。 | **0.1.14**；快速尋找預設全部欄位搜尋，空白搜尋取消篩選。 |
+| [Virtual Library Builder](./Virtual%20Library%20Builder/README.md) | 建立、修改及刪除原生虛擬書庫，支援進階條件、整庫預覽與批次建立。 | 本倉庫自行開發，SamLiao & Codex；無獨立上游。 | **0.1.19**；移除搜尋式合併選單，搜尋與建庫以下方搜尋式為準。 |
 ### 上游修訂外掛
 
 #### 版號慣例

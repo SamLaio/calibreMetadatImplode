@@ -12,18 +12,32 @@ class ConditionsTable(QTableWidget):
         self.setHorizontalHeaderLabels([tr('Field'), tr('Comparison'), tr('Value / days'), tr('Combine with previous'), ''])
         self.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
         self.horizontalHeader().moveSection(3, 0)
+        self.horizontalHeaderItem(3).setToolTip(tr('Use Start group and End group to control parentheses. AND/OR connects conditions or groups.'))
 
     def update_joins(self):
+        self.horizontalHeaderItem(3).setToolTip(tr('Use Start group and End group to control parentheses. AND/OR connects conditions or groups.'))
+        previous = None
         for row in range(self.rowCount()):
-            self.cellWidget(row, 3).setEnabled(row > 0)
+            key = self.cellWidget(row, 0).currentData()
+            join = self.cellWidget(row, 3)
+            enabled = row > 0 and key != ')' and previous != '('
+            join.setEnabled(enabled)
+            if not enabled:
+                blocked = join.blockSignals(True)
+                join.setCurrentIndex(0)
+                join.blockSignals(blocked)
+            previous = key
 
     def add_row(self):
         row = self.rowCount()
         self.insertRow(row)
         field = QComboBox()
+        field.addItem(tr('( Start group'), '(')
+        field.addItem(tr(') End group'), ')')
+        field.insertSeparator(2)
         for key, meta in self.metadata.items():
             field.addItem(str(meta.get('name') or key) + ' (' + key + ')', key)
-        field.setCurrentIndex(max(0, field.findData('tags')))
+        field.setCurrentIndex(max(3, field.findData('tags')))
         op = QComboBox()
         value = QLineEdit()
         remove = QPushButton(tr('Remove'))
@@ -35,6 +49,20 @@ class ConditionsTable(QTableWidget):
         for col, widget in enumerate((field, op, value, join, remove)):
             self.setCellWidget(row, col, widget)
         def update_ops():
+            key = field.currentData()
+            if key in ('(', ')'):
+                op.blockSignals(True)
+                op.clear()
+                op.addItem(tr('Group delimiter'), 'group')
+                op.blockSignals(False)
+                op.setEnabled(False)
+                value.setEnabled(False)
+                value.setPlaceholderText('')
+                value.clear()
+                self.update_joins()
+                self.changed.emit()
+                return
+            op.setEnabled(True)
             datatype = self.metadata[field.currentData()]['datatype']
             pairs = [(tr('Equals'), 'eq'), (tr('Does not equal'), 'ne')]
             if datatype in core.TEXT_TYPES:
@@ -50,8 +78,13 @@ class ConditionsTable(QTableWidget):
             for text, key in pairs:
                 op.addItem(text, key)
             op.blockSignals(False)
+            self.update_joins()
             update_value()
         def update_value():
+            if field.currentData() in ('(', ')'):
+                value.setEnabled(False)
+                self.changed.emit()
+                return
             operator = op.currentData()
             datatype = self.metadata[field.currentData()]['datatype']
             value.setEnabled(operator not in ('today', 'yesterday', 'thismonth', 'thisyear', 'empty', 'not_empty'))
@@ -75,6 +108,6 @@ class ConditionsTable(QTableWidget):
         for row in range(self.rowCount()):
             field, op, value = [self.cellWidget(row, col) for col in range(3)]
             key = field.currentData()
-            terms.append(core.advanced_condition(key, self.metadata[key]['datatype'], op.currentData(), value.text()))
+            terms.append(key if key in ('(', ')') else core.advanced_condition(key, self.metadata[key]['datatype'], op.currentData(), value.text()))
         joins = [self.cellWidget(row, 3).currentData() for row in range(self.rowCount())]
-        return core.row_expression(terms, joins)
+        return core.explicit_expression(terms, joins)

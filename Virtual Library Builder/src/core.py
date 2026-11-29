@@ -247,7 +247,45 @@ def row_expression(terms, joins):
     return result
 
 
+def explicit_expression(terms, joins):
+    if not terms or len(terms) != len(joins):
+        raise ValueError(tr('Add at least one condition.'))
+    parts = []
+    depth = 0
+    expecting_condition = True
+    for term, join in zip(terms, joins):
+        if term == ')':
+            if expecting_condition or depth == 0:
+                raise ValueError(tr('Group parentheses must be balanced and contain conditions.'))
+            parts.append(')')
+            depth -= 1
+            expecting_condition = False
+            continue
+        if not expecting_condition:
+            if join not in ('and', 'or'):
+                raise ValueError(tr('Choose Intersection or Union.'))
+            parts.append(' ' + join + ' ')
+        if term == '(':
+            parts.append('(')
+            depth += 1
+            expecting_condition = True
+        else:
+            parts.append('(' + term + ')')
+            expecting_condition = False
+    if depth or expecting_condition:
+        raise ValueError(tr('Group parentheses must be balanced and contain conditions.'))
+    return ''.join(parts)
+
+
 def editable_rows(search, metadata):
+    parsed = _legacy_editable_rows(search, metadata)
+    # Flatten only associative legacy joins; mixed nested expressions stay in raw mode.
+    if parsed is not None and len({row[3] for row in parsed[1:]}) <= 1:
+        return parsed
+    return None
+
+
+def _legacy_editable_rows(search, metadata):
     # Recognize only flat expressions or the explicit left-to-right groups we emit.
     relative = re.fullmatch(r'\(?([#\w]+):([><=]*)(\d+_daysago|_today|_yesterday|_thismonth|_thisyear)\)?', search.strip())
     if relative:
@@ -264,7 +302,7 @@ def editable_rows(search, metadata):
         return [(key, op, value, 'or' if any_match else 'and') for key, op, value in rows]
     negated = re.fullmatch(r'\(?not \((.*)\)\)?', search.strip())
     if negated:
-        inner = editable_rows(negated[1], metadata)
+        inner = _legacy_editable_rows(negated[1], metadata)
         if inner is not None and len(inner) == 1 and inner[0][1] in ('eq', 'contains'):
             key, op, value, join = inner[0]
             return [(key, 'ne' if op == 'eq' else 'not_contains', value, join)]
@@ -319,8 +357,8 @@ def editable_rows(search, metadata):
     if quoted or depth != 0 or split is None:
         return None
     index, join = split
-    left = editable_rows(text[1:index], metadata)
-    right = editable_rows(text[index + len(join):-1], metadata)
+    left = _legacy_editable_rows(text[1:index], metadata)
+    right = _legacy_editable_rows(text[index + len(join):-1], metadata)
     if left is None or right is None or len(right) != 1:
         return None
     key, op, value, unused = right[0]

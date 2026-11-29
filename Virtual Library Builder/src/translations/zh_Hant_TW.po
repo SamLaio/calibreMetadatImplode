@@ -1,5 +1,5 @@
 msgid ""
-msgstr "Project-Id-Version: Virtual Library Builder 0.1.14\nLanguage: zh_Hant_TW\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=1; plural=0;\n"
+msgstr "Project-Id-Version: Virtual Library Builder 0.1.19\nLanguage: zh_Hant_TW\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=1; plural=0;\n"
 
 msgid "0-5 stars"
 msgstr "0～5 星"
@@ -292,8 +292,8 @@ msgstr "小於等於"
 msgid "Library Builder"
 msgstr "書庫建立器"
 
-msgid "Library Builder 0.1.14"
-msgstr "書庫建立器 0.1.14"
+msgid "Library Builder 0.1.19"
+msgstr "書庫建立器 0.1.19"
 
 msgid "Match all with the existing search (AND)"
 msgstr "與現有搜尋式全部符合（AND）"
@@ -516,3 +516,57 @@ msgstr "建立"
 
 msgid "Search cleared. The current virtual library scope is preserved."
 msgstr "已清除搜尋篩選，保留目前虛擬書庫範圍。"
+
+msgid "Generate from menus"
+msgstr "由選單重新產生"
+
+msgid "Editable search expression"
+msgstr "可編輯的搜尋式"
+
+msgid "Generate conditions above, then edit the search expression here."
+msgstr "先由上方選單產生條件，再於此處修改搜尋式。"
+
+msgid "The expression below is used for search and library creation. You can edit it directly."
+msgstr "搜尋與建立書庫以下方搜尋式為準，可直接修改。"
+
+msgid "Menu conditions changed. Your edited expression is preserved; use Generate from menus to replace it."
+msgstr "上方條件已變更，已保留手動搜尋式；按「由選單重新產生」才會取代。"
+
+msgid "Menu conditions are incomplete. The edited expression below is still used."
+msgstr "上方條件尚未完整，仍以下方編輯的搜尋式為準。"
+
+msgid "Combine within field"
+msgstr "同欄位組合"
+
+msgid "Conditions are grouped by field. AND/OR combines conditions within each field; field groups are joined with AND."
+msgstr "相同欄位分成一組，組內使用 AND／OR，欄位群組之間固定使用 AND。"
+
+msgid "Each field forms a group; field groups always use AND."
+msgstr "同欄位的條件放在同一組，不同欄位群組之間固定使用 AND。"
+
+msgid "Condition rows are inconsistent."
+msgstr "條件列資料不一致。"
+
+msgid "( Start group"
+msgstr "( 開始群組"
+
+msgid ") End group"
+msgstr ") 結束群組"
+
+msgid "Group delimiter"
+msgstr "群組括號"
+
+msgid "Group parentheses must be balanced and contain conditions."
+msgstr "群組括號必須成對，且群組內必須有條件。"
+
+msgid "Parentheses define the groups. AND/OR connects the preceding condition or group."
+msgstr "括號決定分組，AND／OR 連接前一條件或群組。"
+
+msgid "Use Start group and End group to control parentheses. AND/OR connects conditions or groups."
+msgstr "使用開始群組／結束群組控制括號，AND／OR 連接條件或群組。"
+
+msgid "Each condition is parenthesized. Use Start group and End group for grouping; AND/OR connects conditions or groups."
+msgstr "每條條件各有括號；使用開始群組／結束群組控制群組，AND／OR 連接條件或群組。"
+
+msgid "Cannot open Condition Filter"
+msgstr "無法開啟條件篩選器"

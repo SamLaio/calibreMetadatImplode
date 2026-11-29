@@ -8,7 +8,7 @@
       "version": [
         0,
         1,
-        14
+        19
       ],
       "minimum_calibre_version": [
         9,
@@ -22,9 +22,9 @@
       ],
       "id": "samlaio.virtual-library-builder",
       "asset": "VirtualLibraryBuilder.zip",
-      "size": 739593,
-      "sha256": "74db19ecd38a81ba9b4254e9a1d6b443fc6119d99918cf627d1f91432135715d",
-      "package_sha256": "e9f3a046d7fbe37454a016b265a8f779ee4fb03994aa9693348b9c90114818b4"
+      "size": 742866,
+      "sha256": "41f7f23f8dc9acee11cce01147d42074175f9d70804c88440945337ad59fbf33",
+      "package_sha256": "922d6dc2d858f935a9c77588f870bee0507616588a9713d1d18f40de4898d48e"
     },
     {
       "name": "Tag Cloud",

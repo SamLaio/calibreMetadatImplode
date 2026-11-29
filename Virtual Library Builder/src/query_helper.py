@@ -1,8 +1,8 @@
 """A local, visual helper for native calibre search expressions."""
 from calibre_plugins.virtual_library_builder.i18n import _ as tr
 from qt.core import (
-    QDialog, QVBoxLayout, QHBoxLayout, QLabel, QComboBox, QLineEdit, QPushButton,
-    QTableWidget, QHeaderView, QPlainTextEdit, QDialogButtonBox, Qt, QInputDialog,
+    QDialog, QVBoxLayout, QHBoxLayout, QLabel, QPushButton,
+    QPlainTextEdit, QDialogButtonBox, Qt, QInputDialog,
 )
 from calibre.gui2 import error_dialog
 from calibre_plugins.virtual_library_builder import core
@@ -37,18 +37,19 @@ class QueryHelper(QDialog):
         add.clicked.connect(self.table.add_row)
         condition_buttons = QHBoxLayout()
         condition_buttons.addWidget(add, 1)
+        self.regenerate_button = QPushButton(tr('Generate from menus'))
+        self.regenerate_button.clicked.connect(lambda: self.update_output(force=True))
+        condition_buttons.addWidget(self.regenerate_button)
         self.clear_button = QPushButton(tr('Clear conditions'))
         self.clear_button.clicked.connect(self.clear_conditions)
         condition_buttons.addWidget(self.clear_button)
         layout.addLayout(condition_buttons)
         self.output = QPlainTextEdit()
-        self.output.setReadOnly(True)
+        self._generated_text = ''
+        self.output.setAccessibleName(tr('Editable search expression'))
+        self.output.setPlaceholderText(tr('Generate conditions above, then edit the search expression here.'))
         self.output.setMaximumHeight(70)
         layout.addWidget(self.output)
-        self.join = QComboBox()
-        for text, mode in [(tr('Match all with the existing search (AND)'), 'and'), (tr('Match any with the existing search (OR)'), 'or'), (tr('Replace the entire search expression'), 'replace')]:
-            self.join.addItem(text, mode)
-        layout.addWidget(self.join)
         self.status = QLabel()
         self.status.setWordWrap(True)
         layout.addWidget(self.status)
@@ -67,31 +68,49 @@ class QueryHelper(QDialog):
         bottom.addStretch()
         bottom.addWidget(buttons)
         layout.addLayout(bottom)
+        self.output.textChanged.connect(self.output_changed)
         self.table.changed.connect(self.update_output)
         self.table.add_row()
         if editor is None:
             self.restore_filter_state()
 
     def generated(self):
-        return self.table.generated()
+        return self.output.toPlainText().strip()
 
-    def update_output(self, *args):
+    def output_changed(self):
+        available = bool(self.generated())
+        self.apply_button.setEnabled(available)
+        if self.editor is None:
+            self.create_library_button.setEnabled(available)
+        self.status.setText(tr('The expression below is used for search and library creation. You can edit it directly.'))
+
+    def update_output(self, *args, force=False):
+        edited = self.generated() != self._generated_text
         try:
-            self.output.setPlainText(self.generated())
-            self.status.setText(tr('Each row combines with the preceding result using AND/OR. Relative dates follow the current date.'))
-            self.apply_button.setEnabled(True)
+            expression = self.table.generated()
+            self.regenerate_button.setEnabled(True)
+            if edited and not force:
+                self.status.setText(tr('Menu conditions changed. Your edited expression is preserved; use Generate from menus to replace it.'))
+                return
+            self._generated_text = expression.strip()
+            self.output.setPlainText(expression)
+            self.output_changed()
         except Exception as err:
-            self.output.clear()
-            self.status.setText(str(err))
-            self.apply_button.setEnabled(False)
+            self.regenerate_button.setEnabled(False)
+            if not edited or force:
+                self._generated_text = ''
+                self.output.clear()
+                self.output_changed()
+                self.status.setText(str(err))
+            else:
+                self.status.setText(tr('Menu conditions are incomplete. The edited expression below is still used.'))
 
     def composed_search(self):
         if self.gui.current_db is not self.db:
             raise ValueError(tr('The library changed. Reopen this tool.'))
         if self.editor is None and self.gui.search.currentText() != self.last_applied_search:
             raise ValueError(tr('The search bar changed. Reopen Condition Filter.'))
-        existing = self.original_search if self.editor is None else self.editor.raw.toPlainText()
-        result = core.combine_search(existing, self.generated(), self.join.currentData())
+        result = self.generated()
         self.db.new_api.search(result)
         return result
 
@@ -108,7 +127,8 @@ class QueryHelper(QDialog):
                 raise ValueError(tr('Conditions or virtual library scope changed. Try again.'))
             if name in expected:
                 raise ValueError(tr('The name already exists. Choose another; existing libraries will not be overwritten.'))
-            full_search = core.expression([term for term in (*scope, search) if term])
+            scope_terms = [term for term in scope if term]
+            full_search = core.expression([*scope_terms, search]) if scope_terms else search
             rows = core.plan(self.db, [(name, full_search)])
             core.save(self.db, rows, expected)
             self.gui.library_view.model().refresh()
@@ -140,7 +160,8 @@ class QueryHelper(QDialog):
             field, op, value, join = [self.table.cellWidget(row, col) for col in range(4)]
             rows.append([field.currentData(), op.currentData(), value.text(), join.currentData()])
         self.session_states[self.library_key] = {
-            'rows': rows, 'mode': self.join.currentData(),
+            'rows': rows,
+            'expression': self.output.toPlainText(),
             'base': self.original_search, 'last_applied': self.last_applied_search,
         }
 
@@ -152,11 +173,12 @@ class QueryHelper(QDialog):
         if not isinstance(rows, list):
             return
         self.table.setRowCount(0)
+        restored_joins = []
         for saved in rows:
             if not isinstance(saved, (list, tuple)) or len(saved) != 4:
                 continue
             key, operator, value, join = saved
-            if key not in self.metadata or not isinstance(value, str):
+            if (key not in self.metadata and key not in ('(', ')')) or not isinstance(value, str):
                 continue
             self.table.add_row()
             row = self.table.rowCount() - 1
@@ -168,15 +190,20 @@ class QueryHelper(QDialog):
                 continue
             op.setCurrentIndex(index)
             self.table.cellWidget(row, 2).setText(value)
-            self.table.cellWidget(row, 3).setCurrentIndex(1 if join == 'or' else 0)
+            restored_joins.append((row, join))
         if not self.table.rowCount():
             self.table.add_row()
         self.table.update_joins()
-        mode = self.join.findData(state.get('mode', 'and'))
-        self.join.setCurrentIndex(max(0, mode))
+        for row, join in restored_joins:
+            widget = self.table.cellWidget(row, 3)
+            widget.setCurrentIndex(1 if widget.isEnabled() and join == 'or' else 0)
         if state.get('last_applied') == self.original_search:
             self.original_search = state.get('base', self.original_search)
-        self.update_output()
+        self.update_output(force=True)
+        expression = state.get('expression')
+        if isinstance(expression, str):
+            self.output.setPlainText(expression)
+            self.output_changed()
 
     def clear_conditions(self):
         if self.gui.current_db is not self.db:
@@ -188,9 +215,10 @@ class QueryHelper(QDialog):
                 self.gui.search.set_search_string(self.original_search)
             self.original_search = self.gui.search.currentText()
             self.last_applied_search = self.original_search
+        self._generated_text = ''
+        self.output.clear()
         self.table.setRowCount(0)
         self.table.add_row()
-        self.join.setCurrentIndex(0)
         self.save_filter_state()
         self.status.setText(tr('Conditions cleared; the original or manually edited search is preserved.'))
 

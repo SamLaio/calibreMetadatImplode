@@ -350,7 +350,7 @@ class Tests(unittest.TestCase):
         with self.assertRaises(Exception):
             core.advanced_condition('tags', 'text', 'regex', '[')
 
-    def test_helper_combines_without_saving(self):
+    def test_helper_replaces_expression_without_saving(self):
         from calibre_plugins.virtual_library_builder.query_helper import QueryHelper
         d = self.dialog
         d.advanced.setChecked(True)
@@ -360,7 +360,7 @@ class Tests(unittest.TestCase):
         field.setCurrentIndex(field.findData('tags'))
         value.setText('歷史')
         h.apply_expression()
-        self.assertEqual(len(self.db.new_api.search(d.raw.toPlainText())), 1)
+        self.assertEqual(d.raw.toPlainText(), h.generated())
         self.assertEqual(self.db.new_api.pref('virtual_libraries', {}), {})
         h.close()
         before = d.raw.toPlainText()
@@ -393,7 +393,125 @@ class Tests(unittest.TestCase):
         self.assertGreater(d.height(), size.height())
         self.assertGreater(d.editor_stack.height(), editor_rect.height())
 
-    def test_row_joins_are_left_to_right_and_reloadable(self):
+    def test_builder_filter_preview_and_saved_library_share_exact_expression(self):
+        rows = [('(', '', 'and'), ('tags', '科幻', 'and'), ('authors', '作者甲', 'and'), (')', '', 'and'), ('(', '', 'or'), ('tags', '歷史', 'and'), (')', '', 'and')]
+        def fill(table):
+            table.setRowCount(0)
+            for row, (key, value, join) in enumerate(rows):
+                table.add_row()
+                field = table.cellWidget(row, 0)
+                field.setCurrentIndex(field.findData(key))
+                table.cellWidget(row, 2).setText(value)
+                table.cellWidget(row, 3).setCurrentIndex(1 if join == 'or' else 0)
+        d = self.dialog
+        d.name.setText('主畫面群組')
+        fill(d.conditions)
+        f = self.filter_fixture()
+        fill(f.table)
+        expected = '((tags:"=科幻") and (authors:"=作者甲")) or ((tags:"=歷史"))'
+        self.assertEqual(d.form_search.toPlainText(), expected)
+        self.assertEqual(f.output.toPlainText(), expected)
+        self.assertTrue(d.preview())
+        self.assertEqual(d.preview_input[0][0][1], expected)
+        f.apply_expression()
+        self.assertEqual(self.gui.search.text, expected)
+        d.create_libraries()
+        with patch('calibre_plugins.virtual_library_builder.query_helper.QInputDialog.getText', return_value=('篩選器群組', True)):
+            f.create_library()
+        saved = self.db.new_api.pref('virtual_libraries', {})
+        self.assertEqual(saved['主畫面群組'], expected)
+        self.assertEqual(saved['篩選器群組'], expected)
+        self.assertEqual(len(self.db.new_api.search(expected)), 2)
+        f.close()
+        reopened = ui.BuilderDialog(self.gui)
+        for row in range(reopened.libraries.count()):
+            if reopened.libraries.item(row).data(Qt.ItemDataRole.UserRole) == '主畫面群組':
+                reopened.libraries.setCurrentRow(row)
+        self.assertEqual(reopened.inputs()[0][0][1], expected)
+        reopened.close()
+
+    def test_quick_find_opens_condition_filter_then_closes(self):
+        from calibre_plugins.virtual_library_builder.quick_find import QuickFind
+        self.gui.search = SimpleNamespace(currentText=lambda: 'tags:true', set_search_string=Mock())
+        self.gui.current_view = lambda: self.gui.library_view
+        action = SimpleNamespace(gui=self.gui)
+        action.show_filter = lambda: ui.BuilderAction.show_filter(action)
+        self.gui.iactions = {'Virtual Library Builder': action}
+        d = QuickFind(self.gui)
+        d.show()
+        self.app.processEvents()
+        d.filter_button.click()
+        self.assertFalse(d.isVisible())
+        self.assertTrue(action.search_filter_dialog.isVisible())
+        self.assertFalse(action.search_filter_dialog.isModal())
+        self.gui.search.set_search_string.assert_not_called()
+        action.search_filter_dialog.close()
+        d.show()
+        d.filter_button.click()
+        self.assertFalse(d.isVisible())
+        self.assertTrue(action.search_filter_dialog.isVisible())
+        action.search_filter_dialog.close()
+        d.close()
+
+    def test_quick_find_filter_failure_keeps_quick_find_open(self):
+        from calibre_plugins.virtual_library_builder.quick_find import QuickFind
+        action = SimpleNamespace(show_filter=Mock(side_effect=RuntimeError('測試開啟失敗')))
+        self.gui.iactions = {'Virtual Library Builder': action}
+        d = QuickFind(self.gui)
+        d.show()
+        with patch('calibre_plugins.virtual_library_builder.quick_find.error_dialog') as error:
+            d.filter_button.click()
+            error.assert_called_once()
+        self.assertTrue(d.isVisible())
+        d.close()
+
+    def test_explicit_group_rows_generate_regenerate_and_restore(self):
+        from calibre_plugins.virtual_library_builder.query_helper import QueryHelper
+        d = self.filter_fixture()
+        rows = [('(', '', 'and'), ('tags', '科幻', 'and'), ('authors', '作者甲', 'and'), (')', '', 'and'), ('(', '', 'or'), ('tags', '歷史', 'and'), (')', '', 'and')]
+        for row, (key, value, join) in enumerate(rows):
+            if row:
+                d.table.add_row()
+            field = d.table.cellWidget(row, 0)
+            self.assertGreaterEqual(field.findData(key), 0)
+            field.setCurrentIndex(field.findData(key))
+            d.table.cellWidget(row, 2).setText(value)
+            d.table.cellWidget(row, 3).setCurrentIndex(1 if join == 'or' else 0)
+        expected = '((tags:"=科幻") and (authors:"=作者甲")) or ((tags:"=歷史"))'
+        self.assertEqual(d.output.toPlainText(), expected)
+        self.assertFalse(d.table.cellWidget(0, 1).isEnabled())
+        self.assertFalse(d.table.cellWidget(0, 2).isEnabled())
+        d.output.setPlainText('tags:true')
+        d.regenerate_button.click()
+        self.assertEqual(d.output.toPlainText(), expected)
+        d.apply_expression()
+        self.assertEqual(len(self.db.new_api.search(self.gui.search.text)), 2)
+        d.close()
+        reopened = QueryHelper(gui=self.gui)
+        self.assertEqual([reopened.table.cellWidget(row, 0).currentData() for row in range(reopened.table.rowCount())], [row[0] for row in rows])
+        reopened.regenerate_button.click()
+        self.assertEqual(reopened.output.toPlainText(), expected)
+        reopened.close()
+
+    def test_explicit_groups_reject_unbalanced_and_empty_groups(self):
+        for terms in [['('], [')'], ['(', ')'], ['tags:true', ')'], ['(', 'tags:true']]:
+            with self.subTest(terms=terms), self.assertRaises(ValueError):
+                core.explicit_expression(terms, ['and'] * len(terms))
+        result = core.explicit_expression(['(', '(', 'tags:true', ')', ')', 'authors:true'], ['and'] * 5 + ['or'])
+        self.assertEqual(result, '(((tags:true))) or (authors:true)')
+
+    def test_conditions_remain_flat_without_automatic_field_groups(self):
+        d = self.filter_fixture()
+        d.table.add_row()
+        d.table.cellWidget(1, 2).setText('歷史')
+        expected = '(tags:"=科幻") and (tags:"=歷史")'
+        self.assertEqual(d.output.toPlainText(), expected)
+        d.regenerate_button.click()
+        self.assertEqual(d.output.toPlainText(), expected)
+        d.close()
+        self.assertIsNone(core.editable_rows('((tags:"=科幻") or (tags:"=歷史")) and (authors:"=作者乙")', self.dialog.metadata))
+
+    def test_uniform_row_joins_are_flat_and_reloadable(self):
         d = self.dialog
         d.name.setText('混合條件')
         for row, value in enumerate(['科幻', '歷史', '作者乙']):
@@ -402,11 +520,11 @@ class Tests(unittest.TestCase):
             field = d.conditions.cellWidget(row, 0)
             field.setCurrentIndex(field.findData('authors' if row == 2 else 'tags'))
             d.conditions.cellWidget(row, 2).setText(value)
-        d.conditions.cellWidget(1, 3).setCurrentIndex(1)
+        d.conditions.cellWidget(1, 3).setCurrentIndex(0)
         search = d.inputs()[0][0][1]
-        self.assertEqual(len(self.db.new_api.search(search)), 1)
+        self.assertEqual(len(self.db.new_api.search(search)), 0)
         rows = core.editable_rows(search, d.metadata)
-        self.assertEqual([row[3] for row in rows], ['and', 'or', 'and'])
+        self.assertEqual([row[3] for row in rows], ['and', 'and', 'and'])
         d.populate_conditions(rows)
         self.assertEqual(d.inputs()[0][0][1], search)
         self.assertFalse(d.conditions.cellWidget(0, 3).isEnabled())
@@ -446,10 +564,86 @@ class Tests(unittest.TestCase):
         dialog.table.cellWidget(0, 2).setText('科幻')
         return dialog
 
+    def test_manual_expression_drives_search_and_survives_reopen(self):
+        from calibre_plugins.virtual_library_builder.query_helper import QueryHelper
+        d = self.filter_fixture()
+        self.assertFalse(d.output.isReadOnly())
+        edited = 'tags:"=歷史" and not tags:"=科幻"'
+        d.output.setPlainText(edited)
+        d.apply_expression()
+        self.assertEqual(self.gui.search.text, edited)
+        self.assertEqual(len(self.db.new_api.search(edited)), 1)
+        d.close()
+        reopened = QueryHelper(gui=self.gui)
+        self.assertEqual(reopened.output.toPlainText(), edited)
+        reopened.apply_expression()
+        self.assertEqual(self.gui.search.text, edited)
+        reopened.close()
+
+    def test_manual_expression_drives_created_library(self):
+        d = self.filter_fixture()
+        edited = 'tags:"=歷史" and not tags:"=科幻"'
+        d.output.setPlainText(edited)
+        with patch('calibre_plugins.virtual_library_builder.query_helper.QInputDialog.getText', return_value=('手動搜尋書庫', True)):
+            d.create_library()
+        saved = self.db.new_api.pref('virtual_libraries', {})['手動搜尋書庫']
+        self.assertEqual(self.db.new_api.search(saved), self.db.new_api.search(edited))
+        self.assertEqual(len(self.db.new_api.search(saved)), 1)
+        d.close()
+
+    def test_menu_changes_preserve_manual_expression_until_regenerated(self):
+        d = self.filter_fixture()
+        edited = 'tags:"=歷史"'
+        d.output.setPlainText(edited)
+        d.table.cellWidget(0, 2).setText('不存在的標籤')
+        self.assertEqual(d.output.toPlainText(), edited)
+        d.regenerate_button.click()
+        self.assertIn('不存在的標籤', d.output.toPlainText())
+        d.output.setPlainText(edited)
+        d.clear_conditions()
+        self.assertEqual(d.output.toPlainText(), '')
+        self.assertFalse(d.apply_button.isEnabled())
+        d.close()
+
+    def test_invalid_manual_expression_does_not_search_or_create(self):
+        d = self.filter_fixture()
+        d.output.setPlainText('(')
+        with patch('calibre_plugins.virtual_library_builder.query_helper.error_dialog') as error:
+            d.apply_expression()
+            error.assert_called_once()
+        self.gui.search.set_search_string.assert_not_called()
+        with patch('calibre_plugins.virtual_library_builder.query_helper.QInputDialog.getText') as name, patch('calibre_plugins.virtual_library_builder.query_helper.error_dialog') as error:
+            d.create_library()
+            name.assert_not_called()
+            error.assert_called_once()
+        self.assertEqual(self.db.new_api.pref('virtual_libraries', {}), {})
+        d.close()
+
+    def test_manual_expression_works_with_incomplete_menu_conditions(self):
+        d = self.filter_fixture()
+        d.output.setPlainText('tags:"=歷史"')
+        d.table.cellWidget(0, 2).clear()
+        self.assertEqual(d.output.toPlainText(), 'tags:"=歷史"')
+        self.assertTrue(d.apply_button.isEnabled())
+        d.apply_expression()
+        self.assertEqual(self.gui.search.text, 'tags:"=歷史"')
+        d.close()
+
+    def test_manual_expression_returned_to_library_editor(self):
+        from calibre_plugins.virtual_library_builder.query_helper import QueryHelper
+        editor = self.dialog
+        editor.advanced.setChecked(True)
+        helper = QueryHelper(editor)
+        edited = 'tags:"=歷史" and not tags:"=科幻"'
+        helper.output.setPlainText(edited)
+        helper.apply_expression()
+        self.assertEqual(editor.raw.toPlainText(), edited)
+        helper.close()
+
     def test_search_filter_applies_without_writing_libraries(self):
         dialog = self.filter_fixture('authors:"=作者甲"')
         dialog.apply_expression()
-        self.assertEqual(len(self.db.new_api.search(self.gui.search.text)), 1)
+        self.assertEqual(self.gui.search.text, dialog.generated())
         self.gui.search.set_search_string.assert_called_once()
         self.assertEqual(self.db.new_api.pref('virtual_libraries', {}), {})
         dialog.close()
@@ -460,7 +654,6 @@ class Tests(unittest.TestCase):
         self.assertEqual(self.gui.search.text, 'tags:"=歷史"')
         self.gui.search.set_search_string.assert_not_called()
         dialog = self.filter_fixture('tags:"=歷史"')
-        dialog.join.setCurrentIndex(2)
         dialog.apply_expression()
         self.assertNotIn('歷史', self.gui.search.text)
         self.assertEqual(len(self.db.new_api.search(self.gui.search.text)), 2)
@@ -491,7 +684,7 @@ class Tests(unittest.TestCase):
         self.assertTrue(d.isVisible())
         self.assertNotIn('科幻', self.gui.search.text)
         self.assertIn('歷史', self.gui.search.text)
-        self.assertEqual(self.gui.search.text.count('authors:'), 1)
+        self.assertEqual(self.gui.search.text.count('authors:'), 0)
         d.close()
 
     def test_filter_reopens_last_conditions_and_original_base(self):
@@ -500,7 +693,6 @@ class Tests(unittest.TestCase):
         d.table.add_row()
         d.table.cellWidget(1, 2).setText('歷史')
         d.table.cellWidget(1, 3).setCurrentIndex(1)
-        d.join.setCurrentIndex(1)
         d.apply_expression()
         last = self.gui.search.text
         d.close()
@@ -509,7 +701,7 @@ class Tests(unittest.TestCase):
         self.assertEqual(reopened.table.rowCount(), 2)
         self.assertEqual(reopened.table.cellWidget(0, 2).text(), '科幻')
         self.assertEqual(reopened.table.cellWidget(1, 3).currentData(), 'or')
-        self.assertEqual(reopened.join.currentData(), 'or')
+        self.assertFalse(hasattr(reopened, 'join'))
         self.gui.search.set_search_string.assert_not_called()
         reopened.apply_expression()
         self.assertEqual(self.gui.search.text, last)
@@ -583,7 +775,7 @@ class Tests(unittest.TestCase):
         with patch('calibre_plugins.virtual_library_builder.query_helper.QInputDialog.getText', return_value=('篩選書庫', True)):
             d.create_library_button.click()
         saved = self.db.new_api.pref('virtual_libraries', {})
-        self.assertEqual(len(self.db.new_api.search(saved['篩選書庫'])), 1)
+        self.assertEqual(saved['篩選書庫'], d.generated())
         self.assertEqual(self.gui.search.text, 'authors:"=作者甲"')
         self.assertTrue(d.isVisible())
         self.gui.virtual_libraries_changed.assert_called_once()

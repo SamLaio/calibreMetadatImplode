@@ -98,7 +98,7 @@ def verify():
             search_filter.apply_expression()
             app.processEvents()
             assert gui.library_view.model().rowCount() == 2
-            assert 'authors:' in gui.search.currentText() and '科幻' in gui.search.currentText()
+            assert gui.search.currentText() == search_filter.generated()
             assert search_filter.isVisible()
             applied = gui.search.currentText()
             search_filter.close()
@@ -125,7 +125,6 @@ def verify():
             gui.apply_virtual_library('範圍測試')
             limited_filter = QueryHelper(gui=gui)
             limited_filter.table.cellWidget(0, 2).setText('歷史')
-            limited_filter.join.setCurrentIndex(2)
             limited_filter.apply_expression()
             app.processEvents()
             assert gui.current_db.data.get_base_restriction_name() == '範圍測試'

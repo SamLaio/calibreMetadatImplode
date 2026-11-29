@@ -35,6 +35,17 @@
 | Tag Cloud | v1.3.33 | 2026-11-27 | 0.1 |
 | Virtual Library Builder | v1.3.39 | 2026-11-28 | 0.1.6 |
 
+## [v1.3.44](https://github.com/SamLaio/calibreMetadatImplode/releases/tag/v1.3.44) — 2026-11-29
+
+### 書庫建立器搜尋式與群組
+
+- Virtual Library Builder 升級為 **0.1.19**，下方搜尋式可直接修改，套用搜尋、帶回編輯器及建立書庫均以此為準。
+- 一般條件以 `(條件) AND／OR (條件)` 平鋪；欄位選單可加入開始群組與結束群組，支援巢狀括號，不再依欄位自動分組。
+- 「由選單重新產生」使用相同結構；手動修改後保留文字，直到明確重新產生。移除與原搜尋做交集／聯集／取代的選單，保留目前虛擬書庫範圍。
+- 快速尋找新增條件篩選器按鈕，成功開啟後關閉快速尋找；開啟失敗則保留原視窗。
+- 同次執行保留條件列、群組與手動搜尋式；重啟 calibre 清空。無額外範圍時，建庫直接保存相同搜尋式，不額外包覆括號。
+- 其餘 27 支外掛版號與內容不變；GitHub 與 Gitea 同步 28 個獨立安裝包及各自來源的 `plugins.json`。
+
 ## [v1.3.43](https://github.com/SamLaio/calibreMetadatImplode/releases/tag/v1.3.43) — 2026-11-29
 
 ### Virtual Library Builder 0.1.14

@@ -70,7 +70,14 @@ class QuickFind(QDialog):
         row.addWidget(search)
         layout.addLayout(row)
         self.exact = QCheckBox(tr('Exact match (default: Contains)'))
-        layout.addWidget(self.exact)
+        options = QHBoxLayout()
+        options.addWidget(self.exact)
+        options.addStretch()
+        self.filter_button = QPushButton(tr('Condition Filter'))
+        self.filter_button.setAutoDefault(False)
+        self.filter_button.clicked.connect(self.open_condition_filter)
+        options.addWidget(self.filter_button)
+        layout.addLayout(options)
         self.status = QLabel(tr('Each search replaces the search bar. Search with empty text to clear the filter; the current virtual library scope is preserved.'))
         self.status.setWordWrap(True)
         layout.addWidget(self.status)
@@ -97,6 +104,16 @@ class QuickFind(QDialog):
             self.status.setText(tr('Search applied. You can use the book list or continue searching.') if query else tr('Search cleared. The current virtual library scope is preserved.'))
         except Exception as err:
             error_dialog(self, tr('Cannot find'), str(err), show=True)
+
+    def open_condition_filter(self):
+        try:
+            if self.gui.current_db is not self.db:
+                raise ValueError(tr('The library changed. Reopen Quick Find.'))
+            dialog = self.gui.iactions['Virtual Library Builder'].show_filter()
+            if isinstance(dialog, QDialog) and dialog.isVisible():
+                self.close()
+        except Exception as err:
+            error_dialog(self, tr('Cannot open Condition Filter'), str(err), show=True)
 
     def configure_shortcut(self):
         self.gui.iactions['Preferences'].do_config(initial_plugin=('Advanced', 'Keyboard'), close_after_initial=True)

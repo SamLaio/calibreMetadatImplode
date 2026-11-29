@@ -292,7 +292,7 @@ msgstr ""
 msgid "Library Builder"
 msgstr ""
 
-msgid "Library Builder 0.1.14"
+msgid "Library Builder 0.1.19"
 msgstr ""
 
 msgid "Match all with the existing search (AND)"
@@ -515,4 +515,58 @@ msgid "Create"
 msgstr ""
 
 msgid "Search cleared. The current virtual library scope is preserved."
+msgstr ""
+
+msgid "Generate from menus"
+msgstr ""
+
+msgid "Editable search expression"
+msgstr ""
+
+msgid "Generate conditions above, then edit the search expression here."
+msgstr ""
+
+msgid "The expression below is used for search and library creation. You can edit it directly."
+msgstr ""
+
+msgid "Menu conditions changed. Your edited expression is preserved; use Generate from menus to replace it."
+msgstr ""
+
+msgid "Menu conditions are incomplete. The edited expression below is still used."
+msgstr ""
+
+msgid "Combine within field"
+msgstr ""
+
+msgid "Conditions are grouped by field. AND/OR combines conditions within each field; field groups are joined with AND."
+msgstr ""
+
+msgid "Each field forms a group; field groups always use AND."
+msgstr ""
+
+msgid "Condition rows are inconsistent."
+msgstr ""
+
+msgid "( Start group"
+msgstr ""
+
+msgid ") End group"
+msgstr ""
+
+msgid "Group delimiter"
+msgstr ""
+
+msgid "Group parentheses must be balanced and contain conditions."
+msgstr ""
+
+msgid "Parentheses define the groups. AND/OR connects the preceding condition or group."
+msgstr ""
+
+msgid "Use Start group and End group to control parentheses. AND/OR connects conditions or groups."
+msgstr ""
+
+msgid "Each condition is parenthesized. Use Start group and End group for grouping; AND/OR connects conditions or groups."
+msgstr ""
+
+msgid "Cannot open Condition Filter"
 msgstr ""
