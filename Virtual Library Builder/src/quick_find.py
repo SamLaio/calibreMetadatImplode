@@ -14,7 +14,7 @@ def find_fields(db):
 def quick_query(metadata, field, text, exact=False):
     text = text.strip()
     if not text:
-        raise ValueError(tr('Enter something to find.'))
+        return ''
     def isbn_query():
         value = re.sub(r'[\s-]', '', text).upper()
         if not re.fullmatch(r'[0-9X]+', value):
@@ -27,15 +27,10 @@ def quick_query(metadata, field, text, exact=False):
         if field not in metadata:
             raise ValueError(tr('This field is not available in the current library.'))
         return core.condition(field, metadata[field]['datatype'], operator, text)
-    names = [key for key in ('authors', 'title', 'series', 'publisher') if key in metadata]
-    for key, meta in metadata.items():
-        label = (key + ' ' + str(meta.get('name') or '')).casefold()
-        if any(word in label for word in ('翻譯', '譯者', 'translator', 'translate')) and key not in names:
-            names.append(key)
-    terms = [core.condition(key, metadata[key]['datatype'], operator, text) for key in names]
+    terms = [core.condition('all', 'text', operator, text)]
     if re.fullmatch(r'[0-9Xx\s-]+', text):
         terms.append(isbn_query())
-    return core.expression(terms, any_match=True)
+    return core.expression(terms, any_match=True) if len(terms) > 1 else terms[0]
 
 
 class QuickFind(QDialog):
@@ -49,11 +44,11 @@ class QuickFind(QDialog):
         self.setWindowModality(Qt.WindowModality.NonModal)
         self.resize(620, 190)
         layout = QVBoxLayout(self)
-        layout.addWidget(QLabel(tr('Enter an author, title, ISBN, series or translator. Search preserves the current virtual library scope.')))
+        layout.addWidget(QLabel(tr('Search all fields by default. Choose a specific field to narrow the search. The current virtual library scope is preserved.')))
         row = QHBoxLayout()
         self.field = QComboBox()
         self.field.setAccessibleName(tr('Search field'))
-        self.field.addItem(tr('All common fields'), '*')
+        self.field.addItem(tr('All fields'), '*')
         for key in ('authors', 'title', 'isbn', 'series', 'publisher'):
             if key == 'isbn':
                 self.field.addItem('ISBN', key)
@@ -76,7 +71,7 @@ class QuickFind(QDialog):
         layout.addLayout(row)
         self.exact = QCheckBox(tr('Exact match (default: Contains)'))
         layout.addWidget(self.exact)
-        self.status = QLabel(tr('Each search replaces the search bar; metadata and virtual libraries are unchanged.'))
+        self.status = QLabel(tr('Each search replaces the search bar. Search with empty text to clear the filter; the current virtual library scope is preserved.'))
         self.status.setWordWrap(True)
         layout.addWidget(self.status)
         bottom = QHBoxLayout()
@@ -99,7 +94,7 @@ class QuickFind(QDialog):
             query = quick_query(self.metadata, self.field.currentData(), self.text.text(), self.exact.isChecked())
             self.db.new_api.search(query)
             self.gui.search.set_search_string(query)
-            self.status.setText(tr('Search applied. You can use the book list or continue searching.'))
+            self.status.setText(tr('Search applied. You can use the book list or continue searching.') if query else tr('Search cleared. The current virtual library scope is preserved.'))
         except Exception as err:
             error_dialog(self, tr('Cannot find'), str(err), show=True)
 

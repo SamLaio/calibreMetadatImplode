@@ -37,7 +37,7 @@ msgstr ""
 msgid "After editing conditions, preview matching books or save directly."
 msgstr ""
 
-msgid "All common fields"
+msgid "All fields"
 msgstr ""
 
 msgid "Apply search"
@@ -202,7 +202,7 @@ msgstr ""
 msgid "Each row combines with the preceding result using AND/OR. Relative dates follow the current date."
 msgstr ""
 
-msgid "Each search replaces the search bar; metadata and virtual libraries are unchanged."
+msgid "Each search replaces the search bar. Search with empty text to clear the filter; the current virtual library scope is preserved."
 msgstr ""
 
 msgid "Edit a calibre search expression directly. Supports and, or, not and parentheses; syntax is checked before saving."
@@ -232,13 +232,10 @@ msgstr ""
 msgid "Enter a value"
 msgstr ""
 
-msgid "Enter an author, title, ISBN, series or translator. Search preserves the current virtual library scope."
+msgid "Search all fields by default. Choose a specific field to narrow the search. The current virtual library scope is preserved."
 msgstr ""
 
 msgid "Enter an integer from 1 to 365000 days."
-msgstr ""
-
-msgid "Enter something to find."
 msgstr ""
 
 msgid "Enter text and press Enter to search..."
@@ -295,7 +292,7 @@ msgstr ""
 msgid "Library Builder"
 msgstr ""
 
-msgid "Library Builder 0.1.13"
+msgid "Library Builder 0.1.14"
 msgstr ""
 
 msgid "Match all with the existing search (AND)"
@@ -515,4 +512,7 @@ msgid "Update"
 msgstr ""
 
 msgid "Create"
+msgstr ""
+
+msgid "Search cleared. The current virtual library scope is preserved."
 msgstr ""

@@ -90,7 +90,7 @@ class BuilderDialog(QDialog):
         self.rows = []
         self.editing = None
         self.loaded_search = None
-        self.setWindowTitle(tr('Library Builder 0.1.13'))
+        self.setWindowTitle(tr('Library Builder 0.1.14'))
         action = getattr(gui, 'iactions', {}).get('Virtual Library Builder')
         if action is not None:
             self.setWindowIcon(action.qaction.icon())

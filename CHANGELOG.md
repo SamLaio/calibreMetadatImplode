@@ -35,6 +35,16 @@
 | Tag Cloud | v1.3.33 | 2026-11-27 | 0.1 |
 | Virtual Library Builder | v1.3.39 | 2026-11-28 | 0.1.6 |
 
+## [v1.3.43](https://github.com/SamLaio/calibreMetadatImplode/releases/tag/v1.3.43) — 2026-11-29
+
+### Virtual Library Builder 0.1.14
+
+- 快速尋找預設改為 calibre 原生全部欄位搜尋，涵蓋標籤、評論及來源等可搜尋自訂欄位；需要縮小範圍時仍可指定單一欄位。
+- 清空輸入後，再按搜尋或 Enter 即清除搜尋篩選；只清空文字不立即變更目前搜尋，並保留虛擬書庫範圍。
+- 保留精確比對、ISBN 空白／連字號正規化、非模態視窗及快捷鍵設定；同步更新英文與正體中文語言包。
+- 通過 50 項隔離資料庫／Qt 回歸測試，以及英文、正體中文實際 ZIP 載入、翻譯占位符與打包檢查。
+- 其餘 27 支外掛版號與安裝包保持不變；兩邊提供相同版號與 ZIP，使用各自平台的 plugins.json。
+
 ## [v1.3.42](https://github.com/SamLaio/calibreMetadatImplode/releases/tag/v1.3.42) — 2026-11-29
 
 ### 自研外掛語言包

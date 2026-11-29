@@ -1,5 +1,5 @@
 msgid ""
-msgstr "Project-Id-Version: Virtual Library Builder 0.1.13\nLanguage: zh_Hant\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=1; plural=0;\n"
+msgstr "Project-Id-Version: Virtual Library Builder 0.1.14\nLanguage: zh_Hant\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=1; plural=0;\n"
 
 msgid "0-5 stars"
 msgstr "0～5 星"
@@ -37,8 +37,8 @@ msgstr "進階條件產生器"
 msgid "After editing conditions, preview matching books or save directly."
 msgstr "修改條件後可先查看符合書籍，或直接儲存。"
 
-msgid "All common fields"
-msgstr "全部常用欄位"
+msgid "All fields"
+msgstr "全部欄位"
 
 msgid "Apply search"
 msgstr "套用搜尋"
@@ -202,8 +202,8 @@ msgstr "待建立清單有重複名稱："
 msgid "Each row combines with the preceding result using AND/OR. Relative dates follow the current date."
 msgstr "每列由上往下與前面結果做 AND／OR；相對日期會隨當日日期更新。"
 
-msgid "Each search replaces the search bar; metadata and virtual libraries are unchanged."
-msgstr "每次搜尋取代原搜尋列；不更動書目或虛擬書庫。"
+msgid "Each search replaces the search bar. Search with empty text to clear the filter; the current virtual library scope is preserved."
+msgstr "每次搜尋取代搜尋列；清空後再搜尋即可取消搜尋篩選，保留目前虛擬書庫範圍。"
 
 msgid "Edit a calibre search expression directly. Supports and, or, not and parentheses; syntax is checked before saving."
 msgstr "直接編輯 calibre 搜尋式，可使用 and、or、not 與括號；儲存前會檢查語法。"
@@ -232,14 +232,11 @@ msgstr "請輸入有效數字。"
 msgid "Enter a value"
 msgstr "輸入值"
 
-msgid "Enter an author, title, ISBN, series or translator. Search preserves the current virtual library scope."
-msgstr "輸入作者、書名、ISBN、系列或翻譯者；搜尋保留目前虛擬書庫範圍。"
+msgid "Search all fields by default. Choose a specific field to narrow the search. The current virtual library scope is preserved."
+msgstr "預設搜尋全部欄位；需要縮小範圍時再選擇指定欄位。保留目前虛擬書庫範圍。"
 
 msgid "Enter an integer from 1 to 365000 days."
 msgstr "天數請輸入 1～365000 的整數。"
-
-msgid "Enter something to find."
-msgstr "請輸入要尋找的內容。"
 
 msgid "Enter text and press Enter to search..."
 msgstr "輸入文字後按 Enter 搜尋…"
@@ -295,8 +292,8 @@ msgstr "小於等於"
 msgid "Library Builder"
 msgstr "書庫建立器"
 
-msgid "Library Builder 0.1.13"
-msgstr "書庫建立器 0.1.13"
+msgid "Library Builder 0.1.14"
+msgstr "書庫建立器 0.1.14"
 
 msgid "Match all with the existing search (AND)"
 msgstr "與現有搜尋式全部符合（AND）"
@@ -516,3 +513,6 @@ msgstr "更新"
 
 msgid "Create"
 msgstr "建立"
+
+msgid "Search cleared. The current virtual library scope is preserved."
+msgstr "已清除搜尋篩選，保留目前虛擬書庫範圍。"

@@ -626,10 +626,32 @@ class Tests(unittest.TestCase):
         self.assertEqual(len(self.db.new_api.search(quick_query(fields, '*', '作者甲'))), 2)
         self.assertEqual(len(self.db.new_api.search(quick_query(fields, 'title', '甲', True))), 1)
         self.assertEqual(len(self.db.new_api.search(quick_query(fields, 'tags', '幻'))), 2)
-        with self.assertRaises(ValueError):
-            quick_query(fields, '*', '')
+        self.assertEqual(quick_query(fields, '*', ''), '')
+        self.assertEqual(quick_query(fields, '*', '   '), '')
         with self.assertRaises(ValueError):
             quick_query(fields, '#missing', '文字')
+
+    def test_quick_find_all_includes_tags_and_comments(self):
+        from calibre_plugins.virtual_library_builder.quick_find import find_fields, quick_query
+        fields = find_fields(self.db)
+        self.assertEqual(len(self.db.new_api.search(quick_query(fields, '*', '科幻'))), 2)
+        book_id = min(self.db.new_api.all_book_ids())
+        self.db.new_api.set_field('comments', {book_id: '獨有註記 PUBU a.b'})
+        self.assertEqual(self.db.new_api.search(quick_query(fields, '*', 'PUBU a.b')), {book_id})
+        self.assertEqual(self.db.new_api.search(quick_query(fields, 'title', 'PUBU a.b')), set())
+
+    def test_quick_find_all_includes_custom_source(self):
+        from calibre_plugins.virtual_library_builder.quick_find import find_fields, quick_query
+        self.db.create_custom_column('from', '來源', 'text', False)
+        self.db.close()
+        self.db = LibraryDatabase(self.temporary.name)
+        self.gui.current_db = self.db
+        book_id = min(self.db.new_api.all_book_ids())
+        self.db.new_api.set_field('#from', {book_id: 'PUBU'})
+        fields = find_fields(self.db)
+        self.assertEqual(self.db.new_api.search(quick_query(fields, '*', 'pubu')), {book_id})
+        self.assertEqual(self.db.new_api.search(quick_query(fields, '*', 'PUB', True)), set())
+        self.assertEqual(self.db.new_api.search(quick_query(fields, '#from', 'PUBU', True)), {book_id})
 
     def test_quick_find_isbn(self):
         from calibre_plugins.virtual_library_builder.quick_find import find_fields, quick_query
@@ -653,6 +675,24 @@ class Tests(unittest.TestCase):
         self.assertIn('#translate', fields)
         for field in ('*', '#translate'):
             self.assertEqual(self.db.new_api.search(quick_query(fields, field, '譯者甲')), {book_id})
+
+    def test_quick_find_empty_search_clears_filter(self):
+        from calibre_plugins.virtual_library_builder.quick_find import QuickFind
+        self.gui.search = SimpleNamespace(set_search_string=Mock())
+        d = QuickFind(self.gui)
+        self.assertEqual(d.field.currentData(), '*')
+        self.assertEqual(d.field.currentText(), '全部欄位')
+        d.text.setText('科幻')
+        d.search()
+        d.text.clear()
+        self.assertEqual(self.gui.search.set_search_string.call_count, 1)
+        with patch('calibre_plugins.virtual_library_builder.quick_find.error_dialog') as error:
+            d.search()
+            error.assert_not_called()
+        self.gui.search.set_search_string.assert_called_with('')
+        self.assertEqual(self.db.new_api.search(''), self.db.new_api.all_book_ids())
+        self.gui.apply_virtual_library.assert_not_called()
+        d.close()
 
     def test_quick_find_window_search_and_stale_library(self):
         from calibre_plugins.virtual_library_builder.quick_find import QuickFind
