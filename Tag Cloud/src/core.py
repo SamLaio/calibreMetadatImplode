@@ -1,3 +1,4 @@
+from calibre_plugins.tag_cloud.i18n import _ as tr
 from collections import Counter
 from math import log1p
 import re
@@ -22,7 +23,7 @@ def field_terms(value, datatype='text'):
     if isinstance(value, (list, tuple, set, frozenset)):
         return list(dict.fromkeys(str(item) for item in value if item is not None and str(item)))
     if isinstance(value, bool):
-        return ['是' if value else '否']
+        return [tr('Yes') if value else tr('No')]
     if isinstance(value, date):
         return [value.strftime('%Y-%m-%d')] if value.year > 101 else []
     if datatype == 'rating':

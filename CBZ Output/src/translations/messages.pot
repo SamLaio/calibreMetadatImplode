@@ -1,0 +1,29 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Export book images in reading order to a CBZ archive with unique filenames."
+msgstr ""
+
+msgid "Exported {value0} image pages to CBZ."
+msgstr ""
+
+msgid "Image is empty: {value0}"
+msgstr ""
+
+msgid "Image referenced by the book was not found: {value0}"
+msgstr ""
+
+msgid "No chapter image references found; exporting images in natural path order."
+msgstr ""
+
+msgid "No images to export."
+msgstr ""
+
+msgid "Skipping external image not embedded in the book: {value0}"
+msgstr ""
+
+msgid "The book has no images to export. This tool does not render text pages as images."
+msgstr ""
+
+msgid "Unsupported image format: {value0} ({value1})"
+msgstr ""

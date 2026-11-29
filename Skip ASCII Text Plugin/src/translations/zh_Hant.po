@@ -1,0 +1,59 @@
+msgid ""
+msgstr "Project-Id-Version: Skip ASCII Text Plugin 1.0.2\nLanguage: zh_Hant\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Applied immediately after Save. Existing filenames are not renamed automatically."
+msgstr "按「儲存」後立即套用。既有檔名不會自動變更。"
+
+msgid "Cancel"
+msgstr "取消"
+
+msgid "Chinese filenames, unchanged"
+msgstr "中文檔名，保留原樣"
+
+msgid "Configure original filename character preservation"
+msgstr "設定檔名原文字元保留功能"
+
+msgid "Disabled"
+msgstr "已停用"
+
+msgid "Enabled"
+msgstr "已啟用"
+
+msgid "Filename preview"
+msgstr "檔名效果示意"
+
+msgid "Keep Chinese filename characters instead of converting them to pinyin."
+msgstr "讓檔名中的中文保持原文，避免轉成拼音。"
+
+msgid "Keep original filename characters, with an option to switch or restore behavior."
+msgstr "保留檔名中的中文等原文字元，可隨時切換與還原。"
+
+msgid "Original characters such as Chinese will be preserved."
+msgstr "將保留中文等原文字元。"
+
+msgid "Original title"
+msgstr "原始書名"
+
+msgid "Preserve original characters"
+msgstr "保留原文字元"
+
+msgid "Preserve original characters: "
+msgstr "保留原文字元："
+
+msgid "Preserve original filename characters"
+msgstr "啟用原文字元保留"
+
+msgid "Result"
+msgstr "處理後"
+
+msgid "Save"
+msgstr "儲存"
+
+msgid "T"
+msgstr "文"
+
+msgid "The Bookshop Mystery"
+msgstr "書店怪問"
+
+msgid "The original filename transliteration will be used."
+msgstr "將使用原本的檔名轉寫方式。"

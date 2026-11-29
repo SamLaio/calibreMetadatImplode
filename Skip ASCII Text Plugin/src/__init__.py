@@ -1,3 +1,4 @@
+from calibre_plugins.skip_ascii_text.i18n import _ as tr
 from calibre.customize import InterfaceActionBase
 
 __license__ = 'GPL v3'
@@ -5,9 +6,9 @@ __license__ = 'GPL v3'
 
 class SkipASCIIText(InterfaceActionBase):
     name = 'Skip ASCII Text Plugin'
-    description = '保留檔名中的中文等原文字元，可隨時切換與還原。'
+    description = tr('Keep original filename characters, with an option to switch or restore behavior.')
     author = 'SamLiao & Codex'
-    version = (1, 0, 1)
+    version = (1, 0, 2)
     minimum_calibre_version = (5, 0, 0)
     supported_platforms = ['windows', 'osx', 'linux']
     actual_plugin = 'calibre_plugins.skip_ascii_text.ui:SkipASCIITextPlugin'

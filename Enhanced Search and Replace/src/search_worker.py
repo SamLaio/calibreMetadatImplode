@@ -1,3 +1,4 @@
+from calibre_plugins.text_regex_p0.i18n import _ as tr
 from qt.core import QThread, pyqtSignal
 from calibre.ebooks.conversion.search_replace import compile_regular_expression, REGEX_FLAGS
 from calibre_plugins.text_regex_p0.core import search, SearchCancelled
@@ -24,7 +25,7 @@ class SearchWorker(QThread):
                 def report(fraction, phase):
                     self.progress.emit(int(1000 * (i + fraction) / total), f'{i + 1}/{total}　{name}：{phase}')
                 try:
-                    report(0, '讀取')
+                    report(0, tr('Read'))
                     if raw is None:
                         raw = self.container.raw_data(name, normalize_to_nfc=False)
                         if isinstance(raw, bytes):
@@ -40,7 +41,7 @@ class SearchWorker(QThread):
                     errors.append(message)
                     rows.append(dict(name=name, before='', after='', start=0, end=0,
                                      safe=False, error=message, reason=message))
-                report(1, f'累計 {len(rows)} 筆')
+                report(1, tr('Total: {value0} matches').format(value0=len(rows)))
         except Exception as err:
             fatal = str(err)
         self.completed.emit((rows, snapshots, errors, self.isInterruptionRequested(), fatal))

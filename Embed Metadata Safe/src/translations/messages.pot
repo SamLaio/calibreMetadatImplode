@@ -1,0 +1,101 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "... and {count} more."
+msgstr ""
+
+msgid "Book {book_id} [{fmt}]: error while repairing EPUB: {error}"
+msgstr ""
+
+msgid "Book {book_id}: could not enumerate formats: {error}"
+msgstr ""
+
+msgid "Books processed: {count}"
+msgstr ""
+
+msgid "Cancel"
+msgstr ""
+
+msgid "Checking metadata..."
+msgstr ""
+
+msgid "Checking metadata: {index}/{total}"
+msgstr ""
+
+msgid "Choose formats"
+msgstr ""
+
+msgid "Choose how this action processes formats."
+msgstr ""
+
+msgid "Done"
+msgstr ""
+
+msgid "EPUB formats repaired: {count}"
+msgstr ""
+
+msgid "EPUB only"
+msgstr ""
+
+msgid "Embed Metadata Safe"
+msgstr ""
+
+msgid "Embed metadata"
+msgstr ""
+
+msgid "Embedding metadata: {done}/{total} - {title}"
+msgstr ""
+
+msgid "Error"
+msgstr ""
+
+msgid "Errors: {count}"
+msgstr ""
+
+msgid "No usable formats were found in the selected books."
+msgstr ""
+
+msgid "Operation cancelled."
+msgstr ""
+
+msgid "Please select at least one format."
+msgstr ""
+
+msgid "Please select one or more books first."
+msgstr ""
+
+msgid "Preparing metadata..."
+msgstr ""
+
+msgid "Processing mode"
+msgstr ""
+
+msgid "Repair and embed metadata only for EPUB files."
+msgstr ""
+
+msgid "Repair malformed EPUB calibre:user_metadata before embedding metadata"
+msgstr ""
+
+msgid "Repair malformed EPUB calibre:user_metadata entries before safely embedding metadata into selected books."
+msgstr ""
+
+msgid "Select the formats to process:"
+msgstr ""
+
+msgid "Selectable formats"
+msgstr ""
+
+msgid "Selected books: {count}"
+msgstr ""
+
+msgid "Unknown title"
+msgstr ""
+
+msgid "Working"
+msgstr ""
+
+msgid "You will choose which formats to process when running the action."
+msgstr ""
+
+msgid "{title} [{fmt}]\n{traceback}"
+msgstr ""

@@ -1,3 +1,4 @@
+from calibre_plugins.text_regex_p0.i18n import _ as tr
 from qt.core import (QAction, QDialog, QVBoxLayout, QHBoxLayout, QLineEdit,
     QPushButton, QTableView, Qt, QMessageBox, QTextCursor, QLabel,
     QFormLayout, QHeaderView, QComboBox, QToolButton, QMenu, QProgressBar, QTimer, QModelIndex, QApplication, QAbstractButton)
@@ -32,7 +33,7 @@ class SearchDialog(QDialog):
         self.setWindowTitle('Enhanced Search and Replace')
         self.resize(800, 420)
         layout = QVBoxLayout(self)
-        description = QLabel('HTML 可選內文／原始碼；其他文字檔搜尋原始碼。支援 $1 與 \\g<1>。')
+        description = QLabel(tr('Search HTML text or source; other text files use source. Supports $1 and \\\\g<1>.'))
         description.setWordWrap(True)
         self.pattern = QLineEdit()
         self.template = QLineEdit()
@@ -48,26 +49,26 @@ class SearchDialog(QDialog):
         self.file_types = {}
         self.types_menu.aboutToShow.connect(self.refresh_types)
         self.search_mode = QComboBox()
-        self.search_mode.addItem('HTML：內文', 'html')
-        self.search_mode.addItem('HTML：原始碼', 'xml')
-        self.search_mode.setToolTip('只影響 HTML／XHTML；其他文字檔一律搜尋原始碼')
+        self.search_mode.addItem(tr('HTML: Text'), 'html')
+        self.search_mode.addItem(tr('HTML: Source'), 'xml')
+        self.search_mode.setToolTip(tr('Applies only to HTML/XHTML; other text files always use source search'))
         search_fields.addWidget(self.search_mode)
         types_row = QHBoxLayout()
         types_row.addWidget(description, 1)
         types_row.addWidget(self.types)
         layout.addLayout(types_row)
-        fields.addRow('尋找：', search_fields)
+        fields.addRow(tr('Find:'), search_fields)
         replacement_fields = QHBoxLayout()
         replacement_fields.addWidget(self.template, 1)
         self.mode = QComboBox()
-        self.mode.addItem('純文字（保留 HTML）', 'text')
-        self.mode.addItem('HTML 片段', 'html')
-        self.mode.setToolTip('HTML 內文：保留標籤或插入完整片段；原始碼搜尋一律以原始碼取代')
+        self.mode.addItem(tr('Plain text (preserve HTML)'), 'text')
+        self.mode.addItem(tr('HTML fragment'), 'html')
+        self.mode.setToolTip(tr('HTML text: preserve tags or insert a complete fragment; source searches always replace source'))
         replacement_fields.addWidget(self.mode)
-        fields.addRow('取代為：', replacement_fields)
+        fields.addRow(tr('Replace with:'), replacement_fields)
         layout.addLayout(fields)
         self.filter = QComboBox()
-        for label, value in [('全部結果', 'all'), ('待處理', 'pending'), ('已取代', 'done'), ('失敗／需確認', 'failed')]:
+        for label, value in [(tr('All results'), 'all'), (tr('Pending'), 'pending'), (tr('Replaced'), 'done'), (tr('Failed / needs review'), 'failed')]:
             self.filter.addItem(label, value)
         layout.addWidget(self.filter)
         self.model = ResultsModel(self)
@@ -78,15 +79,15 @@ class SearchDialog(QDialog):
         self.corner_button = self.table.findChild(QAbstractButton)
         self.corner_button.clicked.disconnect()
         self.corner_button.clicked.connect(lambda: self.toggle_checks(0))
-        self.corner_button.setToolTip('全選／取消目前可見且尚未完成的結果')
-        self.corner_button.setAccessibleName('全選／取消全選')
+        self.corner_button.setToolTip(tr('Select or deselect visible unfinished results'))
+        self.corner_button.setAccessibleName(tr('Select / deselect all'))
         corner_layout = QHBoxLayout(self.corner_button)
         corner_layout.setContentsMargins(0, 0, 0, 0)
-        corner_label = QLabel('全選')
+        corner_label = QLabel(tr('Select all'))
         corner_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
         corner_label.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents)
         corner_layout.addWidget(corner_label)
-        self.table.verticalHeader().setMinimumWidth(self.table.fontMetrics().horizontalAdvance('全選') + 16)
+        self.table.verticalHeader().setMinimumWidth(self.table.fontMetrics().horizontalAdvance(tr('Select all')) + 16)
         self.table.setWordWrap(False)
         self.table.verticalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Fixed)
         self.table.verticalHeader().setDefaultSectionSize(self.table.fontMetrics().height() + 12)
@@ -101,8 +102,8 @@ class SearchDialog(QDialog):
         layout.addWidget(self.table, 1)
         self.progress = QProgressBar()
         self.progress.setRange(0, 1000)
-        self.status = QLabel('尚未搜尋')
-        self.cancel_button = QPushButton('取消搜尋')
+        self.status = QLabel(tr('Not searched yet'))
+        self.cancel_button = QPushButton(tr('Cancel search'))
         self.cancel_button.setEnabled(False)
         self.cancel_button.clicked.connect(self.cancel_search)
         progress_layout = QHBoxLayout()
@@ -113,7 +114,7 @@ class SearchDialog(QDialog):
         buttons = QHBoxLayout()
         layout.addLayout(buttons)
         self.action_buttons = []
-        for title, callback in [('搜尋', self.scan), ('定位', self.locate), ('逐筆取代', self.single), ('取代勾選', self.batch)]:
+        for title, callback in [(tr('Search'), self.scan), (tr('Locate'), self.locate), (tr('Replace one by one'), self.single), (tr('Replace selected'), self.batch)]:
             button = QPushButton(title)
             button.clicked.connect(lambda checked=False, cb=callback: self.guard(cb))
             buttons.addWidget(button)
@@ -154,8 +155,8 @@ class SearchDialog(QDialog):
             checked = {label: action.isChecked() for label, action in self.type_actions.items()}
             self.types_menu.clear()
             self.type_actions = {}
-            self.types_menu.addAction('全選文字類型', lambda: self.set_types(True))
-            self.types_menu.addAction('全部取消', lambda: self.set_types(False))
+            self.types_menu.addAction(tr('Select all text types'), lambda: self.set_types(True))
+            self.types_menu.addAction(tr('Deselect all'), lambda: self.set_types(False))
             self.types_menu.addSeparator()
             for label in labels:
                 action = self.types_menu.addAction(label)
@@ -173,9 +174,9 @@ class SearchDialog(QDialog):
 
     def update_types_label(self):
         selected = [label for label, action in self.type_actions.items() if action.isChecked()]
-        self.types.setText('類型：全部文字' if selected and len(selected) == len(self.type_actions)
-                           else f'類型：已選 {len(selected)}/{len(self.type_actions)}')
-        self.types.setToolTip('搜尋類型：' + ('、'.join(selected) if selected else '未選取'))
+        self.types.setText(tr('Types: All text') if selected and len(selected) == len(self.type_actions)
+                           else tr('Types: {value0}/{value1} selected').format(value0=len(selected), value1=len(self.type_actions)))
+        self.types.setToolTip(tr('Search types:') + ('、'.join(selected) if selected else tr('Not selected')))
 
     def types_changed(self):
         self.update_types_label()
@@ -270,20 +271,20 @@ class SearchDialog(QDialog):
         self.preview_warning_shown = False
         self.container = self.tool.current_container
         if self.container is None:
-            raise ValueError('請先開啟要搜尋的書籍')
+            raise ValueError(tr('Open a book to search first'))
         if not self.pattern.text():
-            raise ValueError('請輸入尋找內容')
+            raise ValueError(tr('Enter text to find'))
         self.refresh_types()
         selected_types = {label for label, action in self.type_actions.items() if action.isChecked()}
         if not selected_types:
-            raise ValueError('請至少勾選一種文字檔案類型')
+            raise ValueError(tr('Select at least one text file type'))
         names = dict.fromkeys([name for name, linear in self.container.spine_names] + sorted(self.container.mime_map))
         self.search_names = [name for name in names if name in self.file_types and self.file_types[name][0] in selected_types]
         self.tasks = []
         self.capture_position = 0
         self.search_cancelled = False
         self.progress.setValue(0)
-        self.status.setText('準備搜尋內容…')
+        self.status.setText(tr('Preparing search content…'))
         self.set_busy(True)
         QTimer.singleShot(0, self.capture_next)
 
@@ -291,7 +292,7 @@ class SearchDialog(QDialog):
         if not self.busy or self.worker is not None:
             return
         if self.search_cancelled or self.tool.current_container is not self.container:
-            self.status.setText('搜尋已取消')
+            self.status.setText(tr('Search cancelled'))
             self.set_busy(False)
             return
         if self.capture_position < len(self.search_names):
@@ -302,7 +303,7 @@ class SearchDialog(QDialog):
             raw = str(editors[name].editor.toPlainText()) if name in editors else None
             self.tasks.append((name, syntax, raw))
             self.capture_position += 1
-            self.status.setText(f'準備 {self.capture_position}/{len(self.search_names)}：{name}')
+            self.status.setText(tr('Preparing {value0}/{value1}: {value2}').format(value0=self.capture_position, value1=len(self.search_names), value2=name))
             QTimer.singleShot(0, self.capture_next)
             return
         self.worker = SearchWorker(self.container, self.tasks, self.pattern.text(), self.template.text(), self.mode.currentData(), self)
@@ -320,11 +321,11 @@ class SearchDialog(QDialog):
         if self.closing:
             return
         if self.tool.current_container is not self.container:
-            self.status.setText('書籍已切換，搜尋結果已丟棄')
+            self.status.setText(tr('The book changed; search results were discarded'))
             return
         self.rows, self.snapshots = rows, snapshots
         self.model.reset_rows(rows)
-        self.status.setText(f'{"已取消，保留已完成檔案" if cancelled else "搜尋完成"}：{len(rows)} 筆結果')
+        self.status.setText(tr('{value0}: {value1} results').format(value0=tr('Cancelled; completed files retained') if cancelled else tr('Search complete'), value1=len(rows)))
         if not cancelled:
             self.progress.setValue(1000)
         if fatal or errors:
@@ -341,7 +342,7 @@ class SearchDialog(QDialog):
         self.search_cancelled = True
         if self.worker is not None:
             self.worker.requestInterruption()
-        self.status.setText('正在取消搜尋…')
+        self.status.setText(tr('Cancelling search…'))
 
     def shutdown_search(self):
         if self.worker is not None:
@@ -366,18 +367,18 @@ class SearchDialog(QDialog):
 
     def fresh(self, names=None):
         if not self.rows:
-            raise ValueError('請先搜尋；修改尋找式後須重新搜尋')
+            raise ValueError(tr('Search first; search again after changing the expression'))
         if self.tool.current_container is not self.container:
-            raise ValueError('書籍或內容已變更，請重新搜尋')
+            raise ValueError(tr('The book or content changed; search again'))
         for name in names if names is not None else self.snapshots:
             if name not in self.snapshots or self.read_source(name) != self.snapshots[name]:
-                raise ValueError(f'{name}：內容已變更，請重新搜尋')
+                raise ValueError(tr('{value0}: content changed; search again').format(value0=name))
 
     def open_editor(self, name):
         syntax = self.file_types[name][1]
         ed = self.tool.boss.edit_file(name, syntax='text' if syntax == 'json' else syntax)
         if ed is None or str(ed.editor.toPlainText()) != self.snapshots[name]:
-            raise ValueError(f'{name}：開啟後內容已變更，請重新搜尋')
+            raise ValueError(tr('{value0}: content changed since opening; search again').format(value0=name))
         return ed
 
     def position_clicked(self, index):
@@ -388,11 +389,11 @@ class SearchDialog(QDialog):
     def locate(self):
         i = self.current_row()
         if i < 0:
-            raise ValueError('請選取一列')
+            raise ValueError(tr('Select a row'))
         row = self.rows[i]
         self.fresh([row['name']])
         if row['start'] == row['end'] and not row.get('done'):
-            raise ValueError('此結果沒有可定位的來源範圍')
+            raise ValueError(tr('This result has no source range to locate'))
         text = self.open_editor(row['name']).editor
         cursor = text.textCursor()
         cursor.setPosition(utf16(self.snapshots[row['name']], row['start']))
@@ -403,7 +404,7 @@ class SearchDialog(QDialog):
     def single(self):
         i = self.current_row()
         if i < 0:
-            raise ValueError('請選取一列')
+            raise ValueError(tr('Select a row'))
         row = self.rows[i]
         visible = self.visible_rows()
         following = visible[visible.index(i) + 1:]
@@ -422,12 +423,12 @@ class SearchDialog(QDialog):
 
     def apply(self, rows):
         if self.busy or getattr(self, 'preview_pending', False):
-            raise ValueError('搜尋或預覽更新中，請稍候')
+            raise ValueError(tr('Search or preview update is in progress; please wait'))
         if not rows:
-            raise ValueError('尚未勾選結果')
+            raise ValueError(tr('No results selected'))
         if any(row.get('done') for row in rows):
-            raise ValueError('此結果已取代，請選取尚未處理的結果')
-        stage = '驗證結果'
+            raise ValueError(tr('This result was already replaced; select an unfinished result'))
+        stage = tr('Validate results')
         checkpoint = False
         rolled_back = False
         preview_failure = False
@@ -438,21 +439,21 @@ class SearchDialog(QDialog):
             changes = {name: replace(self.snapshots[name], [row for row in rows if row['name'] == name]) for name in names}
             if len(names) == 1:
                 ed = self.open_editor(names[0])
-                stage = '寫入編輯器'
+                stage = tr('Write to editor')
                 ed.replace_data(changes[names[0]])
-                stage = '同步書籍內容'
+                stage = tr('Synchronize book content')
                 self.tool.boss.commit_all_editors_to_container()
             else:
-                stage = '建立整批復原點'
-                self.tool.boss.add_savepoint('增強搜尋與取代：取代勾選')
+                stage = tr('Create batch undo point')
+                self.tool.boss.add_savepoint(tr('Enhanced Search and Replace: Replace selected'))
                 checkpoint = True
-                stage = '寫入書籍內容'
+                stage = tr('Write book content')
                 for name, raw in changes.items():
                     with self.tool.current_container.open(name, 'wb') as stream:
                         stream.write(raw.encode('utf-8'))
                 if self.tool.current_container.opf_name in changes:
                     self.tool.current_container.refresh_mime_map()
-                stage = '同步編輯視窗'
+                stage = tr('Synchronize editor view')
                 self.tool.boss.apply_container_update_to_gui()
         except Exception as err:
             if checkpoint:
@@ -461,23 +462,23 @@ class SearchDialog(QDialog):
                     self.tool.boss.apply_container_update_to_gui()
                     rolled_back = True
                 except Exception as rollback_error:
-                    err = RuntimeError(f'{err}；回復失敗：{rollback_error}')
+                    err = RuntimeError(tr('{value0}; rollback failed: {value1}').format(value0=err, value1=rollback_error))
             details = []
             selected_ids = {id(row) for row in rows}
             for i, row in enumerate(self.rows):
                 if id(row) in selected_ids:
                     reason = str(err)
-                    if stage == '驗證結果' and not row['safe']:
+                    if stage == tr('Validate results') and not row['safe']:
                         reason += '；' + row['reason']
-                    message = f'取代失敗（{stage}）：{reason}'
+                    message = tr('Replacement failed ({value0}): {value1}').format(value0=stage, value1=reason)
                     row.update(failed=True, reason=message)
-                    details.append(f"{row['name']} 第 {i + 1} 筆「{row['before']}」（來源位置 {row['start']}）：{reason}")
+                    details.append(tr('{value0}, result {value1} “{value2}” (source position {value3}): {value4}').format(value0=row['name'], value1=i + 1, value2=row['before'], value3=row['start'], value4=reason))
             self.results_changed()
-            state = '尚未寫入內容。' if stage == '驗證結果' else '編輯器可能已變更，請先檢查內容；需要時使用復原。'
+            state = tr('No content has been written.') if stage == tr('Validate results') else tr('The editor may have changed. Check the content first and use Undo if needed.')
             if rolled_back:
-                state = '本次跨檔變更已整批回復。'
-            error_type = ReplacementPreviewError if stage == '驗證結果' and preview_failure else ValueError
-            raise error_type(f"取代失敗：{stage}\n{state}\n" + '\n'.join(details[:3]) + (f'\n另有 {len(details) - 3} 筆，請查看結果列表的狀態／原因。' if len(details) > 3 else '')) from err
+                state = tr('All changes across files were rolled back.')
+            error_type = ReplacementPreviewError if stage == tr('Validate results') and preview_failure else ValueError
+            raise error_type(tr('Replacement failed: {value0}\n{value1}\n').format(value0=stage, value1=state) + '\n'.join(details[:3]) + (tr('\nAnother {value0} results; check the status/reason in the results list.').format(value0=len(details) - 3) if len(details) > 3 else '')) from err
         self.container = self.tool.current_container
         self.snapshots.update(changes)
         selected_ids = {id(row) for row in rows}
@@ -495,7 +496,7 @@ class SearchDialog(QDialog):
             row['start'] += shift
             row['end'] += shift
             if id(row) in selected_ids:
-                row.update(done=True, checked=False, failed=False, safe=False, error='', reason='已取代')
+                row.update(done=True, checked=False, failed=False, safe=False, error='', reason=tr('Replaced'))
                 row['end'] = row['start'] + len(row['replacement'])
         self.results_changed()
 
@@ -504,7 +505,7 @@ class TextRegexP0(Tool):
     name = 'text-regex-p0'
     def create_action(self, for_toolbar=True):
         action = QAction(get_icons('images/search-replace.svg'), 'Enhanced Search and Replace', self.gui)
-        action.setToolTip('搜尋全書勾選的文字檔案類型，預覽並取代結果')
+        action.setToolTip(tr('Search selected text file types throughout the book, preview and replace results'))
         action.triggered.connect(self.open_dialog)
         return action
 

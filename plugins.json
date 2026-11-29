@@ -8,7 +8,7 @@
       "version": [
         0,
         1,
-        12
+        13
       ],
       "minimum_calibre_version": [
         9,
@@ -22,16 +22,16 @@
       ],
       "id": "samlaio.virtual-library-builder",
       "asset": "VirtualLibraryBuilder.zip",
-      "size": 721274,
-      "sha256": "f2361324a45fa5bfe91bc5ab3c6d0e156e0270444066a3dee27b13454a1b7e57",
-      "package_sha256": "9ef4c3b77a89b1e567ae08dfed43fa60275e6e1ac258fa52b7dc184cc9c7aa93"
+      "size": 739628,
+      "sha256": "2868e197c68fbed90f66c15406e24139b7bc784227bebcb6bc00b20965a467c6",
+      "package_sha256": "cd06e5a0bba324159b544b12ea31ca97de906e2729105188c5e56847d75e0ea4"
     },
     {
       "name": "Tag Cloud",
       "version": [
         0,
         1,
-        7
+        8
       ],
       "minimum_calibre_version": [
         9,
@@ -45,16 +45,16 @@
       ],
       "id": "samlaio.tag-cloud",
       "asset": "TagCloud.zip",
-      "size": 17183,
-      "sha256": "10bf8b21298d8952c52dc00cfebe993c74d9f2bbb7dbb7a846ff879431b5e853",
-      "package_sha256": "4bfd78b232431ced7732cfb2a6f79cf1d0298ae042596e872dd1f8ede235b365"
+      "size": 30306,
+      "sha256": "77e9a21b4912875ece189dc29d973f8cf0495395709ab1a2167a482e2bfc8e00",
+      "package_sha256": "465a736d5beb3a51acfc1009c036eda91b983e8915918efd611f5feaa8e1a468"
     },
     {
       "name": "GitHub Plugin Updater",
       "version": [
         0,
         3,
-        3
+        4
       ],
       "minimum_calibre_version": [
         9,
@@ -68,9 +68,9 @@
       ],
       "id": "samlaio.github-plugin-updater",
       "asset": "GitHub Plugin Updater-zh_TW-release.zip",
-      "size": 49958,
-      "sha256": "8b28f03343d68333f630eb4b0a2f9a30d85f9accf08b30101b6a911527bf4bee",
-      "package_sha256": "d475783ba478d734355f3e29c6d23ebfa6535f79407fb4b4acc9df159e31a285"
+      "size": 73544,
+      "sha256": "0fe4737ef9737160712b0e2bf3e22ed8213154f9bec62b02198bb463b970a63a",
+      "package_sha256": "6609f154e1e5d69ee840cfa37e5ce642623d99c83537798adb49d610691f037a"
     },
     {
       "name": "CrossPoint Reader",
@@ -124,6 +124,7 @@
       "name": "CBZ Output",
       "version": [
         0,
+        1,
         1
       ],
       "minimum_calibre_version": [
@@ -138,14 +139,15 @@
       ],
       "id": "samlaio.cbz-output",
       "asset": "CBZ Output-zh_TW-release.zip",
-      "size": 18864,
-      "sha256": "14f91013cc2cce053b5dad45dd1579930f71eb2540a38bb0811b5d3d4aa9230f",
-      "package_sha256": "845515be2390231a39c9b86d7c4b03b99520326af1db0405509084f028da4ea6"
+      "size": 22128,
+      "sha256": "63acb5bdf86a6acb0774f8d48ce71ffc1200ab224b17594e5779ddba092badd2",
+      "package_sha256": "0fcafee3824c174fb5d257a793f8aea6127cd4b5eb00ff21d6b26d090253e9b0"
     },
     {
       "name": "Plugin Backup",
       "version": [
         0,
+        1,
         1
       ],
       "minimum_calibre_version": [
@@ -160,9 +162,9 @@
       ],
       "id": "samlaio.plugin-backup",
       "asset": "Plugin Backup-zh_TW-release.zip",
-      "size": 24155,
-      "sha256": "8e5c7280290580c0218e9ac4d348d84d8807db3c791e220f211b139f40d4bda5",
-      "package_sha256": "2d920a95d8d4299d3cf55e9702b06c28f0c901189d83b53de3e644f979531395"
+      "size": 35306,
+      "sha256": "67e0956309090cc582429aa63ce86fbb330902776d4c14dc786005197c5b46b4",
+      "package_sha256": "59cc2642897edd34d0377fd42637ca7bc8975667ba52552888d99ef94fb38293"
     },
     {
       "name": "Diaps Editing Toolbag",
@@ -241,7 +243,7 @@
       "version": [
         1,
         2,
-        2
+        3
       ],
       "minimum_calibre_version": [
         9,
@@ -253,9 +255,9 @@
       ],
       "id": "samlaio.export-folder",
       "asset": "Export Folder-zh_TW-release.zip",
-      "size": 5428,
-      "sha256": "58682863afa8550d81e35c904569b3f450a499a4f1db5b65162d4f40c10232c4",
-      "package_sha256": "16afee5b2594be5c8170ed663002bac428347b23cd4c7a5b11e062e30ed09df5"
+      "size": 10957,
+      "sha256": "bb23dd73c6fa904e6a7df6a17d440de0e283a3aac709a3d6ab99254a8bbd350e",
+      "package_sha256": "283d797c605f7362283dcbad4bb3a42b535e7dbf3771eb36c98b7542411bdb3b"
     },
     {
       "name": "Goodreads Sync",
@@ -357,7 +359,7 @@
       "version": [
         1,
         2,
-        0
+        1
       ],
       "minimum_calibre_version": [
         9,
@@ -371,16 +373,16 @@
       ],
       "id": "samlaio.enhanced-search-and-replace",
       "asset": "enhanced-search-and-replace.zip",
-      "size": 14194,
-      "sha256": "676f69e7bdb32a928e298176f0f528479aa44a49566513bcc4f12fea383ac666",
-      "package_sha256": "71b36dea64337c8a7005f212a32212ab07808ea412dfb27de25b4df196eeb8b8"
+      "size": 25520,
+      "sha256": "ee11dad4b4fdd2975cf95084f6a182fead115ef0d2d78f4245671da04ed327a5",
+      "package_sha256": "35d4c71ba18eff04a2d9ac42839f5d7e543e617088b69d25c9d1fde3d93147e2"
     },
     {
       "name": "Toolbar Manager",
       "version": [
         1,
         0,
-        0
+        1
       ],
       "minimum_calibre_version": [
         9,
@@ -394,9 +396,9 @@
       ],
       "id": "samlaio.toolbar-manager",
       "asset": "Toolbar Manager-zh_TW-release.zip",
-      "size": 62210,
-      "sha256": "4449474f02dd7047481486347d55cb99780fb033d04d73a722f474821e59b31e",
-      "package_sha256": "8d03e5d9c094834dbeb1a8089d5d17f2b8b44371fd1d46873461722f96e0a180"
+      "size": 66227,
+      "sha256": "9b17287638b9f44ed8d39c8e4234737f6b4ae90ca0af9eaab5cf824852d26934",
+      "package_sha256": "1fea600f6d892b5cd7fce7957af1f7530c9f4f4a223bde320ac182b5cb74460d"
     },
     {
       "name": "Generate Cover",
@@ -427,7 +429,7 @@
       "version": [
         1,
         0,
-        1
+        2
       ],
       "minimum_calibre_version": [
         5,
@@ -441,9 +443,9 @@
       ],
       "id": "samlaio.skip-ascii-text-plugin",
       "asset": "Skip ASCII Text Plugin-zh_TW-release.zip",
-      "size": 18550,
-      "sha256": "d60e3b1f664d604a52a92d44fbadaf98d7d12ad66caa842c4cea6ebecaae7175",
-      "package_sha256": "4e7a6411443cf480217727d0d7ef58c36ef5d51b9ea16195f7ae275ed2b7438c"
+      "size": 22086,
+      "sha256": "6c8fecf92dfa4d0680b2a908e4c754692c9771e601f0215043419a7982bdb910",
+      "package_sha256": "a0f6efa36bbaf2c8c4a2839af3c66fbbf8472a9a0d043a225ed281ad3989b6be"
     },
     {
       "name": "Extract ISBN",
@@ -522,7 +524,7 @@
       "version": [
         1,
         0,
-        1
+        2
       ],
       "minimum_calibre_version": [
         9,
@@ -536,9 +538,9 @@
       ],
       "id": "samlaio.embed-metadata-safe",
       "asset": "embed-metadata-safe.zip",
-      "size": 10033,
-      "sha256": "7e933edf04852275d9e2e66ebf6561a65329aecfc3103b691cf01eb3039544a5",
-      "package_sha256": "6e1197f999abe76ebcb0434193945aea614b06aab3203d28943971c3a48120bc"
+      "size": 13598,
+      "sha256": "44e5718fda1102cab277038cdde6af692c2b92d94b09bcca205fe4bf61fd1d60",
+      "package_sha256": "c7fbbeceb37d59aec10e1f34fa80ca547a40b1424bb033007f40ed2b46b55c05"
     },
     {
       "name": "Modify ePub",

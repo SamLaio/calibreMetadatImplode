@@ -1,0 +1,287 @@
+msgid ""
+msgstr "Project-Id-Version: Plugin Backup 0.1.1\nLanguage: zh_Hant_TW\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=1; plural=0;\n"
+
+msgid "\nSettings not restored."
+msgstr "\n設定未還原。"
+
+msgid "\nSettings restored."
+msgstr "\n設定已還原。"
+
+msgid "; restoring the customization string failed: {value0}"
+msgstr "；自訂字串回復失敗：{value0}"
+
+msgid "; restoring the original package failed: {value0}"
+msgstr "；回復原安裝包失敗：{value0}"
+
+msgid "; the original package remains at {value0}"
+msgstr "；原安裝包保存在 {value0}"
+
+msgid "A backup cannot overwrite an installed plugin package."
+msgstr "備份檔不能覆蓋外掛安裝包。"
+
+msgid "Action"
+msgstr "操作"
+
+msgid "Add"
+msgstr "新增"
+
+msgid "Back up or restore third-party plugins and their enabled states in bulk, optionally including settings."
+msgstr "一次備份或批次還原第三方外掛與啟用狀態，可選是否包含設定。"
+
+msgid "Backup file"
+msgstr "備份檔"
+
+msgid "Backup validation failed."
+msgstr "備份檢查失敗。"
+
+msgid "Backup version"
+msgstr "備份版本"
+
+msgid "Cannot import"
+msgstr "無法匯入"
+
+msgid "Choose plugin backup"
+msgstr "選擇外掛備份"
+
+msgid "Click to select all; click again to deselect all"
+msgstr "按一下全選，再按一次取消全選"
+
+msgid "Close"
+msgstr "關閉"
+
+msgid "Confirm plugin import"
+msgstr "確認匯入外掛"
+
+msgid "Current version"
+msgstr "目前版本"
+
+msgid "Disabled"
+msgstr "停用"
+
+msgid "Enabled"
+msgstr "啟用"
+
+msgid "Export / import plugins…"
+msgstr "匯出／匯入外掛…"
+
+msgid "Export all"
+msgstr "匯出全部"
+
+msgid "Export failed; the existing backup was retained."
+msgstr "匯出失敗，原有備份保留。"
+
+msgid "Export or import third-party plugins in bulk, optionally including settings"
+msgstr "一次匯出或批次匯入第三方外掛，可選是否包含設定"
+
+msgid "Export plugin backup"
+msgstr "匯出外掛備份"
+
+msgid "Export selected"
+msgstr "匯出勾選"
+
+msgid "Exported {value0} plugins"
+msgstr "已匯出 {value0} 支外掛"
+
+msgid "Import backup"
+msgstr "匯入備份"
+
+msgid "Import {value0} plugins"
+msgstr "匯入 {value0} 支外掛"
+
+msgid "Imported {value0} plugins; {value1} failed. Restart calibre."
+msgstr "已匯入 {value0} 支外掛，失敗 {value1} 支。請重新啟動 calibre。"
+
+msgid "Include settings (selected export: selected plugins; export all: all settings)"
+msgstr "一併備份設定（勾選匯出：所選外掛；全部匯出：完整設定）"
+
+msgid "Invalid built-in plugin enabled state."
+msgstr "內建外掛啟用狀態無效。"
+
+msgid "Invalid plugin checksum data."
+msgstr "外掛校驗資料無效。"
+
+msgid "Invalid plugin enabled state."
+msgstr "外掛啟用狀態無效。"
+
+msgid "Invalid plugin manifest entry."
+msgstr "外掛清單項目無效。"
+
+msgid "Invalid plugin name."
+msgstr "外掛名稱無效。"
+
+msgid "Invalid plugin package path."
+msgstr "外掛安裝包路徑無效。"
+
+msgid "Invalid plugin version data."
+msgstr "外掛版本資料無效。"
+
+msgid "Invalid settings backup manifest."
+msgstr "設定備份清單無效。"
+
+msgid "Invalid settings file manifest entry."
+msgstr "設定檔清單項目無效。"
+
+msgid "Invalid settings file path."
+msgstr "設定檔路徑無效。"
+
+msgid "No third-party plugins are available to export."
+msgstr "目前沒有可匯出的第三方外掛。"
+
+msgid "Not installed"
+msgstr "未安裝"
+
+msgid "Overwrite"
+msgstr "覆蓋"
+
+msgid "Overwrite (downgrade)"
+msgstr "覆蓋（降版）"
+
+msgid "Package checksum failed for “{value0}”."
+msgstr "「{value0}」的安裝包校驗失敗。"
+
+msgid "Plugin"
+msgstr "外掛"
+
+msgid "Plugin backup"
+msgstr "外掛備份"
+
+msgid "Plugin backup and restore"
+msgstr "外掛備份與還原"
+
+msgid "Plugin count exceeds the backup limit."
+msgstr "外掛數量超過備份上限。"
+
+msgid "Plugin packages exceed the backup size limit."
+msgstr "外掛安裝包超過備份大小上限。"
+
+msgid "Preparing…"
+msgstr "正在準備…"
+
+msgid "Ready."
+msgstr "就緒。"
+
+msgid "Restart calibre"
+msgstr "重新啟動 calibre"
+
+msgid "Restart calibre after import. Import only plugin backups you trust."
+msgstr "匯入後需重新啟動 calibre。請只匯入您信任的外掛備份。"
+
+msgid "Restore settings too (overwrite current settings; keep this computer's library locations)"
+msgstr "一併還原設定（覆蓋目前設定，保留這台電腦的書庫位置）"
+
+msgid "Select all"
+msgstr "全選"
+
+msgid "Select plugins to export first."
+msgstr "請先勾選要匯出的外掛。"
+
+msgid "Selected exports include only identifiable dedicated settings. Use a full backup for shared or dynamic settings paths. Settings may contain accounts or API keys; store safely. Libraries and book files are not included."
+msgstr "勾選匯出只含可辨識的專用設定；共用或動態路徑設定請用完整備份。設定可能含帳號或 API 金鑰，請妥善保管。書庫與書檔不在範圍。"
+
+msgid "Settings exceed the backup size limit."
+msgstr "設定資料超過備份大小上限。"
+
+msgid "Settings file checksum failed for “{value0}”."
+msgstr "「{value0}」的設定檔校驗失敗。"
+
+msgid "Settings file count exceeds the backup limit."
+msgstr "設定檔數量超過備份上限。"
+
+msgid "Settings files cannot include plugin packages."
+msgstr "設定檔不能包含外掛安裝包。"
+
+msgid "Settings restore"
+msgstr "設定還原"
+
+msgid "Status"
+msgstr "狀態"
+
+msgid "The background job did not finish. Check the backup and installation folders."
+msgstr "背景作業未完成，請檢查備份檔與安裝目錄。"
+
+msgid "The backup contains duplicate or too many files."
+msgstr "備份含有重複或過多檔案。"
+
+msgid "The backup contains duplicate plugin names."
+msgstr "備份含有重複的外掛名稱。"
+
+msgid "The backup contains files not listed in its manifest."
+msgstr "備份含有清單以外的檔案。"
+
+msgid "The backup manifest is too large."
+msgstr "備份清單過大。"
+
+msgid "The backup plugin list is invalid or empty."
+msgstr "備份的外掛清單無效或為空。"
+
+msgid "The following plugins will be installed and their enabled states restored. Existing plugins with the same names will be overwritten; others are retained."
+msgstr "將安裝以下外掛並還原其啟用狀態。同名外掛會被覆蓋，其他外掛保留。"
+
+msgid "The operation failed. If import started, restart calibre and check installed plugins."
+msgstr "作業失敗。若已開始匯入，請重新啟動 calibre 再檢查安裝清單。"
+
+msgid "The package name or version does not match the backup manifest."
+msgstr "安裝包的名稱或版本與備份清單不符。"
+
+msgid "The plugin list changed. Reopen the backup window."
+msgstr "外掛清單已變更，請重新開啟備份視窗。"
+
+msgid "The settings backup contains duplicate paths."
+msgstr "設定備份含有重複路徑。"
+
+msgid "The settings backup contains files that cannot be restored."
+msgstr "設定備份包含不可還原的檔案。"
+
+msgid "The settings file is outside the calibre configuration folder."
+msgstr "設定檔路徑超出 calibre 設定資料夾。"
+
+msgid "The unpacked backup exceeds the size limit."
+msgstr "備份解壓後超過大小上限。"
+
+msgid "The unpacked settings backup exceeds the size limit."
+msgstr "設定備份解壓後超過大小上限。"
+
+msgid "Third-party plugin"
+msgstr "第三方外掛"
+
+msgid "This backup contains no settings."
+msgstr "此備份未包含設定。"
+
+msgid "This backup contains settings that can be restored."
+msgstr "備份包含設定，可選擇是否還原。"
+
+msgid "This is not a supported calibre plugin backup format."
+msgstr "這不是支援的 calibre 外掛備份格式。"
+
+msgid "This plugin is blocked by this version of calibre."
+msgstr "此版本 calibre 已封鎖這支外掛。"
+
+msgid "Unknown / failed to load"
+msgstr "未知／載入失敗"
+
+msgid "Unsupported operation."
+msgstr "不支援的操作。"
+
+msgid "Version"
+msgstr "版本"
+
+msgid "When including settings, save the backup outside the calibre configuration folder."
+msgstr "包含設定時，請將備份存到 calibre 設定資料夾以外。"
+
+msgid "ZIP backups (*.zip)"
+msgstr "ZIP 備份 (*.zip)"
+
+msgid "and settings"
+msgstr "及設定"
+
+msgid "{value0} third-party plugins installed (including disabled or failed plugins)."
+msgstr "目前安裝 {value0} 支第三方外掛（包含停用或載入失敗的外掛）。"
+
+msgid "{value0}; some settings could not be rolled back. Originals remain in {value1}: "
+msgstr "{value0}；部分設定回復失敗，原檔保存在 {value1}："
+
+msgid "“{value0}” exceeds the unpacked size limit."
+msgstr "「{value0}」解壓後超過大小上限。"
+
+msgid "“{value0}” has no plugin entry point."
+msgstr "「{value0}」缺少外掛入口。"

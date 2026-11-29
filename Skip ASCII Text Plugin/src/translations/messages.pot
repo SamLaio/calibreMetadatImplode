@@ -1,0 +1,59 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Applied immediately after Save. Existing filenames are not renamed automatically."
+msgstr ""
+
+msgid "Cancel"
+msgstr ""
+
+msgid "Chinese filenames, unchanged"
+msgstr ""
+
+msgid "Configure original filename character preservation"
+msgstr ""
+
+msgid "Disabled"
+msgstr ""
+
+msgid "Enabled"
+msgstr ""
+
+msgid "Filename preview"
+msgstr ""
+
+msgid "Keep Chinese filename characters instead of converting them to pinyin."
+msgstr ""
+
+msgid "Keep original filename characters, with an option to switch or restore behavior."
+msgstr ""
+
+msgid "Original characters such as Chinese will be preserved."
+msgstr ""
+
+msgid "Original title"
+msgstr ""
+
+msgid "Preserve original characters"
+msgstr ""
+
+msgid "Preserve original characters: "
+msgstr ""
+
+msgid "Preserve original filename characters"
+msgstr ""
+
+msgid "Result"
+msgstr ""
+
+msgid "Save"
+msgstr ""
+
+msgid "T"
+msgstr ""
+
+msgid "The Bookshop Mystery"
+msgstr ""
+
+msgid "The original filename transliteration will be used."
+msgstr ""

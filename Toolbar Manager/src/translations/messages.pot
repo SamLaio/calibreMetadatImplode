@@ -1,0 +1,71 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Cancel"
+msgstr ""
+
+msgid "Cannot change toolbar"
+msgstr ""
+
+msgid "Cannot remove plugin"
+msgstr ""
+
+msgid "Confirm plugin removal"
+msgstr ""
+
+msgid "Keep a Location Manager entry in the device toolbar or device menu bar."
+msgstr ""
+
+msgid "Keep a Preferences entry in a toolbar or menu bar."
+msgstr ""
+
+msgid "Manage toolbars with right-click; click to open toolbar and menu preferences"
+msgstr ""
+
+msgid "Move left"
+msgstr ""
+
+msgid "Move or remove toolbar buttons with right-click, and open plugin homepages, options and toolbar settings."
+msgstr ""
+
+msgid "Move right"
+msgstr ""
+
+msgid "Open options"
+msgstr ""
+
+msgid "Open plugin homepage"
+msgstr ""
+
+msgid "Open toolbar menu"
+msgstr ""
+
+msgid "Original action menu"
+msgstr ""
+
+msgid "Plugin removed"
+msgstr ""
+
+msgid "Remove \"{}\"?<br>Restart calibre afterward to complete removal."
+msgstr ""
+
+msgid "Remove button"
+msgstr ""
+
+msgid "Remove plugin"
+msgstr ""
+
+msgid "Restart calibre to finish removing \"{}\"."
+msgstr ""
+
+msgid "The plugin is not installed or is a built-in plugin that cannot be removed."
+msgstr ""
+
+msgid "Toolbar Manager"
+msgstr ""
+
+msgid "Unsupported toolbar operation."
+msgstr ""
+
+msgid "calibre does not allow removing this button from this location."
+msgstr ""

@@ -1,0 +1,101 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\nLanguage: zh_Hant\nPlural-Forms: nplurals=1; plural=0;\n"
+
+msgid "... and {count} more."
+msgstr "... 還有 {count} 筆。"
+
+msgid "Book {book_id} [{fmt}]: error while repairing EPUB: {error}"
+msgstr "書號 {book_id} [{fmt}]：修正 EPUB 時發生錯誤：{error}"
+
+msgid "Book {book_id}: could not enumerate formats: {error}"
+msgstr "書號 {book_id}：無法列出格式：{error}"
+
+msgid "Books processed: {count}"
+msgstr "已處理書籍：{count}"
+
+msgid "Cancel"
+msgstr "取消"
+
+msgid "Checking metadata..."
+msgstr "檢查詮釋資料中..."
+
+msgid "Checking metadata: {index}/{total}"
+msgstr "檢查詮釋資料：{index}/{total}"
+
+msgid "Choose formats"
+msgstr "選擇格式"
+
+msgid "Choose how this action processes formats."
+msgstr "選擇這個工具的處理模式。"
+
+msgid "Done"
+msgstr "完成"
+
+msgid "EPUB formats repaired: {count}"
+msgstr "已修正 EPUB 格式：{count}"
+
+msgid "EPUB only"
+msgstr "只處理 EPUB"
+
+msgid "Embed Metadata Safe"
+msgstr "安全嵌入詮釋資料"
+
+msgid "Embed metadata"
+msgstr "嵌入資料"
+
+msgid "Embedding metadata: {done}/{total} - {title}"
+msgstr "嵌入詮釋資料：{done}/{total} - {title}"
+
+msgid "Error"
+msgstr "發生錯誤"
+
+msgid "Errors: {count}"
+msgstr "錯誤數：{count}"
+
+msgid "No usable formats were found in the selected books."
+msgstr "目前選取的書籍沒有可用格式。"
+
+msgid "Operation cancelled."
+msgstr "作業已取消。"
+
+msgid "Please select at least one format."
+msgstr "請至少勾選一種格式。"
+
+msgid "Please select one or more books first."
+msgstr "請先選取一本或多本書。"
+
+msgid "Preparing metadata..."
+msgstr "準備詮釋資料中..."
+
+msgid "Processing mode"
+msgstr "處理模式"
+
+msgid "Repair and embed metadata only for EPUB files."
+msgstr "只對 EPUB 格式進行修正與嵌入。"
+
+msgid "Repair malformed EPUB calibre:user_metadata before embedding metadata"
+msgstr "先修正 EPUB 內壞掉的 calibre:user_metadata，再嵌入詮釋資料"
+
+msgid "Repair malformed EPUB calibre:user_metadata entries before safely embedding metadata into selected books."
+msgstr "先修復 EPUB 中格式錯誤的 calibre:user_metadata，再安全地嵌入所選書籍的詮釋資料。"
+
+msgid "Select the formats to process:"
+msgstr "請勾選要處理的格式："
+
+msgid "Selectable formats"
+msgstr "可選格式"
+
+msgid "Selected books: {count}"
+msgstr "已選取書籍：{count}"
+
+msgid "Unknown title"
+msgstr "未知書名"
+
+msgid "Working"
+msgstr "處理中"
+
+msgid "You will choose which formats to process when running the action."
+msgstr "執行時會讓你勾選要處理的格式。"
+
+msgid "{title} [{fmt}]\n{traceback}"
+msgstr "{title} [{fmt}]\n{traceback}"

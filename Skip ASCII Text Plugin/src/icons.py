@@ -1,3 +1,4 @@
+from calibre_plugins.skip_ascii_text.i18n import _ as tr
 try:
     from qt.core import QColor, QFont, QIcon, QPainter, QPen, QPixmap
 except ImportError:
@@ -17,7 +18,7 @@ def create_icon():
     font.setBold(True)
     painter.setFont(font)
     painter.setPen(QColor('#ffffff'))
-    painter.drawText(22, 80, '文')
+    painter.drawText(22, 80, tr('T'))
     painter.setBrush(QColor('#218a56'))
     painter.setPen(QPen(QColor('#ffffff'), 4))
     painter.drawEllipse(75, 77, 48, 48)

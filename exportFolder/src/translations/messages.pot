@@ -1,0 +1,152 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "#column_name"
+msgstr ""
+
+msgid "Add"
+msgstr ""
+
+msgid "Add format"
+msgstr ""
+
+msgid "Author sort"
+msgstr ""
+
+msgid "Authors"
+msgstr ""
+
+msgid "Available variables (double-click to insert)"
+msgstr ""
+
+msgid "Browse…"
+msgstr ""
+
+msgid "Cancel"
+msgstr ""
+
+msgid "Cannot export"
+msgstr ""
+
+msgid "Cannot preview this template."
+msgstr ""
+
+msgid "Cannot save settings"
+msgstr ""
+
+msgid "Choose a folder outside the library."
+msgstr ""
+
+msgid "Choose export folder"
+msgstr ""
+
+msgid "Custom column lookup name"
+msgstr ""
+
+msgid "Date added"
+msgstr ""
+
+msgid "Delete"
+msgstr ""
+
+msgid "Double-click to insert a variable"
+msgstr ""
+
+msgid "Edit format priority"
+msgstr ""
+
+msgid "Edit output template"
+msgstr ""
+
+msgid "Enter an output template."
+msgstr ""
+
+msgid "Export selected books to a preset folder"
+msgstr ""
+
+msgid "Export selected library books to a preset folder from the context menu."
+msgstr ""
+
+msgid "Export to…"
+msgstr ""
+
+msgid "Filename preview (without extension)\n{value0}"
+msgstr ""
+
+msgid "Format priority"
+msgstr ""
+
+msgid "Language"
+msgstr ""
+
+msgid "Last modified"
+msgstr ""
+
+msgid "Library book ID"
+msgstr ""
+
+msgid "Manage export folders"
+msgstr ""
+
+msgid "Manage export folders…"
+msgstr ""
+
+msgid "Menu name"
+msgstr ""
+
+msgid "No formats match the export priority ({value0})."
+msgstr ""
+
+msgid "OK"
+msgstr ""
+
+msgid "Output path"
+msgstr ""
+
+msgid "Output template"
+msgstr ""
+
+msgid "Pages"
+msgstr ""
+
+msgid "Publication date"
+msgstr ""
+
+msgid "Publisher"
+msgstr ""
+
+msgid "Rating"
+msgstr ""
+
+msgid "Remove format"
+msgstr ""
+
+msgid "Row {value0} needs a unique name and an absolute folder path."
+msgstr ""
+
+msgid "Sample author"
+msgstr ""
+
+msgid "Sample title"
+msgstr ""
+
+msgid "Save"
+msgstr ""
+
+msgid "Series"
+msgstr ""
+
+msgid "Series index"
+msgstr ""
+
+msgid "Tags"
+msgstr ""
+
+msgid "Title"
+msgstr ""
+
+msgid "Use the first available format from top to bottom. Drag to reorder."
+msgstr ""
+
+msgid "Use {title} for the title, {authors} for authors, and / to create subfolders."
+msgstr ""

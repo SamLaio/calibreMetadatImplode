@@ -1,3 +1,4 @@
+from calibre_plugins.toolbar_manager.i18n import _ as tr
 from urllib.parse import quote, urlparse
 
 
@@ -36,14 +37,14 @@ def change_layout(layout, name, operation):
         if 0 <= target < len(items):
             items[index], items[target] = items[target], items[index]
     else:
-        raise ValueError('不支援的工具列操作。')
+        raise ValueError(tr('Unsupported toolbar operation.'))
     return tuple(items)
 
 
 def validate_removal(layouts, key, name, action):
     if key in getattr(action, 'dont_remove_from', ()):
-        raise ValueError('calibre 不允許從這個位置移除此按鈕。')
+        raise ValueError(tr('calibre does not allow removing this button from this location.'))
     if 'Preferences' not in layouts['toolbar'] and 'Preferences' not in layouts['menubar']:
-        raise ValueError('請保留工具列或選單列中的「偏好設定」入口。')
+        raise ValueError(tr('Keep a Preferences entry in a toolbar or menu bar.'))
     if 'Location Manager' not in layouts['toolbar-device'] and 'Location Manager' not in layouts['menubar-device']:
-        raise ValueError('請保留裝置工具列或裝置選單列中的「位置管理」入口。')
+        raise ValueError(tr('Keep a Location Manager entry in the device toolbar or device menu bar.'))

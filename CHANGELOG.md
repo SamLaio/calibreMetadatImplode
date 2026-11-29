@@ -35,6 +35,25 @@
 | Tag Cloud | v1.3.33 | 2026-11-27 | 0.1 |
 | Virtual Library Builder | v1.3.39 | 2026-11-28 | 0.1.6 |
 
+## [v1.3.42](https://github.com/SamLaio/calibreMetadatImplode/releases/tag/v1.3.42) — 2026-11-29
+
+### 自研外掛語言包
+
+- 10 支自研／獨立重寫外掛抽離為各自的 gettext 語言包，支援英文與正體中文，隨 calibre 介面語言切換；未提供的語言回退英文。Traditional Chinese Supplement 維持原用途。
+- 版號：CBZ Output 0.1.1、Embed Metadata Safe 1.0.2、Enhanced Search and Replace 1.2.1、Export Folder 1.2.3、GitHub Plugin Updater 0.3.4、Plugin Backup 0.1.1、Skip ASCII Text Plugin 1.0.2、Tag Cloud 0.1.8、Toolbar Manager 1.0.1、Virtual Library Builder 0.1.13。
+- 打包時編譯翻譯，只納入 .mo，排除 .po／.pot；保留外掛 ID、書目資料、設定鍵與既有設定。
+
+### 更新器與發行清單
+
+- GitHub Plugin Updater 支援 Gitea 正式發行的 plugins.json 與 ZIP，加入主機隔離 Token、下載範圍驗證及鏡像套件身分核對。
+- GitHub 與 Gitea 清單分開輸出，共用原安裝包、附件名稱及 SHA；Gitea 保留套件身分，切換追蹤來源仍須確認綁定。
+- 同步相同 commit、tag 與發行附件至 Gitea 備份，不另設測試發行流程。其餘 18 支外掛版號不變。
+
+### 驗證
+
+- 20 支來源測試腳本與五種語言環境的實際 ZIP 載入檢查通過；核對占位符、語言回退及打包排除規則。
+- 更新器 34 項原生 Qt／安裝／回復測試、Tag Cloud 21 項 Qt／書庫測試、CBZ 3 項實際轉檔、Plugin Backup 4 項安裝 API 及原生 GUI 操作驗證通過。
+
 ## [v1.3.41](https://github.com/SamLaio/calibreMetadatImplode/releases/tag/v1.3.41) — 2026-11-29
 
 ### 書庫建立器 0.1.12

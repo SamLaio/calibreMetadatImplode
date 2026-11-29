@@ -1,3 +1,4 @@
+from calibre_plugins.cbz_output.i18n import _ as tr
 from calibre.customize.conversion import OutputFormatPlugin
 
 __license__ = 'GPL v3'
@@ -6,9 +7,9 @@ __copyright__ = '2026, SamLiao & Codex'
 
 class CBZOutput(OutputFormatPlugin):
     name = 'CBZ Output'
-    description = '依閱讀順序擷取書中圖片，封裝為檔名不重複的 CBZ 漫畫檔。'
+    description = tr('Export book images in reading order to a CBZ archive with unique filenames.')
     author = 'SamLiao & Codex'
-    version = (0, 1)
+    version = (0, 1, 1)
     minimum_calibre_version = (9, 19, 0)
     supported_platforms = ['windows', 'osx', 'linux']
     file_type = 'cbz'
@@ -18,4 +19,4 @@ class CBZOutput(OutputFormatPlugin):
 
         pages = ordered_images(oeb_book, log)
         write_cbz(output_path, pages)
-        log.info(f'已匯出 {len(pages)} 頁圖片至 CBZ。')
+        log.info(tr('Exported {value0} image pages to CBZ.').format(value0=len(pages)))

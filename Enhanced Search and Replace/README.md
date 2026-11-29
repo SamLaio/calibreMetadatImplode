@@ -1,6 +1,8 @@
 # Enhanced Search and Replace
 
-版本：**1.2.0**；最低 calibre：**9.0.0**；作者：**SamLiao & Codex**。
+版本：**1.2.1**；最低 calibre：**9.0.0**；作者：**SamLiao & Codex**。
+
+介面文字抽離為外掛自己的 gettext 語言包，隨 calibre 介面語言切換；提供英文與正體中文，其他語言回退英文。設定鍵、外掛 ID、書目資料及既有使用者設定不翻譯。
 
 `Enhanced Search and Replace` 是 calibre「編輯書籍」的增強搜尋與取代外掛。搜尋全書勾選的文字檔類型，以清單顯示命中內容及取代預覽，讓使用者逐筆或勾選批次處理。
 

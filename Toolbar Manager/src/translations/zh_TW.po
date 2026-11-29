@@ -1,0 +1,71 @@
+msgid ""
+msgstr "Project-Id-Version: Toolbar Manager 1.0.1\nLanguage: zh_TW\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Cancel"
+msgstr "取消"
+
+msgid "Cannot change toolbar"
+msgstr "無法變更工具列"
+
+msgid "Cannot remove plugin"
+msgstr "無法移除插件"
+
+msgid "Confirm plugin removal"
+msgstr "確認移除插件"
+
+msgid "Keep a Location Manager entry in the device toolbar or device menu bar."
+msgstr "請保留裝置工具列或裝置選單列中的「位置管理」入口。"
+
+msgid "Keep a Preferences entry in a toolbar or menu bar."
+msgstr "請保留工具列或選單列中的「偏好設定」入口。"
+
+msgid "Manage toolbars with right-click; click to open toolbar and menu preferences"
+msgstr "右鍵管理工具列；點選開啟工具列與選單設定"
+
+msgid "Move left"
+msgstr "向左移動"
+
+msgid "Move or remove toolbar buttons with right-click, and open plugin homepages, options and toolbar settings."
+msgstr "在工具列右鍵移動或移除按鈕，開啟外掛首頁、選項與工具列設定。"
+
+msgid "Move right"
+msgstr "向右移動"
+
+msgid "Open options"
+msgstr "開啟選項"
+
+msgid "Open plugin homepage"
+msgstr "開啟插件首頁"
+
+msgid "Open toolbar menu"
+msgstr "開啟工具列選單"
+
+msgid "Original action menu"
+msgstr "原有功能選單"
+
+msgid "Plugin removed"
+msgstr "插件已移除"
+
+msgid "Remove \"{}\"?<br>Restart calibre afterward to complete removal."
+msgstr "確定要移除「{}」嗎？<br>移除後需重新啟動 calibre 才會完全生效。"
+
+msgid "Remove button"
+msgstr "移除按鈕"
+
+msgid "Remove plugin"
+msgstr "移除插件"
+
+msgid "Restart calibre to finish removing \"{}\"."
+msgstr "請重新啟動 calibre，完成移除「{}」。"
+
+msgid "The plugin is not installed or is a built-in plugin that cannot be removed."
+msgstr "外掛未安裝，或是無法移除的內建外掛。"
+
+msgid "Toolbar Manager"
+msgstr "工具列管理"
+
+msgid "Unsupported toolbar operation."
+msgstr "不支援的工具列操作。"
+
+msgid "calibre does not allow removing this button from this location."
+msgstr "calibre 不允許從這個位置移除此按鈕。"

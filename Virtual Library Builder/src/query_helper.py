@@ -1,4 +1,5 @@
 """A local, visual helper for native calibre search expressions."""
+from calibre_plugins.virtual_library_builder.i18n import _ as tr
 from qt.core import (
     QDialog, QVBoxLayout, QHBoxLayout, QLabel, QComboBox, QLineEdit, QPushButton,
     QTableWidget, QHeaderView, QPlainTextEdit, QDialogButtonBox, Qt, QInputDialog,
@@ -26,17 +27,17 @@ class QueryHelper(QDialog):
             self.library_key = self.db.library_id
         self.original_search = self.gui.search.currentText() if editor is None else None
         self.last_applied_search = self.original_search
-        self.setWindowTitle('條件篩選器' if editor is None else '進階條件產生器')
+        self.setWindowTitle(tr('Condition Filter') if editor is None else tr('Advanced Condition Builder'))
         self.resize(760, 440)
         layout = QVBoxLayout(self)
-        layout.addWidget(QLabel('套用搜尋保留目前虛擬書庫範圍；也可按「建立書庫」另存目前組合條件。' if editor is None else '選欄位與條件來產生搜尋式；僅帶回編輯區，不會直接儲存虛擬書庫。'))
+        layout.addWidget(QLabel(tr('Search preserves the current virtual library scope. Use "Create library" to save the combined conditions separately.') if editor is None else tr('Choose fields and conditions to generate a search expression. Returning it only updates the editor, not the virtual library.')))
         self.table = ConditionsTable(self.metadata)
         layout.addWidget(self.table)
-        add = QPushButton('＋新增條件')
+        add = QPushButton(tr('+ Add condition'))
         add.clicked.connect(self.table.add_row)
         condition_buttons = QHBoxLayout()
         condition_buttons.addWidget(add, 1)
-        self.clear_button = QPushButton('清空條件')
+        self.clear_button = QPushButton(tr('Clear conditions'))
         self.clear_button.clicked.connect(self.clear_conditions)
         condition_buttons.addWidget(self.clear_button)
         layout.addLayout(condition_buttons)
@@ -45,7 +46,7 @@ class QueryHelper(QDialog):
         self.output.setMaximumHeight(70)
         layout.addWidget(self.output)
         self.join = QComboBox()
-        for text, mode in [('與現有搜尋式全部符合（AND）', 'and'), ('與現有搜尋式任一符合（OR）', 'or'), ('取代整個搜尋式', 'replace')]:
+        for text, mode in [(tr('Match all with the existing search (AND)'), 'and'), (tr('Match any with the existing search (OR)'), 'or'), (tr('Replace the entire search expression'), 'replace')]:
             self.join.addItem(text, mode)
         layout.addWidget(self.join)
         self.status = QLabel()
@@ -53,14 +54,14 @@ class QueryHelper(QDialog):
         layout.addWidget(self.status)
         buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Ok | QDialogButtonBox.StandardButton.Cancel)
         self.apply_button = buttons.button(QDialogButtonBox.StandardButton.Ok)
-        self.apply_button.setText('套用搜尋' if editor is None else '帶回搜尋式')
+        self.apply_button.setText(tr('Apply search') if editor is None else tr('Return expression'))
         buttons.accepted.connect(self.apply_expression)
         if editor is None:
-            buttons.button(QDialogButtonBox.StandardButton.Cancel).setText('關閉')
+            buttons.button(QDialogButtonBox.StandardButton.Cancel).setText(tr('Close'))
         buttons.rejected.connect(self.reject)
         bottom = QHBoxLayout()
         if editor is None:
-            self.create_library_button = QPushButton('建立書庫')
+            self.create_library_button = QPushButton(tr('Create library'))
             self.create_library_button.clicked.connect(self.create_library)
             bottom.addWidget(self.create_library_button)
         bottom.addStretch()
@@ -77,7 +78,7 @@ class QueryHelper(QDialog):
     def update_output(self, *args):
         try:
             self.output.setPlainText(self.generated())
-            self.status.setText('每列由上往下與前面結果做 AND／OR；相對日期會隨當日日期更新。')
+            self.status.setText(tr('Each row combines with the preceding result using AND/OR. Relative dates follow the current date.'))
             self.apply_button.setEnabled(True)
         except Exception as err:
             self.output.clear()
@@ -86,9 +87,9 @@ class QueryHelper(QDialog):
 
     def composed_search(self):
         if self.gui.current_db is not self.db:
-            raise ValueError('目前書庫已變更，請重新開啟。')
+            raise ValueError(tr('The library changed. Reopen this tool.'))
         if self.editor is None and self.gui.search.currentText() != self.last_applied_search:
-            raise ValueError('搜尋列已變更，請重新開啟條件篩選器。')
+            raise ValueError(tr('The search bar changed. Reopen Condition Filter.'))
         existing = self.original_search if self.editor is None else self.editor.raw.toPlainText()
         result = core.combine_search(existing, self.generated(), self.join.currentData())
         self.db.new_api.search(result)
@@ -99,23 +100,23 @@ class QueryHelper(QDialog):
             search = self.composed_search()
             scope = (self.db.data.get_base_restriction(), self.db.data.get_search_restriction())
             expected = dict(self.db.new_api.pref('virtual_libraries', {}))
-            name, accepted = QInputDialog.getText(self, '建立書庫', '虛擬書庫名稱（1～40 字）：')
+            name, accepted = QInputDialog.getText(self, tr('Create library'), tr('Virtual library name (1-40 characters):'))
             if not accepted:
                 return
             name = name.strip()
             if self.composed_search() != search or scope != (self.db.data.get_base_restriction(), self.db.data.get_search_restriction()):
-                raise ValueError('條件或虛擬書庫範圍已變更，請重試。')
+                raise ValueError(tr('Conditions or virtual library scope changed. Try again.'))
             if name in expected:
-                raise ValueError('名稱已存在，請換一個名稱；不會覆蓋既有書庫。')
+                raise ValueError(tr('The name already exists. Choose another; existing libraries will not be overwritten.'))
             full_search = core.expression([term for term in (*scope, search) if term])
             rows = core.plan(self.db, [(name, full_search)])
             core.save(self.db, rows, expected)
             self.gui.library_view.model().refresh()
             self.gui.virtual_libraries_changed()
             self.save_filter_state()
-            self.status.setText('已建立虛擬書庫「' + name + '」，目前搜尋與範圍保持不變。')
+            self.status.setText(tr('Created virtual library "') + name + tr('". The current search and scope are unchanged.'))
         except Exception as err:
-            error_dialog(self, '無法建立書庫', str(err), show=True)
+            error_dialog(self, tr('Cannot create library'), str(err), show=True)
 
     def apply_expression(self):
         try:
@@ -124,12 +125,12 @@ class QueryHelper(QDialog):
                 self.gui.search.set_search_string(result)
                 self.last_applied_search = self.gui.search.currentText()
                 self.save_filter_state()
-                self.status.setText('已套用搜尋，可繼續調整；關閉視窗會保留目前搜尋。')
+                self.status.setText(tr('Search applied. You can keep editing; closing the window keeps the current search.'))
             else:
                 self.editor.raw.setPlainText(result)
                 self.accept()
         except Exception as err:
-            error_dialog(self, '無法套用搜尋' if self.editor is None else '無法帶回搜尋式', str(err), show=True)
+            error_dialog(self, tr('Cannot apply search') if self.editor is None else tr('Cannot return search expression'), str(err), show=True)
 
     def save_filter_state(self):
         if self.editor is not None or self.gui.current_db is not self.db:
@@ -179,7 +180,7 @@ class QueryHelper(QDialog):
 
     def clear_conditions(self):
         if self.gui.current_db is not self.db:
-            error_dialog(self, '無法清空條件', '目前書庫已變更，請重新開啟。', show=True)
+            error_dialog(self, tr('Cannot clear conditions'), tr('The library changed. Reopen this tool.'), show=True)
             return
         if self.editor is None:
             current = self.gui.search.currentText()
@@ -191,7 +192,7 @@ class QueryHelper(QDialog):
         self.table.add_row()
         self.join.setCurrentIndex(0)
         self.save_filter_state()
-        self.status.setText('已清空條件；原有或手動改寫的搜尋保持不變。')
+        self.status.setText(tr('Conditions cleared; the original or manually edited search is preserved.'))
 
     def reject(self):
         self.save_filter_state()

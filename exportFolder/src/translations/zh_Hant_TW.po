@@ -1,0 +1,152 @@
+msgid ""
+msgstr "Project-Id-Version: exportFolder 1.2.3\nLanguage: zh_Hant_TW\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=1; plural=0;\n"
+
+msgid "#column_name"
+msgstr "#欄位名稱"
+
+msgid "Add"
+msgstr "新增"
+
+msgid "Add format"
+msgstr "新增格式"
+
+msgid "Author sort"
+msgstr "作者排序"
+
+msgid "Authors"
+msgstr "作者"
+
+msgid "Available variables (double-click to insert)"
+msgstr "可用的變數（按兩下插入）"
+
+msgid "Browse…"
+msgstr "瀏覽…"
+
+msgid "Cancel"
+msgstr "取消"
+
+msgid "Cannot export"
+msgstr "無法匯出"
+
+msgid "Cannot preview this template."
+msgstr "無法預覽此範本。"
+
+msgid "Cannot save settings"
+msgstr "無法儲存設定"
+
+msgid "Choose a folder outside the library."
+msgstr "請選擇書庫以外的資料夾。"
+
+msgid "Choose export folder"
+msgstr "選擇輸出資料夾"
+
+msgid "Custom column lookup name"
+msgstr "自訂欄位的查詢名稱"
+
+msgid "Date added"
+msgstr "加入日期"
+
+msgid "Delete"
+msgstr "刪除"
+
+msgid "Double-click to insert a variable"
+msgstr "按兩下插入變數"
+
+msgid "Edit format priority"
+msgstr "編輯格式優先順序"
+
+msgid "Edit output template"
+msgstr "編輯輸出範本"
+
+msgid "Enter an output template."
+msgstr "請輸入輸出範本。"
+
+msgid "Export selected books to a preset folder"
+msgstr "將選取的書籍匯出到預設資料夾"
+
+msgid "Export selected library books to a preset folder from the context menu."
+msgstr "從書庫右鍵選單將選取的書籍匯出到預設資料夾。"
+
+msgid "Export to…"
+msgstr "匯出到…"
+
+msgid "Filename preview (without extension)\n{value0}"
+msgstr "檔名預覽（不含副檔名）\n{value0}"
+
+msgid "Format priority"
+msgstr "格式優先順序"
+
+msgid "Language"
+msgstr "語言"
+
+msgid "Last modified"
+msgstr "最後修改日期"
+
+msgid "Library book ID"
+msgstr "書庫編號"
+
+msgid "Manage export folders"
+msgstr "管理輸出資料夾"
+
+msgid "Manage export folders…"
+msgstr "管理輸出資料夾…"
+
+msgid "Menu name"
+msgstr "選單名稱"
+
+msgid "No formats match the export priority ({value0})."
+msgstr "沒有符合匯出順序的格式（{value0}）。"
+
+msgid "OK"
+msgstr "確定"
+
+msgid "Output path"
+msgstr "輸出路徑"
+
+msgid "Output template"
+msgstr "輸出範本"
+
+msgid "Pages"
+msgstr "頁數"
+
+msgid "Publication date"
+msgstr "出版日期"
+
+msgid "Publisher"
+msgstr "出版社"
+
+msgid "Rating"
+msgstr "評等"
+
+msgid "Remove format"
+msgstr "移除格式"
+
+msgid "Row {value0} needs a unique name and an absolute folder path."
+msgstr "第 {value0} 列需要不重複的名稱與完整資料夾路徑。"
+
+msgid "Sample author"
+msgstr "範例作者"
+
+msgid "Sample title"
+msgstr "範例書名"
+
+msgid "Save"
+msgstr "儲存"
+
+msgid "Series"
+msgstr "系列"
+
+msgid "Series index"
+msgstr "系列編號"
+
+msgid "Tags"
+msgstr "標籤"
+
+msgid "Title"
+msgstr "書名"
+
+msgid "Use the first available format from top to bottom. Drag to reorder."
+msgstr "從上往下選用第一個可用格式。拖曳可調整順序。"
+
+msgid "Use {title} for the title, {authors} for authors, and / to create subfolders."
+msgstr "可用 {title} 代表書名、{authors} 代表作者，使用 / 建立子資料夾。"

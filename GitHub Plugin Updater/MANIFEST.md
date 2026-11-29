@@ -29,6 +29,8 @@
 
 `name`、`version`、`minimum_calibre_version`、`supported_platforms` 必須與 calibre 外掛類別宣告一致；`asset` 必須為同次 Release 中唯一的 `.zip` 附件名稱，`size` 為 ZIP 位元組數。GitHub 上傳時會將附件名稱的空白改為句點；清單保留本機原檔名，更新器先比對原名，找不到時再比對空白轉句點的附件名。JSON 不指定任意下載網址，更新器由 GitHub API 對應同次 Release 的附件，避免外部網址注入。
 
+專用鏡像清單可將頂層 `source` 設為 `gitea:https://主機/擁有者/庫名`，並以 `identity_source` 保留 ZIP 內原本的套件來源；`plugins`、附件名稱及所有 SHA 不變。`build_release.py` 同時輸出 `dist/plugins.json` 與 `dist/gitea/plugins.json`，分別供對應來源使用，附件名仍為 `plugins.json`。
+
 ## 包內身分檔
 
 ZIP 根層 `github-plugin-identity.json`：

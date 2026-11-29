@@ -1,0 +1,443 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "\nAutomatic backups: "
+msgstr ""
+
+msgid "\nDownload and overwrite from selected sources, including reinstalls or downgrades, and bind to these sources. Integrity and compatibility checks still apply. Restart afterward. Continue?"
+msgstr ""
+
+msgid "\nSome sources provide no asset SHA; their published file digest cannot be verified. ZIP structure, name, version and compatibility will still be checked."
+msgstr ""
+
+msgid "\nThis replaces the current binding. The official updater may still update plugins with the same name. Continue?"
+msgstr ""
+
+msgid "."
+msgstr ""
+
+msgid "; source provides no asset SHA"
+msgstr ""
+
+msgid "A maximum of 30 sources is allowed."
+msgstr ""
+
+msgid "A plugin manifest entry is missing required fields."
+msgstr ""
+
+msgid "A token is in use; authenticated quotas still apply."
+msgstr ""
+
+msgid "Anonymous quotas are shared by the public IP address."
+msgstr ""
+
+msgid "Automatic backups"
+msgstr ""
+
+msgid "Background job did not finish. If installation started, check backups and restart calibre."
+msgstr ""
+
+msgid "Backup: "
+msgstr ""
+
+msgid "Bind selected sources"
+msgstr ""
+
+msgid "Bound to another source"
+msgstr ""
+
+msgid "Cannot find a unique version ZIP: "
+msgstr ""
+
+msgid "Cannot use backup folder"
+msgstr ""
+
+msgid "Check complete: {value0} updates available."
+msgstr ""
+
+msgid "Check for updates"
+msgstr ""
+
+msgid "Checking manifest…"
+msgstr ""
+
+msgid "Choose pre-update backup folder"
+msgstr ""
+
+msgid "Click to select all; click again to deselect all"
+msgstr ""
+
+msgid "Confirm forced installation of selected plugins"
+msgstr ""
+
+msgid "Confirm source binding"
+msgstr ""
+
+msgid "Disabled; the previous version cannot be restored from here after completion."
+msgstr ""
+
+msgid "Double-click to open the repository"
+msgstr ""
+
+msgid "Downloading and installing (without backups)…"
+msgstr ""
+
+msgid "Downloading, backing up and installing…"
+msgstr ""
+
+msgid "Duplicate release asset names."
+msgstr ""
+
+msgid "Duplicate source"
+msgstr ""
+
+msgid "Enabled: keep the old package and registry backup. Disabled: retain only temporary rollback files during installation."
+msgstr ""
+
+msgid "Enabled; old packages and registry backups are kept."
+msgstr ""
+
+msgid "Failed to load"
+msgstr ""
+
+msgid "File checksum mismatch after installation."
+msgstr ""
+
+msgid "GitHub API quota exhausted or temporarily rate-limited. Retry after "
+msgstr ""
+
+msgid "GitHub Plugin Updater 0.3.4"
+msgstr ""
+
+msgid "GitHub plugin updates"
+msgstr ""
+
+msgid "GitHub source"
+msgstr ""
+
+msgid "GitHub token cleared; using anonymous requests."
+msgstr ""
+
+msgid "GitHub token saved."
+msgstr ""
+
+msgid "Identical asset"
+msgstr ""
+
+msgid "Identical content"
+msgstr ""
+
+msgid "Incompatible with this calibre version or platform"
+msgstr ""
+
+msgid "Installed content changed since checking; check again."
+msgstr ""
+
+msgid "Installed content does not match its identity SHA. Resolve local changes first."
+msgstr ""
+
+msgid "Installed source changed; bind it again"
+msgstr ""
+
+msgid "Installed version"
+msgstr ""
+
+msgid "Installed {value0} plugins; {value1} failed. Restart calibre."
+msgstr ""
+
+msgid "Invalid GitHub asset digest."
+msgstr ""
+
+msgid "Invalid GitHub releases response."
+msgstr ""
+
+msgid "Invalid GitHub repository name."
+msgstr ""
+
+msgid "Invalid SHA-256 format."
+msgstr ""
+
+msgid "Invalid asset size."
+msgstr ""
+
+msgid "Invalid installation asset name."
+msgstr ""
+
+msgid "Invalid numeric plugin version."
+msgstr ""
+
+msgid "Invalid package size."
+msgstr ""
+
+msgid "Invalid plugin ID."
+msgstr ""
+
+msgid "Invalid plugin identity file."
+msgstr ""
+
+msgid "Invalid plugin manifest entry."
+msgstr ""
+
+msgid "Invalid plugin name."
+msgstr ""
+
+msgid "Invalid source"
+msgstr ""
+
+msgid "Invalid supported platforms."
+msgstr ""
+
+msgid "Invalid token"
+msgstr ""
+
+msgid "Invalid token format. Paste only the GitHub token, not a URL or other text."
+msgstr ""
+
+msgid "JSON sources compare identity content SHA first; release sources compare the recorded asset SHA, falling back to versions when no baseline or digest exists. Downloads require selection and confirmation; backups are optional."
+msgstr ""
+
+msgid "Manage GitHub sources"
+msgstr ""
+
+msgid "Manage sources"
+msgstr ""
+
+msgid "Manage sources or check for updates first. Select a source for older packages that are not yet bound."
+msgstr ""
+
+msgid "More than 2000 releases; scan incomplete, partial results are not used."
+msgstr ""
+
+msgid "Multiple stable releases have the same plugin version; cannot select uniquely."
+msgstr ""
+
+msgid "Not installed"
+msgstr ""
+
+msgid "Only one source can be bound to a plugin at a time."
+msgstr ""
+
+msgid "Only stable releases are accepted."
+msgstr ""
+
+msgid "Open backup folder"
+msgstr ""
+
+msgid "Optional fine-grained PAT with read-only access to public repositories. Saving an empty value clears it.\nThe token is stored in plain text in local calibre settings and may be included in exported backups. It is sent only to api.github.com."
+msgstr ""
+
+msgid "Package identity does not match the update manifest."
+msgstr ""
+
+msgid "Paste a GitHub Personal Access Token; leave empty to clear"
+msgstr ""
+
+msgid "Paste one complete GitHub URL per line. Release, branch and file URLs resolve to their repository.\nSupports JSON manifests, kiwidude prefix releases and AZW6 Image Merge single-release rules. Adding a source trusts its code. Public repositories only."
+msgstr ""
+
+msgid "Plugin"
+msgstr ""
+
+msgid "Plugins were installed during this session. Restart calibre before checking again."
+msgstr ""
+
+msgid "Pre-update backup folder: "
+msgstr ""
+
+msgid "Remote version is older (select to downgrade)"
+msgstr ""
+
+msgid "Restart calibre"
+msgstr ""
+
+msgid "Restart required"
+msgstr ""
+
+msgid "Same version (asset changed or no checksum baseline)"
+msgstr ""
+
+msgid "Same version (asset replaced; content not verified)"
+msgstr ""
+
+msgid "Same version, different content (select to reinstall)"
+msgstr ""
+
+msgid "Select all"
+msgstr ""
+
+msgid "Select only one source for each plugin."
+msgstr ""
+
+msgid "Set GitHub token"
+msgstr ""
+
+msgid "Set backup folder"
+msgstr ""
+
+msgid "Some or all sources failed ({value0}); see the reasons below. This does not mean no updates are available."
+msgstr ""
+
+msgid "Source binding required"
+msgstr ""
+
+msgid "Source version"
+msgstr ""
+
+msgid "Status"
+msgstr ""
+
+msgid "The GitHub URL is missing a repository name."
+msgstr ""
+
+msgid "The GitHub token is invalid or expired. Reset or clear it in Manage sources."
+msgstr ""
+
+msgid "The asset does not belong to the specified GitHub repository."
+msgstr ""
+
+msgid "The backup folder must be an absolute path."
+msgstr ""
+
+msgid "The declared compatibility does not match the manifest."
+msgstr ""
+
+msgid "The declared plugin name or version does not match the manifest."
+msgstr ""
+
+msgid "The download URL must use GitHub HTTPS."
+msgstr ""
+
+msgid "The download exceeds the size limit."
+msgstr ""
+
+msgid "The download size or SHA-256 does not match the manifest."
+msgstr ""
+
+msgid "The installed plugin failed to load; cannot compare versions"
+msgstr ""
+
+msgid "The installed plugin failed to load; select it to repair"
+msgstr ""
+
+msgid "The manifest and release assets do not match."
+msgstr ""
+
+msgid "The package contains duplicate or unsafe paths."
+msgstr ""
+
+msgid "The package exceeds the unpacked size or file count limit."
+msgstr ""
+
+msgid "The plugin file exceeds the size limit."
+msgstr ""
+
+msgid "The plugin identity file is duplicated or too large."
+msgstr ""
+
+msgid "The plugin identity file is missing the content SHA-256."
+msgstr ""
+
+msgid "The plugin is incompatible with this calibre version or platform."
+msgstr ""
+
+msgid "The plugin is incompatible, blocked by calibre, or not eligible for a normal update."
+msgstr ""
+
+msgid "The plugin list is invalid or too long."
+msgstr ""
+
+msgid "The source must be a GitHub HTTPS URL."
+msgstr ""
+
+msgid "The source must be a GitHub owner/repo."
+msgstr ""
+
+msgid "The stable release tag is not a numeric version."
+msgstr ""
+
+msgid "The update manifest contains duplicate plugins or assets."
+msgstr ""
+
+msgid "The update manifest format or source does not match."
+msgstr ""
+
+msgid "This repository's latest stable release has no plugins.json. Publish an update manifest."
+msgstr ""
+
+msgid "Track GitHub release sources and update selected plugins with optional pre-install backups."
+msgstr ""
+
+msgid "Unknown job mode."
+msgstr ""
+
+msgid "Unknown version"
+msgstr ""
+
+msgid "Update available"
+msgstr ""
+
+msgid "Update selected"
+msgstr ""
+
+msgid "Updated (restart required)"
+msgstr ""
+
+msgid "A Gitea source must be an HTTPS repository URL."
+msgstr ""
+
+msgid "Add a Gitea source URL first."
+msgstr ""
+
+msgid "Gitea access denied. Check this host’s token and repository permissions."
+msgstr ""
+
+msgid "Gitea token"
+msgstr ""
+
+msgid "Gitea token settings saved."
+msgstr ""
+
+msgid "Invalid Gitea token format."
+msgstr ""
+
+msgid "Invalid manifest package identity source."
+msgstr ""
+
+msgid "Invalid repository owner or name."
+msgstr ""
+
+msgid "Manage GitHub / Gitea sources"
+msgstr ""
+
+msgid "No stable Gitea release was found, or the repository is not accessible."
+msgstr ""
+
+msgid "Paste one HTTPS GitHub or Gitea repository URL per line. Gitea requires plugins.json and ZIP assets in a stable release. Adding a source trusts its code. Set a separate Gitea token for private repositories."
+msgstr ""
+
+msgid "Set Gitea token"
+msgstr ""
+
+msgid "The Gitea download URL is outside the trusted source."
+msgstr ""
+
+msgid "The attachment UUID does not match the release."
+msgstr ""
+
+msgid "The attachment does not belong to the selected repository."
+msgstr ""
+
+msgid "The repository URL is missing an owner or repository."
+msgstr ""
+
+msgid "Update source"
+msgstr ""
+
+msgid "Use a read-only Gitea token. It is stored in plain text in local calibre settings and may be included in backups. It is sent only to the selected HTTPS host, never GitHub or redirects. Saving an empty value clears it."
+msgstr ""
+
+msgid "Invalid token format. Paste only the token, not a URL or other text."
+msgstr ""
+
+msgid "Track GitHub and Gitea release sources, select plugin updates, and optionally back up before installation."
+msgstr ""

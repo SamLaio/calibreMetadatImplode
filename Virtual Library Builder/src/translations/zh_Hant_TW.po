@@ -1,0 +1,518 @@
+msgid ""
+msgstr "Project-Id-Version: Virtual Library Builder 0.1.13\nLanguage: zh_Hant_TW\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=1; plural=0;\n"
+
+msgid "0-5 stars"
+msgstr "0～5 星"
+
+msgid "; the name already exists. Select it on the left to edit."
+msgstr "；同名已存在，請從左側選取修改。"
+
+msgid "Move down"
+msgstr "↓ 下移"
+
+msgid "Move up"
+msgstr "↑ 上移"
+
+msgid "\". The current search and scope are unchanged."
+msgstr "」，目前搜尋與範圍保持不變。"
+
+msgid "\"; books are preserved."
+msgstr "」，書籍保留。"
+
+msgid "+ Add condition"
+msgstr "＋新增條件"
+
+msgid "+ New virtual library"
+msgstr "＋新增虛擬書庫"
+
+msgid "Action"
+msgstr "動作"
+
+msgid "Add at least one condition."
+msgstr "請至少新增一項條件。"
+
+msgid "Advanced Condition Builder"
+msgstr "進階條件產生器"
+
+msgid "After editing conditions, preview matching books or save directly."
+msgstr "修改條件後可先查看符合書籍，或直接儲存。"
+
+msgid "All common fields"
+msgstr "全部常用欄位"
+
+msgid "Apply search"
+msgstr "套用搜尋"
+
+msgid "Back to single library"
+msgstr "返回單一書庫"
+
+msgid "Batch create"
+msgstr "批次建立"
+
+msgid "Batch create by field"
+msgstr "依欄位批次建立"
+
+msgid "Batch create..."
+msgstr "批次建立…"
+
+msgid "Batch creation supports text, series and enumeration fields."
+msgstr "批次建立支援文字、系列與列舉欄位。"
+
+msgid "Batch naming template"
+msgstr "批次名稱範本"
+
+msgid "Book preview (up to 50 books)"
+msgstr "預覽書目（最多 50 本）"
+
+msgid "Books"
+msgstr "本數"
+
+msgid "Boolean fields support only Equals."
+msgstr "是非欄位只支援等於。"
+
+msgid "Build conditions"
+msgstr "條件建立"
+
+msgid "Cancel"
+msgstr "取消"
+
+msgid "Cannot apply search"
+msgstr "無法套用搜尋"
+
+msgid "Cannot clear conditions"
+msgstr "無法清空條件"
+
+msgid "Cannot convert conditions"
+msgstr "無法轉換條件"
+
+msgid "Cannot create"
+msgstr "無法建立"
+
+msgid "Cannot create library"
+msgstr "無法建立書庫"
+
+msgid "Cannot delete virtual library"
+msgstr "無法刪除虛擬書庫"
+
+msgid "Cannot find"
+msgstr "無法尋找"
+
+msgid "Cannot move virtual library"
+msgstr "無法移動虛擬書庫"
+
+msgid "Cannot preview"
+msgstr "無法預覽"
+
+msgid "Cannot rename: the original library is missing or the new name is already used."
+msgstr "無法更名：原書庫不存在，或新名稱已被使用。"
+
+msgid "Cannot return search expression"
+msgstr "無法帶回搜尋式"
+
+msgid "Choose Intersection or Union."
+msgstr "請選擇交集或聯集。"
+
+msgid "Choose fields and conditions to generate a search expression. Returning it only updates the editor, not the virtual library."
+msgstr "選欄位與條件來產生搜尋式；僅帶回編輯區，不會直接儲存虛擬書庫。"
+
+msgid "Clear conditions"
+msgstr "清空條件"
+
+msgid "Close"
+msgstr "關閉"
+
+msgid "Combine rows from top to bottom. Each AND/OR applies to the preceding result; the first row needs no operator."
+msgstr "由上往下組合：每列的 AND／OR 套用到前面全部結果；第一列不需選擇。"
+
+msgid "Combine with previous"
+msgstr "與前面條件"
+
+msgid "Comparison"
+msgstr "比較方式"
+
+msgid "Condition Filter"
+msgstr "條件篩選器"
+
+msgid "Condition builder..."
+msgstr "條件產生器…"
+
+msgid "Conditions changed during confirmation. Try again."
+msgstr "確認期間條件已變更，請重試。"
+
+msgid "Conditions cleared; the original or manually edited search is preserved."
+msgstr "已清空條件；原有或手動改寫的搜尋保持不變。"
+
+msgid "Conditions or virtual library scope changed. Try again."
+msgstr "條件或虛擬書庫範圍已變更，請重試。"
+
+msgid "Confirm batch save"
+msgstr "確認批次儲存"
+
+msgid "Contains"
+msgstr "包含"
+
+msgid "Create and edit native calibre virtual libraries."
+msgstr "建立及修改 calibre 原生虛擬書庫。"
+
+msgid "Create library"
+msgstr "建立書庫"
+
+msgid "Create or update {value0} virtual libraries, including {value1} updates. Continue?"
+msgstr "將批次建立／更新 {value0} 個虛擬書庫，其中更新 {value1} 個。是否繼續？"
+
+msgid "Create virtual libraries from conditions or field values"
+msgstr "依條件或欄位值建立虛擬書庫"
+
+msgid "Create virtual library"
+msgstr "建立虛擬書庫"
+
+msgid "Created virtual library \""
+msgstr "已建立虛擬書庫「"
+
+msgid "Days, for example 30"
+msgstr "天數，例如 30"
+
+msgid "Delete \"{value0}\"? Only virtual library settings are removed, not books. Unsaved changes will also be discarded."
+msgstr "確定刪除「{value0}」？只移除虛擬書庫設定，不會刪除書籍。尚未儲存的修改也會放棄。"
+
+msgid "Delete selected virtual library"
+msgstr "刪除所選虛擬書庫"
+
+msgid "Delete virtual library"
+msgstr "刪除虛擬書庫"
+
+msgid "Deleted virtual library \""
+msgstr "已刪除虛擬書庫「"
+
+msgid "Deselect all"
+msgstr "取消全部勾選"
+
+msgid "Discard unsaved changes?"
+msgstr "放棄目前尚未儲存的修改？"
+
+msgid "Does not contain"
+msgstr "不包含"
+
+msgid "Does not equal"
+msgstr "不等於"
+
+msgid "Duplicate name in the creation list: "
+msgstr "待建立清單有重複名稱："
+
+msgid "Each row combines with the preceding result using AND/OR. Relative dates follow the current date."
+msgstr "每列由上往下與前面結果做 AND／OR；相對日期會隨當日日期更新。"
+
+msgid "Each search replaces the search bar; metadata and virtual libraries are unchanged."
+msgstr "每次搜尋取代原搜尋列；不更動書目或虛擬書庫。"
+
+msgid "Edit a calibre search expression directly. Supports and, or, not and parentheses; syntax is checked before saving."
+msgstr "直接編輯 calibre 搜尋式，可使用 and、or、not 與括號；儲存前會檢查語法。"
+
+msgid "Edit advanced conditions (search expression)"
+msgstr "進階編輯條件（搜尋式）"
+
+msgid "Empty"
+msgstr "空白"
+
+msgid "Enter ISBN digits, optionally with hyphens and a trailing X."
+msgstr "ISBN 請輸入數字，可包含連字號與結尾 X。"
+
+msgid "Enter a condition value."
+msgstr "請填寫條件值。"
+
+msgid "Enter a rating from 0 to 5."
+msgstr "評分請輸入 0 到 5。"
+
+msgid "Enter a regular expression."
+msgstr "請輸入正規表示式。"
+
+msgid "Enter a valid number."
+msgstr "請輸入有效數字。"
+
+msgid "Enter a value"
+msgstr "輸入值"
+
+msgid "Enter an author, title, ISBN, series or translator. Search preserves the current virtual library scope."
+msgstr "輸入作者、書名、ISBN、系列或翻譯者；搜尋保留目前虛擬書庫範圍。"
+
+msgid "Enter an integer from 1 to 365000 days."
+msgstr "天數請輸入 1～365000 的整數。"
+
+msgid "Enter something to find."
+msgstr "請輸入要尋找的內容。"
+
+msgid "Enter text and press Enter to search..."
+msgstr "輸入文字後按 Enter 搜尋…"
+
+msgid "Equals"
+msgstr "等於"
+
+msgid "Exact match (default: Contains)"
+msgstr "精確比對（預設為包含）"
+
+msgid "Field"
+msgstr "欄位"
+
+msgid "For boolean fields, enter Yes or No."
+msgstr "是非欄位請輸入「是」或「否」。"
+
+msgid "For boolean fields, use Equals with Yes or No. Missing values follow calibre's boolean search settings."
+msgstr "是非欄位請使用等於「是」或「否」，空值判定依 calibre 是非欄位設定。"
+
+msgid "Generated search expression"
+msgstr "產生的搜尋式"
+
+msgid "Greater than / after"
+msgstr "大於／晚於"
+
+msgid "Greater than or equal"
+msgstr "大於等於"
+
+msgid "If name exists: Add a number"
+msgstr "同名：自動加序號"
+
+msgid "If name exists: Skip"
+msgstr "同名：跳過"
+
+msgid "If name exists: Update conditions (confirmation required)"
+msgstr "同名：更新條件（需確認）"
+
+msgid "Intersection AND"
+msgstr "交集 AND"
+
+msgid "Keep advanced editing"
+msgstr "保留進階編輯"
+
+msgid "Last N days"
+msgstr "最近 N 天"
+
+msgid "Less than / before"
+msgstr "小於／早於"
+
+msgid "Less than or equal"
+msgstr "小於等於"
+
+msgid "Library Builder"
+msgstr "書庫建立器"
+
+msgid "Library Builder 0.1.13"
+msgstr "書庫建立器 0.1.13"
+
+msgid "Match all with the existing search (AND)"
+msgstr "與現有搜尋式全部符合（AND）"
+
+msgid "Match any with the existing search (OR)"
+msgstr "與現有搜尋式任一符合（OR）"
+
+msgid "More than N days ago"
+msgstr "N 天以前"
+
+msgid "Name"
+msgstr "名稱"
+
+msgid "Names must be 1-40 characters and cannot start with *."
+msgstr "名稱須為 1～40 字，且不能以 * 開頭。"
+
+msgid "Naming template: use {欄位} and {值}"
+msgstr "名稱範本：可用 {欄位} 與 {值}"
+
+msgid "Not empty"
+msgstr "非空白"
+
+msgid "Not previewed yet. Preview again after changing conditions."
+msgstr "尚未預覽。修改條件後請重新預覽。"
+
+msgid "Open Library Builder"
+msgstr "開啟書庫建立器"
+
+msgid "Order is saved immediately and synchronized with native virtual library tabs"
+msgstr "排列立即保存，並同步原生虛擬書庫分頁"
+
+msgid "Order saved immediately"
+msgstr "排列立即保存"
+
+msgid "Original search expression"
+msgstr "原始搜尋條件"
+
+msgid "Preview counts or names changed. Preview again."
+msgstr "預覽本數或名稱已變更，請重新預覽。"
+
+msgid "Preview results (do not save)"
+msgstr "預覽結果（不儲存）"
+
+msgid "Preview the entire physical library. New matching books are included automatically; books are not moved."
+msgstr "以整個實體書庫預覽，符合條件的新書會自動收錄；不搬動書籍。"
+
+msgid "Quick Find"
+msgstr "快速尋找"
+
+msgid "Regular expression"
+msgstr "正規表示式"
+
+msgid "Relative dates are available only for date fields."
+msgstr "相對日期僅供日期欄位使用。"
+
+msgid "Remove"
+msgstr "移除"
+
+msgid "Replace the entire search expression"
+msgstr "取代整個搜尋式"
+
+msgid "Return expression"
+msgstr "帶回搜尋式"
+
+msgid "Save changes"
+msgstr "儲存修改"
+
+msgid "Search"
+msgstr "搜尋"
+
+msgid "Search applied. You can keep editing; closing the window keeps the current search."
+msgstr "已套用搜尋，可繼續調整；關閉視窗會保留目前搜尋。"
+
+msgid "Search applied. You can use the book list or continue searching."
+msgstr "已套用搜尋，可直接操作主書單或繼續尋找。"
+
+msgid "Search expression"
+msgstr "搜尋條件"
+
+msgid "Search field"
+msgstr "尋找欄位"
+
+msgid "Search field values..."
+msgstr "搜尋欄位值…"
+
+msgid "Search preserves the current virtual library scope. Use \"Create library\" to save the combined conditions separately."
+msgstr "套用搜尋保留目前虛擬書庫範圍；也可按「建立書庫」另存目前組合條件。"
+
+msgid "Search text"
+msgstr "尋找內容"
+
+msgid "Select a virtual library to edit"
+msgstr "選擇要修改的虛擬書庫"
+
+msgid "Select at least one value."
+msgstr "請至少勾選一個值。"
+
+msgid "Select values to create libraries"
+msgstr "勾選要建立的值"
+
+msgid "Select visible items"
+msgstr "勾選可見項目"
+
+msgid "Shortcut settings..."
+msgstr "快捷鍵設定…"
+
+msgid "Show search expressions and action details"
+msgstr "顯示搜尋條件與處理明細"
+
+msgid "Switch back to the library first."
+msgstr "請先切回書庫。"
+
+msgid "Switch library"
+msgstr "切換書庫"
+
+msgid "Switch to the library after saving"
+msgstr "儲存後切換到書庫"
+
+msgid "The batch naming template must contain {值}."
+msgstr "批次名稱範本須包含 {值}。"
+
+msgid "The generated condition cannot be empty."
+msgstr "產生的條件不可空白。"
+
+msgid "The library changed. Close and reopen Library Builder."
+msgstr "目前書庫已變更，請關閉後重新開啟建立器。"
+
+msgid "The library changed. Reopen Library Builder."
+msgstr "目前書庫已變更，請重新開啟建立器。"
+
+msgid "The library changed. Reopen Quick Find."
+msgstr "目前書庫已變更，請重新開啟快速尋找。"
+
+msgid "The library changed. Reopen this tool."
+msgstr "目前書庫已變更，請重新開啟。"
+
+msgid "The name already exists. Choose another; existing libraries will not be overwritten."
+msgstr "名稱已存在，請換一個名稱；不會覆蓋既有書庫。"
+
+msgid "The new name is already used by another virtual library. Choose another."
+msgstr "新名稱已被其他虛擬書庫使用，請換一個名稱。"
+
+msgid "The search bar changed. Reopen Condition Filter."
+msgstr "搜尋列已變更，請重新開啟條件篩選器。"
+
+msgid "The search expression cannot be empty."
+msgstr "搜尋條件不可空白。"
+
+msgid "The selected virtual library changed. Reopen before deleting."
+msgstr "所選虛擬書庫已變更，請重新開啟後再刪除。"
+
+msgid "This expression cannot be fully converted to simple conditions. Continue in advanced mode; the original expression is preserved."
+msgstr "目前搜尋式無法完整轉成簡易條件，請繼續使用進階編輯。原式保持不變。"
+
+msgid "This field is not available in the current library."
+msgstr "目前書庫沒有這個欄位。"
+
+msgid "This library's conditions were changed elsewhere. Reopen it."
+msgstr "此書庫條件已被其他操作修改，請重新開啟。"
+
+msgid "This month"
+msgstr "本月"
+
+msgid "This year"
+msgstr "今年"
+
+msgid "Today"
+msgstr "今天"
+
+msgid "Union OR"
+msgstr "聯集 OR"
+
+msgid "Unsupported combination mode."
+msgstr "不支援的組合方式。"
+
+msgid "Use Equals or Contains for text fields."
+msgstr "文字欄位請使用等於或包含。"
+
+msgid "Use Equals, Greater than / After, or Less than / Before for this field."
+msgstr "此欄位請使用等於、大於／晚於或小於／早於。"
+
+msgid "Value / days"
+msgstr "值／天數"
+
+msgid "Virtual libraries changed. Preview again."
+msgstr "虛擬書庫已變更，請重新預覽。"
+
+msgid "Virtual libraries or their order changed. Reopen before moving."
+msgstr "虛擬書庫或排列已變更，請重新開啟後再移動。"
+
+msgid "Virtual library name"
+msgstr "虛擬書庫名稱"
+
+msgid "Virtual library name (1-40 characters):"
+msgstr "虛擬書庫名稱（1～40 字）："
+
+msgid "Virtual library name (up to 40 characters)"
+msgstr "虛擬書庫名稱（最多 40 字）"
+
+msgid "Will create or update {value0} libraries matching {value1} unique books."
+msgstr "將建立／更新 {value0} 個書庫，符合書籍共 {value1} 本（去重）。"
+
+msgid "Yes / No"
+msgstr "是／否"
+
+msgid "Yesterday"
+msgstr "昨天"
+
+msgid "{value0} matching books (entire physical library)"
+msgstr "符合 {value0} 本（整個實體書庫）"
+
+msgid "Skip"
+msgstr "跳過"
+
+msgid "Update"
+msgstr "更新"
+
+msgid "Create"
+msgstr "建立"

@@ -1,6 +1,7 @@
+from calibre_plugins.text_regex_p0.i18n import _ as tr
 from qt.core import QAbstractTableModel, QSortFilterProxyModel, QModelIndex, Qt
 
-HEADERS = ['勾選', '原文', '取代預覽', '來源位置', '狀態／原因', '檔案']
+HEADERS = [tr('Selected'), tr('Original'), tr('Replacement preview'), tr('Source position'), tr('Status / reason'), tr('File')]
 
 
 class ResultsModel(QAbstractTableModel):

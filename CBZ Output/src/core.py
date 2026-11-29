@@ -1,3 +1,4 @@
+from calibre_plugins.cbz_output.i18n import _ as tr
 import os
 import re
 import tempfile
@@ -36,13 +37,13 @@ def document_images(document, images, log):
         if not source:
             continue
         if href_key(source) is None:
-            log.warning(f'略過未嵌入書檔的外部圖片：{source}')
+            log.warning(tr('Skipping external image not embedded in the book: {value0}').format(value0=source))
             continue
         target = images.get(href_key(document.abshref(source)))
         if target is None:
             if tag == 'object':
                 continue
-            raise ValueError(f'找不到書中引用的圖片：{source}')
+            raise ValueError(tr('Image referenced by the book was not found: {value0}').format(value0=source))
         yield target
 
 
@@ -51,7 +52,7 @@ def ordered_images(book, log):
     images = {href_key(item.href): item for item in manifest
               if item.media_type.startswith('image/')}
     if not images:
-        raise ValueError('書中沒有可匯出的圖片；此工具不會將文字頁面轉成圖片。')
+        raise ValueError(tr('The book has no images to export. This tool does not render text pages as images.'))
     pages = []
     for document in book.spine:
         if document.media_type.startswith('image/'):
@@ -74,7 +75,7 @@ def ordered_images(book, log):
                 cover = next(document_images(document, images, log), None)
 
     if not pages:
-        log.warning('沒有找到章節圖片參照，改依圖片路徑的自然順序匯出。')
+        log.warning(tr('No chapter image references found; exporting images in natural path order.'))
         pages = sorted(images.values(), key=lambda item: [int(p) if p.isdigit() else p.casefold()
                        for p in re.split(r'(\d+)', href_key(item.href))])
     if cover is not None:
@@ -84,7 +85,7 @@ def ordered_images(book, log):
 
 def write_cbz(destination, pages):
     if not pages:
-        raise ValueError('沒有可匯出的圖片。')
+        raise ValueError(tr('No images to export.'))
     destination = Path(destination)
     fd, temporary = tempfile.mkstemp(prefix='.cbz-', suffix='.zip', dir=destination.parent)
     os.close(fd)
@@ -94,10 +95,10 @@ def write_cbz(destination, pages):
             for index, item in enumerate(pages, 1):
                 extension = EXTENSIONS.get(item.media_type)
                 if extension is None:
-                    raise ValueError(f'不支援的圖片格式：{item.media_type}（{item.href}）')
+                    raise ValueError(tr('Unsupported image format: {value0} ({value1})').format(value0=item.media_type, value1=item.href))
                 data = item.bytes_representation
                 if not data:
-                    raise ValueError(f'圖片內容為空：{item.href}')
+                    raise ValueError(tr('Image is empty: {value0}').format(value0=item.href))
                 archive.writestr(f'{index:0{width}d}{extension}', data)
         os.replace(temporary, destination)
     finally:

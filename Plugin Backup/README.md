@@ -1,6 +1,8 @@
 # 外掛備份（Plugin Backup）
 
-版本：**0.1**；作者：**SamLiao & Codex**；授權：**GPL v3**；最低 calibre：**9.19.0**。本倉庫自行開發，使用 calibre 原生外掛安裝 API，沒有獨立上游外掛。
+版本：**0.1.1**；作者：**SamLiao & Codex**；授權：**GPL v3**；最低 calibre：**9.19.0**。本倉庫自行開發，使用 calibre 原生外掛安裝 API，沒有獨立上游外掛。
+
+介面文字抽離為外掛自己的 gettext 語言包，隨 calibre 介面語言切換；提供英文與正體中文，其他語言回退英文。設定鍵、外掛 ID、書目資料及既有使用者設定不翻譯。
 
 ## 用途
 
@@ -11,7 +13,7 @@
 ## 安裝與操作
 
 1. 在根目錄執行 `python build_release.py`，取得 `dist/Plugin Backup-zh_TW-release.zip`。
-2. 從 calibre「偏好設定 → 外掛 → 從檔案載入外掛」安裝 ZIP，重新啟動 calibre。外掛清單名稱為 **Plugin Backup 0.1**。
+2. 從 calibre「偏好設定 → 外掛 → 從檔案載入外掛」安裝 ZIP，重新啟動 calibre。外掛清單名稱為 **Plugin Backup 0.1.1**。
 3. 再開啟「偏好設定 → 外掛」，按底部的「匯出／匯入外掛…」。
 4. **匯出：**在清單前勾選外掛，按欄頭「全選」可全部勾選，再按可全部取消；部分勾選時按下會全部勾選。第一列「匯出勾選」只備份勾選項目，「匯出全部」則備份全部；第二列「匯入備份」開啟還原流程。兩者皆可勾選「一併備份設定」，預設不包含設定。
 5. **匯入：**按「匯入備份」，選擇本工具產生的備份。核對各項新增／覆蓋／降版；備份含設定時，可另外勾選「一併還原設定」，預設不勾選。
@@ -46,6 +48,6 @@
 - 2026-11-22 在 Windows、calibre **9.19** 通過 **10 項備份格式／設定測試、4 項原生外掛安裝 API 測試，以及原生偏好設定 GUI 完整往返測試**，涵蓋損壞備份、路徑保護、覆蓋／降版、停用狀態、失敗回復、可選設定、底部入口、全選切換、兩列按鈕及工具列排列還原。
 - 測試使用 `dist/` 下的獨立設定與書庫，未操作正式書庫。其他平台、所有第三方外掛組合，以及外部設定位置尚未驗證。
 
-測試入口為 `tests/test_core.py`（一般 Python）、`tests/test_calibre.py` 與 `tests/test_gui.py`（`calibre-debug -e`）。後兩者必須先在 `dist/` 下的獨立 `CALIBRE_CONFIG_DIRECTORY` 安裝實際安裝包；GUI 測試另設定 `QT_QPA_PLATFORM=offscreen`，結果寫入該設定目錄的 `gui-result.json`。
+測試入口為 `tests/test_core.py`（於專案根目錄以 `python tests/run_plugin_test.py "Plugin Backup/tests/test_core.py"` 執行）、`tests/test_calibre.py` 與 `tests/test_gui.py`（`calibre-debug -e`）。後兩者必須先在 `dist/` 下的獨立 `CALIBRE_CONFIG_DIRECTORY` 安裝實際安裝包；GUI 測試另設定 `QT_QPA_PLATFORM=offscreen`，結果寫入該設定目錄的 `gui-result.json`。
 
 詳細變更見 [CHANGELOG](./CHANGELOG.md)。

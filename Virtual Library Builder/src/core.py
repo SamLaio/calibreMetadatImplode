@@ -1,4 +1,5 @@
 """Build native calibre searches without evaluating user input as code."""
+from calibre_plugins.virtual_library_builder.i18n import _ as tr
 from datetime import date
 import math
 import re
@@ -23,41 +24,42 @@ def quote(value):
 
 def condition(field, datatype, operator, value):
     if datatype == 'bool' and operator in ('empty', 'not_empty'):
-        raise ValueError('是非欄位請使用等於「是」或「否」，空值判定依 calibre 是非欄位設定。')
+        raise ValueError(tr("For boolean fields, use Equals with Yes or No. Missing values follow calibre's boolean search settings."))
     if operator == 'empty':
         return field + ':false'
     if operator == 'not_empty':
         return field + ':true'
     value = value.strip()
     if not value:
-        raise ValueError('請填寫條件值。')
+        raise ValueError(tr('Enter a condition value.'))
     if datatype == 'bool':
-        if value not in ('是', '否', 'true', 'false'):
-            raise ValueError('是非欄位請輸入「是」或「否」。')
+        value = value.casefold()
+        if value not in ('是', '否', 'true', 'false', 'yes', 'no'):
+            raise ValueError(tr('For boolean fields, enter Yes or No.'))
         if operator != 'eq':
-            raise ValueError('是非欄位只支援等於。')
-        return field + ':' + ('true' if value in ('是', 'true') else 'false')
+            raise ValueError(tr('Boolean fields support only Equals.'))
+        return field + ':' + ('true' if value in ('是', 'true', 'yes') else 'false')
     if datatype in ('int', 'float', 'rating', 'datetime'):
         if operator not in ('eq', 'gt', 'lt'):
-            raise ValueError('此欄位請使用等於、大於／晚於或小於／早於。')
+            raise ValueError(tr('Use Equals, Greater than / After, or Less than / Before for this field.'))
         if datatype == 'datetime':
             date.fromisoformat(value)
         else:
             number = float(value)
             if not math.isfinite(number) or (datatype == 'int' and not number.is_integer()):
-                raise ValueError('請輸入有效數字。')
+                raise ValueError(tr('Enter a valid number.'))
             if datatype == 'rating' and not 0 <= number <= 5:
-                raise ValueError('評分請輸入 0 到 5。')
+                raise ValueError(tr('Enter a rating from 0 to 5.'))
         return field + ':' + {'eq': '=', 'gt': '>', 'lt': '<'}[operator] + value
     if operator not in ('eq', 'contains'):
-        raise ValueError('文字欄位請使用等於或包含。')
+        raise ValueError(tr('Use Equals or Contains for text fields.'))
     return field + ':' + quote(('=' + value) if operator == 'eq' else ('~' + re.escape(value)))
 
 
 
 def expression(conditions, any_match=False):
     if not conditions:
-        raise ValueError('請至少新增一項條件。')
+        raise ValueError(tr('Add at least one condition.'))
     return (' or ' if any_match else ' and ').join('(' + term + ')' for term in conditions)
 
 
@@ -65,7 +67,7 @@ def batch_values(db, field):
     counts = {}
     meta = fields(db)[field]
     if meta['datatype'] not in {'text', 'series', 'enumeration'}:
-        raise ValueError('批次建立支援文字、系列與列舉欄位。')
+        raise ValueError(tr('Batch creation supports text, series and enumeration fields.'))
     for value in db.new_api.all_field_for(field, db.new_api.all_book_ids()).values():
         values = value if isinstance(value, (list, tuple, set)) else (value,)
         for term in set(str(x) for x in values if x is not None and str(x)):
@@ -81,9 +83,9 @@ def plan(db, entries, conflict='skip'):
     for name, search in entries:
         name = name.strip()
         if not name or name.startswith('*') or len(name) > 40:
-            raise ValueError('名稱須為 1～40 字，且不能以 * 開頭。')
+            raise ValueError(tr('Names must be 1-40 characters and cannot start with *.'))
         if conflict != 'rename' and name in seen:
-            raise ValueError('待建立清單有重複名稱：' + name)
+            raise ValueError(tr('Duplicate name in the creation list: ') + name)
         seen.add(name)
         original = name
         if conflict == 'rename':
@@ -93,26 +95,26 @@ def plan(db, entries, conflict='skip'):
                 name = original[:40-len(suffix)] + suffix
                 index += 1
         elif name in names and name not in existing:
-            raise ValueError('待建立清單有重複名稱：' + name)
-        status = '跳過' if name in existing and conflict == 'skip' else '更新' if name in existing else '建立'
+            raise ValueError(tr('Duplicate name in the creation list: ') + name)
+        status = 'skip' if name in existing and conflict == 'skip' else 'update' if name in existing else 'create'
         ids = db.new_api.search(search)
         result.append((name, search, len(ids), status))
         names.add(name)
     if not result:
-        raise ValueError('請至少勾選一個值。')
+        raise ValueError(tr('Select at least one value.'))
     return result
 
 
 def save(db, rows, expected, rename_from=None):
     if dict(db.new_api.pref('virtual_libraries', {})) != expected:
-        raise ValueError('虛擬書庫已變更，請重新預覽。')
+        raise ValueError(tr('Virtual libraries changed. Preview again.'))
     updated = dict(expected)
     if rename_from is not None:
         if len(rows) != 1 or rename_from not in expected or rows[0][0] in expected:
-            raise ValueError('無法更名：原書庫不存在，或新名稱已被使用。')
+            raise ValueError(tr('Cannot rename: the original library is missing or the new name is already used.'))
         updated.pop(rename_from)
     for name, search, count, status in rows:
-        if status != '跳過':
+        if status != 'skip':
             db.new_api.search(search)
             updated[name] = search
     order = ordered_names(db) if rename_from is not None else None
@@ -196,25 +198,25 @@ def native_order(db, names):
 
 def save_order(db, names, expected):
     if ordered_names(db) != expected or len(names) != len(set(names)) or set(names) != set(expected):
-        raise ValueError('虛擬書庫或排列已變更，請重新開啟後再移動。')
+        raise ValueError(tr('Virtual libraries or their order changed. Reopen before moving.'))
     db.new_api.set_pref('virt_libs_order', native_order(db, names))
 
 
 def advanced_condition(field, datatype, operator, value):
     if operator in ('recent_days', 'older_days', 'today', 'yesterday', 'thismonth', 'thisyear'):
         if datatype != 'datetime':
-            raise ValueError('相對日期僅供日期欄位使用。')
+            raise ValueError(tr('Relative dates are available only for date fields.'))
         field = 'date' if field == 'timestamp' else field
         if operator in ('recent_days', 'older_days'):
             days = int(value)
             if not 1 <= days <= 365000:
-                raise ValueError('天數請輸入 1～365000 的整數。')
+                raise ValueError(tr('Enter an integer from 1 to 365000 days.'))
             return field + ':' + ('>' if operator == 'recent_days' else '<=') + str(days) + '_daysago'
         return field + ':_' + operator
     if operator == 'regex':
         re.compile(value)
         if not value:
-            raise ValueError('請輸入正規表示式。')
+            raise ValueError(tr('Enter a regular expression.'))
         return field + ':' + quote('~' + value)
     if operator in ('ge', 'le', 'ne') and datatype in ('datetime', 'int', 'float', 'rating'):
         term = condition(field, datatype, 'eq', value)
@@ -226,9 +228,9 @@ def advanced_condition(field, datatype, operator, value):
 
 def combine_search(existing, generated, mode='and'):
     if mode not in ('and', 'or', 'replace'):
-        raise ValueError('不支援的組合方式。')
+        raise ValueError(tr('Unsupported combination mode.'))
     if not generated.strip():
-        raise ValueError('產生的條件不可空白。')
+        raise ValueError(tr('The generated condition cannot be empty.'))
     if not existing.strip() or mode == 'replace':
         return generated
     return '(' + existing.strip() + ') ' + mode + ' (' + generated + ')'
@@ -236,11 +238,11 @@ def combine_search(existing, generated, mode='and'):
 
 def row_expression(terms, joins):
     if not terms:
-        raise ValueError('請至少新增一項條件。')
+        raise ValueError(tr('Add at least one condition.'))
     result = '(' + terms[0] + ')'
     for term, join in zip(terms[1:], joins[1:]):
         if join not in ('and', 'or'):
-            raise ValueError('請選擇交集或聯集。')
+            raise ValueError(tr('Choose Intersection or Union.'))
         result = '(' + result + ' ' + join + ' (' + term + '))'
     return result
 

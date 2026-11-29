@@ -1,4 +1,5 @@
 """Backup format and worker. Inspection never imports code from the backup."""
+from calibre_plugins.plugin_backup.i18n import _ as tr
 import ast
 import hashlib
 import json
@@ -28,10 +29,10 @@ def settings_target(root, relative):
     parts = relative.split('/') if isinstance(relative, str) else []
     if not parts or any(not p or p in ('.', '..') or re.search(r'[<>:"\\|?*\x00-\x1f]', p)
                         or p.endswith(('.', ' ')) or p.split('.')[0].upper() in RESERVED_NAMES for p in parts):
-        raise ValueError('設定檔路徑無效。')
+        raise ValueError(tr('Invalid settings file path.'))
     target = Path(root).joinpath(*parts)
     if not target.resolve().is_relative_to(Path(root).resolve()):
-        raise ValueError('設定檔路徑超出 calibre 設定資料夾。')
+        raise ValueError(tr('The settings file is outside the calibre configuration folder.'))
     return target
 
 
@@ -48,7 +49,7 @@ def settings_files(root):
         settings_target(root, rel.as_posix())
         result.append((rel.as_posix(), path))
     if len(result) > MAX_SETTINGS_FILES:
-        raise ValueError('設定檔數量超過備份上限。')
+        raise ValueError(tr('Settings file count exceeds the backup limit.'))
     return result
 
 
@@ -85,7 +86,7 @@ def check_name(name):
             or name in ('.', '..') or name.endswith(('.', ' '))
             or re.search(r'[<>:"/\\|?*\x00-\x1f]', name)
             or name.split('.')[0].upper() in RESERVED_NAMES):
-        raise ValueError('外掛名稱無效。')
+        raise ValueError(tr('Invalid plugin name.'))
     return name
 
 
@@ -108,13 +109,13 @@ def installed_plugins():
 def export_backup(destination, plugins, progress=None, settings_dir=None, customizations=None, builtin_states=None, selected_settings=False):
     destination = Path(destination)
     if not plugins:
-        raise ValueError('目前沒有可匯出的第三方外掛。')
+        raise ValueError(tr('No third-party plugins are available to export.'))
     if len(plugins) > MAX_PLUGINS:
-        raise ValueError('外掛數量超過備份上限。')
+        raise ValueError(tr('Plugin count exceeds the backup limit.'))
     if destination.resolve() in {Path(p['path']).resolve() for p in plugins}:
-        raise ValueError('備份檔不能覆蓋外掛安裝包。')
+        raise ValueError(tr('A backup cannot overwrite an installed plugin package.'))
     if settings_dir is not None and destination.resolve().is_relative_to(Path(settings_dir).resolve()):
-        raise ValueError('包含設定時，請將備份存到 calibre 設定資料夾以外。')
+        raise ValueError(tr('When including settings, save the backup outside the calibre configuration folder.'))
     fd, temporary = tempfile.mkstemp(prefix='.plugin-backup-', suffix='.zip', dir=destination.parent)
     os.close(fd)
     try:
@@ -129,7 +130,7 @@ def export_backup(destination, plugins, progress=None, settings_dir=None, custom
                     data = f.read(MAX_PACKAGE + 1)
                 total += len(data)
                 if len(data) > MAX_PACKAGE or total > MAX_TOTAL:
-                    raise ValueError('外掛安裝包超過備份大小上限。')
+                    raise ValueError(tr('Plugin packages exceed the backup size limit.'))
                 package = f'plugins/{index:04d}.zip'
                 entries.append({'name': name, 'version': plugin['version'], 'enabled': plugin['enabled'],
                                 'package': package, 'sha256': hashlib.sha256(data).hexdigest()})
@@ -143,7 +144,7 @@ def export_backup(destination, plugins, progress=None, settings_dir=None, custom
                         data = f.read(MAX_SETTING_FILE + 1)
                     settings_size += len(data)
                     if len(data) > MAX_SETTING_FILE or settings_size > MAX_SETTINGS_SIZE:
-                        raise ValueError('設定資料超過備份大小上限。')
+                        raise ValueError(tr('Settings exceed the backup size limit.'))
                     z.writestr('settings/' + relative, data)
                     settings.append({'path': relative, 'sha256': hashlib.sha256(data).hexdigest()})
                 manifest['settings'] = {'files': settings, 'customizations': customizations or {}}
@@ -163,87 +164,87 @@ def inspect_backup(path):
         infos = z.infolist()
         names = [i.filename for i in infos]
         if len(names) != len(set(names)) or len(names) > MAX_PLUGINS + MAX_SETTINGS_FILES + 1:
-            raise ValueError('備份含有重複或過多檔案。')
+            raise ValueError(tr('The backup contains duplicate or too many files.'))
         info = z.getinfo('manifest.json')
         if info.file_size > 2 * 1024 * 1024:
-            raise ValueError('備份清單過大。')
+            raise ValueError(tr('The backup manifest is too large.'))
         manifest = json.loads(z.read(info))
         if not isinstance(manifest, dict) or manifest.get('format') != FORMAT or manifest.get('version') != 1:
-            raise ValueError('這不是支援的 calibre 外掛備份格式。')
+            raise ValueError(tr('This is not a supported calibre plugin backup format.'))
         entries = manifest.get('plugins')
         if not isinstance(entries, list) or not entries or len(entries) > MAX_PLUGINS:
-            raise ValueError('備份的外掛清單無效或為空。')
+            raise ValueError(tr('The backup plugin list is invalid or empty.'))
         seen_names, packages = set(), set()
         total = 0
         for entry in entries:
             if not isinstance(entry, dict):
-                raise ValueError('外掛清單項目無效。')
+                raise ValueError(tr('Invalid plugin manifest entry.'))
             name = check_name(entry.get('name'))
             if name.casefold() in seen_names:
-                raise ValueError('備份含有重複的外掛名稱。')
+                raise ValueError(tr('The backup contains duplicate plugin names.'))
             seen_names.add(name.casefold())
             version = entry.get('version')
             if version is not None and (not isinstance(version, list) or not 1 <= len(version) <= 8
                     or any(type(v) is not int or v < 0 for v in version)):
-                raise ValueError('外掛版本資料無效。')
+                raise ValueError(tr('Invalid plugin version data.'))
             if type(entry.get('enabled')) is not bool:
-                raise ValueError('外掛啟用狀態無效。')
+                raise ValueError(tr('Invalid plugin enabled state.'))
             package = entry.get('package')
             if not isinstance(package, str) or not re.fullmatch(r'plugins/[0-9]{4}\.zip', package) or package in packages:
-                raise ValueError('外掛安裝包路徑無效。')
+                raise ValueError(tr('Invalid plugin package path.'))
             packages.add(package)
             item = z.getinfo(package)
             total += item.file_size
             if item.file_size > MAX_PACKAGE or total > MAX_TOTAL:
-                raise ValueError('備份解壓後超過大小上限。')
+                raise ValueError(tr('The unpacked backup exceeds the size limit.'))
             digest = entry.get('sha256')
             if not isinstance(digest, str) or not re.fullmatch(r'[0-9a-f]{64}', digest):
-                raise ValueError('外掛校驗資料無效。')
+                raise ValueError(tr('Invalid plugin checksum data.'))
             data = z.read(item)
             if hashlib.sha256(data).hexdigest() != digest:
-                raise ValueError(f'「{name}」的安裝包校驗失敗。')
+                raise ValueError(tr('Package checksum failed for “{value0}”.').format(value0=name))
             # Inspect ZIP structure without executing plugin code.
             import io
             with ZipFile(io.BytesIO(data)) as plugin_zip:
                 if '__init__.py' not in plugin_zip.namelist():
-                    raise ValueError(f'「{name}」缺少外掛入口。')
+                    raise ValueError(tr('“{value0}” has no plugin entry point.').format(value0=name))
                 if sum(i.file_size for i in plugin_zip.infolist()) > MAX_PACKAGE:
-                    raise ValueError(f'「{name}」解壓後超過大小上限。')
+                    raise ValueError(tr('“{value0}” exceeds the unpacked size limit.').format(value0=name))
         settings = manifest.get('settings')
         settings_packages = set()
         if settings is not None:
             if (not isinstance(settings, dict) or not isinstance(settings.get('files'), list)
                     or len(settings['files']) > MAX_SETTINGS_FILES or not isinstance(settings.get('customizations'), dict)
                     or any(k not in {e['name'] for e in entries} or not isinstance(v, str) for k, v in settings['customizations'].items())):
-                raise ValueError('設定備份清單無效。')
+                raise ValueError(tr('Invalid settings backup manifest.'))
             states = settings.get('builtin_states', {'enabled': [], 'disabled': []})
             if (not isinstance(states, dict) or any(not isinstance(states.get(k), list)
                     or any(not isinstance(n, str) for n in states[k]) for k in ('enabled', 'disabled'))
                     or set(states['enabled']) & set(states['disabled'])):
-                raise ValueError('內建外掛啟用狀態無效。')
+                raise ValueError(tr('Invalid built-in plugin enabled state.'))
             settings_size = 0
             for entry in settings['files']:
                 if not isinstance(entry, dict):
-                    raise ValueError('設定檔清單項目無效。')
+                    raise ValueError(tr('Invalid settings file manifest entry.'))
                 relative = entry.get('path')
                 settings_target(Path.cwd(), relative)
                 if relative.split('/')[0].lower() in SKIP_SETTINGS:
-                    raise ValueError('設定備份包含不可還原的檔案。')
+                    raise ValueError(tr('The settings backup contains files that cannot be restored.'))
                 if relative.lower().startswith('plugins/') and relative.count('/') == 1 and relative.lower().endswith('.zip'):
-                    raise ValueError('設定檔不能包含外掛安裝包。')
+                    raise ValueError(tr('Settings files cannot include plugin packages.'))
                 package = 'settings/' + relative
                 if package.casefold() in settings_packages:
-                    raise ValueError('設定備份含有重複路徑。')
+                    raise ValueError(tr('The settings backup contains duplicate paths.'))
                 settings_packages.add(package.casefold())
                 item = z.getinfo(package)
                 settings_size += item.file_size
                 if item.file_size > MAX_SETTING_FILE or settings_size > MAX_SETTINGS_SIZE:
-                    raise ValueError('設定備份解壓後超過大小上限。')
+                    raise ValueError(tr('The unpacked settings backup exceeds the size limit.'))
                 if hashlib.sha256(z.read(item)).hexdigest() != entry.get('sha256'):
-                    raise ValueError(f'「{relative}」的設定檔校驗失敗。')
+                    raise ValueError(tr('Settings file checksum failed for “{value0}”.').format(value0=relative))
         expected_settings = {'settings/' + e['path'] for e in settings['files']} if settings else set()
         if set(names) != {'manifest.json', *packages, *expected_settings}:
-            raise ValueError('備份含有清單以外的檔案。')
+            raise ValueError(tr('The backup contains files not listed in its manifest.'))
         return manifest
 
 
@@ -294,7 +295,7 @@ def restore_settings(archive, settings, root):
                 keep_recovery = True
                 (temporary / 'paths.json').write_text(json.dumps(
                     {old.name: str(target) for target, old, existed in changes if existed}, ensure_ascii=False), 'utf-8')
-                raise RuntimeError(f'{error}；部分設定回復失敗，原檔保存在 {temporary}：' + '；'.join(errors)) from error
+                raise RuntimeError(tr('{value0}; some settings could not be rolled back. Originals remain in {value1}: ').format(value0=error, value1=temporary) + '；'.join(errors)) from error
             raise
     finally:
         if not keep_recovery:
@@ -324,10 +325,10 @@ def import_backup(path, progress=None, include_settings=False):
                 if had_target:
                     shutil.copyfile(target, previous)
                 if name in BLACKLISTED_PLUGINS:
-                    raise ValueError('此版本 calibre 已封鎖這支外掛。')
+                    raise ValueError(tr('This plugin is blocked by this version of calibre.'))
                 plugin_class = load_plugin(str(package))
                 if plugin_class.name != name or (entry['version'] is not None and list(plugin_class.version) != entry['version']):
-                    raise ValueError('安裝包的名稱或版本與備份清單不符。')
+                    raise ValueError(tr('The package name or version does not match the backup manifest.'))
                 changed = True
                 add_plugin(str(package))
                 if entry['enabled']:
@@ -347,12 +348,12 @@ def import_backup(path, progress=None, include_settings=False):
                         config['disabled_plugins'] = disabled
                         config['enabled_plugins'] = enabled
                     except Exception as rollback_error:
-                        details += f'；回復原安裝包失敗：{rollback_error}'
+                        details += tr('; restoring the original package failed: {value0}').format(value0=rollback_error)
                         # Keep a recovery copy outside the temporary directory.
                         if had_target and previous.is_file():
                             recovery = Path(plugin_dir) / (name + '.recovery.zip')
                             shutil.copyfile(previous, recovery)
-                            details += f'；原安裝包保存在 {recovery}'
+                            details += tr('; the original package remains at {value0}').format(value0=recovery)
                 result['failed'].append({'name': name, 'error': details})
         if include_settings and manifest.get('settings') and not result['failed']:
             previous_customizations = dict(config['plugin_customization'])
@@ -377,8 +378,8 @@ def import_backup(path, progress=None, include_settings=False):
                     config['disabled_plugins'] = previous_disabled
                     config['enabled_plugins'] = previous_enabled
                 except Exception as rollback_error:
-                    details += f'；自訂字串回復失敗：{rollback_error}'
-                result['failed'].append({'name': '設定還原', 'error': details})
+                    details += tr('; restoring the customization string failed: {value0}').format(value0=rollback_error)
+                result['failed'].append({'name': tr('Settings restore'), 'error': details})
     if progress:
         progress(len(entries), len(entries), '')
     return result
@@ -395,10 +396,10 @@ def worker():
             names = json.loads(sys.argv[5]) if len(sys.argv) > 5 else None
             if names is not None:
                 if not isinstance(names, list) or not names or any(not isinstance(n, str) for n in names):
-                    raise ValueError('請先勾選要匯出的外掛。')
+                    raise ValueError(tr('Select plugins to export first.'))
                 plugins = [p for p in plugins if p['name'] in names]
                 if {p['name'] for p in plugins} != set(names):
-                    raise ValueError('外掛清單已變更，請重新開啟備份視窗。')
+                    raise ValueError(tr('The plugin list changed. Reopen the backup window.'))
             customizations = {p['name']: config['plugin_customization'][p['name']] for p in plugins if p['name'] in config['plugin_customization']}
             include = len(sys.argv) > 4 and sys.argv[4] == '1'
             states = {'enabled': sorted(set(config['enabled_plugins']) & builtin_names),
@@ -408,7 +409,7 @@ def worker():
         elif sys.argv[1] == 'import':
             report = import_backup(sys.argv[2], progress, len(sys.argv) > 4 and sys.argv[4] == '1')
         else:
-            raise ValueError('不支援的操作。')
+            raise ValueError(tr('Unsupported operation.'))
     except Exception as error:
-        report = {'installed': [], 'failed': [{'name': '備份檔', 'error': str(error)}]}
+        report = {'installed': [], 'failed': [{'name': tr('Backup file'), 'error': str(error)}]}
     Path(sys.argv[3]).write_text(json.dumps(report, ensure_ascii=False), 'utf-8')

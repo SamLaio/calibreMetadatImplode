@@ -78,9 +78,9 @@ class Tests(unittest.TestCase):
         rows = core.plan(self.db, entries)
         core.save(self.db, rows, {})
         expected = dict(self.db.new_api.pref('virtual_libraries', {}))
-        self.assertEqual(core.plan(self.db, entries)[0][3], '跳過')
+        self.assertEqual(core.plan(self.db, entries)[0][3], 'skip')
         self.assertEqual(core.plan(self.db, entries, 'rename')[0][0], '書架 (2)')
-        self.assertEqual(core.plan(self.db, entries, 'update')[0][3], '更新')
+        self.assertEqual(core.plan(self.db, entries, 'update')[0][3], 'update')
         with self.assertRaises(ValueError):
             core.save(self.db, rows, {})
         self.db.close()

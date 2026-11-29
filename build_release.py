@@ -12,19 +12,26 @@ import zipfile
 
 
 ROOT = Path(__file__).resolve().parent
+GITEA_REPO = "https://git.samliao.idv.tw/sam/calibreMetadatImplode"
 PROJECTS = [
     {
         "name": "Virtual Library Builder",
+        "exclude_templates": True,
+        "compile_translations": True,
         "source": ROOT / "Virtual Library Builder" / "src",
         "output": ROOT / "dist" / "VirtualLibraryBuilder.zip",
     },
     {
         "name": "Tag Cloud",
+        "exclude_templates": True,
+        "compile_translations": True,
         "source": ROOT / "Tag Cloud" / "src",
         "output": ROOT / "dist" / "TagCloud.zip",
     },
     {
         "name": "GitHub Plugin Updater",
+        "exclude_templates": True,
+        "compile_translations": True,
         "source": ROOT / "GitHub Plugin Updater" / "src",
         "output": ROOT / "dist" / "GitHub Plugin Updater-zh_TW-release.zip",
     },
@@ -42,11 +49,15 @@ PROJECTS = [
     },
     {
         "name": "CBZ Output",
+        "exclude_templates": True,
+        "compile_translations": True,
         "source": ROOT / "CBZ Output" / "src",
         "output": ROOT / "dist" / "CBZ Output-zh_TW-release.zip",
     },
     {
         "name": "Plugin Backup",
+        "exclude_templates": True,
+        "compile_translations": True,
         "source": ROOT / "Plugin Backup" / "src",
         "output": ROOT / "dist" / "Plugin Backup-zh_TW-release.zip",
     },
@@ -70,6 +81,8 @@ PROJECTS = [
     },
     {
         "name": "Export Folder",
+        "exclude_templates": True,
+        "compile_translations": True,
         "source": ROOT / "exportFolder" / "src",
         "output": ROOT / "dist" / "Export Folder-zh_TW-release.zip",
     },
@@ -97,11 +110,15 @@ PROJECTS = [
     },
     {
         "name": "Enhanced Search and Replace",
+        "exclude_templates": True,
+        "compile_translations": True,
         "source": ROOT / "Enhanced Search and Replace" / "src",
         "output": ROOT / "dist" / "enhanced-search-and-replace.zip",
     },
     {
         "name": "Toolbar Manager",
+        "exclude_templates": True,
+        "compile_translations": True,
         "source": ROOT / "Toolbar Manager" / "src",
         "output": ROOT / "dist" / "Toolbar Manager-zh_TW-release.zip",
     },
@@ -113,6 +130,8 @@ PROJECTS = [
     },
     {
         "name": "Skip ASCII Text Plugin",
+        "exclude_templates": True,
+        "compile_translations": True,
         "source": ROOT / "Skip ASCII Text Plugin" / "src",
         "output": ROOT / "dist" / "Skip ASCII Text Plugin-zh_TW-release.zip",
     },
@@ -134,6 +153,8 @@ PROJECTS = [
     },
     {
         "name": "Embed Metadata Safe",
+        "exclude_templates": True,
+        "compile_translations": True,
         "source": ROOT / "Embed Metadata Safe" / "src",
         "output": ROOT / "dist" / "embed-metadata-safe.zip",
     },
@@ -202,6 +223,8 @@ def build_zip(source_dir: Path, output_zip: Path, compile_translations: bool = F
     if not source_dir.exists():
         raise FileNotFoundError(f"Source directory not found: {source_dir}")
 
+    project = next((p for p in PROJECTS if p["source"] == source_dir), None)
+    exclude_templates = project is not None and project.get("exclude_templates", False)
     output_zip.parent.mkdir(parents=True, exist_ok=True)
     if output_zip.exists():
         output_zip.unlink()
@@ -222,7 +245,7 @@ def build_zip(source_dir: Path, output_zip: Path, compile_translations: bool = F
                 continue
             if any(part == "__pycache__" for part in rel.parts):
                 continue
-            if file_path.suffix.lower() == ".po":
+            if file_path.suffix.lower() == ".po" or (exclude_templates and file_path.suffix.lower() == ".pot"):
                 continue
             arcname = rel.as_posix()
             if arcname == "github-plugin-identity.json":
@@ -242,7 +265,6 @@ def build_zip(source_dir: Path, output_zip: Path, compile_translations: bool = F
                 )
                 for translation in sorted(Path(temp_dir).glob("*.mo")):
                     write_member(zf, "translations/" + translation.name, translation.read_bytes())
-        project = next((p for p in PROJECTS if p["source"] == source_dir), None)
         if project is not None:
             identity = {
                 "id": "samlaio." + re.sub(r"[^a-z0-9]+", "-", project["name"].lower()).strip("-"),
@@ -283,6 +305,12 @@ def build_manifest() -> None:
                 "source": "github:samlaio/calibremetadatimplode", "plugins": entries}
     (ROOT / "dist" / "plugins.json").write_text(
         json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    gitea_dir = ROOT / "dist" / "gitea"
+    gitea_dir.mkdir(exist_ok=True)
+    gitea_manifest = dict(manifest, source="gitea:" + GITEA_REPO.lower(),
+                          identity_source=manifest["source"])
+    (gitea_dir / "plugins.json").write_text(
+        json.dumps(gitea_manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
 def main() -> None:

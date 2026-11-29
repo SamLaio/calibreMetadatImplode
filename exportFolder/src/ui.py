@@ -1,3 +1,4 @@
+from calibre_plugins.export_folder.i18n import _ as tr
 from functools import partial
 from pathlib import Path
 
@@ -31,7 +32,7 @@ class TemplateVariable(QLabel):
         super().__init__('{' + field + '}', parent)
         self.editor = editor
         self.setCursor(Qt.CursorShape.PointingHandCursor)
-        self.setToolTip('按兩下插入變數')
+        self.setToolTip(tr('Double-click to insert a variable'))
 
     def mouseDoubleClickEvent(self, event):
         if event.button() == Qt.MouseButton.LeftButton:
@@ -45,9 +46,9 @@ class TemplateVariable(QLabel):
 class FormatPriorityDialog(QDialog):
     def __init__(self, parent, formats):
         super().__init__(parent)
-        self.setWindowTitle('編輯格式優先順序')
+        self.setWindowTitle(tr('Edit format priority'))
         layout = QVBoxLayout(self)
-        layout.addWidget(QLabel('從上往下選用第一個可用格式。拖曳可調整順序。', self))
+        layout.addWidget(QLabel(tr('Use the first available format from top to bottom. Drag to reorder.'), self))
         self.priority = QListWidget(self)
         self.priority.addItems([fmt.strip().upper() for fmt in formats.split('>') if fmt.strip()])
         self.priority.setDragDropMode(QAbstractItemView.DragDropMode.InternalMove)
@@ -58,10 +59,10 @@ class FormatPriorityDialog(QDialog):
         self.candidates = QComboBox(self)
         self.candidates.addItems(sorted({fmt.upper() for fmt in BOOK_EXTENSIONS}))
         controls.addWidget(self.candidates, 1)
-        add = QPushButton('新增格式', self)
+        add = QPushButton(tr('Add format'), self)
         add.clicked.connect(self.add_format)
         controls.addWidget(add)
-        remove = QPushButton('移除格式', self)
+        remove = QPushButton(tr('Remove format'), self)
         remove.clicked.connect(self.remove_format)
         controls.addWidget(remove)
 
@@ -95,20 +96,20 @@ class FormatPriorityDialog(QDialog):
 class DestinationsDialog(QDialog):
     def __init__(self, parent):
         super().__init__(parent)
-        self.setWindowTitle('管理輸出資料夾')
+        self.setWindowTitle(tr('Manage export folders'))
         self.resize(960, 360)
         layout = QVBoxLayout(self)
         self.table = QTableWidget(0, 4, self)
-        self.table.setHorizontalHeaderLabels(['選單名稱', '輸出路徑', '輸出範本', '格式優先順序'])
+        self.table.setHorizontalHeaderLabels([tr('Menu name'), tr('Output path'), tr('Output template'), tr('Format priority')])
         self.table.horizontalHeader().setSectionResizeMode(1, QHeaderView.ResizeMode.Stretch)
         self.table.setColumnWidth(2, 200)
         self.table.setColumnWidth(3, 145)
         layout.addWidget(self.table)
         tools = QHBoxLayout()
         for label, callback in (
-            ('新增', self.add_destination),
-            ('瀏覽…', self.browse),
-            ('刪除', self.remove_destination),
+            (tr('Add'), self.add_destination),
+            (tr('Browse…'), self.browse),
+            (tr('Delete'), self.remove_destination),
         ):
             button = QPushButton(label, self)
             button.clicked.connect(callback)
@@ -119,8 +120,8 @@ class DestinationsDialog(QDialog):
             QDialogButtonBox.StandardButton.Save | QDialogButtonBox.StandardButton.Cancel,
             parent=self,
         )
-        buttons.button(QDialogButtonBox.StandardButton.Save).setText('儲存')
-        buttons.button(QDialogButtonBox.StandardButton.Cancel).setText('取消')
+        buttons.button(QDialogButtonBox.StandardButton.Save).setText(tr('Save'))
+        buttons.button(QDialogButtonBox.StandardButton.Cancel).setText(tr('Cancel'))
         buttons.accepted.connect(self.accept)
         buttons.rejected.connect(self.reject)
         layout.addWidget(buttons)
@@ -151,15 +152,15 @@ class DestinationsDialog(QDialog):
         selected = gui.library_view.get_selected_ids()
         book_id = selected[0] if selected else 1
         metadata = (gui.current_db.new_api.get_metadata(book_id) if selected
-                    else Metadata('範例書名', ['範例作者']))
+                    else Metadata(tr('Sample title'), [tr('Sample author')]))
         opts = config().parse()
         dialog = QDialog(self)
-        dialog.setWindowTitle('編輯輸出範本')
+        dialog.setWindowTitle(tr('Edit output template'))
         dialog.resize(560, 0)
         layout = QVBoxLayout(dialog)
-        layout.addWidget(QLabel('可用 {title} 代表書名、{authors} 代表作者，使用 / 建立子資料夾。', dialog))
+        layout.addWidget(QLabel(tr('Use {title} for the title, {authors} for authors, and / to create subfolders.'), dialog))
         editor = QPlainTextEdit(button.property('value'), dialog)
-        editor.setAccessibleName('輸出範本')
+        editor.setAccessibleName(tr('Output template'))
         editor.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
         editor.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
         margins = editor.contentsMargins()
@@ -172,18 +173,18 @@ class DestinationsDialog(QDialog):
         preview.setTextFormat(Qt.TextFormat.PlainText)
         preview.setWordWrap(True)
         layout.addWidget(preview)
-        layout.addWidget(QLabel('可用的變數（按兩下插入）', dialog))
+        layout.addWidget(QLabel(tr('Available variables (double-click to insert)'), dialog))
         fields = QGridLayout()
         layout.addLayout(fields)
         for index, (field, description) in enumerate((
-            ('title', '書名'), ('authors', '作者'),
-            ('author_sort', '作者排序'), ('series', '系列'),
-            ('series_index', '系列編號'), ('id', '書庫編號'),
-            ('isbn', 'ISBN'), ('languages', '語言'),
-            ('publisher', '出版社'), ('pubdate', '出版日期'),
-            ('pages', '頁數'), ('rating', '評等'),
-            ('tags', '標籤'), ('timestamp', '加入日期'),
-            ('last_modified', '最後修改日期'), ('#欄位名稱', '自訂欄位的查詢名稱'),
+            ('title', tr('Title')), ('authors', tr('Authors')),
+            ('author_sort', tr('Author sort')), ('series', tr('Series')),
+            ('series_index', tr('Series index')), ('id', tr('Library book ID')),
+            ('isbn', 'ISBN'), ('languages', tr('Language')),
+            ('publisher', tr('Publisher')), ('pubdate', tr('Publication date')),
+            ('pages', tr('Pages')), ('rating', tr('Rating')),
+            ('tags', tr('Tags')), ('timestamp', tr('Date added')),
+            ('last_modified', tr('Last modified')), (tr('#column_name'), tr('Custom column lookup name')),
         )):
             row, column = divmod(index, 2)
             token = TemplateVariable(field, editor, dialog)
@@ -196,8 +197,8 @@ class DestinationsDialog(QDialog):
             parent=dialog,
         )
         confirm = buttons.button(QDialogButtonBox.StandardButton.Ok)
-        confirm.setText('確定')
-        buttons.button(QDialogButtonBox.StandardButton.Cancel).setText('取消')
+        confirm.setText(tr('OK'))
+        buttons.button(QDialogButtonBox.StandardButton.Cancel).setText(tr('Cancel'))
         buttons.accepted.connect(dialog.accept)
         buttons.rejected.connect(dialog.reject)
         layout.addWidget(buttons)
@@ -206,14 +207,14 @@ class DestinationsDialog(QDialog):
             opts.template = editor.toPlainText().strip()
             confirm.setEnabled(bool(opts.template))
             if not opts.template:
-                preview.setText('請輸入輸出範本。')
+                preview.setText(tr('Enter an output template.'))
                 return
             try:
                 path = '/'.join(get_path_components(opts, metadata, book_id, 200))
             except Exception:
-                preview.setText('無法預覽此範本。')
+                preview.setText(tr('Cannot preview this template.'))
             else:
-                preview.setText(f'檔名預覽（不含副檔名）\n{path}')
+                preview.setText(tr('Filename preview (without extension)\n{value0}').format(value0=path))
 
         editor.textChanged.connect(update_preview)
         update_preview()
@@ -238,7 +239,7 @@ class DestinationsDialog(QDialog):
         row = self.table.currentRow()
         if row < 0:
             return
-        folder = choose_dir(self, 'export-folder-destination', '選擇輸出資料夾')
+        folder = choose_dir(self, 'export-folder-destination', tr('Choose export folder'))
         if folder:
             self.table.item(row, 1).setText(folder)
 
@@ -257,8 +258,8 @@ class DestinationsDialog(QDialog):
             formats = self.table.cellWidget(row, 3).property('value')
             if not name or name.casefold() in names or not Path(folder).is_absolute():
                 error_dialog(
-                    self, '無法儲存設定',
-                    f'第 {row + 1} 列需要不重複的名稱與完整資料夾路徑。',
+                    self, tr('Cannot save settings'),
+                    tr('Row {value0} needs a unique name and an absolute folder path.').format(value0=row + 1),
                     show=True,
                 )
                 return
@@ -270,7 +271,7 @@ class DestinationsDialog(QDialog):
 
 class ExportFolderAction(InterfaceAction):
     name = 'Export Folder'
-    action_spec = ('匯出到…', 'save.png', '將選取的書籍匯出到預設資料夾', None)
+    action_spec = (tr('Export to…'), 'save.png', tr('Export selected books to a preset folder'), None)
     action_type = 'current'
     dont_add_to = frozenset({'context-menu-device', 'toolbar-device'})
 
@@ -307,7 +308,7 @@ class ExportFolderAction(InterfaceAction):
             action.triggered.connect(partial(self.export, name, folder, template, formats))
         if prefs['destinations']:
             self.menu.addSeparator()
-        self.menu.addAction('管理輸出資料夾…', self.manage_destinations)
+        self.menu.addAction(tr('Manage export folders…'), self.manage_destinations)
 
     def manage_destinations(self):
         if DestinationsDialog(self.gui).exec():
@@ -320,9 +321,9 @@ class ExportFolderAction(InterfaceAction):
             path = Path(folder).resolve(strict=True)
             library = Path(self.gui.current_db.library_path).resolve()
             if not path.is_dir() or path.is_relative_to(library):
-                raise ValueError('請選擇書庫以外的資料夾。')
+                raise ValueError(tr('Choose a folder outside the library.'))
         except (OSError, RuntimeError, ValueError) as err:
-            error_dialog(self.gui, '無法匯出', f'{name}\n{folder}\n{err}', show=True)
+            error_dialog(self.gui, tr('Cannot export'), f'{name}\n{folder}\n{err}', show=True)
             return
         priority = tuple(fmt.strip().lower() for fmt in formats.split('>'))
 
@@ -339,7 +340,7 @@ class ExportFolderAction(InterfaceAction):
                 chosen = next((fmt for fmt in priority if fmt in available), None)
                 if chosen is None:
                     del self.collected_data[book_id]
-                    self.errors[book_id].append(('critical', f'沒有符合匯出順序的格式（{formats}）。'))
+                    self.errors[book_id].append(('critical', tr('No formats match the export priority ({value0}).').format(value0=formats)))
                     return
                 self.collected_data[book_id] = (metadata, components, {chosen})
 

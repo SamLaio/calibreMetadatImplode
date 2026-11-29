@@ -1,3 +1,4 @@
+from calibre_plugins.toolbar_manager.i18n import _ as tr
 from functools import partial
 from html import escape
 
@@ -10,7 +11,7 @@ from calibre_plugins.toolbar_manager.core import change_layout, homepage_for, va
 
 class ToolbarManagerAction(InterfaceAction):
     name = 'Toolbar Manager'
-    action_spec = ('工具列管理', None, '右鍵管理工具列；點選開啟工具列與選單設定', None)
+    action_spec = (tr('Toolbar Manager'), None, tr('Manage toolbars with right-click; click to open toolbar and menu preferences'), None)
     action_type = 'global'
 
     def genesis(self):
@@ -101,9 +102,9 @@ class ToolbarManagerAction(InterfaceAction):
         if name is not None and name in layout:
             index = layout.index(name)
             for label, operation, allowed in (
-                    ('向左移動', 'left', index > 0),
-                    ('向右移動', 'right', index < len(layout) - 1),
-                    ('移除按鈕', 'remove', True)):
+                    (tr('Move left'), 'left', index > 0),
+                    (tr('Move right'), 'right', index < len(layout) - 1),
+                    (tr('Remove button'), 'remove', True)):
                 item = menu.addAction(label)
                 item.setEnabled(allowed)
                 commands[item] = partial(self.edit_layout, key, name, operation)
@@ -114,12 +115,12 @@ class ToolbarManagerAction(InterfaceAction):
                 plugin = None
             homepage = homepage_for(plugin)
             if homepage:
-                commands[menu.addAction('開啟插件首頁')] = partial(open_url, QUrl(homepage))
+                commands[menu.addAction(tr('Open plugin homepage'))] = partial(open_url, QUrl(homepage))
             if plugin is not None and getattr(plugin, 'plugin_path', None):
-                commands[menu.addAction('移除插件')] = partial(self.remove_plugin, plugin)
+                commands[menu.addAction(tr('Remove plugin'))] = partial(self.remove_plugin, plugin)
                 if plugin.is_customizable():
-                    commands[menu.addAction('開啟選項')] = partial(plugin.do_user_config, parent=self.gui)
-        commands[menu.addAction('開啟工具列選單')] = self.open_toolbar_settings
+                    commands[menu.addAction(tr('Open options'))] = partial(plugin.do_user_config, parent=self.gui)
+        commands[menu.addAction(tr('Open toolbar menu'))] = self.open_toolbar_settings
         original = action.menu() if action is not None else None
         if original is not None:
             menu.addSeparator()
@@ -133,7 +134,7 @@ class ToolbarManagerAction(InterfaceAction):
         old_title = original.title() if original is not None else None
         try:
             if original is not None:
-                original.setTitle('原有功能選單')
+                original.setTitle(tr('Original action menu'))
             selected = menu.exec(position)
         finally:
             if original is not None:
@@ -173,7 +174,7 @@ class ToolbarManagerAction(InterfaceAction):
                 self.gui.bars_manager.update_bars()
             except Exception:
                 pass
-            error_dialog(self.gui, '無法變更工具列', str(err), show=True)
+            error_dialog(self.gui, tr('Cannot change toolbar'), str(err), show=True)
 
     def open_toolbar_settings(self):
         self.gui.iactions['Preferences'].do_config(
@@ -183,15 +184,15 @@ class ToolbarManagerAction(InterfaceAction):
         if not getattr(plugin, 'plugin_path', None) or plugin.name in self._removed_plugins:
             return
         if not question_dialog(
-                self.gui, '確認移除插件',
-                '確定要移除「{}」嗎？<br>移除後需重新啟動 calibre 才會完全生效。'.format(escape(plugin.name)),
-                default_yes=False, yes_text='移除插件', no_text='取消', show_copy_button=False):
+                self.gui, tr('Confirm plugin removal'),
+                tr('Remove "{}"?<br>Restart calibre afterward to complete removal.').format(escape(plugin.name)),
+                default_yes=False, yes_text=tr('Remove plugin'), no_text=tr('Cancel'), show_copy_button=False):
             return
         try:
             if not uninstall_plugin(plugin):
-                raise ValueError('外掛未安裝，或是無法移除的內建外掛。')
+                raise ValueError(tr('The plugin is not installed or is a built-in plugin that cannot be removed.'))
         except Exception as err:
-            error_dialog(self.gui, '無法移除插件', str(err), show=True)
+            error_dialog(self.gui, tr('Cannot remove plugin'), str(err), show=True)
             return
         self._removed_plugins.add(plugin.name)
         for action in self.gui.iactions.values():
@@ -199,5 +200,5 @@ class ToolbarManagerAction(InterfaceAction):
                 action.qaction.setEnabled(False)
         if plugin is getattr(self, 'interface_action_base_plugin', None):
             self.shutting_down()
-        info_dialog(self.gui, '插件已移除', '請重新啟動 calibre，完成移除「{}」。'.format(escape(plugin.name)),
+        info_dialog(self.gui, tr('Plugin removed'), tr('Restart calibre to finish removing "{}".').format(escape(plugin.name)),
                     show=True, show_copy_button=False)

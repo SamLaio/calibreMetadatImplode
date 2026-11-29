@@ -67,6 +67,50 @@ class NativeTests(unittest.TestCase):
     def run_install(self, data=None):
         return core.install([self.entry], self.bindings, self.root / 'backups', lambda *args: self.data if data is None else data)
 
+    def test_gitea_mirror_preserves_publisher_identity(self):
+        repo = 'https://git.example.test/sam/plugins'
+        self.entry.update(source=core.source_id(repo), repo=repo,
+                          identity_source=SOURCE, url=repo+'/releases/download/v1/tool.zip')
+        self.bindings[NAME] = dict(id=self.entry['id'], source=self.entry['source'],
+                                   accepted_sha256=self.old_sha)
+        result = self.run_install()
+        self.assertEqual(result['installed'], [NAME])
+        stamp = core.identity(Path(plugin_dir) / (NAME + '.zip'))
+        self.assertEqual(stamp['source'], SOURCE)
+        self.assertEqual(self.bindings[NAME]['source'], core.source_id(repo))
+        current = core.installed_plugins()
+        row = core.plan(self.entry, current, self.bindings, [9,19,0], 'windows')
+        self.assertEqual(row['status'], '內容相同')
+
+    def test_gitea_mirror_rejects_wrong_package_identity(self):
+        repo = 'https://git.example.test/sam/plugins'
+        self.entry.update(source=core.source_id(repo), repo=repo,
+                          identity_source='github:other/plugins', url=repo+'/releases/download/v1/tool.zip')
+        self.bindings[NAME] = dict(id=self.entry['id'], source=self.entry['source'],
+                                   accepted_sha256=self.old_sha)
+        result = self.run_install()
+        self.assertEqual(result['installed'], [])
+        self.assertTrue(result['failed'])
+        self.assertEqual(core.digest(Path(plugin_dir) / (NAME + '.zip')), self.old_package_sha)
+
+    def test_gitea_token_is_separate_from_github_token(self):
+        dialog = ui.UpdaterDialog(None)
+        self.addCleanup(dialog.close)
+        dialog.prefs['github_token'] = 'github_fixture'
+        dialog.prefs['gitea_tokens'] = {}
+        def accept(widget):
+            field = widget.findChild(ui.QLineEdit)
+            self.assertEqual(field.echoMode(), ui.QLineEdit.EchoMode.Password)
+            field.setText('gitea_fixture')
+            return ui.QDialog.DialogCode.Accepted
+        with patch.object(ui.QDialog, 'exec', accept):
+            dialog.edit_gitea_token('https://git.example.test/sam/plugins')
+        self.assertEqual(dialog.prefs['github_token'], 'github_fixture')
+        self.assertEqual(dialog.prefs['gitea_tokens'], {'https://git.example.test': 'gitea_fixture'})
+        with patch.object(ui.QDialog, 'exec', return_value=ui.QDialog.DialogCode.Rejected):
+            dialog.edit_gitea_token('https://git.example.test/sam/plugins')
+        self.assertEqual(dialog.prefs['gitea_tokens'], {'https://git.example.test': 'gitea_fixture'})
+
     def test_no_backup_install_leaves_no_recovery_files(self):
         result = core.install([self.entry], self.bindings, self.root / 'backups', lambda *a: self.data, auto_backup=False)
         self.assertEqual(result['installed'], [NAME])

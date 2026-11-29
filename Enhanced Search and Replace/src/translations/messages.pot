@@ -1,0 +1,266 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "\nAnother {value0} results; check the status/reason in the results list."
+msgstr ""
+
+msgid "All changes across files were rolled back."
+msgstr ""
+
+msgid "All results"
+msgstr ""
+
+msgid "Applies only to HTML/XHTML; other text files always use source search"
+msgstr ""
+
+msgid "Build text index"
+msgstr ""
+
+msgid "Cancel search"
+msgstr ""
+
+msgid "Cancelling search…"
+msgstr ""
+
+msgid "Content that would trigger editor NFC normalization was rejected"
+msgstr ""
+
+msgid "Create batch undo point"
+msgstr ""
+
+msgid "Cross-block or zero-width matches cannot be replaced safely"
+msgstr ""
+
+msgid "Deselect all"
+msgstr ""
+
+msgid "Enhanced Search and Replace: Replace selected"
+msgstr ""
+
+msgid "Enter text to find"
+msgstr ""
+
+msgid "Failed / needs review"
+msgstr ""
+
+msgid "File"
+msgstr ""
+
+msgid "Find:"
+msgstr ""
+
+msgid "Groups spanning formatting cannot be preserved in place; keep group order or use a complete HTML fragment"
+msgstr ""
+
+msgid "HTML fragment"
+msgstr ""
+
+msgid "HTML text: preserve tags or insert a complete fragment; source searches always replace source"
+msgstr ""
+
+msgid "HTML: Source"
+msgstr ""
+
+msgid "HTML: Text"
+msgstr ""
+
+msgid "Invalid JSON: {value0}"
+msgstr ""
+
+msgid "Invalid XHTML (line {value0}): {value1}"
+msgstr ""
+
+msgid "Invalid replacement: ensure groups referenced by $1 or \\\\g<name> are defined with parentheses in the search expression, and check escape syntax."
+msgstr ""
+
+msgid "Locate"
+msgstr ""
+
+msgid "New text is at a formatting boundary and cannot inherit a unique format; use an HTML fragment"
+msgstr ""
+
+msgid "New text spans different formatting and cannot be assigned safely; preserve capture groups or use an HTML fragment"
+msgstr ""
+
+msgid "No content has been written."
+msgstr ""
+
+msgid "No results selected"
+msgstr ""
+
+msgid "Not searched yet"
+msgstr ""
+
+msgid "Not selected"
+msgstr ""
+
+msgid "Open a book to search first"
+msgstr ""
+
+msgid "Original"
+msgstr ""
+
+msgid "Pending"
+msgstr ""
+
+msgid "Plain text (preserve HTML)"
+msgstr ""
+
+msgid "Preparing search content…"
+msgstr ""
+
+msgid "Preparing {value0}/{value1}: {value2}"
+msgstr ""
+
+msgid "Read"
+msgstr ""
+
+msgid "Replace one by one"
+msgstr ""
+
+msgid "Replace selected"
+msgstr ""
+
+msgid "Replace with:"
+msgstr ""
+
+msgid "Replaced"
+msgstr ""
+
+msgid "Replacement failed ({value0}): {value1}"
+msgstr ""
+
+msgid "Replacement failed: {value0}\n{value1}\n"
+msgstr ""
+
+msgid "Replacement preview"
+msgstr ""
+
+msgid "Replacement ranges overlap or are stale; search again"
+msgstr ""
+
+msgid "Search"
+msgstr ""
+
+msgid "Search HTML text or source; other text files use source. Supports $1 and \\\\g<1>."
+msgstr ""
+
+msgid "Search cancelled"
+msgstr ""
+
+msgid "Search first; search again after changing the expression"
+msgstr ""
+
+msgid "Search or preview update is in progress; please wait"
+msgstr ""
+
+msgid "Search selected text file types throughout the book, preview and replace results"
+msgstr ""
+
+msgid "Search text files throughout the book with regex group previews, navigation and selected replacements"
+msgstr ""
+
+msgid "Search types:"
+msgstr ""
+
+msgid "Searching: {value0} matches"
+msgstr ""
+
+msgid "Select / deselect all"
+msgstr ""
+
+msgid "Select a row"
+msgstr ""
+
+msgid "Select all"
+msgstr ""
+
+msgid "Select all text types"
+msgstr ""
+
+msgid "Select at least one text file type"
+msgstr ""
+
+msgid "Select or deselect visible unfinished results"
+msgstr ""
+
+msgid "Selected"
+msgstr ""
+
+msgid "Selected results include items that cannot be replaced safely"
+msgstr ""
+
+msgid "Source position"
+msgstr ""
+
+msgid "Status / reason"
+msgstr ""
+
+msgid "Synchronize book content"
+msgstr ""
+
+msgid "Synchronize editor view"
+msgstr ""
+
+msgid "The book changed; search results were discarded"
+msgstr ""
+
+msgid "The book or content changed; search again"
+msgstr ""
+
+msgid "The editor may have changed. Check the content first and use Undo if needed."
+msgstr ""
+
+msgid "This result has no source range to locate"
+msgstr ""
+
+msgid "This result was already replaced; select an unfinished result"
+msgstr ""
+
+msgid "Total: {value0} matches"
+msgstr ""
+
+msgid "Types: All text"
+msgstr ""
+
+msgid "Types: {value0}/{value1} selected"
+msgstr ""
+
+msgid "Unknown replacement mode"
+msgstr ""
+
+msgid "Validate results"
+msgstr ""
+
+msgid "Write book content"
+msgstr ""
+
+msgid "Write to editor"
+msgstr ""
+
+msgid "XHTML with an internal DTD or custom entity declarations is unsupported; convert custom entities to text or numeric entities first"
+msgstr ""
+
+msgid "Zero-width matches cannot be replaced safely"
+msgstr ""
+
+msgid "{value0}, result {value1} “{value2}” (source position {value3}): {value4}"
+msgstr ""
+
+msgid "{value0}: content changed since opening; search again"
+msgstr ""
+
+msgid "{value0}: content changed; search again"
+msgstr ""
+
+msgid "{value0}: {value1} results"
+msgstr ""
+
+msgid "{value0}; rollback failed: {value1}"
+msgstr ""
+
+msgid "Cancelled; completed files retained"
+msgstr ""
+
+msgid "Search complete"
+msgstr ""

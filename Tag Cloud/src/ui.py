@@ -1,3 +1,4 @@
+from calibre_plugins.tag_cloud.i18n import _ as tr
 from qt.core import (
     QComboBox, QHBoxLayout, QIcon, QLabel, QLineEdit, QPushButton,
     QSplitter, QTextBrowser, QTimer, QToolButton, QVBoxLayout, QWidget, Qt,
@@ -40,53 +41,56 @@ class CloudPanel(QWidget):
         header = QHBoxLayout()
         refresh = QToolButton(self)
         refresh.setIcon(QIcon.ic('view-refresh.png'))
-        refresh.setAccessibleName('重新統計標籤')
-        refresh.setToolTip('重新統計標籤')
+        refresh.setAccessibleName(tr('Recount terms'))
+        refresh.setToolTip(tr('Recount terms'))
         refresh.clicked.connect(self.reload)
         header.addWidget(refresh)
         settings = QToolButton(self)
         settings.setIcon(QIcon.ic('gear.png'))
-        settings.setAccessibleName('標籤雲設定')
-        settings.setToolTip('設定欄位與字體顏色')
+        settings.setAccessibleName(tr('Tag Cloud settings'))
+        settings.setToolTip(tr('Configure fields and font colors'))
         settings.clicked.connect(self.configure)
         header.addWidget(settings)
         self.field = QComboBox(self)
-        self.field.setAccessibleName('統計欄位')
+        self.field.setAccessibleName(tr('Source field'))
         self.field.hide()
         self.populate_fields()
         self.scope = QComboBox(self)
-        self.scope.addItems(['目前虛擬書庫', '整個書庫'])
+        self.scope.addItems([tr('Current virtual library'), tr('Entire library')])
         self.scope.setCurrentIndex(prefs['scope'])
-        self.scope.setAccessibleName('統計範圍')
+        self.scope.setAccessibleName(tr('Statistics scope'))
         self.limit = QComboBox(self)
-        self.limit.addItems(['50', '100', '200', '500', '全部'])
+        self.limit.addItems(['50', '100', '200', '500', tr('All')])
         saved_limit = str(prefs['limit'])
-        self.limit.setCurrentText(saved_limit if saved_limit in ('50', '100', '200', '500', '全部') else '100')
-        self.limit.setAccessibleName('顯示標籤數量')
+        # Keep the pre-gettext stored value when switching interface language.
+        if saved_limit in ('all', '全部', tr('All')):
+            saved_limit = tr('All')
+        self.limit.setCurrentText(saved_limit if saved_limit in ('50', '100', '200', '500', tr('All')) else '100')
+        self.limit.setAccessibleName(tr('Number of terms to display'))
         self.scope.hide()
         self.limit.hide()
         self.find = HistoryLineEdit(self)
         self.find.initialize('tag_cloud_search')
         self.find.setMinimumContentsLength(5)
         self.find.setSizeAdjustPolicy(QComboBox.SizeAdjustPolicy.AdjustToMinimumContentsLengthWithIcon)
-        self.find.lineEdit().setPlaceholderText('搜尋標籤……')
+        self.find.lineEdit().setPlaceholderText(tr('Search terms...'))
         self.clear_search = self.find.lineEdit().addAction(QIcon.ic('window-close.png'), QLineEdit.ActionPosition.LeadingPosition)
-        self.clear_search.setToolTip('清除搜尋')
+        self.clear_search.setToolTip(tr('Clear search'))
         self.clear_search.triggered.connect(lambda: self.find.setText(''))
-        self.find.setAccessibleName('搜尋標籤')
+        self.find.setAccessibleName(tr('Search terms'))
         header.insertWidget(0, self.find, 1)
         self.search_button = QToolButton(self)
         self.search_button.setAutoRaise(True)
         self.search_button.setIcon(QIcon.ic('search.png'))
-        self.search_button.setToolTip('搜尋標籤（Enter）')
-        self.search_button.setAccessibleName('搜尋標籤')
+        self.search_button.setToolTip(tr('Search terms (Enter)'))
+        self.search_button.setAccessibleName(tr('Search terms'))
         self.search_button.clicked.connect(self.search_words)
         header.insertWidget(1, self.search_button)
         self.find.lineEdit().returnPressed.connect(self.search_words)
         self.find.textActivated.connect(self.search_words)
         self.cloud = QTextBrowser(self)
         self.cloud.setOpenLinks(False)
-        self.cloud.setAccessibleName('標籤雲；點選標籤篩選書籍')
+        self.cloud.setAccessibleName(tr('Tag Cloud; click terms to filter books'))
         self.cloud.anchorClicked.connect(self.clicked)
         self.cloud.setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
         self.cloud.customContextMenuRequested.connect(self.show_context_menu)
@@ -96,11 +100,11 @@ class CloudPanel(QWidget):
         self.status.setWordWrap(True)
         self.status.hide()
         self.mode = QComboBox(self)
-        self.mode.addItems(['交集', '獨選'])
+        self.mode.addItems([tr('Intersection'), tr('Single selection')])
         self.mode.setCurrentIndex(1 if prefs['click_mode'] == 'single' else 0)
         self.mode.hide()
         self.order = QComboBox(self)
-        self.order.addItems(['跟隨標籤瀏覽器', '隨機排列'])
+        self.order.addItems([tr('Follow Tag browser'), tr('Random order')])
         self.order.setCurrentIndex(0 if prefs['order'] == 'browser' else 1)
         self.order.hide()
         self.scope.currentIndexChanged.connect(self.reload)
@@ -147,9 +151,9 @@ class CloudPanel(QWidget):
 
     def choose_fields(self, enabled, parent):
         dialog = QDialog(parent)
-        dialog.setWindowTitle('選擇詞雲欄位')
+        dialog.setWindowTitle(tr('Choose cloud fields'))
         layout = QVBoxLayout(dialog)
-        layout.addWidget(QLabel('只有勾選的欄位會出現在下拉選單；依目前書庫保存。'))
+        layout.addWidget(QLabel(tr('Only checked fields appear in the dropdown. Saved for the current library.')))
         listing = QListWidget(dialog)
         for key, label in self.available_fields():
             item = QListWidgetItem(label, listing)
@@ -181,9 +185,9 @@ class CloudPanel(QWidget):
 
     def configure(self):
         dialog = QDialog(self)
-        dialog.setWindowTitle('Tag Cloud 0.1.7 — 設定')
+        dialog.setWindowTitle(tr('Tag Cloud 0.1.8 - Settings'))
         layout = QVBoxLayout(dialog)
-        layout.addWidget(QLabel('雲的統計與篩選欄位'))
+        layout.addWidget(QLabel(tr('Cloud source and filter field')))
         field_row = QHBoxLayout()
         field = QComboBox(dialog)
         for index in range(self.field.count()):
@@ -192,8 +196,8 @@ class CloudPanel(QWidget):
         field_row.addWidget(field, 1)
         fields_button = QToolButton(dialog)
         fields_button.setIcon(QIcon.ic('gear.png'))
-        fields_button.setToolTip('勾選下拉選單可用的欄位')
-        fields_button.setAccessibleName('選擇詞雲欄位')
+        fields_button.setToolTip(tr('Choose fields available in the dropdown'))
+        fields_button.setAccessibleName(tr('Choose cloud fields'))
         field_row.addWidget(fields_button)
         layout.addLayout(field_row)
         enabled = list(self.enabled_fields())
@@ -204,8 +208,8 @@ class CloudPanel(QWidget):
                 self.populate_fields(enabled, field)
         fields_button.clicked.connect(edit_fields)
         choices = []
-        for label, original in (('統計範圍', self.scope), ('顯示詞彙數量', self.limit),
-                                ('點選動作', self.mode), ('排序', self.order)):
+        for label, original in ((tr('Statistics scope'), self.scope), (tr('Number of terms'), self.limit),
+                                (tr('Click action'), self.mode), (tr('Order'), self.order)):
             layout.addWidget(QLabel(label))
             choice = QComboBox(dialog)
             choice.setAccessibleName(label)
@@ -214,14 +218,14 @@ class CloudPanel(QWidget):
             choice.setCurrentIndex(original.currentIndex())
             layout.addWidget(choice)
             choices.append((original, choice))
-        layout.addWidget(QLabel('顯示模式'))
+        layout.addWidget(QLabel(tr('Display mode')))
         display_mode = QComboBox(dialog)
         display_mode.setObjectName('tag_cloud_display_mode')
-        display_mode.setAccessibleName('顯示模式')
-        display_mode.addItems(['側欄', '浮動視窗'])
+        display_mode.setAccessibleName(tr('Display mode'))
+        display_mode.addItems([tr('Sidebar'), tr('Floating window')])
         display_mode.setCurrentIndex(1 if self.action.display_mode() == 'floating' else 0)
         layout.addWidget(display_mode)
-        shortcuts = QPushButton('套用並設定快捷鍵…', dialog)
+        shortcuts = QPushButton(tr('Apply and configure shortcut...'), dialog)
         layout.addWidget(shortcuts)
         open_shortcuts = False
         def edit_shortcuts():
@@ -229,18 +233,18 @@ class CloudPanel(QWidget):
             open_shortcuts = True
             dialog.accept()
         shortcuts.clicked.connect(edit_shortcuts)
-        random_colors = QCheckBox('隨機指定每個詞的字體顏色（同一詞保持固定）', dialog)
+        random_colors = QCheckBox(tr('Assign random font colors to terms (stable for the same term)'), dialog)
         random_colors.setChecked(prefs['random_colors'])
         layout.addWidget(random_colors)
-        layout.addWidget(QLabel('候選顏色：點選色塊修改；未勾隨機時統一使用第一色。'))
+        layout.addWidget(QLabel(tr('Palette: click a color to edit. Without random colors, all terms use the first color.')))
         colors = list(prefs['colors'])
         row = QHBoxLayout()
         for index, color in enumerate(colors):
             button = QPushButton(color, dialog)
             button.setStyleSheet('border-bottom: 6px solid ' + color)
-            button.setAccessibleName('候選顏色 ' + str(index + 1))
+            button.setAccessibleName(tr('Palette color ') + str(index + 1))
             def choose(checked=False, i=index, b=button):
-                chosen = QColorDialog.getColor(QColor(colors[i]), dialog, '選擇字體顏色')
+                chosen = QColorDialog.getColor(QColor(colors[i]), dialog, tr('Choose font color'))
                 if chosen.isValid():
                     colors[i] = chosen.name()
                     b.setText(chosen.name())
@@ -251,7 +255,7 @@ class CloudPanel(QWidget):
         summary = QLabel(self.status.text(), dialog)
         summary.setWordWrap(True)
         layout.addWidget(summary)
-        clear = QCheckBox('清除目前選取（按確定後生效）', dialog)
+        clear = QCheckBox(tr('Clear current selection (on OK)'), dialog)
         layout.addWidget(clear)
         buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Ok | QDialogButtonBox.StandardButton.Cancel)
         buttons.accepted.connect(dialog.accept)
@@ -300,12 +304,12 @@ class CloudPanel(QWidget):
             prefs['scope'] = self.scope.currentIndex()
             self.render()
         except Exception as err:
-            self.cloud.setPlainText('無法讀取標籤，請按重新整理。')
+            self.cloud.setPlainText(tr('Cannot read terms. Refresh to retry.'))
             self.status.setText(str(err))
 
     def render(self, *args):
         text = self.limit.currentText()
-        prefs['limit'] = text if text == '全部' else int(text)
+        prefs['limit'] = 'all' if text == tr('All') else int(text)
         needle = self.find.text().casefold().strip()
         values = [(name, count) for name, count in self.counts if needle in name.casefold()]
         if self.order.currentIndex() == 0 and self.field.currentData() is not None:
@@ -315,14 +319,14 @@ class CloudPanel(QWidget):
                 self.category_order[key] = {tag.name: index for index, tag in enumerate(categories.get(key[1], ()))}
             positions = self.category_order[key]
             values.sort(key=lambda item: (positions.get(item[0], len(positions)), sort_key(item[0])))
-        if text != '全部':
+        if text != tr('All'):
             values = values[:int(text)]
         if self.order.currentIndex() == 1:
             random.Random(self.order_seed).shuffle(values)
         counts = dict(self.counts)
         pinned = [(name, counts.get(name, 0)) for name in self.selected]
         values = [(name, count) for name, count in values if name not in self.selected]
-        if text != '全部':
+        if text != tr('All'):
             values = values[:max(0, int(text) - len(pinned))]
         values = pinned + values
         self.names = [name for name, count in values]
@@ -335,14 +339,11 @@ class CloudPanel(QWidget):
             color = colors[slot % len(colors)] if prefs['random_colors'] else colors[0]
             weight = 'bold' if name in self.selected else 'normal'
             mark = '✓ ' if name in self.selected else ''
-            pieces.append(f'<a href="tag:{index}" title="{escape(name, quote=True)} · {count} 本" '
-                          f'style="color:{color};font-size:{font_size(count, maximum, minimum)}pt;'
-                          f'font-weight:{weight};text-decoration:none">'
-                          f'{escape(mark + name).replace(" ", "&nbsp;")}</a>')
+            pieces.append(tr('<a href="tag:{value0}" title="{value1} - {value2} books" style="color:{value3};font-size:{value4}pt;font-weight:{value5};text-decoration:none">{value6}</a>').format(value0=index, value1=escape(name, quote=True), value2=count, value3=color, value4=font_size(count, maximum, minimum), value5=weight, value6=escape(mark + name).replace(' ', '&nbsp;')))
         self.cloud.setHtml('<p style="line-height:115%;margin:0;text-align:center">' +
-                           ' &nbsp; '.join(pieces) + '</p>' if pieces else '沒有符合的標籤。')
-        self.status.setText('已選：' + '、'.join(self.selected) if self.selected
-                            else f'{len(self.counts)} 個詞彙；顯示 {len(values)} 個')
+                           ' &nbsp; '.join(pieces) + '</p>' if pieces else tr('No matching terms.'))
+        self.status.setText(tr('Selected: ') + '、'.join(self.selected) if self.selected
+                            else tr('{value0} terms; showing {value1}').format(value0=len(self.counts), value1=len(values)))
 
     def clicked(self, url):
         name = self.names[int(url.path())]
@@ -401,7 +402,7 @@ class CloudPanel(QWidget):
 
 class TagCloudAction(InterfaceAction):
     name = 'Tag Cloud'
-    action_spec = ('標籤雲', None, '顯示或隱藏左側標籤雲', None)
+    action_spec = (tr('Tag Cloud'), None, tr('Show or hide the left Tag Cloud'), None)
     dont_add_to = frozenset(('toolbar', 'toolbar-device', 'toolbar-child', 'menubar',
                              'menubar-device', 'context-menu', 'context-menu-device',
                              'context-menu-split', 'context-menu-cover-browser', 'searchbar'))
@@ -412,11 +413,11 @@ class TagCloudAction(InterfaceAction):
         self.qaction.setIcon(QIcon.ic('tags.png'))
         self.qaction.setCheckable(True)
         self.qaction.toggled.connect(self.toggle)
-        self.floating_action = QAction('顯示／隱藏標籤雲', self.gui)
+        self.floating_action = QAction(tr('Show / hide Tag Cloud'), self.gui)
         self.floating_action.setShortcutContext(Qt.ShortcutContext.ApplicationShortcut)
         self.gui.addAction(self.floating_action)
         self.floating_action.triggered.connect(self.toggle_cloud)
-        self.gui.keyboard.register_shortcut('tag_cloud_toggle_floating', '顯示／隱藏標籤雲',
+        self.gui.keyboard.register_shortcut('tag_cloud_toggle_floating', tr('Show / hide Tag Cloud'),
                                            default_keys=(), action=self.floating_action, group='Tag Cloud')
 
     def initialization_complete(self):
@@ -425,7 +426,7 @@ class TagCloudAction(InterfaceAction):
             host = view.parentWidget()
             layout = host.layout()
             if layout is None or layout.indexOf(view) < 0:
-                raise RuntimeError('目前分類樹結構不支援嵌入標籤雲。')
+                raise RuntimeError(tr('The current category tree does not support an embedded Tag Cloud.'))
             self.panel = CloudPanel(self)
             self.splitter = QSplitter(Qt.Orientation.Vertical, host)
             layout.replaceWidget(view, self.splitter)
@@ -472,7 +473,7 @@ class TagCloudAction(InterfaceAction):
             self.presentation = Presentation(self, prefs)
         except Exception as err:
             self.qaction.setEnabled(False)
-            error_dialog(self.gui, '標籤雲', '無法建立側欄標籤雲。', det_msg=str(err), show=True)
+            error_dialog(self.gui, tr('Tag Cloud'), tr('Cannot create the sidebar Tag Cloud.'), det_msg=str(err), show=True)
 
     def schedule_reload(self, *args):
         self.timer.start()

@@ -1,6 +1,8 @@
 # CBZ 圖片匯出（CBZ Output）
 
-版本：**0.1**；作者：**SamLiao & Codex**；授權：**GPL v3**；最低 calibre：**9.19.0**。
+版本：**0.1.1**；作者：**SamLiao & Codex**；授權：**GPL v3**；最低 calibre：**9.19.0**。
+
+介面文字抽離為外掛自己的 gettext 語言包，隨 calibre 介面語言切換；提供英文與正體中文，其他語言回退英文。設定鍵、外掛 ID、書目資料及既有使用者設定不翻譯。
 
 ## 用途
 
@@ -14,7 +16,7 @@
 ## 安裝與使用
 
 1. 在專案根目錄執行 `python build_release.py`，取得 `dist/CBZ Output-zh_TW-release.zip`。
-2. 從 calibre「偏好設定 → 外掛 → 從檔案載入外掛」安裝 ZIP，重新啟動。外掛清單顯示 **CBZ Output 0.1**。
+2. 從 calibre「偏好設定 → 外掛 → 從檔案載入外掛」安裝 ZIP，重新啟動。外掛清單顯示 **CBZ Output 0.1.1**。
 3. 若已裝舊 CBZ Output，同名外掛會被本版取代；本版使用獨立的新實作。
 4. 選取圖像為主的電子書，開啟「轉換書籍」，右上方輸出格式選 **CBZ**，再開始轉換。不需要工具列按鈕或額外設定。
 5. 完成後檢查封面、頁數及順序。來源書檔不會被外掛改寫。
@@ -32,6 +34,6 @@
 
 2026-11-22 在 Windows、calibre **9.19** 通過 **8 項核心測試**及 **3 項實際安裝包轉檔測試**：同名圖片、跨章節閱讀順序、封面、重複引用、中文／編碼路徑、SVG 圖片參照、未使用素材、外部圖片、遺失圖片、失敗保留原檔、原圖位元組與來源書檔保護，以及純文字書籍報錯。
 
-先打包，再於根目錄執行 `python "CBZ Output/tests/test_core.py"` 與 `python "CBZ Output/tests/test_conversion.py"`。測試只使用 `dist/` 下的隔離設定與自製書檔，不操作正式書庫。未實測其他平台及各款漫畫閱讀器。
+先打包，再於根目錄執行 `python tests/run_plugin_test.py "CBZ Output/tests/test_core.py"` 與 `python "CBZ Output/tests/test_conversion.py"`。測試只使用 `dist/` 下的隔離設定與自製書檔，不操作正式書庫。未實測其他平台及各款漫畫閱讀器。
 
-功能靈感來自 [huyumars/calibre-cbz-convertor](https://github.com/huyumars/calibre-cbz-convertor)（Mars, Hu，發行標籤 v0.0.2）；本倉庫版本獨立管理為 **0.1**。完整設計見 [NOTES](./NOTES.md)，變更見 [CHANGELOG](./CHANGELOG.md)。
+功能靈感來自 [huyumars/calibre-cbz-convertor](https://github.com/huyumars/calibre-cbz-convertor)（Mars, Hu，發行標籤 v0.0.2）；本倉庫版本獨立管理為 **0.1.1**。完整設計見 [NOTES](./NOTES.md)，變更見 [CHANGELOG](./CHANGELOG.md)。

@@ -1,31 +1,35 @@
 # GitHub 外掛更新器（GitHub Plugin Updater）
 
-版本：**0.3.3**；作者：**SamLiao & Codex**；授權：**GPL v3**；最低 calibre：**9.19.0**。本倉庫自行開發。
+版本：**0.3.4**；作者：**SamLiao & Codex**；授權：**GPL v3**；最低 calibre：**9.19.0**。本倉庫自行開發。
+
+介面文字抽離為外掛自己的 gettext 語言包，隨 calibre 介面語言切換；提供英文與正體中文，其他語言回退英文。設定鍵、外掛 ID、書目資料及既有使用者設定不翻譯。
 
 建立自己的更新來源或了解比對流程，請看[來源庫建立與版本檢查指南](./SOURCE_GUIDE.md)。
 
 ## 用途與安裝
 
-從多個公開 GitHub 庫追蹤已安裝的 calibre 外掛。預設來源為 `SamLaio/calibreMetadatImplode`，每個來源可提供多支外掛。全新安裝預設只追蹤我們的庫；更新／重裝不覆蓋使用者既有來源，也保留空清單。0.2 新增 kiwidude68/calibre_plugins 的前綴發行模式，不要求上游提供我們的身分檔或 JSON。功能思路參考 [Obtainium](https://github.com/ImranR98/Obtainium) 的直接追蹤發行來源方式，沒有沿用其程式碼。
+從多個 GitHub／Gitea 庫追蹤已安裝的 calibre 外掛。預設來源為 `SamLaio/calibreMetadatImplode`，每個來源可提供多支外掛。全新安裝預設只追蹤我們的庫；更新／重裝不覆蓋使用者既有來源，也保留空清單。0.2 新增 kiwidude68/calibre_plugins 的前綴發行模式，不要求上游提供我們的身分檔或 JSON。功能思路參考 [Obtainium](https://github.com/ImranR98/Obtainium) 的直接追蹤發行來源方式，沒有沿用其程式碼。
 
 1. 以根目錄 `python -B build_release.py` 打包，安裝 `dist/GitHub Plugin Updater-zh_TW-release.zip` 並重啟 calibre。
 2. 從「偏好設定 → 進階」第二列左側的「GitHub 外掛更新」開啟，關閉後回到偏好設定首頁；不提供工具列按鈕，入口使用循環箭頭與下載箭頭的專用圖示。
-3. 按視窗左下方的「管理來源」，每行貼上一個完整 GitHub 網址，Release、分支與檔案網址會自動辨識所屬庫；仍相容 `owner/repo` 舊設定，介面統一顯示並保存完整庫網址；最多 30 個公開庫。
+3. 按視窗左下方的「管理來源」，每行貼上一個完整 GitHub 或 Gitea HTTPS 網址，Release、分支與檔案網址會自動辨識所屬庫；仍相容 `owner/repo` 舊設定，介面統一顯示並保存完整庫網址；最多 30 個來源。
 4. 按「檢查更新」。檢查只下載 Release 資訊與 JSON 清單，不下載外掛 ZIP；各來源失敗個別列出，其他來源繼續檢查。
 5. 新包有來源身分檔時自動記住綁定；舊包或切換分支時，勾選對應項目，按「綁定勾選來源」確認。每支外掛只綁定一個來源，同名不自動接管。
 6. 勾選欄標題為「全選」，點一下勾選所有可選項目，再點一下取消全選；未安裝的不可選項目保持不勾選。勾選已安裝項目，按「更新勾選」並確認後，才下載，依「自動備份」設定保留舊包，再強制安裝；可同版重裝、降版或改綁勾選來源。確認視窗會列出各項原狀態；同一支外掛只能勾選一個來源。完成後按「重新啟動 calibre」載入新版；按鈕預設灰色，至少一支外掛成功更新才啟用，包含更新器自身。清單不會清空或重抓，只更新成功項目的版號與狀態，其他項目及勾選保留。
 
-外掛、目前版號、來源版號、GitHub 來源及狀態欄標題可點擊排序，再點切換升冪／降冪；版號按數字段比較，排序後保留勾選與正確外掛對應。
+外掛、目前版號、來源版號、更新來源及狀態欄標題可點擊排序，再點切換升冪／降冪；版號按數字段比較，排序後保留勾選與正確外掛對應。
 
-雙擊「GitHub 來源」欄可用瀏覽器開啟該庫；排序後仍對應正確來源。
+雙擊「更新來源」欄可用瀏覽器開啟該庫；排序後仍對應正確來源。
 
 未安裝項目的「目前版號」與「狀態」均只顯示「未安裝」。已安裝但無法載入的外掛才顯示「載入失敗」。
+
+Gitea 來源可在「管理來源」輸入完整 HTTPS 庫網址，私有庫另按「設定 Gitea Token」。需有附上 `plugins.json` 與 ZIP 的正式 Release；只有分支或 tag 不能更新。Token 依主機保存、不跟隨重新導向，GitHub Token 不會送至 Gitea。來源切換仍須確認綁定，套件身分及 SHA 驗證不變。目前不支援子路徑部署與跨主機附件儲存。
 
 ## GitHub Token 與限流
 
 「管理來源」左下方的「設定 GitHub Token」可輸入選填的 Fine-grained PAT；選擇 Public repositories，維持唯讀即可。輸入採遮罩顯示，確定後保存，留空確定可清除；取消不變更設定。Token 只放在送往 `api.github.com` 的授權標頭，不會傳給 Release ZIP、JSON 附件或重新導向網址，也不放入背景工作檔。
 
-Token **以明文儲存在本機 calibre 設定** `plugins/github_plugin_updater.json`；匯出完整設定備份時可能包含，請妥善保管。這個 Token 只用於提高公開庫 API 額度，本版仍不支援私有庫。
+Token **以明文儲存在本機 calibre 設定** `plugins/github_plugin_updater.json`；匯出完整設定備份時可能包含，請妥善保管。這個 Token 只用於提高公開庫 API 額度，GitHub 仍只支援公開庫；Gitea 可另設主機 Token 存取私有庫。
 
 匿名 API 額度由同一出口 IP 共用，通常每小時 60 次；登入一般為每小時 5,000 次，仍可能遇到次要限流。API JSON 快取 5 分鐘，ZIP 不快取；快取及限流等待依 Token 分開，換 Token 後不沿用匿名冷卻。遇到 403／429 限流依 GitHub 的恢復時間或 Retry-After 等待；未提供時間時至少等待 60 秒，期間不再發出未快取的 API 請求。Token 無效或到期會另行提示，不會把一般權限錯誤誤認成限流。
 
@@ -87,8 +91,10 @@ Token **以明文儲存在本機 calibre 設定** `plugins/github_plugin_updater
 
 ## 驗證
 
+0.3.4 通過 7 項 Gitea 來源／認證／附件驗證、34 項原生 Qt／安裝／回復及 5 項打包檢查，另驗證五種語言環境的實際 ZIP 載入與翻譯占位符。
+
 0.3.2 在 Windows、calibre 9.19 通過：11 項既有核心、9 項前綴、9 項單一來源、8 項網路、31 項原生 Qt／安裝／回復及 3 項打包測試，涵蓋 JSON-only 檢查、SHA 優先、來源綁定、來源失敗隔離、同版／降版判斷及手動強制安裝、校驗失敗、身分／宣告不符、更新備份、停用狀態、安裝失敗回復、真正背景程序及自我更新／重啟按鈕狀態。另以原生主視窗確認「進階」區入口可開啟更新器、關閉後回到偏好設定首頁，入口位於第二列左側，且沒有工具列動作。所有設定與測試外掛均在 `dist/` 隔離目錄，不變更正式設定。
 
 0.3.3 調整狀態文字後，重新通過 11 項核心與 3 項打包測試。
 
-另實際讀取 kiwidude 的 247 筆發行：3 頁 JSON、25 支外掛、零配對錯誤、未下載 ZIP。另以一份 JSON 驗證 AZW6 單一來源，並在隔離設定確認上游 v1.0.0 缺少 imghdr 的載入錯誤，未實際安裝該上游原包。尚未驗收 macOS／Linux、中途斷電恢復。測試方式見 `tests/`；先打包，再以 Python 執行 `test_core.py`、`test_network.py`、`test_prefixed.py`、`test_single.py`、`test_build.py`；`test_native.py` 使用 `calibre-debug -e` 並將 `CALIBRE_CONFIG_DIRECTORY` 指向 `dist/`。
+另實際讀取 kiwidude 的 247 筆發行：3 頁 JSON、25 支外掛、零配對錯誤、未下載 ZIP。另以一份 JSON 驗證 AZW6 單一來源，並在隔離設定確認上游 v1.0.0 缺少 imghdr 的載入錯誤，未實際安裝該上游原包。尚未驗收 macOS／Linux、中途斷電恢復。測試方式見 `tests/`；先打包，來源測試透過根目錄 `tests/run_plugin_test.py` 執行，例如 `python tests/run_plugin_test.py "GitHub Plugin Updater/tests/test_core.py"`；同樣執行 `test_network.py`、`test_prefixed.py`、`test_single.py`、`test_gitea.py`、`test_build.py`；`test_native.py` 使用 `calibre-debug -e` 並將 `CALIBRE_CONFIG_DIRECTORY` 指向 `dist/`。

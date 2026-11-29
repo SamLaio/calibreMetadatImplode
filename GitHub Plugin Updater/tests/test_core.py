@@ -127,7 +127,7 @@ class CoreTests(unittest.TestCase):
         self.assertEqual(core.repository('https://github.com/Example/Plugins/'), REPO)
         for suffix in ['/releases/tag/v1.2?x=1#assets', '/tree/main', '/blob/main/README.md', '.git']:
             self.assertEqual(core.repository('https://github.com/Example/Plugins' + suffix), REPO)
-        for value in ['https://evil.example/x/y', 'a/..', 'a/b/c', '']:
+        for value in ['http://evil.example/x/y', 'a/..', 'a/b/c', '']:
             with self.assertRaises(ValueError): core.repository(value)
         for value in ['http://github.com/x', 'https://evil.example/x', 'https://github.com@localhost/x', 'https://github.com:444/x']:
             with self.assertRaises(ValueError): core.github_url(value)

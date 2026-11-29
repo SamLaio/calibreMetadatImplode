@@ -1,4 +1,5 @@
 """Move the existing cloud between the sidebar and a non-modal window."""
+from calibre_plugins.tag_cloud.i18n import _ as tr
 from qt.core import QDialog, QVBoxLayout, QByteArray, Qt
 from calibre_plugins.tag_cloud.sidebar import cloud_icon
 
@@ -9,7 +10,7 @@ class FloatingWindow(QDialog):
         self.action = action
         self.preferences = preferences
         self.closing_app = False
-        self.setWindowTitle('浮動標籤雲')
+        self.setWindowTitle(tr('Floating Tag Cloud'))
         self.setWindowIcon(cloud_icon())
         self.setModal(False)
         layout = QVBoxLayout(self)

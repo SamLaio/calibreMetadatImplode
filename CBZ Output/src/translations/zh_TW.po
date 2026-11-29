@@ -1,0 +1,29 @@
+msgid ""
+msgstr "Project-Id-Version: CBZ Output 0.1.1\nLanguage: zh_TW\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Export book images in reading order to a CBZ archive with unique filenames."
+msgstr "依閱讀順序擷取書中圖片，封裝為檔名不重複的 CBZ 漫畫檔。"
+
+msgid "Exported {value0} image pages to CBZ."
+msgstr "已匯出 {value0} 頁圖片至 CBZ。"
+
+msgid "Image is empty: {value0}"
+msgstr "圖片內容為空：{value0}"
+
+msgid "Image referenced by the book was not found: {value0}"
+msgstr "找不到書中引用的圖片：{value0}"
+
+msgid "No chapter image references found; exporting images in natural path order."
+msgstr "沒有找到章節圖片參照，改依圖片路徑的自然順序匯出。"
+
+msgid "No images to export."
+msgstr "沒有可匯出的圖片。"
+
+msgid "Skipping external image not embedded in the book: {value0}"
+msgstr "略過未嵌入書檔的外部圖片：{value0}"
+
+msgid "The book has no images to export. This tool does not render text pages as images."
+msgstr "書中沒有可匯出的圖片；此工具不會將文字頁面轉成圖片。"
+
+msgid "Unsupported image format: {value0} ({value1})"
+msgstr "不支援的圖片格式：{value0}（{value1}）"

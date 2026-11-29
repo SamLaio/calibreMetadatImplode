@@ -34,6 +34,18 @@ class BuildTests(unittest.TestCase):
             build.build_zip(source, two)
             self.assertNotEqual(core.digest(one), core.digest(two))
 
+    def test_upstream_templates_are_preserved_without_opt_in(self):
+        with tempfile.TemporaryDirectory(dir=ROOT / 'dist') as temp:
+            source = Path(temp) / 'source'
+            source.mkdir()
+            (source / 'messages.pot').write_text('upstream template', encoding='utf-8')
+            (source / 'zh_TW.po').write_text('translation source', encoding='utf-8')
+            package = Path(temp) / 'plugin.zip'
+            build.build_zip(source, package)
+            with ZipFile(package) as archive:
+                self.assertEqual(archive.read('messages.pot'), b'upstream template')
+                self.assertNotIn('zh_TW.po', archive.namelist())
+
     def test_content_sha_ignores_identity_and_zip_envelope(self):
         with tempfile.TemporaryDirectory(dir=ROOT / 'dist') as temp:
             root = Path(temp)
@@ -48,9 +60,21 @@ class BuildTests(unittest.TestCase):
             self.assertEqual(core.payload_digest(one), core.payload_digest(two))
             self.assertNotEqual(core.digest(one), core.digest(two))
 
+    def test_gitea_catalog_changes_transport_not_packages(self):
+        github = json.loads((ROOT / 'dist/plugins.json').read_text(encoding='utf-8'))
+        gitea = json.loads((ROOT / 'dist/gitea/plugins.json').read_text(encoding='utf-8'))
+        self.assertEqual(gitea['source'], core.source_id(build.GITEA_REPO))
+        self.assertEqual(gitea['identity_source'], github['source'])
+        self.assertEqual(gitea['plugins'], github['plugins'])
+        self.assertEqual(core.manifest(gitea, build.GITEA_REPO), github['plugins'])
+
     def test_full_catalog_matches_all_packages_and_identities(self):
         data = json.loads((ROOT / 'dist/plugins.json').read_text(encoding='utf-8'))
-        self.assertEqual(data, json.loads((ROOT / 'plugins.json').read_text(encoding='utf-8')))
+        # The root manifest describes the published release; dist/ may be a local test build.
+        published = json.loads((ROOT / 'plugins.json').read_text(encoding='utf-8'))
+        published_entries = core.manifest(published, core.DEFAULT_REPO)
+        self.assertEqual({(p['id'], p['asset']) for p in data['plugins']},
+                         {(p['id'], p['asset']) for p in published_entries})
         entries = core.manifest(data, core.DEFAULT_REPO)
         self.assertEqual(len(entries), len(build.PROJECTS))
         for entry in entries:

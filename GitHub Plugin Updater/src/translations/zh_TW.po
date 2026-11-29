@@ -1,0 +1,443 @@
+msgid ""
+msgstr "Project-Id-Version: GitHub Plugin Updater 0.3.4\nLanguage: zh_TW\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=1; plural=0;\n"
+
+msgid "\nAutomatic backups: "
+msgstr "\n自動備份："
+
+msgid "\nDownload and overwrite from selected sources, including reinstalls or downgrades, and bind to these sources. Integrity and compatibility checks still apply. Restart afterward. Continue?"
+msgstr "\n將從勾選來源下載並強制覆蓋安裝，包含同版重裝或降版，並改綁此來源。完整性與相容性仍須通過檢查；完成後需重啟。是否繼續？"
+
+msgid "\nSome sources provide no asset SHA; their published file digest cannot be verified. ZIP structure, name, version and compatibility will still be checked."
+msgstr "\n注意：部分來源未提供附件 SHA，無法對照作者公布的檔案摘要；仍會核對 ZIP、名稱、版號與相容性。"
+
+msgid "\nThis replaces the current binding. The official updater may still update plugins with the same name. Continue?"
+msgstr "\n將取代原綁定；官方更新器仍可能更新同名外掛。是否繼續？"
+
+msgid "."
+msgstr " 後重試。"
+
+msgid "; source provides no asset SHA"
+msgstr "；來源未提供附件 SHA"
+
+msgid "A maximum of 30 sources is allowed."
+msgstr "來源最多 30 個。"
+
+msgid "A plugin manifest entry is missing required fields."
+msgstr "外掛清單缺少必要欄位。"
+
+msgid "A token is in use; authenticated quotas still apply."
+msgstr "已使用 Token；登入額度仍有限制。"
+
+msgid "Anonymous quotas are shared by the public IP address."
+msgstr "匿名額度由同一出口 IP 共用。"
+
+msgid "Automatic backups"
+msgstr "自動備份"
+
+msgid "Background job did not finish. If installation started, check backups and restart calibre."
+msgstr "背景工作未完成；若正在安裝，請檢查備份並重新啟動 calibre。"
+
+msgid "Backup: "
+msgstr "備份："
+
+msgid "Bind selected sources"
+msgstr "綁定勾選來源"
+
+msgid "Bound to another source"
+msgstr "已綁定其他來源"
+
+msgid "Cannot find a unique version ZIP: "
+msgstr "找不到唯一的版本 ZIP："
+
+msgid "Cannot use backup folder"
+msgstr "無法使用備份資料夾"
+
+msgid "Check complete: {value0} updates available."
+msgstr "檢查完成：{value0} 項可更新。"
+
+msgid "Check for updates"
+msgstr "檢查更新"
+
+msgid "Checking manifest…"
+msgstr "正在檢查清單…"
+
+msgid "Choose pre-update backup folder"
+msgstr "選擇更新前備份資料夾"
+
+msgid "Click to select all; click again to deselect all"
+msgstr "點一下全選，再點一下取消全選"
+
+msgid "Confirm forced installation of selected plugins"
+msgstr "確認強制安裝勾選項目"
+
+msgid "Confirm source binding"
+msgstr "確認追蹤來源"
+
+msgid "Disabled; the previous version cannot be restored from here after completion."
+msgstr "關閉，不保留更新前備份；完成後無法由此還原舊版。"
+
+msgid "Double-click to open the repository"
+msgstr "雙擊開啟來源庫"
+
+msgid "Downloading and installing (without backups)…"
+msgstr "正在下載與安裝（不保留備份）…"
+
+msgid "Downloading, backing up and installing…"
+msgstr "正在下載、備份與安裝…"
+
+msgid "Duplicate release asset names."
+msgstr "發行附件名稱重複。"
+
+msgid "Duplicate source"
+msgstr "來源重複"
+
+msgid "Enabled: keep the old package and registry backup. Disabled: retain only temporary rollback files during installation."
+msgstr "勾選：保留更新前舊包與登錄備份；不勾選：不保留備份，僅在安裝期間暫存供失敗回復。"
+
+msgid "Enabled; old packages and registry backups are kept."
+msgstr "開啟，保留舊包與登錄備份。"
+
+msgid "Failed to load"
+msgstr "載入失敗"
+
+msgid "File checksum mismatch after installation."
+msgstr "安裝後檔案校驗不符。"
+
+msgid "GitHub API quota exhausted or temporarily rate-limited. Retry after "
+msgstr "GitHub API 額度已用完或暫時限流，請於 "
+
+msgid "GitHub Plugin Updater 0.3.4"
+msgstr "GitHub 外掛更新器 0.3.4"
+
+msgid "GitHub plugin updates"
+msgstr "GitHub 外掛更新"
+
+msgid "GitHub source"
+msgstr "GitHub 來源"
+
+msgid "GitHub token cleared; using anonymous requests."
+msgstr "GitHub Token 已清除，改用匿名查詢。"
+
+msgid "GitHub token saved."
+msgstr "GitHub Token 已儲存。"
+
+msgid "Identical asset"
+msgstr "附件相同"
+
+msgid "Identical content"
+msgstr "內容相同"
+
+msgid "Incompatible with this calibre version or platform"
+msgstr "不相容目前 calibre／平台"
+
+msgid "Installed content changed since checking; check again."
+msgstr "檢查後安裝內容已變更，請重新檢查。"
+
+msgid "Installed content does not match its identity SHA. Resolve local changes first."
+msgstr "目前安裝內容與身分 SHA 不符，請先處理本機變更。"
+
+msgid "Installed source changed; bind it again"
+msgstr "安裝來源已變更，請重新綁定"
+
+msgid "Installed version"
+msgstr "目前版號"
+
+msgid "Installed {value0} plugins; {value1} failed. Restart calibre."
+msgstr "已安裝 {value0} 支，失敗 {value1} 支。請重新啟動 calibre。"
+
+msgid "Invalid GitHub asset digest."
+msgstr "GitHub 附件 digest 無效。"
+
+msgid "Invalid GitHub releases response."
+msgstr "GitHub 發行列表格式無效。"
+
+msgid "Invalid GitHub repository name."
+msgstr "GitHub 庫名稱無效。"
+
+msgid "Invalid SHA-256 format."
+msgstr "SHA-256 格式無效。"
+
+msgid "Invalid asset size."
+msgstr "附件大小無效。"
+
+msgid "Invalid installation asset name."
+msgstr "安裝附件名稱無效。"
+
+msgid "Invalid numeric plugin version."
+msgstr "外掛數字版號無效。"
+
+msgid "Invalid package size."
+msgstr "安裝包大小無效。"
+
+msgid "Invalid plugin ID."
+msgstr "外掛 ID 無效。"
+
+msgid "Invalid plugin identity file."
+msgstr "外掛身分檔無效。"
+
+msgid "Invalid plugin manifest entry."
+msgstr "外掛清單項目無效。"
+
+msgid "Invalid plugin name."
+msgstr "外掛名稱無效。"
+
+msgid "Invalid source"
+msgstr "來源無效"
+
+msgid "Invalid supported platforms."
+msgstr "支援平台無效。"
+
+msgid "Invalid token"
+msgstr "Token 無效"
+
+msgid "Invalid token format. Paste only the GitHub token, not a URL or other text."
+msgstr "Token 格式無效，請只貼上 GitHub Token，不要包含網址或其他文字。"
+
+msgid "JSON sources compare identity content SHA first; release sources compare the recorded asset SHA, falling back to versions when no baseline or digest exists. Downloads require selection and confirmation; backups are optional."
+msgstr "JSON 來源先比身分內容 SHA；發行來源先比已記錄的附件 SHA，沒有基準或 digest 時比較版號。勾選確認後才下載；可選擇是否自動備份。"
+
+msgid "Manage GitHub sources"
+msgstr "管理 GitHub 來源"
+
+msgid "Manage sources"
+msgstr "管理來源"
+
+msgid "Manage sources or check for updates first. Select a source for older packages that are not yet bound."
+msgstr "請先管理來源或按「檢查更新」。未綁定的舊包需勾選後指定來源。"
+
+msgid "More than 2000 releases; scan incomplete, partial results are not used."
+msgstr "發行超過 2000 筆，未完成掃描，不採用部分結果。"
+
+msgid "Multiple stable releases have the same plugin version; cannot select uniquely."
+msgstr "相同外掛版號有多個正式發行，無法唯一配對。"
+
+msgid "Not installed"
+msgstr "未安裝"
+
+msgid "Only one source can be bound to a plugin at a time."
+msgstr "同一支外掛一次只能綁定一個來源。"
+
+msgid "Only stable releases are accepted."
+msgstr "只接受正式發行。"
+
+msgid "Open backup folder"
+msgstr "開啟備份資料夾"
+
+msgid "Optional fine-grained PAT with read-only access to public repositories. Saving an empty value clears it.\nThe token is stored in plain text in local calibre settings and may be included in exported backups. It is sent only to api.github.com."
+msgstr "選填 Fine-grained PAT，公開庫唯讀即可。留空儲存可清除。\nToken 以明文保存在本機 calibre 設定；匯出設定備份時可能一併包含。僅傳送至 api.github.com。"
+
+msgid "Package identity does not match the update manifest."
+msgstr "安裝包身分與更新清單不符。"
+
+msgid "Paste a GitHub Personal Access Token; leave empty to clear"
+msgstr "貼上 GitHub Personal Access Token；留空清除"
+
+msgid "Paste one complete GitHub URL per line. Release, branch and file URLs resolve to their repository.\nSupports JSON manifests, kiwidude prefix releases and AZW6 Image Merge single-release rules. Adding a source trusts its code. Public repositories only."
+msgstr "每行貼上一個完整 GitHub 網址；Release、分支或檔案網址會自動辨識所屬庫。\n支援 JSON 清單、kiwidude 前綴發行及 AZW6 Image Merge 單一發行規則。加入來源代表信任其程式。只支援公開庫。"
+
+msgid "Plugin"
+msgstr "外掛"
+
+msgid "Plugins were installed during this session. Restart calibre before checking again."
+msgstr "本次已安裝外掛，重新啟動 calibre 後再檢查。"
+
+msgid "Pre-update backup folder: "
+msgstr "更新前備份資料夾："
+
+msgid "Remote version is older (select to downgrade)"
+msgstr "遠端較舊（可勾選降版）"
+
+msgid "Restart calibre"
+msgstr "重新啟動 calibre"
+
+msgid "Restart required"
+msgstr "請重新啟動"
+
+msgid "Same version (asset changed or no checksum baseline)"
+msgstr "版號相同（附件已變更或尚無校驗基準）"
+
+msgid "Same version (asset replaced; content not verified)"
+msgstr "版號相同（附件已更換，未驗證內容）"
+
+msgid "Same version, different content (select to reinstall)"
+msgstr "同版內容不同（可勾選重裝）"
+
+msgid "Select all"
+msgstr "全選"
+
+msgid "Select only one source for each plugin."
+msgstr "同一支外掛只能勾選一個來源。"
+
+msgid "Set GitHub token"
+msgstr "設定 GitHub Token"
+
+msgid "Set backup folder"
+msgstr "設定備份資料夾"
+
+msgid "Some or all sources failed ({value0}); see the reasons below. This does not mean no updates are available."
+msgstr "部分或全部來源檢查失敗（{value0} 個），請查看下方原因；不能據此判定沒有更新。"
+
+msgid "Source binding required"
+msgstr "需要綁定來源"
+
+msgid "Source version"
+msgstr "來源版號"
+
+msgid "Status"
+msgstr "狀態"
+
+msgid "The GitHub URL is missing a repository name."
+msgstr "GitHub 網址缺少庫名稱。"
+
+msgid "The GitHub token is invalid or expired. Reset or clear it in Manage sources."
+msgstr "GitHub Token 無效或已到期，請到管理來源重新設定或清除。"
+
+msgid "The asset does not belong to the specified GitHub repository."
+msgstr "附件不屬於指定 GitHub 庫。"
+
+msgid "The backup folder must be an absolute path."
+msgstr "備份資料夾必須為完整路徑。"
+
+msgid "The declared compatibility does not match the manifest."
+msgstr "程式宣告的相容性與清單不符。"
+
+msgid "The declared plugin name or version does not match the manifest."
+msgstr "程式宣告的名稱或版號與清單不符。"
+
+msgid "The download URL must use GitHub HTTPS."
+msgstr "下載網址必須為 GitHub HTTPS 網址。"
+
+msgid "The download exceeds the size limit."
+msgstr "下載內容超過大小限制。"
+
+msgid "The download size or SHA-256 does not match the manifest."
+msgstr "下載檔案的大小或 SHA-256 與清單不符。"
+
+msgid "The installed plugin failed to load; cannot compare versions"
+msgstr "目前外掛載入失敗，無法比較版號"
+
+msgid "The installed plugin failed to load; select it to repair"
+msgstr "目前外掛載入失敗，可勾選修復"
+
+msgid "The manifest and release assets do not match."
+msgstr "清單與發行附件不一致。"
+
+msgid "The package contains duplicate or unsafe paths."
+msgstr "安裝包包含重複或不安全路徑。"
+
+msgid "The package exceeds the unpacked size or file count limit."
+msgstr "安裝包解壓大小或檔案數超過上限。"
+
+msgid "The plugin file exceeds the size limit."
+msgstr "外掛檔案超過大小限制。"
+
+msgid "The plugin identity file is duplicated or too large."
+msgstr "外掛身分檔重複或過大。"
+
+msgid "The plugin identity file is missing the content SHA-256."
+msgstr "外掛身分檔缺少內容 SHA-256。"
+
+msgid "The plugin is incompatible with this calibre version or platform."
+msgstr "外掛不相容目前 calibre／平台。"
+
+msgid "The plugin is incompatible, blocked by calibre, or not eligible for a normal update."
+msgstr "此外掛不相容、已被 calibre 封鎖，或一般更新條件不符。"
+
+msgid "The plugin list is invalid or too long."
+msgstr "外掛清單無效或過長。"
+
+msgid "The source must be a GitHub HTTPS URL."
+msgstr "來源必須為 GitHub HTTPS 網址。"
+
+msgid "The source must be a GitHub owner/repo."
+msgstr "來源必須為 GitHub 的 owner/repo。"
+
+msgid "The stable release tag is not a numeric version."
+msgstr "正式發行標籤無法解析成數字版號。"
+
+msgid "The update manifest contains duplicate plugins or assets."
+msgstr "更新清單有重複外掛或附件。"
+
+msgid "The update manifest format or source does not match."
+msgstr "更新清單格式或來源不符。"
+
+msgid "This repository's latest stable release has no plugins.json. Publish an update manifest."
+msgstr "此庫最新正式發行沒有 plugins.json，請發布更新清單。"
+
+msgid "Track GitHub release sources and update selected plugins with optional pre-install backups."
+msgstr "追蹤多個 GitHub 發行來源，勾選更新外掛，可選安裝前備份。"
+
+msgid "Unknown job mode."
+msgstr "未知工作模式。"
+
+msgid "Unknown version"
+msgstr "未知版號"
+
+msgid "Update available"
+msgstr "可更新"
+
+msgid "Update selected"
+msgstr "更新勾選"
+
+msgid "Updated (restart required)"
+msgstr "已更新（待重新啟動）"
+
+msgid "A Gitea source must be an HTTPS repository URL."
+msgstr "Gitea 來源必須為 HTTPS 書庫網址。"
+
+msgid "Add a Gitea source URL first."
+msgstr "請先加入 Gitea 來源網址。"
+
+msgid "Gitea access denied. Check this host’s token and repository permissions."
+msgstr "Gitea 拒絕存取，請檢查此主機的 Token 與書庫權限。"
+
+msgid "Gitea token"
+msgstr "Gitea Token"
+
+msgid "Gitea token settings saved."
+msgstr "Gitea Token 設定已儲存。"
+
+msgid "Invalid Gitea token format."
+msgstr "Gitea Token 格式無效。"
+
+msgid "Invalid manifest package identity source."
+msgstr "更新清單中的套件身分來源無效。"
+
+msgid "Invalid repository owner or name."
+msgstr "庫擁有者或名稱無效。"
+
+msgid "Manage GitHub / Gitea sources"
+msgstr "管理 GitHub／Gitea 來源"
+
+msgid "No stable Gitea release was found, or the repository is not accessible."
+msgstr "找不到 Gitea 正式發行，或目前沒有權限存取此庫。"
+
+msgid "Paste one HTTPS GitHub or Gitea repository URL per line. Gitea requires plugins.json and ZIP assets in a stable release. Adding a source trusts its code. Set a separate Gitea token for private repositories."
+msgstr "每行貼上一個 GitHub 或 Gitea HTTPS 庫網址。Gitea 須在正式發行中附上 plugins.json 與 ZIP。加入來源即信任其程式；私有 Gitea 庫須另外設定 Token。"
+
+msgid "Set Gitea token"
+msgstr "設定 Gitea Token"
+
+msgid "The Gitea download URL is outside the trusted source."
+msgstr "Gitea 下載網址不在已信任來源範圍內。"
+
+msgid "The attachment UUID does not match the release."
+msgstr "附件 UUID 與發行資料不符。"
+
+msgid "The attachment does not belong to the selected repository."
+msgstr "附件不屬於指定的庫。"
+
+msgid "The repository URL is missing an owner or repository."
+msgstr "網址缺少庫擁有者或名稱。"
+
+msgid "Update source"
+msgstr "更新來源"
+
+msgid "Use a read-only Gitea token. It is stored in plain text in local calibre settings and may be included in backups. It is sent only to the selected HTTPS host, never GitHub or redirects. Saving an empty value clears it."
+msgstr "請使用唯讀 Gitea Token。Token 以明文儲存在本機 calibre 設定，備份可能包含；只送至所選 HTTPS 主機，不送 GitHub 或重新導向網址。留空儲存即可清除。"
+
+msgid "Invalid token format. Paste only the token, not a URL or other text."
+msgstr "Token 格式無效，請只貼上 Token，不要包含網址或其他文字。"
+
+msgid "Track GitHub and Gitea release sources, select plugin updates, and optionally back up before installation."
+msgstr "追蹤 GitHub 與 Gitea 發行來源，勾選更新外掛，可選安裝前備份。"

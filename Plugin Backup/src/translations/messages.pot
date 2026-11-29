@@ -1,0 +1,287 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "\nSettings not restored."
+msgstr ""
+
+msgid "\nSettings restored."
+msgstr ""
+
+msgid "; restoring the customization string failed: {value0}"
+msgstr ""
+
+msgid "; restoring the original package failed: {value0}"
+msgstr ""
+
+msgid "; the original package remains at {value0}"
+msgstr ""
+
+msgid "A backup cannot overwrite an installed plugin package."
+msgstr ""
+
+msgid "Action"
+msgstr ""
+
+msgid "Add"
+msgstr ""
+
+msgid "Back up or restore third-party plugins and their enabled states in bulk, optionally including settings."
+msgstr ""
+
+msgid "Backup file"
+msgstr ""
+
+msgid "Backup validation failed."
+msgstr ""
+
+msgid "Backup version"
+msgstr ""
+
+msgid "Cannot import"
+msgstr ""
+
+msgid "Choose plugin backup"
+msgstr ""
+
+msgid "Click to select all; click again to deselect all"
+msgstr ""
+
+msgid "Close"
+msgstr ""
+
+msgid "Confirm plugin import"
+msgstr ""
+
+msgid "Current version"
+msgstr ""
+
+msgid "Disabled"
+msgstr ""
+
+msgid "Enabled"
+msgstr ""
+
+msgid "Export / import plugins…"
+msgstr ""
+
+msgid "Export all"
+msgstr ""
+
+msgid "Export failed; the existing backup was retained."
+msgstr ""
+
+msgid "Export or import third-party plugins in bulk, optionally including settings"
+msgstr ""
+
+msgid "Export plugin backup"
+msgstr ""
+
+msgid "Export selected"
+msgstr ""
+
+msgid "Exported {value0} plugins"
+msgstr ""
+
+msgid "Import backup"
+msgstr ""
+
+msgid "Import {value0} plugins"
+msgstr ""
+
+msgid "Imported {value0} plugins; {value1} failed. Restart calibre."
+msgstr ""
+
+msgid "Include settings (selected export: selected plugins; export all: all settings)"
+msgstr ""
+
+msgid "Invalid built-in plugin enabled state."
+msgstr ""
+
+msgid "Invalid plugin checksum data."
+msgstr ""
+
+msgid "Invalid plugin enabled state."
+msgstr ""
+
+msgid "Invalid plugin manifest entry."
+msgstr ""
+
+msgid "Invalid plugin name."
+msgstr ""
+
+msgid "Invalid plugin package path."
+msgstr ""
+
+msgid "Invalid plugin version data."
+msgstr ""
+
+msgid "Invalid settings backup manifest."
+msgstr ""
+
+msgid "Invalid settings file manifest entry."
+msgstr ""
+
+msgid "Invalid settings file path."
+msgstr ""
+
+msgid "No third-party plugins are available to export."
+msgstr ""
+
+msgid "Not installed"
+msgstr ""
+
+msgid "Overwrite"
+msgstr ""
+
+msgid "Overwrite (downgrade)"
+msgstr ""
+
+msgid "Package checksum failed for “{value0}”."
+msgstr ""
+
+msgid "Plugin"
+msgstr ""
+
+msgid "Plugin backup"
+msgstr ""
+
+msgid "Plugin backup and restore"
+msgstr ""
+
+msgid "Plugin count exceeds the backup limit."
+msgstr ""
+
+msgid "Plugin packages exceed the backup size limit."
+msgstr ""
+
+msgid "Preparing…"
+msgstr ""
+
+msgid "Ready."
+msgstr ""
+
+msgid "Restart calibre"
+msgstr ""
+
+msgid "Restart calibre after import. Import only plugin backups you trust."
+msgstr ""
+
+msgid "Restore settings too (overwrite current settings; keep this computer's library locations)"
+msgstr ""
+
+msgid "Select all"
+msgstr ""
+
+msgid "Select plugins to export first."
+msgstr ""
+
+msgid "Selected exports include only identifiable dedicated settings. Use a full backup for shared or dynamic settings paths. Settings may contain accounts or API keys; store safely. Libraries and book files are not included."
+msgstr ""
+
+msgid "Settings exceed the backup size limit."
+msgstr ""
+
+msgid "Settings file checksum failed for “{value0}”."
+msgstr ""
+
+msgid "Settings file count exceeds the backup limit."
+msgstr ""
+
+msgid "Settings files cannot include plugin packages."
+msgstr ""
+
+msgid "Settings restore"
+msgstr ""
+
+msgid "Status"
+msgstr ""
+
+msgid "The background job did not finish. Check the backup and installation folders."
+msgstr ""
+
+msgid "The backup contains duplicate or too many files."
+msgstr ""
+
+msgid "The backup contains duplicate plugin names."
+msgstr ""
+
+msgid "The backup contains files not listed in its manifest."
+msgstr ""
+
+msgid "The backup manifest is too large."
+msgstr ""
+
+msgid "The backup plugin list is invalid or empty."
+msgstr ""
+
+msgid "The following plugins will be installed and their enabled states restored. Existing plugins with the same names will be overwritten; others are retained."
+msgstr ""
+
+msgid "The operation failed. If import started, restart calibre and check installed plugins."
+msgstr ""
+
+msgid "The package name or version does not match the backup manifest."
+msgstr ""
+
+msgid "The plugin list changed. Reopen the backup window."
+msgstr ""
+
+msgid "The settings backup contains duplicate paths."
+msgstr ""
+
+msgid "The settings backup contains files that cannot be restored."
+msgstr ""
+
+msgid "The settings file is outside the calibre configuration folder."
+msgstr ""
+
+msgid "The unpacked backup exceeds the size limit."
+msgstr ""
+
+msgid "The unpacked settings backup exceeds the size limit."
+msgstr ""
+
+msgid "Third-party plugin"
+msgstr ""
+
+msgid "This backup contains no settings."
+msgstr ""
+
+msgid "This backup contains settings that can be restored."
+msgstr ""
+
+msgid "This is not a supported calibre plugin backup format."
+msgstr ""
+
+msgid "This plugin is blocked by this version of calibre."
+msgstr ""
+
+msgid "Unknown / failed to load"
+msgstr ""
+
+msgid "Unsupported operation."
+msgstr ""
+
+msgid "Version"
+msgstr ""
+
+msgid "When including settings, save the backup outside the calibre configuration folder."
+msgstr ""
+
+msgid "ZIP backups (*.zip)"
+msgstr ""
+
+msgid "and settings"
+msgstr ""
+
+msgid "{value0} third-party plugins installed (including disabled or failed plugins)."
+msgstr ""
+
+msgid "{value0}; some settings could not be rolled back. Originals remain in {value1}: "
+msgstr ""
+
+msgid "“{value0}” exceeds the unpacked size limit."
+msgstr ""
+
+msgid "“{value0}” has no plugin entry point."
+msgstr ""

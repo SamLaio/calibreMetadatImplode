@@ -1,0 +1,518 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "0-5 stars"
+msgstr ""
+
+msgid "; the name already exists. Select it on the left to edit."
+msgstr ""
+
+msgid "Move down"
+msgstr ""
+
+msgid "Move up"
+msgstr ""
+
+msgid "\". The current search and scope are unchanged."
+msgstr ""
+
+msgid "\"; books are preserved."
+msgstr ""
+
+msgid "+ Add condition"
+msgstr ""
+
+msgid "+ New virtual library"
+msgstr ""
+
+msgid "Action"
+msgstr ""
+
+msgid "Add at least one condition."
+msgstr ""
+
+msgid "Advanced Condition Builder"
+msgstr ""
+
+msgid "After editing conditions, preview matching books or save directly."
+msgstr ""
+
+msgid "All common fields"
+msgstr ""
+
+msgid "Apply search"
+msgstr ""
+
+msgid "Back to single library"
+msgstr ""
+
+msgid "Batch create"
+msgstr ""
+
+msgid "Batch create by field"
+msgstr ""
+
+msgid "Batch create..."
+msgstr ""
+
+msgid "Batch creation supports text, series and enumeration fields."
+msgstr ""
+
+msgid "Batch naming template"
+msgstr ""
+
+msgid "Book preview (up to 50 books)"
+msgstr ""
+
+msgid "Books"
+msgstr ""
+
+msgid "Boolean fields support only Equals."
+msgstr ""
+
+msgid "Build conditions"
+msgstr ""
+
+msgid "Cancel"
+msgstr ""
+
+msgid "Cannot apply search"
+msgstr ""
+
+msgid "Cannot clear conditions"
+msgstr ""
+
+msgid "Cannot convert conditions"
+msgstr ""
+
+msgid "Cannot create"
+msgstr ""
+
+msgid "Cannot create library"
+msgstr ""
+
+msgid "Cannot delete virtual library"
+msgstr ""
+
+msgid "Cannot find"
+msgstr ""
+
+msgid "Cannot move virtual library"
+msgstr ""
+
+msgid "Cannot preview"
+msgstr ""
+
+msgid "Cannot rename: the original library is missing or the new name is already used."
+msgstr ""
+
+msgid "Cannot return search expression"
+msgstr ""
+
+msgid "Choose Intersection or Union."
+msgstr ""
+
+msgid "Choose fields and conditions to generate a search expression. Returning it only updates the editor, not the virtual library."
+msgstr ""
+
+msgid "Clear conditions"
+msgstr ""
+
+msgid "Close"
+msgstr ""
+
+msgid "Combine rows from top to bottom. Each AND/OR applies to the preceding result; the first row needs no operator."
+msgstr ""
+
+msgid "Combine with previous"
+msgstr ""
+
+msgid "Comparison"
+msgstr ""
+
+msgid "Condition Filter"
+msgstr ""
+
+msgid "Condition builder..."
+msgstr ""
+
+msgid "Conditions changed during confirmation. Try again."
+msgstr ""
+
+msgid "Conditions cleared; the original or manually edited search is preserved."
+msgstr ""
+
+msgid "Conditions or virtual library scope changed. Try again."
+msgstr ""
+
+msgid "Confirm batch save"
+msgstr ""
+
+msgid "Contains"
+msgstr ""
+
+msgid "Create and edit native calibre virtual libraries."
+msgstr ""
+
+msgid "Create library"
+msgstr ""
+
+msgid "Create or update {value0} virtual libraries, including {value1} updates. Continue?"
+msgstr ""
+
+msgid "Create virtual libraries from conditions or field values"
+msgstr ""
+
+msgid "Create virtual library"
+msgstr ""
+
+msgid "Created virtual library \""
+msgstr ""
+
+msgid "Days, for example 30"
+msgstr ""
+
+msgid "Delete \"{value0}\"? Only virtual library settings are removed, not books. Unsaved changes will also be discarded."
+msgstr ""
+
+msgid "Delete selected virtual library"
+msgstr ""
+
+msgid "Delete virtual library"
+msgstr ""
+
+msgid "Deleted virtual library \""
+msgstr ""
+
+msgid "Deselect all"
+msgstr ""
+
+msgid "Discard unsaved changes?"
+msgstr ""
+
+msgid "Does not contain"
+msgstr ""
+
+msgid "Does not equal"
+msgstr ""
+
+msgid "Duplicate name in the creation list: "
+msgstr ""
+
+msgid "Each row combines with the preceding result using AND/OR. Relative dates follow the current date."
+msgstr ""
+
+msgid "Each search replaces the search bar; metadata and virtual libraries are unchanged."
+msgstr ""
+
+msgid "Edit a calibre search expression directly. Supports and, or, not and parentheses; syntax is checked before saving."
+msgstr ""
+
+msgid "Edit advanced conditions (search expression)"
+msgstr ""
+
+msgid "Empty"
+msgstr ""
+
+msgid "Enter ISBN digits, optionally with hyphens and a trailing X."
+msgstr ""
+
+msgid "Enter a condition value."
+msgstr ""
+
+msgid "Enter a rating from 0 to 5."
+msgstr ""
+
+msgid "Enter a regular expression."
+msgstr ""
+
+msgid "Enter a valid number."
+msgstr ""
+
+msgid "Enter a value"
+msgstr ""
+
+msgid "Enter an author, title, ISBN, series or translator. Search preserves the current virtual library scope."
+msgstr ""
+
+msgid "Enter an integer from 1 to 365000 days."
+msgstr ""
+
+msgid "Enter something to find."
+msgstr ""
+
+msgid "Enter text and press Enter to search..."
+msgstr ""
+
+msgid "Equals"
+msgstr ""
+
+msgid "Exact match (default: Contains)"
+msgstr ""
+
+msgid "Field"
+msgstr ""
+
+msgid "For boolean fields, enter Yes or No."
+msgstr ""
+
+msgid "For boolean fields, use Equals with Yes or No. Missing values follow calibre's boolean search settings."
+msgstr ""
+
+msgid "Generated search expression"
+msgstr ""
+
+msgid "Greater than / after"
+msgstr ""
+
+msgid "Greater than or equal"
+msgstr ""
+
+msgid "If name exists: Add a number"
+msgstr ""
+
+msgid "If name exists: Skip"
+msgstr ""
+
+msgid "If name exists: Update conditions (confirmation required)"
+msgstr ""
+
+msgid "Intersection AND"
+msgstr ""
+
+msgid "Keep advanced editing"
+msgstr ""
+
+msgid "Last N days"
+msgstr ""
+
+msgid "Less than / before"
+msgstr ""
+
+msgid "Less than or equal"
+msgstr ""
+
+msgid "Library Builder"
+msgstr ""
+
+msgid "Library Builder 0.1.13"
+msgstr ""
+
+msgid "Match all with the existing search (AND)"
+msgstr ""
+
+msgid "Match any with the existing search (OR)"
+msgstr ""
+
+msgid "More than N days ago"
+msgstr ""
+
+msgid "Name"
+msgstr ""
+
+msgid "Names must be 1-40 characters and cannot start with *."
+msgstr ""
+
+msgid "Naming template: use {欄位} and {值}"
+msgstr ""
+
+msgid "Not empty"
+msgstr ""
+
+msgid "Not previewed yet. Preview again after changing conditions."
+msgstr ""
+
+msgid "Open Library Builder"
+msgstr ""
+
+msgid "Order is saved immediately and synchronized with native virtual library tabs"
+msgstr ""
+
+msgid "Order saved immediately"
+msgstr ""
+
+msgid "Original search expression"
+msgstr ""
+
+msgid "Preview counts or names changed. Preview again."
+msgstr ""
+
+msgid "Preview results (do not save)"
+msgstr ""
+
+msgid "Preview the entire physical library. New matching books are included automatically; books are not moved."
+msgstr ""
+
+msgid "Quick Find"
+msgstr ""
+
+msgid "Regular expression"
+msgstr ""
+
+msgid "Relative dates are available only for date fields."
+msgstr ""
+
+msgid "Remove"
+msgstr ""
+
+msgid "Replace the entire search expression"
+msgstr ""
+
+msgid "Return expression"
+msgstr ""
+
+msgid "Save changes"
+msgstr ""
+
+msgid "Search"
+msgstr ""
+
+msgid "Search applied. You can keep editing; closing the window keeps the current search."
+msgstr ""
+
+msgid "Search applied. You can use the book list or continue searching."
+msgstr ""
+
+msgid "Search expression"
+msgstr ""
+
+msgid "Search field"
+msgstr ""
+
+msgid "Search field values..."
+msgstr ""
+
+msgid "Search preserves the current virtual library scope. Use \"Create library\" to save the combined conditions separately."
+msgstr ""
+
+msgid "Search text"
+msgstr ""
+
+msgid "Select a virtual library to edit"
+msgstr ""
+
+msgid "Select at least one value."
+msgstr ""
+
+msgid "Select values to create libraries"
+msgstr ""
+
+msgid "Select visible items"
+msgstr ""
+
+msgid "Shortcut settings..."
+msgstr ""
+
+msgid "Show search expressions and action details"
+msgstr ""
+
+msgid "Switch back to the library first."
+msgstr ""
+
+msgid "Switch library"
+msgstr ""
+
+msgid "Switch to the library after saving"
+msgstr ""
+
+msgid "The batch naming template must contain {值}."
+msgstr ""
+
+msgid "The generated condition cannot be empty."
+msgstr ""
+
+msgid "The library changed. Close and reopen Library Builder."
+msgstr ""
+
+msgid "The library changed. Reopen Library Builder."
+msgstr ""
+
+msgid "The library changed. Reopen Quick Find."
+msgstr ""
+
+msgid "The library changed. Reopen this tool."
+msgstr ""
+
+msgid "The name already exists. Choose another; existing libraries will not be overwritten."
+msgstr ""
+
+msgid "The new name is already used by another virtual library. Choose another."
+msgstr ""
+
+msgid "The search bar changed. Reopen Condition Filter."
+msgstr ""
+
+msgid "The search expression cannot be empty."
+msgstr ""
+
+msgid "The selected virtual library changed. Reopen before deleting."
+msgstr ""
+
+msgid "This expression cannot be fully converted to simple conditions. Continue in advanced mode; the original expression is preserved."
+msgstr ""
+
+msgid "This field is not available in the current library."
+msgstr ""
+
+msgid "This library's conditions were changed elsewhere. Reopen it."
+msgstr ""
+
+msgid "This month"
+msgstr ""
+
+msgid "This year"
+msgstr ""
+
+msgid "Today"
+msgstr ""
+
+msgid "Union OR"
+msgstr ""
+
+msgid "Unsupported combination mode."
+msgstr ""
+
+msgid "Use Equals or Contains for text fields."
+msgstr ""
+
+msgid "Use Equals, Greater than / After, or Less than / Before for this field."
+msgstr ""
+
+msgid "Value / days"
+msgstr ""
+
+msgid "Virtual libraries changed. Preview again."
+msgstr ""
+
+msgid "Virtual libraries or their order changed. Reopen before moving."
+msgstr ""
+
+msgid "Virtual library name"
+msgstr ""
+
+msgid "Virtual library name (1-40 characters):"
+msgstr ""
+
+msgid "Virtual library name (up to 40 characters)"
+msgstr ""
+
+msgid "Will create or update {value0} libraries matching {value1} unique books."
+msgstr ""
+
+msgid "Yes / No"
+msgstr ""
+
+msgid "Yesterday"
+msgstr ""
+
+msgid "{value0} matching books (entire physical library)"
+msgstr ""
+
+msgid "Skip"
+msgstr ""
+
+msgid "Update"
+msgstr ""
+
+msgid "Create"
+msgstr ""

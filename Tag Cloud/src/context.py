@@ -1,4 +1,5 @@
 """Field-aware actions for a word in the cloud."""
+from calibre_plugins.tag_cloud.i18n import _ as tr
 from datetime import datetime, timezone
 from html import escape
 from copy import deepcopy
@@ -13,7 +14,7 @@ from calibre_plugins.tag_cloud.core import field_terms
 class ValueDialog(QDialog):
     def __init__(self, panel, api, field, term, ids):
         super().__init__(panel)
-        self.setWindowTitle('修改' + (api.field_metadata[field]['name'] or field))
+        self.setWindowTitle(tr('Edit') + (api.field_metadata[field]['name'] or field))
         self.kind = editing.datatype(api, field)
         self.field = field
         values = api.all_field_for(field, ids)
@@ -23,13 +24,13 @@ class ValueDialog(QDialog):
         if field == 'identifiers':
             initial = raw[term.split(':', 1)[0]]
         layout = QVBoxLayout(self)
-        label = QLabel(f'目前統計範圍內共 {len(ids)} 本書籍；僅修改「{term}」對應的值。')
+        label = QLabel(tr('There are {value0} books in the current scope; only values matching "{value1}" will change.').format(value0=len(ids), value1=term))
         label.setTextFormat(Qt.TextFormat.PlainText)
         label.setWordWrap(True)
         layout.addWidget(label)
         if self.kind == 'bool':
             self.editor = QComboBox(self)
-            self.editor.addItems(['否', '是'])
+            self.editor.addItems([tr('No'), tr('Yes')])
             self.editor.setCurrentIndex(1 if raw else 0)
         elif self.kind == 'enumeration':
             self.editor = QComboBox(self)
@@ -44,17 +45,17 @@ class ValueDialog(QDialog):
             self.editor.setRange(0, 5)
             self.editor.setSingleStep(0.5)
             self.editor.setDecimals(1)
-            self.editor.setSuffix(' 星')
+            self.editor.setSuffix(tr(' stars'))
             self.editor.setValue(raw / 2)
         elif self.kind == 'comments':
-            layout.addWidget(QLabel('完整評論原文（保留 HTML，可在此修改；不使用詞雲摘要取代原文）：'))
+            layout.addWidget(QLabel(tr('Full original comments (HTML preserved; edit here instead of replacing with the cloud summary):')))
             self.editor = QPlainTextEdit(self)
             self.editor.setPlainText(str(raw))
         else:
             self.editor = QLineEdit(str(initial), self)
             if self.kind in ('int', 'float'):
-                self.editor.setPlaceholderText('輸入整數' if self.kind == 'int' else '輸入數字')
-        self.editor.setAccessibleName('新欄位值')
+                self.editor.setPlaceholderText(tr('Enter an integer') if self.kind == 'int' else tr('Enter a number'))
+        self.editor.setAccessibleName(tr('New field value'))
         layout.addWidget(self.editor)
         buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Ok | QDialogButtonBox.StandardButton.Cancel)
         buttons.accepted.connect(self.accept)
@@ -73,7 +74,7 @@ class ValueDialog(QDialog):
         if self.kind == 'rating':
             rating = self.editor.value() * 2
             if abs(rating - round(rating)) > 0.00001:
-                raise ValueError('評分請使用半星為單位。')
+                raise ValueError(tr('Ratings must use half-star increments.'))
             return int(round(rating))
         if self.kind == 'comments':
             return self.editor.toPlainText()
@@ -94,13 +95,13 @@ def make_menu(panel, term):
     menu = QMenu(panel.cloud)
     menu.setToolTipsVisible(True)
     menu.addSection((name + '：' + term).replace('&', '&&'))
-    edit = menu.addAction('修改' + name + '…')
+    edit = menu.addAction(tr('Edit') + name + '…')
     edit.setData('edit')
-    remove = menu.addAction('移除' + name + '…')
+    remove = menu.addAction(tr('Remove') + name + '…')
     remove.setData('remove')
     reason = editing.readonly_reason(api, field)
     if not ids:
-        reason = '此詞已沒有對應書籍，請重新整理。'
+        reason = tr('No books match this term anymore. Refresh first.')
     if reason:
         edit.setEnabled(False)
         remove.setEnabled(False)
@@ -108,10 +109,10 @@ def make_menu(panel, term):
         remove.setToolTip(reason)
     elif editing.datatype(api, field) == 'comments' and len(set(api.all_field_for(field, ids).values())) > 1:
         edit.setEnabled(False)
-        edit.setToolTip('此摘要對應不同完整評論，請逐本編輯。')
+        edit.setToolTip(tr('This summary represents different full comments. Edit books individually.'))
     if field == 'title':
         remove.setEnabled(False)
-        remove.setToolTip('書名不能留空，請使用修改書名。')
+        remove.setToolTip(tr('A title cannot be empty. Use Edit title instead.'))
     edit.triggered.connect(lambda: edit_term(panel, term, field, db, ids))
     remove.triggered.connect(lambda: edit_term(panel, term, field, db, ids, remove=True))
     return menu
@@ -132,7 +133,7 @@ def edit_term(panel, term, field, db, ids, remove=False):
     committed = False
     try:
         if panel.action.gui.current_db is not db or panel.field.currentData() != field:
-            raise ValueError('書庫或欄位已切換，請重新開啟右鍵選單。')
+            raise ValueError(tr('The library or field changed. Reopen the context menu.'))
         api = db.new_api
         reason = editing.readonly_reason(api, field)
         if reason:
@@ -145,23 +146,21 @@ def edit_term(panel, term, field, db, ids, remove=False):
             value = dialog.value()
         change = editing.prepare(api, field, term, ids, value, remove)
         if not remove and change.before != dialog.original:
-            raise ValueError('編輯期間欄位內容已變更，未寫入；請重新整理後重試。')
+            raise ValueError(tr('Field contents changed during editing. Nothing was written; refresh and try again.'))
         label = api.field_metadata[field]['name'] or field
-        verb = '移除' if remove else '修改'
-        preview = '清空此值' if remove else '、'.join(field_terms(change.value, editing.datatype(api, field)))
+        verb = tr('Remove') if remove else tr('Edit')
+        preview = tr('Clear this value') if remove else '、'.join(field_terms(change.value, editing.datatype(api, field)))
         if len(preview) > 240:
-            preview = preview[:240] + '…（完整原文已於編輯視窗顯示）'
-        message = (f'即將{verb}目前統計範圍內 {len(change.before)} 本書籍的「{label}」。\n'
-                   f'原詞：{term}\n新值：{preview}\n'
-                   '其他欄位及多值欄位中的其他值會保留。')
+            preview = preview[:240] + tr('... (the full original was shown in the editor)')
+        message = (tr('About to {value0} "{value2}" for {value1} books in the current scope.\nOriginal term: {value3}\nNew value: {value4}\nOther fields and other values in multi-value fields will be preserved.').format(value0=verb, value1=len(change.before), value2=label, value3=term, value4=preview))
         if field == 'authors' and remove:
-            message += '\n若移除後沒有作者，會改為「未知」。'
+            message += tr('\nIf no author remains after removal, it will be set to "Unknown".')
         if editing.datatype(api, field) == 'series':
-            message += '\n修改時保留各書系列編號；移除時將編號重設為 1。'
+            message += tr('\nEditing preserves series indices; removing a series resets the indices to 1.')
         if not question_dialog(panel, verb + label, '<p>' + escape(message).replace('\n', '<br>') + '</p>', default_yes=False):
             return
         if panel.action.gui.current_db is not db or panel.field.currentData() != field:
-            raise ValueError('確認期間書庫或欄位已切換，未寫入。')
+            raise ValueError(tr('The library or field changed during confirmation. Nothing was written.'))
         changed = editing.apply(api, change)
         committed = True
         if term in panel.selected:
@@ -182,5 +181,5 @@ def edit_term(panel, term, field, db, ids, remove=False):
         panel.reload()
         panel.apply_search()
     except Exception as error:
-        message = '資料已寫入，但介面更新失敗。請手動重新整理。' if committed else '無法完成操作。'
-        error_dialog(panel, '詞雲書目修改', message, det_msg=str(error), show=True)
+        message = tr('Data was saved, but refreshing the interface failed. Refresh manually.') if committed else tr('Cannot complete the operation.')
+        error_dialog(panel, tr('Edit cloud metadata'), message, det_msg=str(error), show=True)

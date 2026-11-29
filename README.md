@@ -9,37 +9,45 @@
 | 項目 | 說明 |
 | --- | --- |
 | 專案來源 | [SamLaio/calibreMetadatImplode](https://github.com/SamLaio/calibreMetadatImplode)，本倉庫為整合與修訂來源；各外掛的原作者及授權保留於各自目錄。 |
-| 整合發行版號 | **[v1.3.41（2026-11-29）](https://github.com/SamLaio/calibreMetadatImplode/releases/tag/v1.3.41)**。這是整套發行附件的版號，與各外掛在 calibre 顯示的版號分開管理。 |
-| 專案層修改 | 將外掛整理為各自的 `src/`，使用 `build_release.py` 統一輸出二十八個獨立安裝包到 `dist/`；排除隱藏檔、快取及 `.po` 翻譯來源。Columns Helper、CrossPoint Reader、Diaps Editing Toolbag、Extract ISBN、Generate Cover、Goodreads Sync、Hardcover Sync 、Manage Series 與 Shortcuts Helper 的翻譯在打包時分別編譯。 |
-| 本次變更 | 書庫建立器升級為 0.1.12，新增快速尋找與可設定快捷鍵，支援作者、書名、ISBN、系列、出版社及實際翻譯者欄位；其餘 27 支外掛不變。 |
+| 整合發行版號 | **[v1.3.42（2026-11-29）](https://github.com/SamLaio/calibreMetadatImplode/releases/tag/v1.3.42)**。這是整套發行附件的版號，與各外掛在 calibre 顯示的版號分開管理。 |
+| 專案層修改 | 將外掛整理為各自的 `src/`，使用 `build_release.py` 統一輸出二十八個獨立安裝包到 `dist/`；排除隱藏檔、快取、`.po` 及自研外掛的 `messages.pot` 翻譯來源。有語言包的外掛均在打包時編譯 `.po`，這 10 支自研外掛的語言包只包含 `.mo`，其餘外掛維持既有封裝。 |
+| 本次變更 | 10 支自研／重寫外掛抽離語言包；GitHub Plugin Updater 加入 Gitea 來源與獨立主機 Token。整合發行版為 v1.3.42。 |
 
 
+
+## 自研外掛語言包
+
+上述 10 支自研／獨立重寫外掛各自保有 `src/translations/`，提供 `messages.pot` 與正體中文 `.po`；Embed Metadata Safe 的程式仍沿用既有巢狀目錄。calibre 依介面語言載入編譯後的 `.mo`，英文直接使用原文，未提供的語言回退英文。Traditional Chinese Supplement 維持原本的翻譯補充用途，不納入這次抽離。
+
+新增語言時，以該外掛 `messages.pot` 建立對應語言代碼 `.po`，保留格式占位符，再執行 `python -B build_release.py`。打包只納入 `.mo`，排除 `.po`／`.pot`、隱藏檔及快取。這次沒有變更使用者書目、設定鍵、固定 ID 或發行附件名稱。
+
+原有來源測試可透過 `calibre-debug tests/run_plugin_test.py "Tag Cloud/tests/test_core.py"` 載入測試包中的正體中文目錄。測試與原生 GUI 驗證須使用 `dist/` 內的隔離 calibre 設定，避免修改日常設定。
 
 ## 各外掛簡介、來源與版號
 
 各列表依名稱字母升序排列；修改摘要採相同分類與順序。
 
-2026-11-29 核對 28 支外掛的程式宣告、版號、內外層 README 與安裝包；本次書庫建立器升級為 0.1.12，其餘 27 支沿用既有來源與版號。
+2026-11-29 核對 28 支外掛的程式宣告、版號、內外層 README 與安裝包；本次更新的 10 支外掛版號見下表，其餘 18 支維持原版。
 
 文件核對日期：**2026-11-29**。二十八支外掛的名稱、作者、版號、安裝包與本地說明已對照目前程式；上游採表列固定基準，歷次上游更新與整合紀錄見 [CHANGELOG](./CHANGELOG.md)。
 
-2026-11-23 核對 17 支上游修訂外掛的官方索引、版本與來源；CrossPoint Reader 同步上游 0.2.8 後續提交，其餘來源未發現待合併更新。
+2026-11-29 核對 17 支上游修訂外掛的官方索引、附件與 GitHub 基準，未發現待合併的新內容；Hardcover 以 GitHub 0.4.0 為準，不採用仍停在 0.3.1 的官方索引版本。
 
 ### 自研及獨立重寫外掛
 
 | 外掛及完整說明 | 簡介 | 開發與功能參考來源 | 本倉庫版號 |
 | --- | --- | --- | --- |
-| [CBZ Output](./CBZ%20Output/README.md) | 依閱讀順序擷取書中圖片，保留封面並封裝為檔名不碰撞的 CBZ。 | 本倉庫獨立重寫，SamLiao & Codex；功能構想參考 [huyumars/calibre-cbz-convertor](https://github.com/huyumars/calibre-cbz-convertor)，見[設計記事](./CBZ%20Output/NOTES.md)。 | **0.1**。 |
-| [Embed Metadata Safe](./Embed%20Metadata%20Safe/README.md) | 清理 EPUB 的特定損壞自訂欄位資料，再嵌入書庫中繼資料。 | [本倉庫自有外掛](./Embed%20Metadata%20Safe/)，作者為 SamLiao 及 codex；沒有獨立上游。 | **1.0.1**；修正 ZIP 安裝層級並縮短按鈕名稱。 |
-| [Enhanced Search and Replace](./Enhanced%20Search%20and%20Replace/README.md) | Edit Book 全書文字類型勾選搜尋、定位與取代。 | 本倉庫自行開發；SamLiao & Codex，API 查核 Calibre v9.0.0／v9.17.0。 | **1.2.0**；原始碼逐字取代、錯誤摘要；原始碼搜尋、背景進度與取消、篩選排序，預設十五行並附操作截圖。 |
-| [Export Folder](./exportFolder/README.md) | 從書庫右鍵選單直接匯出到預設資料夾。 | 本倉庫自行開發，SamLiao & Codex。 | **1.2.2**。 |
-| [GitHub Plugin Updater](./GitHub%20Plugin%20Updater/README.md) | 追蹤多個公開 GitHub 庫，先比身分檔與清單的內容 SHA，再比版號；勾選下載更新，可選自動備份。 | 本倉庫自行開發，SamLiao & Codex；思路參考 Obtainium。 | **0.3.3**；簡化未安裝狀態文字，保留自動備份開關及 Token 功能。 |
-| [Plugin Backup](./Plugin%20Backup/README.md) | 勾選或一次全部匯出／批次匯入第三方外掛與啟用狀態，可選是否包含設定；入口位於外掛偏好設定底部。 | 本倉庫自行開發，SamLiao & Codex。 | **0.1**。 |
-| [Skip ASCII Text Plugin](./Skip%20ASCII%20Text%20Plugin/README.md) | 保留檔名中的中文等原文字元，略過 ASCII 轉寫。 | 本倉庫獨立重寫，SamLiao & Codex；功能參考 [shiratori3/calibre-plugins v1.0.0](https://gitee.com/shiratori3/calibre-plugins/releases/tag/v1.0.0)，程式作者欄 Billy Zhou，原版採 BSD 3-Clause。 | **1.0.1**，本倉庫重寫版。 |
-| [Tag Cloud](./Tag%20Cloud/README.md) | 側欄／浮動書目詞雲，支援欄位勾選、點選篩書、已選詞置前與自訂配色。 | 本倉庫自行開發，SamLiao & Codex；無獨立上游。 | **0.1.7**；新增浮動視窗與快捷鍵設定，保留依欄位修改／移除。 |
-| [Toolbar Manager](./Toolbar%20Manager/README.md) | 右鍵調整工具列按鈕，開啟外掛首頁、選項或移除外掛。 | 本倉庫自行開發；SamLiao & Codex。 | **1.0.0**。 |
+| [CBZ Output](./CBZ%20Output/README.md) | 依閱讀順序擷取書中圖片，保留封面並封裝為檔名不碰撞的 CBZ。 | 本倉庫獨立重寫，SamLiao & Codex；功能構想參考 [huyumars/calibre-cbz-convertor](https://github.com/huyumars/calibre-cbz-convertor)，見[設計記事](./CBZ%20Output/NOTES.md)。 | **0.1.1**；語言包抽離。 |
+| [Embed Metadata Safe](./Embed%20Metadata%20Safe/README.md) | 清理 EPUB 的特定損壞自訂欄位資料，再嵌入書庫中繼資料。 | [本倉庫自有外掛](./Embed%20Metadata%20Safe/)，作者為 SamLiao 及 codex；沒有獨立上游。 | **1.0.2**；語言包抽離。 |
+| [Enhanced Search and Replace](./Enhanced%20Search%20and%20Replace/README.md) | Edit Book 全書文字類型勾選搜尋、定位與取代。 | 本倉庫自行開發；SamLiao & Codex，API 查核 Calibre v9.0.0／v9.17.0。 | **1.2.1**；語言包抽離。 |
+| [Export Folder](./exportFolder/README.md) | 從書庫右鍵選單直接匯出到預設資料夾。 | 本倉庫自行開發，SamLiao & Codex。 | **1.2.3**；語言包抽離。 |
+| [GitHub Plugin Updater](./GitHub%20Plugin%20Updater/README.md) | 追蹤 GitHub／Gitea 庫，先比身分檔與清單的內容 SHA，再比版號；勾選下載更新，可選自動備份。 | 本倉庫自行開發，SamLiao & Codex；思路參考 Obtainium。 | **0.3.4**；語言包抽離，支援 Gitea 來源與主機 Token。 |
+| [Plugin Backup](./Plugin%20Backup/README.md) | 勾選或一次全部匯出／批次匯入第三方外掛與啟用狀態，可選是否包含設定；入口位於外掛偏好設定底部。 | 本倉庫自行開發，SamLiao & Codex。 | **0.1.1**；語言包抽離。 |
+| [Skip ASCII Text Plugin](./Skip%20ASCII%20Text%20Plugin/README.md) | 保留檔名中的中文等原文字元，略過 ASCII 轉寫。 | 本倉庫獨立重寫，SamLiao & Codex；功能參考 [shiratori3/calibre-plugins v1.0.0](https://gitee.com/shiratori3/calibre-plugins/releases/tag/v1.0.0)，程式作者欄 Billy Zhou，原版採 BSD 3-Clause。 | **1.0.2**；語言包抽離。 |
+| [Tag Cloud](./Tag%20Cloud/README.md) | 側欄／浮動書目詞雲，支援欄位勾選、點選篩書、已選詞置前與自訂配色。 | 本倉庫自行開發，SamLiao & Codex；無獨立上游。 | **0.1.8**；語言包抽離。 |
+| [Toolbar Manager](./Toolbar%20Manager/README.md) | 右鍵調整工具列按鈕，開啟外掛首頁、選項或移除外掛。 | 本倉庫自行開發；SamLiao & Codex。 | **1.0.1**；語言包抽離。 |
 | [Traditional Chinese Supplement](./Traditional%20Chinese%20Supplement/README.md) | 補齊指定官方與第三方外掛視窗的正體中文顯示文字。 | 本倉庫自行開發；SamLiao & Codex，核對 calibre 9.18／9.19 與相關外掛介面。 | **1.2.1**；補齊主視窗資料夾／書本詳細資料選單，保留偏好設定、動態視窗、快捷鍵、範本與書本檢查翻譯，無額外工具列按鈕。 |
-| [書庫建立器（Virtual Library Builder）](./Virtual%20Library%20Builder/README.md) | 建立、修改及刪除原生虛擬書庫，支援進階條件、整庫預覽與批次建立。 | 本倉庫自行開發，SamLiao & Codex；無獨立上游。 | **0.1.12**；新增快速尋找與自訂快捷鍵，搜尋作者、書名、ISBN、系列及翻譯欄位。 |
+| [書庫建立器（Virtual Library Builder）](./Virtual%20Library%20Builder/README.md) | 建立、修改及刪除原生虛擬書庫，支援進階條件、整庫預覽與批次建立。 | 本倉庫自行開發，SamLiao & Codex；無獨立上游。 | **0.1.13**；語言包抽離。 |
 ### 上游修訂外掛
 
 #### 版號慣例
@@ -107,6 +115,8 @@
 | Shortcuts Helper | 保留上游快捷鍵設定與清單入口，新增 25 條原生正體中文；修正 Qt 6 色彩、排序列資料、自訂標記及表頭重複連接，4 項測試與原生主視窗驗證通過。 |
 
 ## calibre 9.19 相容性
+
+2026-11-29 本機測試：10 支語言包通過英文、正體中文三種代碼與未提供語言回退的實際 ZIP 載入、介面模組匯入、占位符與打包排除檢查。下表保留各版本既有驗證紀錄。
 
 2026-11-21 在 Windows、calibre 9.19，以獨立設定目錄和暫存書庫驗證六支自製外掛，另驗證 Manage Series。
 

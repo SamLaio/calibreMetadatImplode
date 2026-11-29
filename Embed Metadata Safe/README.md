@@ -1,6 +1,8 @@
 # Embed Metadata Safe
 
-版本：**1.0.1**；最低 calibre：**9.8.0**；作者：**SamLiao 及 codex**。
+版本：**1.0.2**；最低 calibre：**9.8.0**；作者：**SamLiao 及 codex**。
+
+介面文字抽離為外掛自己的 gettext 語言包，隨 calibre 介面語言切換；提供英文與正體中文，其他語言回退英文。設定鍵、外掛 ID、書目資料及既有使用者設定不翻譯。
 
 `Embed Metadata Safe` 是 calibre 的書庫外掛，會在把 metadata 寫回 EPUB 之前先檢查並修復壞掉的 `calibre:user_metadata`。
 如果書檔裡的內嵌 metadata 已經損壞，這個外掛可以先清理再寫回，降低保存時出錯或把書檔卡住的機會。

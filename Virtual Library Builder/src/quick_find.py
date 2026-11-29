@@ -1,4 +1,5 @@
 """Quick metadata lookup using the existing calibre library search."""
+from calibre_plugins.virtual_library_builder.i18n import _ as tr
 import re
 from qt.core import QDialog, QVBoxLayout, QHBoxLayout, QLabel, QComboBox, QLineEdit, QPushButton, QCheckBox, Qt
 from calibre.gui2 import error_dialog
@@ -13,18 +14,18 @@ def find_fields(db):
 def quick_query(metadata, field, text, exact=False):
     text = text.strip()
     if not text:
-        raise ValueError('請輸入要尋找的內容。')
+        raise ValueError(tr('Enter something to find.'))
     def isbn_query():
         value = re.sub(r'[\s-]', '', text).upper()
         if not re.fullmatch(r'[0-9X]+', value):
-            raise ValueError('ISBN 請輸入數字，可包含連字號與結尾 X。')
+            raise ValueError(tr('Enter ISBN digits, optionally with hyphens and a trailing X.'))
         return 'identifiers:' + core.quote('=isbn:' + ('=' if exact else '') + value)
     if field == 'isbn':
         return isbn_query()
     operator = 'eq' if exact else 'contains'
     if field != '*':
         if field not in metadata:
-            raise ValueError('目前書庫沒有這個欄位。')
+            raise ValueError(tr('This field is not available in the current library.'))
         return core.condition(field, metadata[field]['datatype'], operator, text)
     names = [key for key in ('authors', 'title', 'series', 'publisher') if key in metadata]
     for key, meta in metadata.items():
@@ -43,16 +44,16 @@ class QuickFind(QDialog):
         self.gui = gui
         self.db = gui.current_db
         self.metadata = find_fields(self.db)
-        self.setWindowTitle('快速尋找')
+        self.setWindowTitle(tr('Quick Find'))
         self.setModal(False)
         self.setWindowModality(Qt.WindowModality.NonModal)
         self.resize(620, 190)
         layout = QVBoxLayout(self)
-        layout.addWidget(QLabel('輸入作者、書名、ISBN、系列或翻譯者；搜尋保留目前虛擬書庫範圍。'))
+        layout.addWidget(QLabel(tr('Enter an author, title, ISBN, series or translator. Search preserves the current virtual library scope.')))
         row = QHBoxLayout()
         self.field = QComboBox()
-        self.field.setAccessibleName('尋找欄位')
-        self.field.addItem('全部常用欄位', '*')
+        self.field.setAccessibleName(tr('Search field'))
+        self.field.addItem(tr('All common fields'), '*')
         for key in ('authors', 'title', 'isbn', 'series', 'publisher'):
             if key == 'isbn':
                 self.field.addItem('ISBN', key)
@@ -63,28 +64,28 @@ class QuickFind(QDialog):
                 self.field.addItem(str(meta.get('name') or key) + ' (' + key + ')', key)
         row.addWidget(self.field)
         self.text = QLineEdit()
-        self.text.setAccessibleName('尋找內容')
-        self.text.setPlaceholderText('輸入文字後按 Enter 搜尋…')
+        self.text.setAccessibleName(tr('Search text'))
+        self.text.setPlaceholderText(tr('Enter text and press Enter to search...'))
         self.text.setClearButtonEnabled(True)
         self.text.returnPressed.connect(self.search)
         row.addWidget(self.text, 1)
-        search = QPushButton('搜尋')
+        search = QPushButton(tr('Search'))
         search.setAutoDefault(False)
         search.clicked.connect(self.search)
         row.addWidget(search)
         layout.addLayout(row)
-        self.exact = QCheckBox('精確比對（預設為包含）')
+        self.exact = QCheckBox(tr('Exact match (default: Contains)'))
         layout.addWidget(self.exact)
-        self.status = QLabel('每次搜尋取代原搜尋列；不更動書目或虛擬書庫。')
+        self.status = QLabel(tr('Each search replaces the search bar; metadata and virtual libraries are unchanged.'))
         self.status.setWordWrap(True)
         layout.addWidget(self.status)
         bottom = QHBoxLayout()
-        shortcut = QPushButton('快捷鍵設定…')
+        shortcut = QPushButton(tr('Shortcut settings...'))
         shortcut.setAutoDefault(False)
         shortcut.clicked.connect(self.configure_shortcut)
         bottom.addWidget(shortcut)
         bottom.addStretch()
-        close = QPushButton('關閉')
+        close = QPushButton(tr('Close'))
         close.setAutoDefault(False)
         close.clicked.connect(self.close)
         bottom.addWidget(close)
@@ -94,13 +95,13 @@ class QuickFind(QDialog):
     def search(self):
         try:
             if self.gui.current_db is not self.db:
-                raise ValueError('目前書庫已變更，請重新開啟快速尋找。')
+                raise ValueError(tr('The library changed. Reopen Quick Find.'))
             query = quick_query(self.metadata, self.field.currentData(), self.text.text(), self.exact.isChecked())
             self.db.new_api.search(query)
             self.gui.search.set_search_string(query)
-            self.status.setText('已套用搜尋，可直接操作主書單或繼續尋找。')
+            self.status.setText(tr('Search applied. You can use the book list or continue searching.'))
         except Exception as err:
-            error_dialog(self, '無法尋找', str(err), show=True)
+            error_dialog(self, tr('Cannot find'), str(err), show=True)
 
     def configure_shortcut(self):
         self.gui.iactions['Preferences'].do_config(initial_plugin=('Advanced', 'Keyboard'), close_after_initial=True)

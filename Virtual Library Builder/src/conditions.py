@@ -1,3 +1,4 @@
+from calibre_plugins.virtual_library_builder.i18n import _ as tr
 from qt.core import QTableWidget, QComboBox, QLineEdit, QPushButton, QHeaderView, pyqtSignal
 from calibre_plugins.virtual_library_builder import core
 
@@ -8,7 +9,7 @@ class ConditionsTable(QTableWidget):
     def __init__(self, metadata):
         super().__init__(0, 5)
         self.metadata = metadata
-        self.setHorizontalHeaderLabels(['欄位', '比較方式', '值／天數', '與前面條件', ''])
+        self.setHorizontalHeaderLabels([tr('Field'), tr('Comparison'), tr('Value / days'), tr('Combine with previous'), ''])
         self.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
         self.horizontalHeader().moveSection(3, 0)
 
@@ -25,25 +26,25 @@ class ConditionsTable(QTableWidget):
         field.setCurrentIndex(max(0, field.findData('tags')))
         op = QComboBox()
         value = QLineEdit()
-        remove = QPushButton('移除')
+        remove = QPushButton(tr('Remove'))
         join = QComboBox()
-        join.addItem('交集 AND', 'and')
-        join.addItem('聯集 OR', 'or')
+        join.addItem(tr('Intersection AND'), 'and')
+        join.addItem(tr('Union OR'), 'or')
         join.setEnabled(row > 0)
         join.currentIndexChanged.connect(lambda *args: self.changed.emit())
         for col, widget in enumerate((field, op, value, join, remove)):
             self.setCellWidget(row, col, widget)
         def update_ops():
             datatype = self.metadata[field.currentData()]['datatype']
-            pairs = [('等於', 'eq'), ('不等於', 'ne')]
+            pairs = [(tr('Equals'), 'eq'), (tr('Does not equal'), 'ne')]
             if datatype in core.TEXT_TYPES:
-                pairs += [('包含', 'contains'), ('不包含', 'not_contains'), ('正規表示式', 'regex')]
+                pairs += [(tr('Contains'), 'contains'), (tr('Does not contain'), 'not_contains'), (tr('Regular expression'), 'regex')]
             elif datatype != 'bool':
-                pairs += [('大於／晚於', 'gt'), ('小於／早於', 'lt'), ('大於等於', 'ge'), ('小於等於', 'le')]
+                pairs += [(tr('Greater than / after'), 'gt'), (tr('Less than / before'), 'lt'), (tr('Greater than or equal'), 'ge'), (tr('Less than or equal'), 'le')]
             if datatype == 'datetime':
-                pairs += [('最近 N 天', 'recent_days'), ('N 天以前', 'older_days'), ('今天', 'today'), ('昨天', 'yesterday'), ('本月', 'thismonth'), ('今年', 'thisyear')]
+                pairs += [(tr('Last N days'), 'recent_days'), (tr('More than N days ago'), 'older_days'), (tr('Today'), 'today'), (tr('Yesterday'), 'yesterday'), (tr('This month'), 'thismonth'), (tr('This year'), 'thisyear')]
             if datatype != 'bool':
-                pairs += [('空白', 'empty'), ('非空白', 'not_empty')]
+                pairs += [(tr('Empty'), 'empty'), (tr('Not empty'), 'not_empty')]
             op.blockSignals(True)
             op.clear()
             for text, key in pairs:
@@ -54,7 +55,7 @@ class ConditionsTable(QTableWidget):
             operator = op.currentData()
             datatype = self.metadata[field.currentData()]['datatype']
             value.setEnabled(operator not in ('today', 'yesterday', 'thismonth', 'thisyear', 'empty', 'not_empty'))
-            value.setPlaceholderText('天數，例如 30' if operator in ('recent_days', 'older_days') else 'YYYY-MM-DD' if datatype == 'datetime' else '是／否' if datatype == 'bool' else '0～5 星' if datatype == 'rating' else '輸入值')
+            value.setPlaceholderText(tr('Days, for example 30') if operator in ('recent_days', 'older_days') else 'YYYY-MM-DD' if datatype == 'datetime' else tr('Yes / No') if datatype == 'bool' else tr('0-5 stars') if datatype == 'rating' else tr('Enter a value'))
             self.changed.emit()
         def remove_row():
             for index in range(self.rowCount()):

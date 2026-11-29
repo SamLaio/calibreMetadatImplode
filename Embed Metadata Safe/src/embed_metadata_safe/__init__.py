@@ -1,15 +1,13 @@
+from calibre_plugins.embed_metadata_safe.i18n import _ as tr
 from calibre.customize import InterfaceActionBase
 
 
 class EmbedMetadataSafePlugin(InterfaceActionBase):
     name = 'Embed Metadata Safe'
-    description = (
-        'Repair malformed EPUB calibre:user_metadata entries before safely '
-        'embedding metadata into selected books.'
-    )
+    description = tr('Repair malformed EPUB calibre:user_metadata entries before safely embedding metadata into selected books.')
     supported_platforms = ['windows', 'osx', 'linux']
     author = 'SamLiao, codex'
-    version = (1, 0, 1)
+    version = (1, 0, 2)
     minimum_calibre_version = (9, 8, 0)
     actual_plugin = 'calibre_plugins.embed_metadata_safe.ui:EmbedMetadataSafeAction'
 

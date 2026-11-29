@@ -1,0 +1,287 @@
+msgid ""
+msgstr "Project-Id-Version: Tag Cloud 0.1.8\nLanguage: zh_Hant\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=1; plural=0;\n"
+
+msgid "\nEditing preserves series indices; removing a series resets the indices to 1."
+msgstr "\n修改時保留各書系列編號；移除時將編號重設為 1。"
+
+msgid "\nIf no author remains after removal, it will be set to \"Unknown\"."
+msgstr "\n若移除後沒有作者，會改為「未知」。"
+
+msgid " stars"
+msgstr " 星"
+
+msgid "<a href=\"tag:{value0}\" title=\"{value1} - {value2} books\" style=\"color:{value3};font-size:{value4}pt;font-weight:{value5};text-decoration:none\">{value6}</a>"
+msgstr "<a href=\"tag:{value0}\" title=\"{value1} · {value2} 本\" style=\"color:{value3};font-size:{value4}pt;font-weight:{value5};text-decoration:none\">{value6}</a>"
+
+msgid "... (the full original was shown in the editor)"
+msgstr "…（完整原文已於編輯視窗顯示）"
+
+msgid "A title cannot be cleared. Use Edit title instead."
+msgstr "書名不可清空，請使用修改書名。"
+
+msgid "A title cannot be empty. Use Edit title instead."
+msgstr "書名不能留空，請使用修改書名。"
+
+msgid "About to {value0} \"{value2}\" for {value1} books in the current scope.\nOriginal term: {value3}\nNew value: {value4}\nOther fields and other values in multi-value fields will be preserved."
+msgstr "即將{value0}目前統計範圍內 {value1} 本書籍的「{value2}」。\n原詞：{value3}\n新值：{value4}\n其他欄位及多值欄位中的其他值會保留。"
+
+msgid "All"
+msgstr "全部"
+
+msgid "Apply and configure shortcut..."
+msgstr "套用並設定快捷鍵…"
+
+msgid "Assign random font colors to terms (stable for the same term)"
+msgstr "隨機指定每個詞的字體顏色（同一詞保持固定）"
+
+msgid "Books or fields changed during confirmation. Nothing was written; refresh and try again."
+msgstr "確認期間書籍或欄位已變更，未寫入；請重新整理後重試。"
+
+msgid "Cannot complete the operation."
+msgstr "無法完成操作。"
+
+msgid "Cannot create the sidebar Tag Cloud."
+msgstr "無法建立側欄標籤雲。"
+
+msgid "Cannot read terms. Refresh to retry."
+msgstr "無法讀取標籤，請按重新整理。"
+
+msgid "Changing only case can affect shared values outside this scope. Use calibre's native category manager."
+msgstr "僅變更大小寫可能影響範圍外的共用值；請使用 calibre 原生分類管理。"
+
+msgid "Choose Yes or No."
+msgstr "請選擇是或否。"
+
+msgid "Choose a valid date."
+msgstr "請選擇有效日期。"
+
+msgid "Choose an existing allowed value for this field."
+msgstr "請選擇此欄位既有的允許值。"
+
+msgid "Choose cloud fields"
+msgstr "選擇詞雲欄位"
+
+msgid "Choose fields available in the dropdown"
+msgstr "勾選下拉選單可用的欄位"
+
+msgid "Choose font color"
+msgstr "選擇字體顏色"
+
+msgid "Clear current selection (on OK)"
+msgstr "清除目前選取（按確定後生效）"
+
+msgid "Clear search"
+msgstr "清除搜尋"
+
+msgid "Clear this value"
+msgstr "清空此值"
+
+msgid "Click action"
+msgstr "點選動作"
+
+msgid "Cloud source and filter field"
+msgstr "雲的統計與篩選欄位"
+
+msgid "Configure fields and font colors"
+msgstr "設定欄位與字體顏色"
+
+msgid "Current virtual library"
+msgstr "目前虛擬書庫"
+
+msgid "Data was saved, but refreshing the interface failed. Refresh manually."
+msgstr "資料已寫入，但介面更新失敗。請手動重新整理。"
+
+msgid "Display mode"
+msgstr "顯示模式"
+
+msgid "Edit"
+msgstr "修改"
+
+msgid "Edit cloud metadata"
+msgstr "詞雲書目修改"
+
+msgid "Enter a number"
+msgstr "輸入數字"
+
+msgid "Enter a valid language code, for example eng, zho or jpn."
+msgstr "請輸入有效的語言代碼，例如 eng、zho、jpn。"
+
+msgid "Enter a valid number."
+msgstr "請輸入有效數字。"
+
+msgid "Enter an integer"
+msgstr "輸入整數"
+
+msgid "Enter an integer."
+msgstr "請輸入整數。"
+
+msgid "Enter only the series name, without a trailing [index]. Existing indices are preserved."
+msgstr "請只輸入系列名稱，勿在尾端加上 [編號]；現有系列編號會保留。"
+
+msgid "Entire library"
+msgstr "整個書庫"
+
+msgid "Field contents changed during editing. Nothing was written; refresh and try again."
+msgstr "編輯期間欄位內容已變更，未寫入；請重新整理後重試。"
+
+msgid "Field contents changed. Refresh the cloud before continuing."
+msgstr "欄位內容已變更，請重新整理詞雲後再操作。"
+
+msgid "Floating Tag Cloud"
+msgstr "浮動標籤雲"
+
+msgid "Floating window"
+msgstr "浮動視窗"
+
+msgid "Follow Tag browser"
+msgstr "跟隨標籤瀏覽器"
+
+msgid "Full original comments (HTML preserved; edit here instead of replacing with the cloud summary):"
+msgstr "完整評論原文（保留 HTML，可在此修改；不使用詞雲摘要取代原文）："
+
+msgid "Intersection"
+msgstr "交集"
+
+msgid "New field value"
+msgstr "新欄位值"
+
+msgid "No"
+msgstr "否"
+
+msgid "No books match this term anymore. Refresh first."
+msgstr "此詞已沒有對應書籍，請重新整理。"
+
+msgid "No matching terms."
+msgstr "沒有符合的標籤。"
+
+msgid "Number of terms"
+msgstr "顯示詞彙數量"
+
+msgid "Number of terms to display"
+msgstr "顯示標籤數量"
+
+msgid "Only checked fields appear in the dropdown. Saved for the current library."
+msgstr "只有勾選的欄位會出現在下拉選單；依目前書庫保存。"
+
+msgid "Order"
+msgstr "排序"
+
+msgid "Palette color "
+msgstr "候選顏色 "
+
+msgid "Palette: click a color to edit. Without random colors, all terms use the first color."
+msgstr "候選顏色：點選色塊修改；未勾隨機時統一使用第一色。"
+
+msgid "Random order"
+msgstr "隨機排列"
+
+msgid "Ratings must be between 0 and 5 stars."
+msgstr "評分必須介於 0 至 5 星。"
+
+msgid "Ratings must use half-star increments."
+msgstr "評分請使用半星為單位。"
+
+msgid "Recount terms"
+msgstr "重新統計標籤"
+
+msgid "Remove"
+msgstr "移除"
+
+msgid "Restart calibre before opening Tag Cloud settings."
+msgstr "請先重新啟動 calibre，再開啟標籤雲設定。"
+
+msgid "Search terms"
+msgstr "搜尋標籤"
+
+msgid "Search terms (Enter)"
+msgstr "搜尋標籤（Enter）"
+
+msgid "Search terms..."
+msgstr "搜尋標籤……"
+
+msgid "Selected: "
+msgstr "已選："
+
+msgid "Series indices changed during confirmation. Nothing was written."
+msgstr "確認期間系列編號已變更，未寫入。"
+
+msgid "Show / hide Tag Cloud"
+msgstr "顯示／隱藏標籤雲"
+
+msgid "Show a metadata cloud in the sidebar or a floating window, with field selection, filtering and metadata editing."
+msgstr "以側欄或浮動視窗顯示書目詞雲，支援欄位選擇、篩書與書目修改。"
+
+msgid "Show or hide the left Tag Cloud"
+msgstr "顯示或隱藏左側標籤雲"
+
+msgid "Sidebar"
+msgstr "側欄"
+
+msgid "Single selection"
+msgstr "獨選"
+
+msgid "Source field"
+msgstr "統計欄位"
+
+msgid "Statistics scope"
+msgstr "統計範圍"
+
+msgid "Tag Cloud"
+msgstr "標籤雲"
+
+msgid "Tag Cloud 0.1.8 - Settings"
+msgstr "Tag Cloud 0.1.8 — 設定"
+
+msgid "Tag Cloud settings"
+msgstr "標籤雲設定"
+
+msgid "Tag Cloud; click terms to filter books"
+msgstr "標籤雲；點選標籤篩選書籍"
+
+msgid "The bottom panel toggle bar was not found."
+msgstr "找不到底部面板切換列。"
+
+msgid "The current category tree does not support an embedded Tag Cloud."
+msgstr "目前分類樹結構不支援嵌入標籤雲。"
+
+msgid "The library or field changed during confirmation. Nothing was written."
+msgstr "確認期間書庫或欄位已切換，未寫入。"
+
+msgid "The library or field changed. Reopen the context menu."
+msgstr "書庫或欄位已切換，請重新開啟右鍵選單。"
+
+msgid "The matching books changed. Refresh the cloud."
+msgstr "對應書籍已變更，請重新整理詞雲。"
+
+msgid "The new value cannot be empty. Use Remove to clear it."
+msgstr "新值不可空白；清空請使用移除。"
+
+msgid "There are {value0} books in the current scope; only values matching \"{value1}\" will change."
+msgstr "目前統計範圍內共 {value0} 本書籍；僅修改「{value1}」對應的值。"
+
+msgid "This field type does not support direct editing."
+msgstr "這個欄位類型不支援直接修改。"
+
+msgid "This is a read-only or calculated field and cannot be edited from the cloud."
+msgstr "這是唯讀或計算欄位，不能由詞雲修改。"
+
+msgid "This is a system or read-only field and cannot be edited from the cloud."
+msgstr "這是系統或唯讀欄位，不能由詞雲修改。"
+
+msgid "This summary represents different full comments. Edit books individually."
+msgstr "此摘要對應不同完整評論，請逐本編輯。"
+
+msgid "This summary represents different full comments. Edit individually to avoid overwriting different originals."
+msgstr "這個摘要對應不同的完整評論，請逐本編輯，避免覆蓋不同原文。"
+
+msgid "Writing and rollback both failed. Check affected books. Write: {value0}; rollback: {value1}"
+msgstr "寫入失敗且還原失敗，請檢查受影響書籍。寫入：{value0}；還原：{value1}"
+
+msgid "Writing failed; original values restored: {value0}"
+msgstr "寫入失敗，已還原原值：{value0}"
+
+msgid "Yes"
+msgstr "是"
+
+msgid "{value0} terms; showing {value1}"
+msgstr "{value0} 個詞彙；顯示 {value1} 個"

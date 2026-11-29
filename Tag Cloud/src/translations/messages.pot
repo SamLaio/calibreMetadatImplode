@@ -1,0 +1,287 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "\nEditing preserves series indices; removing a series resets the indices to 1."
+msgstr ""
+
+msgid "\nIf no author remains after removal, it will be set to \"Unknown\"."
+msgstr ""
+
+msgid " stars"
+msgstr ""
+
+msgid "<a href=\"tag:{value0}\" title=\"{value1} - {value2} books\" style=\"color:{value3};font-size:{value4}pt;font-weight:{value5};text-decoration:none\">{value6}</a>"
+msgstr ""
+
+msgid "... (the full original was shown in the editor)"
+msgstr ""
+
+msgid "A title cannot be cleared. Use Edit title instead."
+msgstr ""
+
+msgid "A title cannot be empty. Use Edit title instead."
+msgstr ""
+
+msgid "About to {value0} \"{value2}\" for {value1} books in the current scope.\nOriginal term: {value3}\nNew value: {value4}\nOther fields and other values in multi-value fields will be preserved."
+msgstr ""
+
+msgid "All"
+msgstr ""
+
+msgid "Apply and configure shortcut..."
+msgstr ""
+
+msgid "Assign random font colors to terms (stable for the same term)"
+msgstr ""
+
+msgid "Books or fields changed during confirmation. Nothing was written; refresh and try again."
+msgstr ""
+
+msgid "Cannot complete the operation."
+msgstr ""
+
+msgid "Cannot create the sidebar Tag Cloud."
+msgstr ""
+
+msgid "Cannot read terms. Refresh to retry."
+msgstr ""
+
+msgid "Changing only case can affect shared values outside this scope. Use calibre's native category manager."
+msgstr ""
+
+msgid "Choose Yes or No."
+msgstr ""
+
+msgid "Choose a valid date."
+msgstr ""
+
+msgid "Choose an existing allowed value for this field."
+msgstr ""
+
+msgid "Choose cloud fields"
+msgstr ""
+
+msgid "Choose fields available in the dropdown"
+msgstr ""
+
+msgid "Choose font color"
+msgstr ""
+
+msgid "Clear current selection (on OK)"
+msgstr ""
+
+msgid "Clear search"
+msgstr ""
+
+msgid "Clear this value"
+msgstr ""
+
+msgid "Click action"
+msgstr ""
+
+msgid "Cloud source and filter field"
+msgstr ""
+
+msgid "Configure fields and font colors"
+msgstr ""
+
+msgid "Current virtual library"
+msgstr ""
+
+msgid "Data was saved, but refreshing the interface failed. Refresh manually."
+msgstr ""
+
+msgid "Display mode"
+msgstr ""
+
+msgid "Edit"
+msgstr ""
+
+msgid "Edit cloud metadata"
+msgstr ""
+
+msgid "Enter a number"
+msgstr ""
+
+msgid "Enter a valid language code, for example eng, zho or jpn."
+msgstr ""
+
+msgid "Enter a valid number."
+msgstr ""
+
+msgid "Enter an integer"
+msgstr ""
+
+msgid "Enter an integer."
+msgstr ""
+
+msgid "Enter only the series name, without a trailing [index]. Existing indices are preserved."
+msgstr ""
+
+msgid "Entire library"
+msgstr ""
+
+msgid "Field contents changed during editing. Nothing was written; refresh and try again."
+msgstr ""
+
+msgid "Field contents changed. Refresh the cloud before continuing."
+msgstr ""
+
+msgid "Floating Tag Cloud"
+msgstr ""
+
+msgid "Floating window"
+msgstr ""
+
+msgid "Follow Tag browser"
+msgstr ""
+
+msgid "Full original comments (HTML preserved; edit here instead of replacing with the cloud summary):"
+msgstr ""
+
+msgid "Intersection"
+msgstr ""
+
+msgid "New field value"
+msgstr ""
+
+msgid "No"
+msgstr ""
+
+msgid "No books match this term anymore. Refresh first."
+msgstr ""
+
+msgid "No matching terms."
+msgstr ""
+
+msgid "Number of terms"
+msgstr ""
+
+msgid "Number of terms to display"
+msgstr ""
+
+msgid "Only checked fields appear in the dropdown. Saved for the current library."
+msgstr ""
+
+msgid "Order"
+msgstr ""
+
+msgid "Palette color "
+msgstr ""
+
+msgid "Palette: click a color to edit. Without random colors, all terms use the first color."
+msgstr ""
+
+msgid "Random order"
+msgstr ""
+
+msgid "Ratings must be between 0 and 5 stars."
+msgstr ""
+
+msgid "Ratings must use half-star increments."
+msgstr ""
+
+msgid "Recount terms"
+msgstr ""
+
+msgid "Remove"
+msgstr ""
+
+msgid "Restart calibre before opening Tag Cloud settings."
+msgstr ""
+
+msgid "Search terms"
+msgstr ""
+
+msgid "Search terms (Enter)"
+msgstr ""
+
+msgid "Search terms..."
+msgstr ""
+
+msgid "Selected: "
+msgstr ""
+
+msgid "Series indices changed during confirmation. Nothing was written."
+msgstr ""
+
+msgid "Show / hide Tag Cloud"
+msgstr ""
+
+msgid "Show a metadata cloud in the sidebar or a floating window, with field selection, filtering and metadata editing."
+msgstr ""
+
+msgid "Show or hide the left Tag Cloud"
+msgstr ""
+
+msgid "Sidebar"
+msgstr ""
+
+msgid "Single selection"
+msgstr ""
+
+msgid "Source field"
+msgstr ""
+
+msgid "Statistics scope"
+msgstr ""
+
+msgid "Tag Cloud"
+msgstr ""
+
+msgid "Tag Cloud 0.1.8 - Settings"
+msgstr ""
+
+msgid "Tag Cloud settings"
+msgstr ""
+
+msgid "Tag Cloud; click terms to filter books"
+msgstr ""
+
+msgid "The bottom panel toggle bar was not found."
+msgstr ""
+
+msgid "The current category tree does not support an embedded Tag Cloud."
+msgstr ""
+
+msgid "The library or field changed during confirmation. Nothing was written."
+msgstr ""
+
+msgid "The library or field changed. Reopen the context menu."
+msgstr ""
+
+msgid "The matching books changed. Refresh the cloud."
+msgstr ""
+
+msgid "The new value cannot be empty. Use Remove to clear it."
+msgstr ""
+
+msgid "There are {value0} books in the current scope; only values matching \"{value1}\" will change."
+msgstr ""
+
+msgid "This field type does not support direct editing."
+msgstr ""
+
+msgid "This is a read-only or calculated field and cannot be edited from the cloud."
+msgstr ""
+
+msgid "This is a system or read-only field and cannot be edited from the cloud."
+msgstr ""
+
+msgid "This summary represents different full comments. Edit books individually."
+msgstr ""
+
+msgid "This summary represents different full comments. Edit individually to avoid overwriting different originals."
+msgstr ""
+
+msgid "Writing and rollback both failed. Check affected books. Write: {value0}; rollback: {value1}"
+msgstr ""
+
+msgid "Writing failed; original values restored: {value0}"
+msgstr ""
+
+msgid "Yes"
+msgstr ""
+
+msgid "{value0} terms; showing {value1}"
+msgstr ""

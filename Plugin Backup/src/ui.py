@@ -1,3 +1,4 @@
+from calibre_plugins.plugin_backup.i18n import _ as tr
 import json
 import tempfile
 from datetime import datetime
@@ -15,42 +16,42 @@ from .core import inspect_backup, installed_plugins
 
 
 def version_text(version):
-    return '.'.join(map(str, version)) if version else '未知／載入失敗'
+    return '.'.join(map(str, version)) if version else tr('Unknown / failed to load')
 
 
 class ImportDialog(QDialog):
     def __init__(self, parent, manifest, installed):
         super().__init__(parent)
-        self.setWindowTitle('確認匯入外掛')
+        self.setWindowTitle(tr('Confirm plugin import'))
         self.resize(760, 480)
         layout = QVBoxLayout(self)
-        layout.addWidget(QLabel('將安裝以下外掛並還原其啟用狀態。同名外掛會被覆蓋，其他外掛保留。', self))
+        layout.addWidget(QLabel(tr('The following plugins will be installed and their enabled states restored. Existing plugins with the same names will be overwritten; others are retained.'), self))
         entries = manifest['plugins']
         table = QTableWidget(len(entries), 4, self)
-        table.setHorizontalHeaderLabels(['外掛', '備份版本', '目前版本', '操作'])
+        table.setHorizontalHeaderLabels([tr('Plugin'), tr('Backup version'), tr('Current version'), tr('Action')])
         table.setEditTriggers(QTableWidget.EditTrigger.NoEditTriggers)
         for row, entry in enumerate(entries):
             current = installed.get(entry['name'])
-            action = '覆蓋'
+            action = tr('Overwrite')
             if current is None:
-                action = '新增'
+                action = tr('Add')
             elif entry['version'] and current['version'] and tuple(entry['version']) < tuple(current['version']):
-                action = '覆蓋（降版）'
+                action = tr('Overwrite (downgrade)')
             for col, value in enumerate((entry['name'], version_text(entry['version']),
-                                         version_text(current['version']) if current else '未安裝', action)):
+                                         version_text(current['version']) if current else tr('Not installed'), action)):
                 table.setItem(row, col, QTableWidgetItem(value))
         table.horizontalHeader().setStretchLastSection(True)
         table.resizeColumnsToContents()
         layout.addWidget(table)
-        self.settings = QCheckBox('一併還原設定（覆蓋目前設定，保留這台電腦的書庫位置）', self)
+        self.settings = QCheckBox(tr("Restore settings too (overwrite current settings; keep this computer's library locations)"), self)
         self.settings.setEnabled('settings' in manifest)
         layout.addWidget(self.settings)
-        layout.addWidget(QLabel('備份包含設定，可選擇是否還原。' if 'settings' in manifest else '此備份未包含設定。', self))
-        note = QLabel('匯入後需重新啟動 calibre。請只匯入您信任的外掛備份。', self)
+        layout.addWidget(QLabel(tr('This backup contains settings that can be restored.') if 'settings' in manifest else tr('This backup contains no settings.'), self))
+        note = QLabel(tr('Restart calibre after import. Import only plugin backups you trust.'), self)
         note.setWordWrap(True)
         layout.addWidget(note)
         buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Cancel, self)
-        self.import_button = buttons.addButton(f'匯入 {len(entries)} 支外掛', QDialogButtonBox.ButtonRole.AcceptRole)
+        self.import_button = buttons.addButton(tr('Import {value0} plugins').format(value0=len(entries)), QDialogButtonBox.ButtonRole.AcceptRole)
         buttons.accepted.connect(self.accept)
         buttons.rejected.connect(self.reject)
         layout.addWidget(buttons)
@@ -63,30 +64,30 @@ class BackupDialog(QDialog):
         self.process = None
         self.temporary = None
         self.output = b''
-        self.setWindowTitle('外掛備份與還原')
+        self.setWindowTitle(tr('Plugin backup and restore'))
         self.resize(720, 600)
         layout = QVBoxLayout(self)
         self.heading = QLabel(self)
         layout.addWidget(self.heading)
         self.table = QTableWidget(0, 4, self)
-        self.table.setHorizontalHeaderLabels(['全選', '第三方外掛', '版本', '狀態'])
+        self.table.setHorizontalHeaderLabels([tr('Select all'), tr('Third-party plugin'), tr('Version'), tr('Status')])
         self.table.setEditTriggers(QTableWidget.EditTrigger.NoEditTriggers)
         self.table.horizontalHeader().setSectionsClickable(True)
         self.table.horizontalHeader().sectionClicked.connect(self.toggle_all)
-        self.table.horizontalHeaderItem(0).setToolTip('按一下全選，再按一次取消全選')
+        self.table.horizontalHeaderItem(0).setToolTip(tr('Click to select all; click again to deselect all'))
         self.table.horizontalHeader().setStretchLastSection(True)
         layout.addWidget(self.table)
-        self.include_settings = QCheckBox('一併備份設定（勾選匯出：所選外掛；全部匯出：完整設定）', self)
+        self.include_settings = QCheckBox(tr('Include settings (selected export: selected plugins; export all: all settings)'), self)
         layout.addWidget(self.include_settings)
-        note = QLabel('勾選匯出只含可辨識的專用設定；共用或動態路徑設定請用完整備份。設定可能含帳號或 API 金鑰，請妥善保管。書庫與書檔不在範圍。', self)
+        note = QLabel(tr('Selected exports include only identifiable dedicated settings. Use a full backup for shared or dynamic settings paths. Settings may contain accounts or API keys; store safely. Libraries and book files are not included.'), self)
         note.setWordWrap(True)
         layout.addWidget(note)
-        self.selected_button = QPushButton('匯出勾選', self)
+        self.selected_button = QPushButton(tr('Export selected'), self)
         self.selected_button.clicked.connect(lambda: self.export_plugins(selected=True))
         row = QHBoxLayout()
         row.addWidget(self.selected_button)
-        self.export_button = QPushButton('匯出全部', self)
-        self.import_button = QPushButton('匯入備份', self)
+        self.export_button = QPushButton(tr('Export all'), self)
+        self.import_button = QPushButton(tr('Import backup'), self)
         self.export_button.clicked.connect(self.export_plugins)
         self.import_button.clicked.connect(self.import_plugins)
         row.addWidget(self.export_button)
@@ -95,7 +96,7 @@ class BackupDialog(QDialog):
         self.progress = QProgressBar(self)
         self.progress.hide()
         layout.addWidget(self.progress)
-        self.status = QLabel('就緒。', self)
+        self.status = QLabel(tr('Ready.'), self)
         self.status.setTextFormat(Qt.TextFormat.PlainText)
         self.status.setWordWrap(True)
         layout.addWidget(self.status)
@@ -105,10 +106,10 @@ class BackupDialog(QDialog):
         self.details.hide()
         layout.addWidget(self.details)
         footer = QHBoxLayout()
-        self.restart_button = QPushButton('重新啟動 calibre', self)
+        self.restart_button = QPushButton(tr('Restart calibre'), self)
         self.restart_button.hide()
         self.restart_button.clicked.connect(lambda: self.gui.quit(restart=True))
-        self.close_button = QPushButton('關閉', self)
+        self.close_button = QPushButton(tr('Close'), self)
         self.close_button.clicked.connect(self.reject)
         footer.addWidget(self.restart_button)
         footer.addStretch()
@@ -127,14 +128,14 @@ class BackupDialog(QDialog):
 
     def refresh(self):
         self.plugins = installed_plugins()
-        self.heading.setText(f'目前安裝 {len(self.plugins)} 支第三方外掛（包含停用或載入失敗的外掛）。')
+        self.heading.setText(tr('{value0} third-party plugins installed (including disabled or failed plugins).').format(value0=len(self.plugins)))
         self.table.setRowCount(len(self.plugins))
         for row, plugin in enumerate(self.plugins):
             item = QTableWidgetItem()
             item.setFlags(Qt.ItemFlag.ItemIsEnabled | Qt.ItemFlag.ItemIsUserCheckable)
             item.setCheckState(Qt.CheckState.Unchecked)
             self.table.setItem(row, 0, item)
-            for col, value in enumerate((plugin['name'], version_text(plugin['version']), '啟用' if plugin['enabled'] else '停用')):
+            for col, value in enumerate((plugin['name'], version_text(plugin['version']), tr('Enabled') if plugin['enabled'] else tr('Disabled'))):
                 self.table.setItem(row, col + 1, QTableWidgetItem(value))
         self.table.resizeColumnsToContents()
 
@@ -142,18 +143,18 @@ class BackupDialog(QDialog):
         names = [p['name'] for row, p in enumerate(self.plugins)
                  if self.table.item(row, 0).checkState() == Qt.CheckState.Checked] if selected else None
         if selected and not names:
-            self.status.setText('請先勾選要匯出的外掛。')
+            self.status.setText(tr('Select plugins to export first.'))
             return
         if not self.plugins:
-            self.status.setText('目前沒有可匯出的第三方外掛。')
+            self.status.setText(tr('No third-party plugins are available to export.'))
             return
-        filename, _ = QFileDialog.getSaveFileName(self, '匯出外掛備份',
-            'calibre-plugins-' + datetime.now().strftime('%Y%m%d-%H%M%S') + '.zip', 'ZIP 備份 (*.zip)')
+        filename, _ = QFileDialog.getSaveFileName(self, tr('Export plugin backup'),
+            'calibre-plugins-' + datetime.now().strftime('%Y%m%d-%H%M%S') + '.zip', tr('ZIP backups (*.zip)'))
         if filename:
             self.start_worker('export', filename, self.include_settings.isChecked(), names)
 
     def import_plugins(self):
-        filename, _ = QFileDialog.getOpenFileName(self, '選擇外掛備份', '', 'ZIP 備份 (*.zip)')
+        filename, _ = QFileDialog.getOpenFileName(self, tr('Choose plugin backup'), '', tr('ZIP backups (*.zip)'))
         if not filename:
             return
         try:
@@ -162,7 +163,7 @@ class BackupDialog(QDialog):
             if confirm.exec() == QDialog.DialogCode.Accepted:
                 self.start_worker('import', filename, confirm.settings.isChecked())
         except Exception as error:
-            error_dialog(self, '無法匯入', '備份檢查失敗。', det_msg=str(error), show=True)
+            error_dialog(self, tr('Cannot import'), tr('Backup validation failed.'), det_msg=str(error), show=True)
 
     def set_busy(self, busy):
         self.table.setEnabled(not busy)
@@ -185,7 +186,7 @@ class BackupDialog(QDialog):
         self.details.hide()
         self.set_busy(True)
         self.progress.setRange(0, 0)
-        self.status.setText('正在準備…')
+        self.status.setText(tr('Preparing…'))
         self.process = QProcess(self)
         self.process.setProcessChannelMode(QProcess.ProcessChannelMode.MergedChannels)
         self.process.readyReadStandardOutput.connect(self.read_progress)
@@ -222,14 +223,14 @@ class BackupDialog(QDialog):
             return
         try:
             if code != 0 or not self.report.is_file():
-                raise RuntimeError('背景作業未完成，請檢查備份檔與安裝目錄。')
+                raise RuntimeError(tr('The background job did not finish. Check the backup and installation folders.'))
             result = json.loads(self.report.read_text('utf-8'))
             failed = result['failed']
             if self.mode == 'export':
                 if failed:
-                    self.status.setText('匯出失敗，原有備份保留。')
+                    self.status.setText(tr('Export failed; the existing backup was retained.'))
                 else:
-                    self.status.setText(f"已匯出 {result['exported']} 支外掛" + ('及設定' if result['settings_included'] else '') + f'。\n{self.filename}')
+                    self.status.setText(tr('Exported {value0} plugins').format(value0=result['exported']) + (tr('and settings') if result['settings_included'] else '') + f'。\n{self.filename}')
             else:
                 from calibre.customize.ui import config
                 config.refresh()
@@ -238,13 +239,13 @@ class BackupDialog(QDialog):
                     prefs.refresh()
                 self.gui.must_restart_before_config = True
                 self.restart_button.show()
-                self.status.setText(f"已匯入 {len(result['installed'])} 支外掛，失敗 {len(failed)} 支。請重新啟動 calibre。"
-                    + ('\n設定已還原。' if result.get('settings_restored') else '\n設定未還原。'))
+                self.status.setText(tr('Imported {value0} plugins; {value1} failed. Restart calibre.').format(value0=len(result['installed']), value1=len(failed))
+                    + (tr('\nSettings restored.') if result.get('settings_restored') else tr('\nSettings not restored.')))
             if failed:
                 self.details.setPlainText('\n'.join(f"{item['name']}：{item['error']}" for item in failed))
                 self.details.show()
         except Exception as error:
-            self.status.setText('作業失敗。若已開始匯入，請重新啟動 calibre 再檢查安裝清單。')
+            self.status.setText(tr('The operation failed. If import started, restart calibre and check installed plugins.'))
             self.details.setPlainText(str(error))
             self.details.show()
         finally:
@@ -270,7 +271,7 @@ class PluginBackupAction(InterfaceAction):
     dont_add_to = frozenset(('toolbar', 'toolbar-device', 'toolbar-child', 'menubar', 'menubar-device',
                              'context-menu', 'context-menu-device', 'context-menu-cover-browser',
                              'context-menu-split', 'searchbar'))
-    action_spec = ('外掛備份', 'save.png', '一次匯出或批次匯入第三方外掛，可選是否包含設定', None)
+    action_spec = (tr('Plugin backup'), 'save.png', tr('Export or import third-party plugins in bulk, optionally including settings'), None)
 
     def genesis(self):
         self.qaction.setVisible(False)
@@ -296,7 +297,7 @@ class PreferencesEntry(QObject):
             if hasattr(window, 'bb') and isinstance(window.bb, QDialogButtonBox):
                 button = getattr(window, '_plugin_backup_button', None)
                 if button is None and event.type() == QEvent.Type.Show:
-                    button = QPushButton('匯出／匯入外掛…', window)
+                    button = QPushButton(tr('Export / import plugins…'), window)
                     button.setAutoDefault(False)
                     window.bb.addButton(button, QDialogButtonBox.ButtonRole.ActionRole)
                     button.clicked.connect(lambda: BackupDialog(self.action.gui).exec())

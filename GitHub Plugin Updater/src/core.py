@@ -1,4 +1,5 @@
 """Manifest validation and update planning; checking never downloads a package."""
+from calibre_plugins.github_plugin_updater.i18n import _ as tr
 import hashlib
 import json
 import re
@@ -21,30 +22,39 @@ MAX_PACKAGE = 256 * 1024 * 1024
 
 def repository(value):
     value = value.strip()
+    if '://' in value and urlsplit(value).hostname != 'github.com':
+        from calibre_plugins.github_plugin_updater import gitea
+        return gitea.repository(value)
     if '://' in value:
         parsed = urlsplit(value)
         if (parsed.scheme != 'https' or parsed.hostname != 'github.com' or parsed.username
                 or parsed.password or parsed.port not in (None, 443)):
-            raise ValueError('來源必須為 GitHub HTTPS 網址。')
+            raise ValueError(tr('The source must be a GitHub HTTPS URL.'))
         parts = parsed.path.strip('/').split('/')
         if len(parts) < 2:
-            raise ValueError('GitHub 網址缺少庫名稱。')
+            raise ValueError(tr('The GitHub URL is missing a repository name.'))
         value = '/'.join(parts[:2])
     value = value.rstrip('/').removesuffix('.git')
     if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9-]*/[A-Za-z0-9_.-]+', value):
-        raise ValueError('來源必須為 GitHub 的 owner/repo。')
+        raise ValueError(tr('The source must be a GitHub owner/repo.'))
     if value.split('/')[1] in ('.', '..'):
-        raise ValueError('GitHub 庫名稱無效。')
+        raise ValueError(tr('Invalid GitHub repository name.'))
     return value
 
 
 def source_id(repo):
-    return 'github:' + repository(repo).lower()
+    repo = repository(repo)
+    return ('gitea:' if repo.startswith('https://') else 'github:') + repo.lower()
+
+
+def source_url(repo):
+    repo = repository(repo)
+    return repo if repo.startswith('https://') else 'https://github.com/' + repo
 
 
 def version(value):
     if not isinstance(value, list) or not value or len(value) > 16 or any(type(n) is not int or n < 0 for n in value):
-        raise ValueError('外掛數字版號無效。')
+        raise ValueError(tr('Invalid numeric plugin version.'))
     return tuple(value)
 
 
@@ -60,7 +70,7 @@ def payload_digest(path):
             if member.is_dir() or member.filename == IDENTITY:
                 continue
             if member.file_size > MAX_PACKAGE:
-                raise ValueError('外掛檔案超過大小限制。')
+                raise ValueError(tr('The plugin file exceeds the size limit.'))
             name = member.filename.encode('utf-8')
             result.update(len(name).to_bytes(8, 'big'))
             result.update(name)
@@ -81,12 +91,12 @@ def identity(path):
         if IDENTITY not in names:
             return None
         if names.count(IDENTITY) != 1 or archive.getinfo(IDENTITY).file_size > MAX_JSON:
-            raise ValueError('外掛身分檔重複或過大。')
+            raise ValueError(tr('The plugin identity file is duplicated or too large.'))
         data = json.loads(archive.read(IDENTITY))
         if not isinstance(data, dict) or not isinstance(data.get('id'), str) or not isinstance(data.get('source'), str):
-            raise ValueError('外掛身分檔無效。')
+            raise ValueError(tr('Invalid plugin identity file.'))
         if not re.fullmatch(r'[0-9a-f]{64}', data.get('sha256', '')):
-            raise ValueError('外掛身分檔缺少內容 SHA-256。')
+            raise ValueError(tr('The plugin identity file is missing the content SHA-256.'))
         return data
 
 
@@ -95,7 +105,7 @@ def github_url(url):
     host = parsed.hostname or ''
     if (parsed.scheme != 'https' or parsed.username or parsed.password or parsed.port not in (None, 443)
             or not (host in ('github.com', 'api.github.com') or host.endswith('.githubusercontent.com'))):
-        raise ValueError('下載網址必須為 GitHub HTTPS 網址。')
+        raise ValueError(tr('The download URL must use GitHub HTTPS.'))
     return url
 
 
@@ -124,7 +134,7 @@ def fetch(url, limit):
         try:
             until = json.loads(cooldown.read_text(encoding='utf-8'))['until']
             if isinstance(until, (int, float)) and until > time.time():
-                raise ValueError('GitHub API 額度已用完或暫時限流，請於 ' + datetime.fromtimestamp(until).astimezone().strftime('%Y-%m-%d %H:%M:%S %Z') + ' 後重試。')
+                raise ValueError(tr('GitHub API quota exhausted or temporarily rate-limited. Retry after ') + datetime.fromtimestamp(until).astimezone().strftime('%Y-%m-%d %H:%M:%S %Z') + tr('.'))
         except (OSError, KeyError, TypeError, json.JSONDecodeError):
             pass
     request = Request(url, headers={'User-Agent': 'calibre-github-plugin-updater/0.3.1'})
@@ -136,7 +146,7 @@ def fetch(url, limit):
             data = response.read(limit + 1)
     except HTTPError as error:
         if api and error.code == 401:
-            raise ValueError('GitHub Token 無效或已到期，請到管理來源重新設定或清除。') from None
+            raise ValueError(tr('The GitHub token is invalid or expired. Reset or clear it in Manage sources.')) from None
         if not api or error.code not in (403, 429):
             raise
         message = error.read(MAX_JSON).decode('utf-8', errors='replace').lower()
@@ -149,9 +159,9 @@ def fetch(url, limit):
             until = now + 60
         if cache is not None:
             cooldown.write_text(json.dumps({'until': until}), encoding='utf-8')
-        raise ValueError('GitHub API 額度已用完或暫時限流，請於 ' + datetime.fromtimestamp(until).astimezone().strftime('%Y-%m-%d %H:%M:%S %Z') + ' 後重試。' + ('已使用 Token；登入額度仍有限制。' if API_TOKEN else '匿名額度由同一出口 IP 共用。')) from None
+        raise ValueError(tr('GitHub API quota exhausted or temporarily rate-limited. Retry after ') + datetime.fromtimestamp(until).astimezone().strftime('%Y-%m-%d %H:%M:%S %Z') + tr('.') + (tr('A token is in use; authenticated quotas still apply.') if API_TOKEN else tr('Anonymous quotas are shared by the public IP address.'))) from None
     if len(data) > limit:
-        raise ValueError('下載內容超過大小限制。')
+        raise ValueError(tr('The download exceeds the size limit.'))
     if cached is not None:
         json.loads(data)
         cached.write_bytes(data)
@@ -161,49 +171,64 @@ def fetch(url, limit):
 def validate_token(value):
     value = value.strip()
     if value and not re.fullmatch(r'[A-Za-z0-9_]{1,512}', value):
-        raise ValueError('Token 格式無效，請只貼上 GitHub Token，不要包含網址或其他文字。')
+        raise ValueError(tr('Invalid token format. Paste only the token, not a URL or other text.'))
     return value
 
 
 def manifest(data, repo):
-    if not isinstance(data, dict) or data.get('format') != FORMAT or data.get('schema') != 1 or data.get('source') != source_id(repo):
-        raise ValueError('更新清單格式或來源不符。')
+    if not isinstance(data, dict) or data.get('format') != FORMAT or data.get('schema') != 1 or (not repo.startswith('https://') and data.get('source') != source_id(repo)):
+        raise ValueError(tr('The update manifest format or source does not match.'))
+    publisher = data.get('identity_source', data.get('source'))
+    if repo.startswith('https://'):
+        if isinstance(data.get('source'), str) and data['source'].startswith('gitea:') and data['source'] != source_id(repo):
+            raise ValueError(tr('The update manifest format or source does not match.'))
+        for declared in (data.get('source'), publisher):
+            if not isinstance(declared, str) or not declared.startswith(('github:', 'gitea:')):
+                raise ValueError(tr('Invalid manifest package identity source.'))
+            kind, location = declared.split(':', 1)
+            if source_id(location) != declared or (kind == 'gitea') != location.startswith('https://'):
+                raise ValueError(tr('Invalid manifest package identity source.'))
+    elif publisher != data['source']:
+        raise ValueError(tr('Invalid manifest package identity source.'))
     entries = data.get('plugins')
     if not isinstance(entries, list) or len(entries) > 1000:
-        raise ValueError('外掛清單無效或過長。')
+        raise ValueError(tr('The plugin list is invalid or too long.'))
     ids, names, assets = set(), set(), set()
     for entry in entries:
         if not isinstance(entry, dict):
-            raise ValueError('外掛清單項目無效。')
+            raise ValueError(tr('Invalid plugin manifest entry.'))
         for key in ('id', 'name', 'asset', 'sha256', 'package_sha256'):
             if not isinstance(entry.get(key), str) or not entry[key]:
-                raise ValueError('外掛清單缺少必要欄位。')
+                raise ValueError(tr('A plugin manifest entry is missing required fields.'))
         if not re.fullmatch(r'[a-z0-9][a-z0-9._-]{0,159}', entry['id']):
-            raise ValueError('外掛 ID 無效。')
+            raise ValueError(tr('Invalid plugin ID.'))
         if any(c in entry['name'] for c in '/\\\x00') or len(entry['name']) > 180:
-            raise ValueError('外掛名稱無效。')
+            raise ValueError(tr('Invalid plugin name.'))
         if any(not re.fullmatch(r'[0-9a-f]{64}', entry[k]) for k in ('sha256', 'package_sha256')):
-            raise ValueError('SHA-256 格式無效。')
+            raise ValueError(tr('Invalid SHA-256 format.'))
         if '/' in entry['asset'] or '\\' in entry['asset'] or not entry['asset'].endswith('.zip'):
-            raise ValueError('安裝附件名稱無效。')
+            raise ValueError(tr('Invalid installation asset name.'))
         version(entry.get('version'))
         version(entry.get('minimum_calibre_version'))
         platforms = entry.get('supported_platforms')
         if not isinstance(platforms, list) or not platforms or any(p not in ('windows', 'osx', 'linux') for p in platforms):
-            raise ValueError('支援平台無效。')
+            raise ValueError(tr('Invalid supported platforms.'))
         if type(entry.get('size')) is not int or not 0 < entry['size'] <= MAX_PACKAGE:
-            raise ValueError('安裝包大小無效。')
+            raise ValueError(tr('Invalid package size.'))
         if entry['id'] in ids or entry['name'] in names or entry['asset'] in assets:
-            raise ValueError('更新清單有重複外掛或附件。')
+            raise ValueError(tr('The update manifest contains duplicate plugins or assets.'))
         ids.add(entry['id']); names.add(entry['name']); assets.add(entry['asset'])
     return entries
 
 
 def release_asset_url(repo, asset):
+    if repo.startswith('https://'):
+        from calibre_plugins.github_plugin_updater import gitea
+        return gitea.asset_url(repo, asset)
     url = asset['browser_download_url']
     prefix = f'https://github.com/{repo}/releases/download/'
     if not url.lower().startswith(prefix.lower()):
-        raise ValueError('附件不屬於指定 GitHub 庫。')
+        raise ValueError(tr('The asset does not belong to the specified GitHub repository.'))
     asset_id = asset.get('id')
     if type(asset_id) is int and asset_id > 0:
         url += ('&' if '?' in url else '?') + f'calibre_asset={asset_id}'
@@ -216,16 +241,16 @@ def external_entry(repo, plugin_id, name, number, mode, release, expected):
                  package_sha256=None, size=0, asset=expected, asset_id=None, url=None)
     try:
         if release is None:
-            raise ValueError('相同外掛版號有多個正式發行，無法唯一配對。')
+            raise ValueError(tr('Multiple stable releases have the same plugin version; cannot select uniquely.'))
         assets = [a for a in release.get('assets', []) if a.get('name') == expected]
         if len(assets) != 1:
-            raise ValueError('找不到唯一的版本 ZIP：' + expected)
+            raise ValueError(tr('Cannot find a unique version ZIP: ') + expected)
         asset = assets[0]
         if type(asset.get('size')) is not int or not 0 < asset['size'] <= MAX_PACKAGE:
-            raise ValueError('附件大小無效。')
+            raise ValueError(tr('Invalid asset size.'))
         stamp = asset.get('digest')
         if stamp is not None and not re.fullmatch(r'sha256:[0-9a-f]{64}', stamp):
-            raise ValueError('GitHub 附件 digest 無效。')
+            raise ValueError(tr('Invalid GitHub asset digest.'))
         entry.update(size=asset['size'], url=release_asset_url(repo, asset), asset_id=asset.get('id'),
                      package_sha256=stamp[7:] if stamp else None)
     except (KeyError, ValueError) as error:
@@ -236,10 +261,10 @@ def external_entry(repo, plugin_id, name, number, mode, release, expected):
 def single_entries(repo, rule, get=fetch):
     release = json.loads(get(f'https://api.github.com/repos/{repo}/releases/latest', MAX_JSON))
     if release.get('draft') or release.get('prerelease'):
-        raise ValueError('只接受正式發行。')
+        raise ValueError(tr('Only stable releases are accepted.'))
     match = re.fullmatch(r'v?([0-9]+(?:\.[0-9]+)+)', release.get('tag_name', ''))
     if not match:
-        raise ValueError('正式發行標籤無法解析成數字版號。')
+        raise ValueError(tr('The stable release tag is not a numeric version.'))
     number = tuple(map(int, match[1].split('.')))
     return [external_entry(repo, rule['id'], rule['name'], number, 'single', release, rule['asset'])]
 
@@ -249,7 +274,7 @@ def prefixed_entries(repo, rules, get=fetch):
     for page in range(1, 21):
         releases = json.loads(get(f'https://api.github.com/repos/{repo}/releases?per_page=100&page={page}', 8 * MAX_JSON))
         if not isinstance(releases, list) or len(releases) > 100:
-            raise ValueError('GitHub 發行列表格式無效。')
+            raise ValueError(tr('Invalid GitHub releases response.'))
         for release in releases:
             if release.get('draft') or release.get('prerelease'):
                 continue
@@ -265,7 +290,7 @@ def prefixed_entries(repo, rules, get=fetch):
         if len(releases) < 100:
             break
     else:
-        raise ValueError('發行超過 2000 筆，未完成掃描，不採用部分結果。')
+        raise ValueError(tr('More than 2000 releases; scan incomplete, partial results are not used.'))
     result = []
     for prefix, (number, releases) in sorted(candidates.items()):
         release = releases[0] if len(releases) == 1 else None
@@ -275,25 +300,34 @@ def prefixed_entries(repo, rules, get=fetch):
     return result
 
 
-def release_entries(repo, get=fetch):
+def release_entries(repo, get=None):
     repo = repository(repo)
+    gitea_source = repo.startswith('https://')
+    if gitea_source:
+        from calibre_plugins.github_plugin_updater import gitea
+        endpoint = gitea.api(repo) + '/releases/latest'
+        if get is None:
+            get = lambda url, limit: gitea.fetch(url, limit, repo)
+    else:
+        endpoint = f'https://api.github.com/repos/{repo}/releases/latest'
+        get = get or fetch
     if repo.lower() == 'kiwidude68/calibre_plugins':
         from .prefixes import PREFIX_RULES
         return prefixed_entries(repo, PREFIX_RULES[repo.lower()], get)
     if repo.lower() == 'hamsterexastris/calibre-azw6-image-merge':
         from .singles import SINGLE_RULES
         return single_entries(repo, SINGLE_RULES[repo.lower()], get)
-    release = json.loads(get(f'https://api.github.com/repos/{repo}/releases/latest', MAX_JSON))
+    release = json.loads(get(endpoint, MAX_JSON))
     if release.get('draft') or release.get('prerelease'):
-        raise ValueError('只接受正式發行。')
+        raise ValueError(tr('Only stable releases are accepted.'))
     assets = release.get('assets', [])
     by_name = {}
     for asset in assets:
         if asset['name'] in by_name:
-            raise ValueError('發行附件名稱重複。')
+            raise ValueError(tr('Duplicate release asset names.'))
         by_name[asset['name']] = asset
     if 'plugins.json' not in by_name:
-        raise ValueError('此庫最新正式發行沒有 plugins.json，請發布更新清單。')
+        raise ValueError(tr("This repository's latest stable release has no plugins.json. Publish an update manifest."))
     data = json.loads(get(release_asset_url(repo, by_name['plugins.json']), MAX_JSON))
     entries = manifest(data, repo)
     result = []
@@ -301,8 +335,11 @@ def release_entries(repo, get=fetch):
         # GitHub rewrites spaces in uploaded attachment names to dots.
         asset = by_name.get(entry['asset']) or by_name.get(entry['asset'].replace(' ', '.'))
         if not asset or asset.get('size') != entry['size']:
-            raise ValueError('清單與發行附件不一致。')
-        result.append(dict(entry, mode='manifest', source=source_id(repo), repo=repo, url=release_asset_url(repo, asset)))
+            raise ValueError(tr('The manifest and release assets do not match.'))
+        row = dict(entry, mode='manifest', source=source_id(repo), repo=repo, url=release_asset_url(repo, asset))
+        if gitea_source:
+            row['identity_source'] = data.get('identity_source', data['source'])
+        result.append(row)
     return result
 
 
@@ -314,7 +351,7 @@ def plan(entry, installed, bindings, calibre_version, platform):
         row['status'] = entry['error']
         return row
     if current is None:
-        row['status'] = '未安裝'
+        row['status'] = tr('Not installed')
         return row
     binding = bindings.get(entry['name'])
     expected = {'source': entry['source'], 'id': entry['id']}
@@ -322,38 +359,38 @@ def plan(entry, installed, bindings, calibre_version, platform):
     if binding is None and identity_matches(local_identity, expected):
         binding = expected
     if binding is None or {k: binding.get(k) for k in expected} != expected:
-        row['status'] = '需要綁定來源' if binding is None else '已綁定其他來源'
+        row['status'] = tr('Source binding required') if binding is None else tr('Bound to another source')
     elif not identity_matches(local_identity, expected) and binding.get('accepted_sha256') != current['sha256']:
-        row['status'] = '安裝來源已變更，請重新綁定'
+        row['status'] = tr('Installed source changed; bind it again')
     elif entry.get('mode') in ('prefixed', 'single'):
         saved_digest = binding.get('package_sha256') if binding.get('accepted_sha256') == current['sha256'] else None
         if saved_digest and saved_digest == entry.get('package_sha256'):
-            row['status'] = '附件相同'
+            row['status'] = tr('Identical asset')
         elif current['version'] is None:
-            row['status'] = '目前外掛載入失敗，可勾選修復'
+            row['status'] = tr('The installed plugin failed to load; select it to repair')
         elif tuple(current['version']) < version(entry['version']):
-            row['status'], row['eligible'] = '可更新', True
+            row['status'], row['eligible'] = tr('Update available'), True
         elif tuple(current['version']) == version(entry['version']):
             if binding.get('asset_id') and entry.get('asset_id') and binding['asset_id'] != entry['asset_id']:
-                row['status'] = '版號相同（附件已更換，未驗證內容）'
+                row['status'] = tr('Same version (asset replaced; content not verified)')
             else:
-                row['status'] = '版號相同（附件已變更或尚無校驗基準）'
+                row['status'] = tr('Same version (asset changed or no checksum baseline)')
         else:
-            row['status'] = '遠端較舊（可勾選降版）'
+            row['status'] = tr('Remote version is older (select to downgrade)')
         if not entry.get('package_sha256'):
-            row['status'] += '；來源未提供附件 SHA'
+            row['status'] += tr('; source provides no asset SHA')
     elif current['sha256'] == entry['sha256']:
-        row['status'] = '內容相同'
+        row['status'] = tr('Identical content')
     elif current['version'] is None:
-        row['status'] = '目前外掛載入失敗，無法比較版號'
+        row['status'] = tr('The installed plugin failed to load; cannot compare versions')
     elif tuple(calibre_version) < version(entry['minimum_calibre_version']) or platform not in entry['supported_platforms']:
-        row['status'] = '不相容目前 calibre／平台'
+        row['status'] = tr('Incompatible with this calibre version or platform')
     elif version(entry['version']) < tuple(current['version']):
-        row['status'] = '遠端較舊（可勾選降版）'
+        row['status'] = tr('Remote version is older (select to downgrade)')
     elif version(entry['version']) == tuple(current['version']):
-        row['status'] = '同版內容不同（可勾選重裝）'
+        row['status'] = tr('Same version, different content (select to reinstall)')
     else:
-        row['status'] = '可更新'
+        row['status'] = tr('Update available')
         row['eligible'] = True
     return row
 
@@ -413,41 +450,45 @@ def install(entries, bindings, backup_root, get=fetch, force=False, auto_backup=
                 raise ValueError(entry['error'])
             current = installed.get(name)
             if not current or current['sha256'] != entry['observed_sha256']:
-                raise ValueError('檢查後安裝內容已變更，請重新檢查。')
+                raise ValueError(tr('Installed content changed since checking; check again.'))
             if not force and payload_digest(current['path']) != current['sha256']:
-                raise ValueError('目前安裝內容與身分 SHA 不符，請先處理本機變更。')
+                raise ValueError(tr('Installed content does not match its identity SHA. Resolve local changes first.'))
             incompatible = not external and (tuple(numeric_version) < version(entry['minimum_calibre_version'])
                                              or platform not in entry['supported_platforms'])
             if (name in BLACKLISTED_PLUGINS or incompatible
                     or (not force and not plan(entry, installed, bindings, numeric_version, platform)['eligible'])):
-                raise ValueError('此外掛不相容、已被 calibre 封鎖，或一般更新條件不符。')
-            data = get(entry['url'], MAX_PACKAGE)
+                raise ValueError(tr('The plugin is incompatible, blocked by calibre, or not eligible for a normal update.'))
+            if get is fetch and entry['repo'].startswith('https://'):
+                from calibre_plugins.github_plugin_updater import gitea
+                data = gitea.fetch(entry['url'], MAX_PACKAGE, entry['repo'])
+            else:
+                data = get(entry['url'], MAX_PACKAGE)
             package_sha = hashlib.sha256(data).hexdigest()
             if len(data) != entry['size'] or (entry.get('package_sha256') and package_sha != entry['package_sha256']):
-                raise ValueError('下載檔案的大小或 SHA-256 與清單不符。')
+                raise ValueError(tr('The download size or SHA-256 does not match the manifest.'))
             with tempfile.TemporaryDirectory(prefix='github-plugin-update-') as temporary:
                 package = Path(temporary) / 'incoming.zip'
                 package.write_bytes(data)
                 with ZipFile(package) as archive:
                     members = archive.infolist()
                     if len(members) > 10000 or sum(m.file_size for m in members) > 1024 * 1024 * 1024:
-                        raise ValueError('安裝包解壓大小或檔案數超過上限。')
+                        raise ValueError(tr('The package exceeds the unpacked size or file count limit.'))
                     if len({m.filename for m in members}) != len(members) or any(
                             m.filename.startswith('/') or '\\' in m.filename or ':' in m.filename
                             or '..' in m.filename.split('/') for m in members):
-                        raise ValueError('安裝包包含重複或不安全路徑。')
+                        raise ValueError(tr('The package contains duplicate or unsafe paths.'))
                 content_sha = payload_digest(package)
                 if not external:
                     stamp = identity(package)
-                    if (not identity_matches(stamp, entry) or stamp['sha256'] != entry['sha256']
+                    if (not identity_matches(stamp, dict(entry, source=entry.get('identity_source', entry['source']))) or stamp['sha256'] != entry['sha256']
                             or content_sha != entry['sha256']):
-                        raise ValueError('安裝包身分與更新清單不符。')
+                        raise ValueError(tr('Package identity does not match the update manifest.'))
                 # Keep temporary rollback material even when retained backups are disabled.
                 backup = (Path(backup_root) / (datetime.now().strftime('%Y%m%d-%H%M%S-') + uuid4().hex[:12])
                           if auto_backup else Path(temporary) / 'recovery')
                 backup.mkdir(parents=True)
                 safe_name = re.sub(r'[<>:"/\\|?*\x00-\x1f]', '_', name).strip(' .')[:100] or 'plugin'
-                old_version = '.'.join(map(str, current['version'])) if current['version'] else '未知版號'
+                old_version = '.'.join(map(str, current['version'])) if current['version'] else tr('Unknown version')
                 previous = backup / f'{safe_name}-{old_version}.zip'
                 shutil.copyfile(current['path'], previous)
                 registry = dict(config['plugins'])
@@ -465,17 +506,17 @@ def install(entries, bindings, backup_root, get=fetch, force=False, auto_backup=
                 try:
                     cls = load_plugin(str(package))
                     if cls.name != name or tuple(cls.version) != version(entry['version']):
-                        raise ValueError('程式宣告的名稱或版號與清單不符。')
+                        raise ValueError(tr('The declared plugin name or version does not match the manifest.'))
                     if not external and (tuple(cls.minimum_calibre_version) != version(entry['minimum_calibre_version']) or list(cls.supported_platforms) != entry['supported_platforms']):
-                        raise ValueError('程式宣告的相容性與清單不符。')
+                        raise ValueError(tr('The declared compatibility does not match the manifest.'))
                     if tuple(numeric_version) < tuple(cls.minimum_calibre_version) or platform not in cls.supported_platforms:
-                        raise ValueError('外掛不相容目前 calibre／平台。')
+                        raise ValueError(tr('The plugin is incompatible with this calibre version or platform.'))
                     was_disabled = is_disabled(name)
                     changed = True
                     add_plugin(str(package))
                     (disable_plugin if was_disabled else enable_plugin)(name)
                     if digest(target) != package_sha:
-                        raise ValueError('安裝後檔案校驗不符。')
+                        raise ValueError(tr('File checksum mismatch after installation.'))
                 except Exception:
                     if changed:
                         if had_target:
@@ -501,7 +542,7 @@ def install(entries, bindings, backup_root, get=fetch, force=False, auto_backup=
 def backup_directory(prefs, config_root):
     path = Path(prefs.get('backup_dir') or Path(config_root) / 'github-plugin-updater-backups').expanduser()
     if not path.is_absolute():
-        raise ValueError('備份資料夾必須為完整路徑。')
+        raise ValueError(tr('The backup folder must be an absolute path.'))
     return path
 
 
@@ -516,6 +557,8 @@ def worker():
         job = json.loads(job_path.read_text(encoding='utf-8'))
         prefs = JSONConfig('plugins/github_plugin_updater')
         API_TOKEN = validate_token(prefs.get('github_token', ''))
+        from calibre_plugins.github_plugin_updater import gitea
+        gitea.TOKENS = {host: validate_token(token) for host, token in prefs.get('gitea_tokens', {}).items()}
         bindings = dict(prefs.get('bindings', {}))
         if job['mode'] == 'check':
             result = check(job['sources'], bindings)
@@ -526,7 +569,7 @@ def worker():
                              force=job.get('force') is True, auto_backup=auto_backup)
             prefs['bindings'] = bindings
         else:
-            raise ValueError('未知工作模式。')
+            raise ValueError(tr('Unknown job mode.'))
     except Exception as error:
         result = {'error': str(error), 'details': traceback.format_exc()}
     report_path.write_text(json.dumps(result, ensure_ascii=False), encoding='utf-8')

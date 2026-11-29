@@ -1,3 +1,4 @@
+from calibre_plugins.tag_cloud.i18n import _ as tr
 from qt.core import QToolButton, QPointF, QIcon, QPixmap, QPainter, QPainterPath, QColor, Qt
 
 
@@ -59,12 +60,12 @@ class Sidebar:
         tree_button = central.tag_browser_button
         layout = button_layout(tree_button.parentWidget().layout(), tree_button)
         if layout is None:
-            raise RuntimeError('找不到底部面板切換列。')
+            raise RuntimeError(tr('The bottom panel toggle bar was not found.'))
         self.button = QToolButton(tree_button.parentWidget())
         self.button.setIcon(cloud_icon())
         self.button.setIconSize(tree_button.iconSize())
-        self.button.setToolTip('顯示／隱藏標籤雲')
-        self.button.setAccessibleName('標籤雲')
+        self.button.setToolTip(tr('Show / hide Tag Cloud'))
+        self.button.setAccessibleName(tr('Tag Cloud'))
         self.button.setCheckable(True)
         self.button.setChecked(action.qaction.isChecked())
         self.button.toggled.connect(action.qaction.setChecked)

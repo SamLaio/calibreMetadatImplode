@@ -1,0 +1,266 @@
+msgid ""
+msgstr "Project-Id-Version: Enhanced Search and Replace 1.2.1\nLanguage: zh_Hant_TW\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=1; plural=0;\n"
+
+msgid "\nAnother {value0} results; check the status/reason in the results list."
+msgstr "\n另有 {value0} 筆，請查看結果列表的狀態／原因。"
+
+msgid "All changes across files were rolled back."
+msgstr "本次跨檔變更已整批回復。"
+
+msgid "All results"
+msgstr "全部結果"
+
+msgid "Applies only to HTML/XHTML; other text files always use source search"
+msgstr "只影響 HTML／XHTML；其他文字檔一律搜尋原始碼"
+
+msgid "Build text index"
+msgstr "建立文字索引"
+
+msgid "Cancel search"
+msgstr "取消搜尋"
+
+msgid "Cancelling search…"
+msgstr "正在取消搜尋…"
+
+msgid "Content that would trigger editor NFC normalization was rejected"
+msgstr "拒絕會觸發編輯器 NFC 正規化的內容"
+
+msgid "Create batch undo point"
+msgstr "建立整批復原點"
+
+msgid "Cross-block or zero-width matches cannot be replaced safely"
+msgstr "跨區塊或零寬結果無法安全取代"
+
+msgid "Deselect all"
+msgstr "全部取消"
+
+msgid "Enhanced Search and Replace: Replace selected"
+msgstr "增強搜尋與取代：取代勾選"
+
+msgid "Enter text to find"
+msgstr "請輸入尋找內容"
+
+msgid "Failed / needs review"
+msgstr "失敗／需確認"
+
+msgid "File"
+msgstr "檔案"
+
+msgid "Find:"
+msgstr "尋找："
+
+msgid "Groups spanning formatting cannot be preserved in place; keep group order or use a complete HTML fragment"
+msgstr "跨格式群組無法原位保留；請保留群組順序，或使用完整 HTML 片段"
+
+msgid "HTML fragment"
+msgstr "HTML 片段"
+
+msgid "HTML text: preserve tags or insert a complete fragment; source searches always replace source"
+msgstr "HTML 內文：保留標籤或插入完整片段；原始碼搜尋一律以原始碼取代"
+
+msgid "HTML: Source"
+msgstr "HTML：原始碼"
+
+msgid "HTML: Text"
+msgstr "HTML：內文"
+
+msgid "Invalid JSON: {value0}"
+msgstr "JSON 格式錯誤：{value0}"
+
+msgid "Invalid XHTML (line {value0}): {value1}"
+msgstr "XHTML 格式錯誤（第 {value0} 行）：{value1}"
+
+msgid "Invalid replacement: ensure groups referenced by $1 or \\\\g<name> are defined with parentheses in the search expression, and check escape syntax."
+msgstr "取代式無效：請確認 $1 或 \\g<名稱> 引用的群組已在尋找式中用括號定義，並檢查跳脫語法。"
+
+msgid "Locate"
+msgstr "定位"
+
+msgid "New text is at a formatting boundary and cannot inherit a unique format; use an HTML fragment"
+msgstr "新增文字位於格式邊界，無法判定應繼承的格式；請使用 HTML 片段"
+
+msgid "New text spans different formatting and cannot be assigned safely; preserve capture groups or use an HTML fragment"
+msgstr "新文字跨越不同格式，無法安全分配；請保留擷取群組或使用 HTML 片段"
+
+msgid "No content has been written."
+msgstr "尚未寫入內容。"
+
+msgid "No results selected"
+msgstr "尚未勾選結果"
+
+msgid "Not searched yet"
+msgstr "尚未搜尋"
+
+msgid "Not selected"
+msgstr "未選取"
+
+msgid "Open a book to search first"
+msgstr "請先開啟要搜尋的書籍"
+
+msgid "Original"
+msgstr "原文"
+
+msgid "Pending"
+msgstr "待處理"
+
+msgid "Plain text (preserve HTML)"
+msgstr "純文字（保留 HTML）"
+
+msgid "Preparing search content…"
+msgstr "準備搜尋內容…"
+
+msgid "Preparing {value0}/{value1}: {value2}"
+msgstr "準備 {value0}/{value1}：{value2}"
+
+msgid "Read"
+msgstr "讀取"
+
+msgid "Replace one by one"
+msgstr "逐筆取代"
+
+msgid "Replace selected"
+msgstr "取代勾選"
+
+msgid "Replace with:"
+msgstr "取代為："
+
+msgid "Replaced"
+msgstr "已取代"
+
+msgid "Replacement failed ({value0}): {value1}"
+msgstr "取代失敗（{value0}）：{value1}"
+
+msgid "Replacement failed: {value0}\n{value1}\n"
+msgstr "取代失敗：{value0}\n{value1}\n"
+
+msgid "Replacement preview"
+msgstr "取代預覽"
+
+msgid "Replacement ranges overlap or are stale; search again"
+msgstr "取代範圍重疊或已失效，請重新搜尋"
+
+msgid "Search"
+msgstr "搜尋"
+
+msgid "Search HTML text or source; other text files use source. Supports $1 and \\\\g<1>."
+msgstr "HTML 可選內文／原始碼；其他文字檔搜尋原始碼。支援 $1 與 \\g<1>。"
+
+msgid "Search cancelled"
+msgstr "搜尋已取消"
+
+msgid "Search first; search again after changing the expression"
+msgstr "請先搜尋；修改尋找式後須重新搜尋"
+
+msgid "Search or preview update is in progress; please wait"
+msgstr "搜尋或預覽更新中，請稍候"
+
+msgid "Search selected text file types throughout the book, preview and replace results"
+msgstr "搜尋全書勾選的文字檔案類型，預覽並取代結果"
+
+msgid "Search text files throughout the book with regex group previews, navigation and selected replacements"
+msgstr "搜尋全書文字類型檔案，提供 Regex 群組預覽、定位及勾選取代"
+
+msgid "Search types:"
+msgstr "搜尋類型："
+
+msgid "Searching: {value0} matches"
+msgstr "搜尋中：{value0} 筆"
+
+msgid "Select / deselect all"
+msgstr "全選／取消全選"
+
+msgid "Select a row"
+msgstr "請選取一列"
+
+msgid "Select all"
+msgstr "全選"
+
+msgid "Select all text types"
+msgstr "全選文字類型"
+
+msgid "Select at least one text file type"
+msgstr "請至少勾選一種文字檔案類型"
+
+msgid "Select or deselect visible unfinished results"
+msgstr "全選／取消目前可見且尚未完成的結果"
+
+msgid "Selected"
+msgstr "勾選"
+
+msgid "Selected results include items that cannot be replaced safely"
+msgstr "選取結果包含無法安全取代的項目"
+
+msgid "Source position"
+msgstr "來源位置"
+
+msgid "Status / reason"
+msgstr "狀態／原因"
+
+msgid "Synchronize book content"
+msgstr "同步書籍內容"
+
+msgid "Synchronize editor view"
+msgstr "同步編輯視窗"
+
+msgid "The book changed; search results were discarded"
+msgstr "書籍已切換，搜尋結果已丟棄"
+
+msgid "The book or content changed; search again"
+msgstr "書籍或內容已變更，請重新搜尋"
+
+msgid "The editor may have changed. Check the content first and use Undo if needed."
+msgstr "編輯器可能已變更，請先檢查內容；需要時使用復原。"
+
+msgid "This result has no source range to locate"
+msgstr "此結果沒有可定位的來源範圍"
+
+msgid "This result was already replaced; select an unfinished result"
+msgstr "此結果已取代，請選取尚未處理的結果"
+
+msgid "Total: {value0} matches"
+msgstr "累計 {value0} 筆"
+
+msgid "Types: All text"
+msgstr "類型：全部文字"
+
+msgid "Types: {value0}/{value1} selected"
+msgstr "類型：已選 {value0}/{value1}"
+
+msgid "Unknown replacement mode"
+msgstr "未知的取代模式"
+
+msgid "Validate results"
+msgstr "驗證結果"
+
+msgid "Write book content"
+msgstr "寫入書籍內容"
+
+msgid "Write to editor"
+msgstr "寫入編輯器"
+
+msgid "XHTML with an internal DTD or custom entity declarations is unsupported; convert custom entities to text or numeric entities first"
+msgstr "不支援含內部 DTD／自訂實體宣告的 XHTML；請先將自訂實體轉為文字或數字實體"
+
+msgid "Zero-width matches cannot be replaced safely"
+msgstr "零寬結果無法安全取代"
+
+msgid "{value0}, result {value1} “{value2}” (source position {value3}): {value4}"
+msgstr "{value0} 第 {value1} 筆「{value2}」（來源位置 {value3}）：{value4}"
+
+msgid "{value0}: content changed since opening; search again"
+msgstr "{value0}：開啟後內容已變更，請重新搜尋"
+
+msgid "{value0}: content changed; search again"
+msgstr "{value0}：內容已變更，請重新搜尋"
+
+msgid "{value0}: {value1} results"
+msgstr "{value0}：{value1} 筆結果"
+
+msgid "{value0}; rollback failed: {value1}"
+msgstr "{value0}；回復失敗：{value1}"
+
+msgid "Cancelled; completed files retained"
+msgstr "已取消，保留已完成檔案"
+
+msgid "Search complete"
+msgstr "搜尋完成"

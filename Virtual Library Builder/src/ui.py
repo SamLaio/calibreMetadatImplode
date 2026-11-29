@@ -1,3 +1,4 @@
+from calibre_plugins.virtual_library_builder.i18n import _ as tr
 from html import escape
 
 from qt.core import (
@@ -13,7 +14,7 @@ from calibre_plugins.virtual_library_builder.conditions import ConditionsTable
 
 class BuilderAction(InterfaceAction):
     name = 'Virtual Library Builder'
-    action_spec = ('書庫建立器', None, '依條件或欄位值建立虛擬書庫', ())
+    action_spec = (tr('Library Builder'), None, tr('Create virtual libraries from conditions or field values'), ())
     action_type = 'current'
     popup_type = QToolButton.ToolButtonPopupMode.MenuButtonPopup
 
@@ -23,24 +24,24 @@ class BuilderAction(InterfaceAction):
         self.qaction.setIcon(QIcon(pixmap))
         self.qaction.triggered.connect(self.show_builder)
         self.menu = QMenu(self.gui)
-        self.menu.addAction(self.qaction.icon(), '開啟書庫建立器', self.show_builder)
-        self.filter_action = self.menu.addAction(QIcon.ic('search.png'), '條件篩選器', self.show_filter)
-        self.find_action = self.menu.addAction(QIcon.ic('search.png'), '快速尋找', self.show_find)
+        self.menu.addAction(self.qaction.icon(), tr('Open Library Builder'), self.show_builder)
+        self.filter_action = self.menu.addAction(QIcon.ic('search.png'), tr('Condition Filter'), self.show_filter)
+        self.find_action = self.menu.addAction(QIcon.ic('search.png'), tr('Quick Find'), self.show_find)
         self.find_action.setShortcutContext(Qt.ShortcutContext.ApplicationShortcut)
         self.gui.addAction(self.find_action)
-        self.gui.keyboard.register_shortcut('library_builder_quick_find', '快速尋找',
-                                           default_keys=(), action=self.find_action, group='書庫建立器')
+        self.gui.keyboard.register_shortcut('library_builder_quick_find', tr('Quick Find'),
+                                           default_keys=(), action=self.find_action, group=tr('Library Builder'))
         self.qaction.setMenu(self.menu)
 
     def show_builder(self):
         if self.gui.current_view() is not self.gui.library_view:
-            return info_dialog(self.gui, '書庫建立器', '請先切回書庫。', show=True)
+            return info_dialog(self.gui, tr('Library Builder'), tr('Switch back to the library first.'), show=True)
         BuilderDialog(self.gui).exec()
 
 
     def show_filter(self):
         if self.gui.current_view() is not self.gui.library_view:
-            return info_dialog(self.gui, '條件篩選器', '請先切回書庫。', show=True)
+            return info_dialog(self.gui, tr('Condition Filter'), tr('Switch back to the library first.'), show=True)
         from calibre_plugins.virtual_library_builder.query_helper import QueryHelper
         dialog = getattr(self, 'search_filter_dialog', None)
         if dialog is not None and dialog.isVisible() and dialog.db is self.gui.current_db:
@@ -58,7 +59,7 @@ class BuilderAction(InterfaceAction):
 
     def show_find(self):
         if self.gui.current_view() is not self.gui.library_view:
-            return info_dialog(self.gui, '快速尋找', '請先切回書庫。', show=True)
+            return info_dialog(self.gui, tr('Quick Find'), tr('Switch back to the library first.'), show=True)
         from calibre_plugins.virtual_library_builder.quick_find import QuickFind
         dialog = getattr(self, 'quick_find_dialog', None)
         if dialog is None or dialog.db is not self.gui.current_db:
@@ -89,35 +90,35 @@ class BuilderDialog(QDialog):
         self.rows = []
         self.editing = None
         self.loaded_search = None
-        self.setWindowTitle('書庫建立器 0.1.12')
+        self.setWindowTitle(tr('Library Builder 0.1.13'))
         action = getattr(gui, 'iactions', {}).get('Virtual Library Builder')
         if action is not None:
             self.setWindowIcon(action.qaction.icon())
         self.resize(1000, 840)
         layout = QVBoxLayout(self)
-        label = QLabel('以整個實體書庫預覽，符合條件的新書會自動收錄；不搬動書籍。')
+        label = QLabel(tr('Preview the entire physical library. New matching books are included automatically; books are not moved.'))
         label.setWordWrap(True)
         layout.addWidget(label)
         self.tabs = QTabWidget()
         content = QHBoxLayout()
         self.libraries = QListWidget()
         self.libraries.setMaximumWidth(210)
-        self.libraries.setAccessibleName('選擇要修改的虛擬書庫')
+        self.libraries.setAccessibleName(tr('Select a virtual library to edit'))
         library_pane = QWidget()
         library_layout = QVBoxLayout(library_pane)
         library_layout.setContentsMargins(0, 0, 0, 0)
         library_layout.addWidget(self.libraries)
         moves = QHBoxLayout()
-        self.move_up = QPushButton('↑ 上移')
-        self.move_down = QPushButton('↓ 下移')
+        self.move_up = QPushButton(tr('Move up'))
+        self.move_down = QPushButton(tr('Move down'))
         for button, delta in ((self.move_up, -1), (self.move_down, 1)):
-            button.setToolTip('排列立即保存，並同步原生虛擬書庫分頁')
+            button.setToolTip(tr('Order is saved immediately and synchronized with native virtual library tabs'))
             button.clicked.connect(lambda unused=False, delta=delta: self.move_library(delta))
             moves.addWidget(button)
         library_layout.addLayout(moves)
-        library_layout.addWidget(QLabel('排列立即保存'))
+        library_layout.addWidget(QLabel(tr('Order saved immediately')))
         self.libraries.currentRowChanged.connect(self.update_move_buttons)
-        self.delete = QPushButton('刪除所選虛擬書庫')
+        self.delete = QPushButton(tr('Delete selected virtual library'))
         self.delete.setEnabled(False)
         self.delete.clicked.connect(self.delete_library)
         library_layout.addWidget(self.delete)
@@ -128,10 +129,10 @@ class BuilderDialog(QDialog):
         sl = QVBoxLayout(single)
         self.name = QLineEdit()
         self.name.setMaxLength(40)
-        self.name.setPlaceholderText('虛擬書庫名稱（最多 40 字）')
-        self.name.setAccessibleName('虛擬書庫名稱')
+        self.name.setPlaceholderText(tr('Virtual library name (up to 40 characters)'))
+        self.name.setAccessibleName(tr('Virtual library name'))
         sl.addWidget(self.name)
-        self.advanced = QCheckBox('進階編輯條件（搜尋式）')
+        self.advanced = QCheckBox(tr('Edit advanced conditions (search expression)'))
         self.advanced.toggled.connect(self.toggle_advanced)
         sl.addWidget(self.advanced)
         self.editor_stack = QStackedWidget()
@@ -146,90 +147,90 @@ class BuilderDialog(QDialog):
         self.editor_stack.addWidget(basic_page)
         self.editor_stack.addWidget(advanced_page)
         self.conditions = ConditionsTable(self.metadata)
-        basic_layout.addWidget(QLabel('由上往下組合：每列的 AND／OR 套用到前面全部結果；第一列不需選擇。'))
+        basic_layout.addWidget(QLabel(tr('Combine rows from top to bottom. Each AND/OR applies to the preceding result; the first row needs no operator.')))
         basic_layout.addWidget(self.conditions, 1)
         self.form_search = QPlainTextEdit()
         self.form_search.setReadOnly(True)
         self.form_search.setMaximumHeight(60)
-        self.form_search.setPlaceholderText('產生的搜尋式')
+        self.form_search.setPlaceholderText(tr('Generated search expression'))
         self.conditions.changed.connect(self.update_form_search)
         basic_layout.addWidget(self.form_search)
-        add = QPushButton('＋新增條件')
+        add = QPushButton(tr('+ Add condition'))
         add.clicked.connect(self.add_condition)
         basic_layout.addWidget(add)
         self.raw = QPlainTextEdit()
-        self.raw.setAccessibleName('原始搜尋條件')
-        self.raw.setPlaceholderText('原始搜尋條件')
+        self.raw.setAccessibleName(tr('Original search expression'))
+        self.raw.setPlaceholderText(tr('Original search expression'))
         advanced_layout.addWidget(self.raw, 1)
-        self.raw_note = QLabel('直接編輯 calibre 搜尋式，可使用 and、or、not 與括號；儲存前會檢查語法。')
+        self.raw_note = QLabel(tr('Edit a calibre search expression directly. Supports and, or, not and parentheses; syntax is checked before saving.'))
         self.raw_note.setWordWrap(True)
         raw_footer = QHBoxLayout()
         raw_footer.addWidget(self.raw_note, 1)
-        self.query_helper = QPushButton('條件產生器…')
+        self.query_helper = QPushButton(tr('Condition builder...'))
         self.query_helper.clicked.connect(self.open_query_helper)
         raw_footer.addWidget(self.query_helper)
         advanced_layout.addLayout(raw_footer)
         self.add_button = add
-        self.tabs.addTab(single, '條件建立')
+        self.tabs.addTab(single, tr('Build conditions'))
         batch = QWidget()
         bl = QVBoxLayout(batch)
         self.batch_field = self.field_combo(batch=True)
         bl.addWidget(self.batch_field)
         self.template = QLineEdit('{欄位}－{值}')
-        self.template.setAccessibleName('批次名稱範本')
-        bl.addWidget(QLabel('名稱範本：可用 {欄位} 與 {值}'))
+        self.template.setAccessibleName(tr('Batch naming template'))
+        bl.addWidget(QLabel(tr('Naming template: use {欄位} and {值}')))
         bl.addWidget(self.template)
         self.filter = QLineEdit()
-        self.filter.setPlaceholderText('搜尋欄位值…')
+        self.filter.setPlaceholderText(tr('Search field values...'))
         self.filter.setClearButtonEnabled(True)
         bl.addWidget(self.filter)
         self.values = QTableWidget(0, 2)
-        self.values.setHorizontalHeaderLabels(['勾選要建立的值', '本數'])
+        self.values.setHorizontalHeaderLabels([tr('Select values to create libraries'), tr('Books')])
         self.values.horizontalHeader().setSectionResizeMode(0, QHeaderView.ResizeMode.Stretch)
         bl.addWidget(self.values)
         buttons = QHBoxLayout()
-        for text, checked in [('勾選可見項目', True), ('取消全部勾選', False)]:
+        for text, checked in [(tr('Select visible items'), True), (tr('Deselect all'), False)]:
             button = QPushButton(text)
             button.clicked.connect(lambda unused=False, checked=checked: self.check_values(checked))
             buttons.addWidget(button)
         bl.addLayout(buttons)
-        self.tabs.addTab(batch, '依欄位批次建立')
+        self.tabs.addTab(batch, tr('Batch create by field'))
         self.conflict = QComboBox()
-        self.conflict.addItems(['同名：跳過', '同名：自動加序號', '同名：更新條件（需確認）'])
+        self.conflict.addItems([tr('If name exists: Skip'), tr('If name exists: Add a number'), tr('If name exists: Update conditions (confirmation required)')])
         layout.addWidget(self.conflict)
         self.conflict.hide()
         self.tabs.setTabVisible(1, False)
         self.tabs.tabBar().hide()
-        self.batch_toggle = QPushButton('批次建立…')
+        self.batch_toggle = QPushButton(tr('Batch create...'))
         self.batch_toggle.clicked.connect(self.toggle_batch)
         layout.addWidget(self.batch_toggle)
         self.tabs.currentChanged.connect(lambda index: self.conflict.setVisible(index == 1))
-        preview = QPushButton('預覽結果（不儲存）')
+        preview = QPushButton(tr('Preview results (do not save)'))
         preview.clicked.connect(self.preview)
         layout.addWidget(preview)
-        self.summary = QLabel('尚未預覽。修改條件後請重新預覽。')
+        self.summary = QLabel(tr('Not previewed yet. Preview again after changing conditions.'))
         layout.addWidget(self.summary)
         self.results = QTableWidget(0, 4)
-        self.results.setHorizontalHeaderLabels(['名稱', '本數', '動作', '搜尋條件'])
+        self.results.setHorizontalHeaderLabels([tr('Name'), tr('Books'), tr('Action'), tr('Search expression')])
         self.results.setEditTriggers(QAbstractItemView.EditTrigger.NoEditTriggers)
         self.results.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
         self.results.hide()
-        self.details = QCheckBox('顯示搜尋條件與處理明細')
+        self.details = QCheckBox(tr('Show search expressions and action details'))
         self.details.toggled.connect(self.results.setVisible)
         layout.addWidget(self.details)
         layout.addWidget(self.results)
         self.books = QPlainTextEdit()
         self.books.setReadOnly(True)
-        self.books.setPlaceholderText('預覽書目（最多 50 本）')
+        self.books.setPlaceholderText(tr('Book preview (up to 50 books)'))
         self.books.setMaximumHeight(110)
         layout.addWidget(self.books)
-        self.activate = QCheckBox('儲存後切換到書庫')
+        self.activate = QCheckBox(tr('Switch to the library after saving'))
         layout.addWidget(self.activate)
         bottom = QHBoxLayout()
         bottom.addStretch()
-        cancel = QPushButton('取消')
+        cancel = QPushButton(tr('Cancel'))
         cancel.clicked.connect(self.reject)
-        self.create = QPushButton('建立虛擬書庫')
+        self.create = QPushButton(tr('Create virtual library'))
         self.create.setEnabled(True)
         self.create.clicked.connect(self.create_libraries)
         bottom.addWidget(cancel)
@@ -246,7 +247,7 @@ class BuilderDialog(QDialog):
     def refresh_libraries(self):
         self.libraries.blockSignals(True)
         self.libraries.clear()
-        item = QListWidgetItem('＋新增虛擬書庫')
+        item = QListWidgetItem(tr('+ New virtual library'))
         item.setData(Qt.ItemDataRole.UserRole, None)
         self.libraries.addItem(item)
         for name in core.ordered_names(self.db):
@@ -261,11 +262,11 @@ class BuilderDialog(QDialog):
         batch = self.tabs.currentIndex() == 0
         self.tabs.setTabVisible(1, batch)
         self.tabs.setCurrentIndex(1 if batch else 0)
-        self.batch_toggle.setText('返回單一書庫' if batch else '批次建立…')
+        self.batch_toggle.setText(tr('Back to single library') if batch else tr('Batch create...'))
         self.libraries.setEnabled(not batch)
         self.delete.setEnabled(not batch and self.editing is not None)
         self.update_move_buttons()
-        self.create.setText('批次建立' if batch else '儲存修改' if self.editing else '建立虛擬書庫')
+        self.create.setText(tr('Batch create') if batch else tr('Save changes') if self.editing else tr('Create virtual library'))
 
     def update_move_buttons(self, *args):
         row = self.libraries.currentRow()
@@ -280,7 +281,7 @@ class BuilderDialog(QDialog):
             return
         try:
             if self.gui.current_db is not self.db:
-                raise ValueError('目前書庫已變更，請重新開啟。')
+                raise ValueError(tr('The library changed. Reopen this tool.'))
             expected = [self.libraries.item(i).data(Qt.ItemDataRole.UserRole) for i in range(1, self.libraries.count())]
             names = list(expected)
             names[row - 1], names[target - 1] = names[target - 1], names[row - 1]
@@ -294,14 +295,14 @@ class BuilderDialog(QDialog):
             self.update_move_buttons()
             self.gui.rebuild_vl_tabs()
         except Exception as err:
-            error_dialog(self, '無法移動虛擬書庫', str(err), show=True)
+            error_dialog(self, tr('Cannot move virtual library'), str(err), show=True)
 
     def select_library(self, item, previous=None):
         if item is None:
             return
         # A switch never writes the draft. Ask before discarding changed inputs.
         if hasattr(self, 'loaded_draft') and self.draft_state() != self.loaded_draft:
-            if not question_dialog(self, '切換書庫', '放棄目前尚未儲存的修改？', default_yes=False):
+            if not question_dialog(self, tr('Switch library'), tr('Discard unsaved changes?'), default_yes=False):
                 self.libraries.blockSignals(True)
                 self.libraries.setCurrentItem(previous)
                 self.libraries.blockSignals(False)
@@ -319,11 +320,11 @@ class BuilderDialog(QDialog):
             self.raw.clear()
         self.set_editor_mode(parsed is None)
         self.delete.setEnabled(self.editing is not None)
-        self.create.setText('儲存修改' if self.editing else '建立虛擬書庫')
+        self.create.setText(tr('Save changes') if self.editing else tr('Create virtual library'))
         self.create.setEnabled(True)
         self.books.clear()
         self.results.setRowCount(0)
-        self.summary.setText('修改條件後可先查看符合書籍，或直接儲存。')
+        self.summary.setText(tr('After editing conditions, preview matching books or save directly.'))
         self.loaded_draft = self.draft_state()
 
     def populate_conditions(self, parsed):
@@ -361,7 +362,7 @@ class BuilderDialog(QDialog):
                             for row in range(self.conditions.rowCount()))
                 if self.editing or not empty:
                     self.set_editor_mode(False)
-                    error_dialog(self, '無法轉換條件', str(err), show=True)
+                    error_dialog(self, tr('Cannot convert conditions'), str(err), show=True)
                     return
                 search = ''
             self.raw.setPlainText(search)
@@ -369,7 +370,7 @@ class BuilderDialog(QDialog):
             parsed = core.editable_rows(self.raw.toPlainText().strip(), self.metadata)
             if parsed is None:
                 self.set_editor_mode(True)
-                info_dialog(self, '保留進階編輯', '目前搜尋式無法完整轉成簡易條件，請繼續使用進階編輯。原式保持不變。', show=True)
+                info_dialog(self, tr('Keep advanced editing'), tr('This expression cannot be fully converted to simple conditions. Continue in advanced mode; the original expression is preserved.'), show=True)
                 return
             self.populate_conditions(parsed)
         self.set_editor_mode(advanced)
@@ -381,13 +382,13 @@ class BuilderDialog(QDialog):
         try:
             def check_current():
                 if self.gui.current_db is not self.db:
-                    raise ValueError('目前書庫已變更，請重新開啟建立器。')
+                    raise ValueError(tr('The library changed. Reopen Library Builder.'))
                 libraries = self.db.new_api.pref('virtual_libraries', {})
                 if name not in libraries or libraries[name] != self.loaded_search:
-                    raise ValueError('所選虛擬書庫已變更，請重新開啟後再刪除。')
+                    raise ValueError(tr('The selected virtual library changed. Reopen before deleting.'))
             check_current()
-            if not question_dialog(self, '刪除虛擬書庫',
-                                   f'確定刪除「{escape(name)}」？只移除虛擬書庫設定，不會刪除書籍。尚未儲存的修改也會放棄。', default_yes=False):
+            if not question_dialog(self, tr('Delete virtual library'),
+                                   tr('Delete "{value0}"? Only virtual library settings are removed, not books. Unsaved changes will also be discarded.').format(value0=escape(name)), default_yes=False):
                 return
             check_current()
             self.gui._remove_vl(name, reapply=True)
@@ -398,9 +399,9 @@ class BuilderDialog(QDialog):
             if hasattr(self, 'loaded_draft'):
                 del self.loaded_draft
             self.select_library(self.libraries.currentItem())
-            self.summary.setText('已刪除虛擬書庫「' + name + '」，書籍保留。')
+            self.summary.setText(tr('Deleted virtual library "') + name + tr('"; books are preserved.'))
         except Exception as err:
-            error_dialog(self, '無法刪除虛擬書庫', str(err), show=True)
+            error_dialog(self, tr('Cannot delete virtual library'), str(err), show=True)
 
     def draft_state(self):
         rows = tuple(tuple(self.conditions.cellWidget(row, col).currentData() if col < 2 else self.conditions.cellWidget(row, col).text()
@@ -455,23 +456,23 @@ class BuilderDialog(QDialog):
 
     def inputs(self):
         if self.gui.current_db is not self.db:
-            raise ValueError('目前書庫已變更，請關閉後重新開啟建立器。')
+            raise ValueError(tr('The library changed. Close and reopen Library Builder.'))
         if self.tabs.currentIndex() == 0:
             if self.editing and self.db.new_api.pref('virtual_libraries', {}).get(self.editing) != self.loaded_search:
-                raise ValueError('此書庫條件已被其他操作修改，請重新開啟。')
+                raise ValueError(tr("This library's conditions were changed elsewhere. Reopen it."))
             if self.editing and self.name.text().strip() != self.editing and self.name.text().strip() in self.db.new_api.pref('virtual_libraries', {}):
-                raise ValueError('新名稱已被其他虛擬書庫使用，請換一個名稱。')
+                raise ValueError(tr('The new name is already used by another virtual library. Choose another.'))
             if getattr(self, 'raw_mode', False):
                 search = self.raw.toPlainText().strip()
                 if not search:
-                    raise ValueError('搜尋條件不可空白。')
+                    raise ValueError(tr('The search expression cannot be empty.'))
                 return [(self.name.text(), search)], 'update' if self.editing else 'skip'
             entries = [(self.name.text(), self.conditions.generated())]
         else:
             field = self.batch_field.currentData()
             template = self.template.text()
             if '{值}' not in template:
-                raise ValueError('批次名稱範本須包含 {值}。')
+                raise ValueError(tr('The batch naming template must contain {值}.'))
             entries = []
             for row in range(self.values.rowCount()):
                 item = self.values.item(row, 0)
@@ -489,19 +490,19 @@ class BuilderDialog(QDialog):
             self.results.setRowCount(len(self.rows))
             ids = set()
             for row, (name, search, count, status) in enumerate(self.rows):
-                for col, text in enumerate((name, str(count), status, search)):
+                for col, text in enumerate((name, str(count), {'skip': tr('Skip'), 'update': tr('Update'), 'create': tr('Create')}[status], search)):
                     self.results.setItem(row, col, QTableWidgetItem(text))
                 ids.update(self.db.new_api.search(search))
             sample = sorted(ids)[:50]
             self.books.setPlainText('\n'.join(str(self.db.new_api.field_for('title', bid)) + ' — ' + '、'.join(self.db.new_api.field_for('authors', bid)) for bid in sample))
-            active = sum(row[3] != '跳過' for row in self.rows)
+            active = sum(row[3] != 'skip' for row in self.rows)
             if self.tabs.currentIndex() == 0:
-                self.summary.setText(f'符合 {len(ids)} 本（整個實體書庫）' + ('；同名已存在，請從左側選取修改。' if not active else ''))
+                self.summary.setText(tr('{value0} matching books (entire physical library)').format(value0=len(ids)) + (tr('; the name already exists. Select it on the left to edit.') if not active else ''))
             else:
-                self.summary.setText(f'將建立／更新 {active} 個書庫，符合書籍共 {len(ids)} 本（去重）。')
+                self.summary.setText(tr('Will create or update {value0} libraries matching {value1} unique books.').format(value0=active, value1=len(ids)))
             return True
         except Exception as err:
-            error_dialog(self, '無法預覽', str(err), show=True)
+            error_dialog(self, tr('Cannot preview'), str(err), show=True)
             return False
 
     def create_libraries(self):
@@ -510,17 +511,17 @@ class BuilderDialog(QDialog):
                 return
             fresh = core.plan(self.db, *self.preview_input)
             if fresh != self.rows:
-                raise ValueError('預覽本數或名稱已變更，請重新預覽。')
-            active = [row for row in self.rows if row[3] != '跳過']
+                raise ValueError(tr('Preview counts or names changed. Preview again.'))
+            active = [row for row in self.rows if row[3] != 'skip']
             if not active:
                 return
             # The Save button is the confirmation for a single-library edit.
             if self.tabs.currentIndex() == 1:
-                message = f'將批次建立／更新 {len(active)} 個虛擬書庫，其中更新 {sum(row[3] == "更新" for row in active)} 個。是否繼續？'
-                if not question_dialog(self, '確認批次儲存', message, default_yes=False):
+                message = tr('Create or update {value0} virtual libraries, including {value1} updates. Continue?').format(value0=len(active), value1=sum((row[3] == 'update' for row in active)))
+                if not question_dialog(self, tr('Confirm batch save'), message, default_yes=False):
                     return
             if self.inputs() != self.preview_input:
-                raise ValueError('確認期間條件已變更，請重試。')
+                raise ValueError(tr('Conditions changed during confirmation. Try again.'))
             renamed = self.editing if self.tabs.currentIndex() == 0 and self.editing and active[0][0] != self.editing else None
             core.save(self.db, self.rows, self.expected, rename_from=renamed)
             self.gui.library_view.model().refresh()
@@ -532,4 +533,4 @@ class BuilderDialog(QDialog):
                 self.gui.apply_virtual_library(active[0][0])
             self.accept()
         except Exception as err:
-            error_dialog(self, '無法建立', str(err), show=True)
+            error_dialog(self, tr('Cannot create'), str(err), show=True)
