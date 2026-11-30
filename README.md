@@ -13,16 +13,6 @@
 | 專案層修改 | 將外掛整理為各自的 `src/`，使用 `build_release.py` 統一輸出二十八個獨立安裝包到 `dist/`；排除隱藏檔、快取、`.po` 及自研外掛的 `messages.pot` 翻譯來源。有語言包的外掛均在打包時編譯 `.po`，這 10 支自研外掛的語言包只包含 `.mo`，其餘外掛維持既有封裝。 |
 | 本次變更 | Virtual Library Builder 0.1.19：搜尋式可直接編輯並作為套用搜尋及建庫依據；一般條件平鋪，群組由開始／結束群組控制，移除原搜尋合併選單；快速尋找可轉至條件篩選器。其餘 27 支外掛不變。 |
 
-
-
-## 自研外掛語言包
-
-上述 10 支自研／獨立重寫外掛各自保有 `src/translations/`，提供 `messages.pot` 與正體中文 `.po`；Embed Metadata Safe 的程式仍沿用既有巢狀目錄。calibre 依介面語言載入編譯後的 `.mo`，英文直接使用原文，未提供的語言回退英文。Traditional Chinese Supplement 維持原本的翻譯補充用途，不納入這次抽離。
-
-新增語言時，以該外掛 `messages.pot` 建立對應語言代碼 `.po`，保留格式占位符，再執行 `python -B build_release.py`。打包只納入 `.mo`，排除 `.po`／`.pot`、隱藏檔及快取。這次沒有變更使用者書目、設定鍵、固定 ID 或發行附件名稱。
-
-原有來源測試可透過 `calibre-debug tests/run_plugin_test.py "Tag Cloud/tests/test_core.py"` 載入測試包中的正體中文目錄。測試與原生 GUI 驗證須使用 `dist/` 內的隔離 calibre 設定，避免修改日常設定。
-
 ## 各外掛簡介、來源與版號
 
 各列表依名稱字母升序排列；修改摘要採相同分類與順序。
