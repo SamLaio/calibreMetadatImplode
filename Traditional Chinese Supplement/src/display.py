@@ -89,6 +89,10 @@ def translate_widget(widget):
         translate_save_template(widget)
     texts = SCOPES[scope]
     def translated(text):
+        if scope == 'calibre.gui2.toc':
+            text_match = texts.get(' '.join(text.split()))
+            if text_match is not None:
+                return text_match
         if scope.startswith('calibre.gui2'):
             text = text.replace(
                 ' (only one template dialog allowed)', '（同時只能開啟一個範本視窗）',

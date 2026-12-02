@@ -336,7 +336,7 @@
       "version": [
         1,
         2,
-        1
+        2
       ],
       "minimum_calibre_version": [
         9,
@@ -350,9 +350,9 @@
       ],
       "id": "samlaio.traditional-chinese-supplement",
       "asset": "Traditional Chinese Supplement-zh_TW-release.zip",
-      "size": 91493,
-      "sha256": "df75bae4a834aaa58fc3c2365e041bb3aeb16fd8fe8489ff6be62f9ed6c3a065",
-      "package_sha256": "ff44cd05e02e7c90bcc162258013811982bcdfe8346df714d80d070b94e2e079"
+      "size": 91953,
+      "sha256": "caf962db5337f72178c7db054ee7a79e61dfecc4405e103fc4a7d4d31af64097",
+      "package_sha256": "872fb8281a28904c6cb10e34342fc5d7e108a602570efb3cd8ffd24a444558c7"
     },
     {
       "name": "Enhanced Search and Replace",

@@ -36,7 +36,7 @@
 | [Skip ASCII Text Plugin](./Skip%20ASCII%20Text%20Plugin/README.md) | 保留檔名中的中文等原文字元，略過 ASCII 轉寫。 | 本倉庫獨立重寫，SamLiao & Codex；功能參考 [shiratori3/calibre-plugins v1.0.0](https://gitee.com/shiratori3/calibre-plugins/releases/tag/v1.0.0)，程式作者欄 Billy Zhou，原版採 BSD 3-Clause。 | **1.0.2**；語言包抽離。 |
 | [Tag Cloud](./Tag%20Cloud/README.md) | 側欄／浮動書目詞雲，支援欄位勾選、點選篩書、已選詞置前與自訂配色。 | 本倉庫自行開發，SamLiao & Codex；無獨立上游。 | **0.1.8**；語言包抽離。 |
 | [Toolbar Manager](./Toolbar%20Manager/README.md) | 右鍵調整工具列按鈕，開啟外掛首頁、選項或移除外掛。 | 本倉庫自行開發；SamLiao & Codex。 | **1.0.1**；語言包抽離。 |
-| [Traditional Chinese Supplement](./Traditional%20Chinese%20Supplement/README.md) | 補齊指定官方與第三方外掛視窗的正體中文顯示文字。 | 本倉庫自行開發；SamLiao & Codex，核對 calibre 9.18／9.19 與相關外掛介面。 | **1.2.1**；補齊主視窗資料夾／書本詳細資料選單，保留偏好設定、動態視窗、快捷鍵、範本與書本檢查翻譯，無額外工具列按鈕。 |
+| [Traditional Chinese Supplement](./Traditional%20Chinese%20Supplement/README.md) | 補齊指定官方與第三方外掛視窗的正體中文顯示文字。 | 本倉庫自行開發；SamLiao & Codex，核對 calibre 9.18／9.19 與相關外掛介面。 | **1.2.2**；修正目錄編輯器的 HTML 標籤顯示，補翻排序提示與展平按鈕。 |
 | [Virtual Library Builder](./Virtual%20Library%20Builder/README.md) | 建立、修改及刪除原生虛擬書庫，支援進階條件、整庫預覽與批次建立。 | 本倉庫自行開發，SamLiao & Codex；無獨立上游。 | **0.1.19**；移除搜尋式合併選單，搜尋與建庫以下方搜尋式為準。 |
 ### 上游修訂外掛
 
@@ -81,7 +81,7 @@
 | Skip ASCII Text Plugin | 沿用執行期間替換函式、保留 Unicode 而不改寫 calibre 安裝檔的方向；重寫核心與設定介面，作者為 SamLiao & Codex；修正位元組輸入、重複切換及函式還原，避免覆蓋後續外掛替換；保留舊設定識別，加入「文」字勾號圖示、附效果示意的正體中文設定視窗、測試與統一打包，移除原包程式及圖示。 |
 | Tag Cloud | 齒輪可選側欄／浮動視窗，快捷鍵沿用目前模式切換顯示／隱藏；[操作與顯示範例](./Tag%20Cloud/README.md#浮動視窗與快捷鍵)。底部雲朵圖示獨立控制詞雲，自適應分類樹開關；原生歷史搜尋、交集／獨選、欄位及配色設定、50／100／200／500／全部與強化字級差異。 |
 | Toolbar Manager | 加入專用圖示及正體中文工具列右鍵管理；移除外掛前確認，保護必要入口並保留原有選單。 |
-| Traditional Chinese Supplement | 1.2.1 補齊主視窗資料夾與書本詳細資料動態選單；原有補翻偏好設定、工具列、快捷鍵、範本及編輯器文法／改寫介面；核對 43 個調校項目、184 個核心快捷鍵、196 段書本檢查訊息與 32 條啟用 CSS 規則，保留設定、輸入與修復行為。 |
+| Traditional Chinese Supplement | 1.2.2 修正目錄編輯器的標題標籤、排序提示與展平按鈕。亦涵蓋主視窗動態選單、偏好設定、快捷鍵、範本及書本檢查。 |
 ### 上游修訂外掛
 
 | 外掛 | 本倉庫修改點 |

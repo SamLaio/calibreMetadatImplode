@@ -35,6 +35,13 @@
 | Tag Cloud | v1.3.33 | 2026-11-27 | 0.1 |
 | Virtual Library Builder | v1.3.39 | 2026-11-28 | 0.1.6 |
 
+## [v1.3.45](https://github.com/SamLaio/calibreMetadatImplode/releases/tag/v1.3.45) — 2026-12-03
+
+### 正體中文補強 1.2.2
+
+- 修正 calibre 目錄編輯器中「從主標題生成目錄」和「從所有的標題中生成目錄」提示，讓 HTML 標籤以文字顯示。
+- 補翻「排序目錄」滑鼠提示和「展平目錄」按鈕，並修訂展平操作的提示。
+
 ## [v1.3.44](https://github.com/SamLaio/calibreMetadatImplode/releases/tag/v1.3.44) — 2026-11-29
 
 ### 書庫建立器搜尋式與群組

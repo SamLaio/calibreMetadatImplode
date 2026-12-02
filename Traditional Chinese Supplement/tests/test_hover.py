@@ -2,11 +2,12 @@ import importlib
 import re
 import sys
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from test_translation import plugin
+from test_translation import plugin, ui
 from calibre_plugins.traditional_chinese_supplement.display import translate_widget
 from calibre_plugins.traditional_chinese_supplement.hover_strings import HOVER_TEXT
 from calibre.gui2 import Application
@@ -47,6 +48,31 @@ class HoverTests(unittest.TestCase):
         self.assertEqual(edit.toolTip(), source)
         self.assertEqual(edit.text(), 'user text')
         root.close()
+
+    def test_native_toc_help_displays_literal_heading_tags_and_chinese_sort_help(self):
+        from calibre.gui2.toc.main import TOCView, te_prefs
+        from calibre.utils.localization import get_translator
+        from qt.core import QPushButton, QTextDocument
+
+        translator = ui.TranslationFilter()
+        with patch('builtins._', get_translator('zh-TW')[2].gettext), patch.object(ui, 'get_lang', return_value='zh_TW'):
+            translator.start()
+            self.addCleanup(translator.stop)
+            view = TOCView(None, te_prefs)
+            self.addCleanup(view.close)
+            view.show()
+            self.app.processEvents()
+            buttons = {button.text(): button for button in view.findChildren(QPushButton)}
+            document = QTextDocument()
+            for label, tags in (
+                ('從主標題生成目錄(&M)', ('<h1>', '<h2>', '<h3>')),
+                ('從所有的標題中生成目錄(&A)', ('<h1>', '<h6>')),
+            ):
+                document.setHtml(buttons[label].toolTip())
+                for tag in tags:
+                    self.assertIn(tag, document.toPlainText())
+            self.assertIn('保留原有的層級與所屬區段', buttons['排序目錄(&S)'].toolTip())
+            self.assertIn('最上層', buttons['展平目錄(&F)'].toolTip())
 
     def test_preference_panels_have_no_remaining_english_help(self):
         for name in ('look_feel', 'adding', 'behavior', 'search', 'metadata_sources', 'tweaks'):

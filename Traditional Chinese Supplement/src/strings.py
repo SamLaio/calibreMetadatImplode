@@ -457,6 +457,16 @@ SCOPES['calibre.gui2.preferences.saving'] = {
     'Save any data files associated with the book when saving the book': '儲存書籍時，一併儲存與該書關聯的資料檔案',
 }
 SCOPES[EDITOR_SCOPE] = EDITOR_TEXT
+SCOPES['calibre.gui2.toc'] = {
+    '使用書中的大標題產生目錄。當該書使用 HTML 標題標籤書寫章節名稱時可以用這種方法。將使用 <h1>、<h2> 和 <h3> 標籤。':
+        '依書中的 &lt;h1&gt;、&lt;h2&gt; 和 &lt;h3&gt; 標題產生目錄。',
+    '從書中所有的標題產生一個目錄。當該書使用 HTML 標題標籤書寫章節名稱時可以用這種方法。將使用 <h1-6> 標籤。':
+        '依書中的 &lt;h1&gt; 至 &lt;h6&gt; 標題產生目錄。',
+    '&Flatten ToC': '展平目錄(&F)',
+    '把扁平化目錄，把所有款目皆放到最高階層': '將所有目錄項目移至最上層。',
+    '<p>Sort the Table of Contents by the order in which the destinations appear in the book.<p>Note that sorting does not move items out of their levels or from one section to another.':
+        '<p>依各目錄項目所指位置在書中出現的順序重新排序。<p>各項目會保留原有的層級與所屬區段。',
+}
 SCOPES['calibre.gui2'] = {'\n            在哪里搜索/替换:\n            <dl>\n            <dt><b>当前文件</b></dt>\n            <dd>仅在当前打开的文件中搜索</dd>\n            <dt><b>所有文本文件</b></dt>\n            <dd>在所有文本(HTML)文件中搜索</dd>\n            <dt><b>已选文件</b></dt>\n            <dd>在当前文件浏览器中选择的文件中搜索</dd>\n            <dt><b>打开文件</b></dt>\n            <dd>在当前编辑器中打开的文件中搜索</dd>\n            </dl>': '\n'
                                                                                                                                                                                                                                                                                                                                                                    '            '
                                                                                                                                                                                                                                                                                                                                                                    '在哪裡搜索/替換:\n'
