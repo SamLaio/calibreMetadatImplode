@@ -2,16 +2,19 @@ from calibre_plugins.toolbar_manager.i18n import _ as tr
 from functools import partial
 from html import escape
 
-from qt.core import QApplication, QEvent, QIcon, QMenu, QPixmap, QTimer, QToolButton, QUrl, QWidget, Qt
+from qt.core import QApplication, QCursor, QEvent, QIcon, QMenu, QPixmap, QTimer, QToolButton, QUrl, QWidget, Qt
 from calibre.gui2 import error_dialog, gprefs, info_dialog, open_url, question_dialog
 from calibre.customize.ui import remove_plugin as uninstall_plugin
 from calibre.gui2.actions import InterfaceAction
 from calibre_plugins.toolbar_manager.core import change_layout, homepage_for, validate_removal
+from calibre_plugins.toolbar_manager.menu import MenuEditor, PluginMenu
+
+MENU_KEY = 'toolbar_manager_menu_actions'
 
 
 class ToolbarManagerAction(InterfaceAction):
     name = 'Toolbar Manager'
-    action_spec = (tr('Toolbar Manager'), None, tr('Manage toolbars with right-click; click to open toolbar and menu preferences'), None)
+    action_spec = (tr('Toolbar Manager'), None, tr('Click for the plugin menu, right-click to manage toolbars'), None)
     action_type = 'global'
 
     def genesis(self):
@@ -19,10 +22,41 @@ class ToolbarManagerAction(InterfaceAction):
         pixmap.loadFromData(self.interface_action_base_plugin.load_resources(
             ['images/toolbar-manager.svg'])['images/toolbar-manager.svg'])
         self.qaction.setIcon(QIcon(pixmap))
-        self.qaction.triggered.connect(self.open_toolbar_settings)
+        self.qaction.triggered.connect(self.show_plugin_menu)
         self._active = False
         self._removed_plugins = set()
         self._suppress_mouse_context = False
+
+    def menu_plugins(self):
+        return {name: plugin for name, plugin in self.gui.iactions.items()
+                if plugin is not self and name != self.name and getattr(plugin, 'qaction', None) is not None
+                and plugin.qaction.isVisible()
+                and getattr(plugin.interface_action_base_plugin, 'name', None) not in self._removed_plugins}
+
+    def menu_names(self, plugins):
+        return [name for name in gprefs.get(MENU_KEY, []) if name is None or name in plugins]
+
+    def edit_plugin_menu(self):
+        plugins = self.menu_plugins()
+        editor = MenuEditor(self.gui, plugins, self.menu_names(plugins))
+        if editor.exec():
+            gprefs[MENU_KEY] = editor.names()
+        editor.deleteLater()
+
+    def show_plugin_menu(self):
+        plugins = self.menu_plugins()
+        names = self.menu_names(plugins)
+        if not any(names):
+            self.edit_plugin_menu()
+            return
+        menu = PluginMenu(self.gui, plugins, names, self.edit_plugin_menu)
+        position = QCursor.pos()
+        for button in self.qaction.associatedObjects():
+            if isinstance(button, QToolButton) and button.underMouse():
+                position = button.mapToGlobal(button.rect().bottomLeft())
+                break
+        menu.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
+        menu.popup(position)
 
     def initialization_complete(self):
         self._active = True

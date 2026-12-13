@@ -1,5 +1,5 @@
 msgid ""
-msgstr "Project-Id-Version: Toolbar Manager 1.0.1\nLanguage: zh_Hant\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=1; plural=0;\n"
+msgstr "Project-Id-Version: Toolbar Manager 1.1.0\nLanguage: zh_Hant\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=1; plural=0;\n"
 
 msgid "Cancel"
 msgstr "取消"
@@ -19,14 +19,14 @@ msgstr "請保留裝置工具列或裝置選單列中的「位置管理」入口
 msgid "Keep a Preferences entry in a toolbar or menu bar."
 msgstr "請保留工具列或選單列中的「偏好設定」入口。"
 
-msgid "Manage toolbars with right-click; click to open toolbar and menu preferences"
-msgstr "右鍵管理工具列；點選開啟工具列與選單設定"
+msgid "Click for the plugin menu, right-click to manage toolbars"
+msgstr "點選展開外掛選單，右鍵管理工具列"
 
 msgid "Move left"
 msgstr "向左移動"
 
-msgid "Move or remove toolbar buttons with right-click, and open plugin homepages, options and toolbar settings."
-msgstr "在工具列右鍵移動或移除按鈕，開啟外掛首頁、選項與工具列設定。"
+msgid "Create a plugin menu and manage toolbar buttons with right-click."
+msgstr "自訂外掛選單，並以右鍵管理工具列按鈕。"
 
 msgid "Move right"
 msgstr "向右移動"
@@ -69,3 +69,27 @@ msgstr "不支援的工具列操作。"
 
 msgid "calibre does not allow removing this button from this location."
 msgstr "calibre 不允許從這個位置移除此按鈕。"
+
+msgid "Edit menu"
+msgstr "編輯選單"
+
+msgid "Available plugins"
+msgstr "可用的外掛"
+
+msgid "Plugins in menu"
+msgstr "已加入選單的外掛"
+
+msgid "Add"
+msgstr "加入"
+
+msgid "Remove"
+msgstr "移除"
+
+msgid "Move up"
+msgstr "向上移動"
+
+msgid "Move down"
+msgstr "向下移動"
+
+msgid "Add separator"
+msgstr "加入分隔線"

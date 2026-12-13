@@ -120,23 +120,25 @@ class ToolbarManagerTests(unittest.TestCase):
     def test_plugin_menu_order_and_configuration(self):
         menu, commands, original = self.action.make_menu('toolbar', 'Alpha', self.gui.iactions['Alpha'].qaction)
         self.assertEqual([a.text() for a in menu.actions() if not a.isSeparator()],
-                         ['向左移動', '向右移動', '移除按鈕', '開啟插件首頁', '移除插件', '開啟選項', '開啟工具列選單'])
-        option = next(a for a in menu.actions() if a.text() == '開啟選項')
+                         [ui.tr('Move left'), ui.tr('Move right'), ui.tr('Remove button'),
+                          ui.tr('Open plugin homepage'), ui.tr('Remove plugin'), ui.tr('Open options'),
+                          ui.tr('Open toolbar menu')])
+        option = next(a for a in menu.actions() if a.text() == ui.tr('Open options'))
         commands[option]()
         self.home_plugin.do_user_config.assert_called_once_with(parent=self.gui)
         menu.deleteLater()
 
     def test_builtin_menu_hides_plugin_commands(self):
         menu, _, _ = self.action.make_menu('toolbar', 'Preferences', self.gui.iactions['Preferences'].qaction)
-        self.assertNotIn('移除插件', [a.text() for a in menu.actions()])
-        self.assertNotIn('開啟插件首頁', [a.text() for a in menu.actions()])
+        self.assertNotIn(ui.tr('Remove plugin'), [a.text() for a in menu.actions()])
+        self.assertNotIn(ui.tr('Open plugin homepage'), [a.text() for a in menu.actions()])
         menu.deleteLater()
 
     def test_unknown_homepage_is_hidden_but_uninstall_is_available(self):
         self.home_plugin.homepage = 'javascript:bad()'
         menu, _, _ = self.action.make_menu('toolbar', 'Alpha', self.gui.iactions['Alpha'].qaction)
-        self.assertNotIn('開啟插件首頁', [a.text() for a in menu.actions()])
-        self.assertIn('移除插件', [a.text() for a in menu.actions()])
+        self.assertNotIn(ui.tr('Open plugin homepage'), [a.text() for a in menu.actions()])
+        self.assertIn(ui.tr('Remove plugin'), [a.text() for a in menu.actions()])
         menu.deleteLater()
         self.home_plugin.homepage = 'https://[bad'
         self.assertIsNone(core.homepage_for(self.home_plugin))
@@ -191,6 +193,46 @@ class ToolbarManagerTests(unittest.TestCase):
             self.assertTrue(self.action.eventFilter(button, event))
             show.assert_called_once()
 
+    def test_menu_editor(self):
+        plugins = self.action.menu_plugins()
+        editor = ui.MenuEditor(self.gui, plugins, ['Beta', None])
+        editor.available.setCurrentRow(0)
+        editor.add_item()
+        editor.move_item(-1)
+        self.assertEqual(editor.names(), ['Beta', 'Alpha', None])
+        editor.remove_item()
+        self.assertEqual(editor.names(), ['Beta', None])
+        editor.deleteLater()
+
+    def test_first_click_and_cancel(self):
+        with patch.object(ui.MenuEditor, 'exec', return_value=0) as run:
+            self.action.qaction.trigger()
+            run.assert_called_once()
+        self.assertNotIn(ui.MENU_KEY, self.preferences)
+
+    def test_split_menu(self):
+        from qt.core import QMouseEvent, QPointF
+        alpha = self.gui.iactions['Alpha']
+        alpha.popup_type = QToolButton.ToolButtonPopupMode.MenuButtonPopup
+        submenu = QMenu(self.gui)
+        alpha.qaction.setMenu(submenu)
+        child = submenu.addAction('Child')
+        main = Mock()
+        alpha.qaction.triggered.connect(main)
+        self.preferences[ui.MENU_KEY] = ['Missing', 'Alpha', None, 'Beta']
+        self.action.qaction.trigger()
+        menu = self.gui.findChild(ui.PluginMenu)
+        self.assertEqual(menu.actions()[0], alpha.qaction)
+        self.assertIs(menu.actions()[0].menu().actions()[0], child)
+        self.assertEqual(menu.actions()[-1].text(), ui.tr('Edit menu'))
+        pos = QPointF(menu.actionGeometry(alpha.qaction).center())
+        left = Qt.MouseButton.LeftButton
+        menu.mouseReleaseEvent(QMouseEvent(QEvent.Type.MouseButtonRelease, pos, pos,
+                               left, Qt.MouseButton.NoButton, Qt.KeyboardModifier.NoModifier))
+        self.app.processEvents()
+        main.assert_called_once()
+        self.assertIs(alpha.qaction.menu(), submenu)
+
     def test_open_toolbar_settings_uses_native_preferences(self):
         self.action.open_toolbar_settings()
         self.gui.iactions['Preferences'].do_config.assert_called_once_with(
@@ -212,7 +254,7 @@ class ToolbarManagerTests(unittest.TestCase):
         self.assertFalse(self.gui.iactions['Alpha'].qaction.isEnabled())
         self.assertIn('Alpha', self.action._removed_plugins)
         info.assert_called_once()
-        self.assertIn('重新啟動', info.call_args.args[2])
+        self.assertEqual(ui.tr('Restart calibre to finish removing "{}".').format('Alpha'), info.call_args.args[2])
 
     def test_failed_uninstall_does_not_disable_button(self):
         with patch.object(ui, 'question_dialog', return_value=True), \

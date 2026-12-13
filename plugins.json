@@ -381,8 +381,8 @@
       "name": "Toolbar Manager",
       "version": [
         1,
-        0,
-        1
+        1,
+        0
       ],
       "minimum_calibre_version": [
         9,
@@ -396,9 +396,9 @@
       ],
       "id": "samlaio.toolbar-manager",
       "asset": "Toolbar Manager-zh_TW-release.zip",
-      "size": 66227,
-      "sha256": "9b17287638b9f44ed8d39c8e4234737f6b4ae90ca0af9eaab5cf824852d26934",
-      "package_sha256": "1fea600f6d892b5cd7fce7957af1f7530c9f4f4a223bde320ac182b5cb74460d"
+      "size": 68448,
+      "sha256": "96463031476f06ea992d0803aad09c132fc1839076d43b04925afb261f8523b0",
+      "package_sha256": "2583b8e72c59c862e1c2d630e6c086590b8f26c4e0984d8db0bac7cc81384183"
     },
     {
       "name": "Generate Cover",

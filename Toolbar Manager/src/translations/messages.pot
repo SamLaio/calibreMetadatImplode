@@ -19,13 +19,13 @@ msgstr ""
 msgid "Keep a Preferences entry in a toolbar or menu bar."
 msgstr ""
 
-msgid "Manage toolbars with right-click; click to open toolbar and menu preferences"
+msgid "Click for the plugin menu, right-click to manage toolbars"
 msgstr ""
 
 msgid "Move left"
 msgstr ""
 
-msgid "Move or remove toolbar buttons with right-click, and open plugin homepages, options and toolbar settings."
+msgid "Create a plugin menu and manage toolbar buttons with right-click."
 msgstr ""
 
 msgid "Move right"
@@ -68,4 +68,28 @@ msgid "Unsupported toolbar operation."
 msgstr ""
 
 msgid "calibre does not allow removing this button from this location."
+msgstr ""
+
+msgid "Edit menu"
+msgstr ""
+
+msgid "Available plugins"
+msgstr ""
+
+msgid "Plugins in menu"
+msgstr ""
+
+msgid "Add"
+msgstr ""
+
+msgid "Remove"
+msgstr ""
+
+msgid "Move up"
+msgstr ""
+
+msgid "Move down"
+msgstr ""
+
+msgid "Add separator"
 msgstr ""
