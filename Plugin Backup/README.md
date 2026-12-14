@@ -12,7 +12,7 @@
 
 ## 安裝與操作
 
-1. 在根目錄執行 `python build_release.py`，取得 `dist/Plugin Backup-zh_TW-release.zip`。
+1. 下載 [Plugin Backup-zh_TW-release.zip](https://github.com/SamLaio/calibreMetadatImplode/releases/latest/download/Plugin.Backup-zh_TW-release.zip)，不必解壓縮。
 2. 從 calibre「偏好設定 → 外掛 → 從檔案載入外掛」安裝 ZIP，重新啟動 calibre。外掛清單名稱為 **Plugin Backup 0.1.1**。
 3. 再開啟「偏好設定 → 外掛」，按底部的「匯出／匯入外掛…」。
 4. **匯出：**在清單前勾選外掛，按欄頭「全選」可全部勾選，再按可全部取消；部分勾選時按下會全部勾選。第一列「匯出勾選」只備份勾選項目，「匯出全部」則備份全部；第二列「匯入備份」開啟還原流程。兩者皆可勾選「一併備份設定」，預設不包含設定。
@@ -20,6 +20,10 @@
 6. 按「匯入」後等待背景作業完成，再按「重新啟動 calibre」。作業中不能關閉此視窗，避免中斷安裝。
 
 可在另一台電腦先安裝本外掛，再讀取備份。無需逐支挑選安裝包；備份中沒有的既有外掛會保留。
+
+![Plugin Backup 操作畫面](./docs/images/interface.png)
+
+外掛備份清單。匯出前在清單下方決定是否一併備份設定。
 
 ## 設定備份範圍
 

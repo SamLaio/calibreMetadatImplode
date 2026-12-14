@@ -10,11 +10,15 @@
 
 ## 安裝
 
-1. 從 [本倉庫發行頁](https://github.com/SamLaio/calibreMetadatImplode/releases) 下載 `Send to Kindle-zh_TW-release.zip`。
+1. 下載 [Send to Kindle-zh_TW-release.zip](https://github.com/SamLaio/calibreMetadatImplode/releases/latest/download/Send.to.Kindle-zh_TW-release.zip)。
 2. 在 calibre「偏好設定 → 外掛 → 從檔案載入外掛」選擇 ZIP，安裝後重新啟動 calibre。
 3. 若工具列沒有顯示外掛，請至「偏好設定 → 工具列與選單」加入 `Send to Kindle`。
 
 上游官方 1.1.1 不含本倉庫的寄送檔名模板修正。從原始碼打包時，請在本倉庫根目錄執行 `python build_release.py`，產物位於 `dist/Send to Kindle-zh_TW-release.zip`。
+
+![Send to Kindle 操作畫面](./docs/images/interface.png)
+
+寄送前的書名清單。先在設定分頁確認收件人，再回來檢查要寄出的書籍。
 
 ## 使用方式
 

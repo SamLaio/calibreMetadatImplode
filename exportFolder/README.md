@@ -6,7 +6,9 @@
 
 版本：**1.2.3**；作者：**SamLiao & Codex**；授權：GPL v3。本倉庫自行開發；整合紀錄見[根目錄 CHANGELOG](../CHANGELOG.md)。
 
-1. 在「偏好設定 → 外掛」從檔案載入 [Export Folder 安裝包](https://github.com/SamLaio/calibreMetadatImplode/releases/download/v1.3.20/Export.Folder-zh_TW-release.zip)，重新啟動 calibre。
+## 安裝與設定
+
+1. 在「偏好設定 → 外掛」從檔案載入 [Export Folder-zh_TW-release.zip](https://github.com/SamLaio/calibreMetadatImplode/releases/latest/download/Export.Folder-zh_TW-release.zip)，重新啟動 calibre。
 2. 在書庫右鍵選「匯出到… → 管理輸出資料夾…」。按「新增」並輸入名稱，例如「小說」。雙擊路徑欄貼上完整路徑，或選取該列後按「瀏覽…」。可編輯或刪除多筆，按「儲存」套用。
 3. 選取一本或多本書，右鍵選「匯出到… → 小說」，直接匯出到該路徑。可從「偏好設定 → 工具列與選單」調整入口位置。
 
@@ -20,6 +22,10 @@
 
 本倉庫自行開發，作者為 SamLiao & Codex。[calibre 原生匯出入口](https://github.com/kovidgoyal/calibre/blob/v9.18.0/src/calibre/gui2/actions/save_to_disk.py)
 
+
+![Export Folder 操作畫面](./docs/images/interface.png)
+
+「管理輸出資料夾」設定範例。每列可分別指定資料夾、輸出範本及格式順序。
 
 ## calibre 9.19 相容性
 

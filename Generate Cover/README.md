@@ -8,7 +8,7 @@
 
 ## 安裝與使用
 
-1. 從 [v1.3.21 發行頁](https://github.com/SamLaio/calibreMetadatImplode/releases/tag/v1.3.21) 下載安裝包，或執行 `python -B build_release.py` 自行打包。
+1. 下載 [Generate Cover-zh_TW-release.zip](https://github.com/SamLaio/calibreMetadatImplode/releases/latest/download/Generate.Cover-zh_TW-release.zip)，不必解壓縮。
 2. 在 calibre「偏好設定 → 外掛 → 從檔案載入外掛」安裝下載的 ZIP（自行打包時為 `dist/Generate Cover-zh_TW-release.zip`），重新啟動 calibre。
 3. 從「偏好設定 → 工具列與選單」加入「產生封面」，選取一本或多本書後執行。
 4. 選擇圖片與樣式，在「尺寸」「內容」調整排版，檢視預覽後確認產生。
@@ -18,6 +18,10 @@
 產生結果會覆寫書庫封面，請先保留需要的原圖。封面不會自動嵌入 EPUB 等書檔；需要時再使用 calibre 的嵌入中繼資料功能。
 
 從舊版首次套用 2.5.2 的設定遷移時，沿用官方遷移規則，會將既有樣式的圖片內距歸零，避免背景圖片出現白邊；有自訂圖片內距的樣式需重新設定。新設定在後續啟動會保留。
+
+![Generate Cover 操作畫面](./docs/images/interface.png)
+
+產生封面視窗。左側選擇設定與圖片，右側預覽封面。
 
 ## 本倉庫修正
 

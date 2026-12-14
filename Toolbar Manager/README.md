@@ -8,7 +8,7 @@
 
 ## 安裝與啟用
 
-1. 在「偏好設定 → 外掛 → 從檔案載入外掛」選取 `Toolbar Manager-zh_TW-release.zip`，安裝後重新啟動 calibre。
+1. 在「偏好設定 → 外掛 → 從檔案載入外掛」選取 [Toolbar Manager-zh_TW-release.zip](https://github.com/SamLaio/calibreMetadatImplode/releases/latest/download/Toolbar.Manager-zh_TW-release.zip)，安裝後重新啟動 calibre。
 2. 在「偏好設定 → 工具列與選單」選擇要使用的工具列，加入「工具列管理」並儲存。若只需要右鍵功能，可略過這一步。
 
 ## 設定選單
@@ -20,6 +20,10 @@
 - **儲存或取消**　儲存只會變更自訂選單，原工具列配置不變。取消會保留上次儲存的內容。
 
 若第一次取消、儲存空白清單、只留下分隔線，或已加入的動作全都無法顯示，下次單擊仍會開啟編輯視窗。
+
+![Toolbar Manager 操作畫面](./docs/images/interface.png)
+
+編輯工具列管理選單。左欄列出可加入的動作，右欄決定顯示順序。
 
 ## 使用選單
 

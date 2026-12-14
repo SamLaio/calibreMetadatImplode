@@ -6,15 +6,20 @@
 
 在 calibre 與 Goodreads 之間同步書架、標籤、評分、書評與閱讀日期。閱讀狀態可由書架對應；不提供正文閱讀位置或已讀百分比同步。
 
-安裝包見 [v1.3.17 發行頁](https://github.com/SamLaio/calibreMetadatImplode/releases/tag/v1.3.17)。
-
 ## 安裝與使用
 
-1. 在根目錄執行 `python -B build_release.py`，取得 `dist/Goodreads Sync-zh_TW-release.zip`。
+1. 下載 [Goodreads Sync-zh_TW-release.zip](https://github.com/SamLaio/calibreMetadatImplode/releases/latest/download/Goodreads.Sync-zh_TW-release.zip)，不必解壓縮。
 2. 在 calibre「偏好設定 → 外掛 → 從檔案載入外掛」安裝並重新啟動。
-3. 在「偏好設定 → 外掛」自訂此外掛；依需要從「工具列與選單」加入按鈕，再設定帳號、欄位與同步方向。
+3. 在「偏好設定 → 工具列與選單」加入 Goodreads Sync，再由「偏好設定 → 外掛」選取它，按「設定外掛」。
+4. 新增使用者設定檔，按「授權外掛存取 Goodreads」。在瀏覽器登入正確帳號並按 Allow access，回到 calibre 再確認授權。
+5. 選取要處理的書架，分別檢查「加入書架」和「從書架同步」的動作。只想下載閱讀狀態時，先設定從書架同步時要寫入的本機欄位，不要啟用上傳評分或書評。
+6. 先選一本有 ISBN 的書，核對連結的 Goodreads 版本。「加入書架」會變更網站上的書架。「從書架同步」會依設定更新已連結的本機書籍。核對一本的結果後再批次操作。
 
 此外掛直接提供中文，不依賴「正體中文補強」外掛。
+
+![Goodreads Sync 操作畫面](./docs/images/interface.png)
+
+Goodreads Sync 的使用者、書架和欄位設定。圖中為尚未連結書架的範例設定檔。
 
 ## 本倉庫修改
 

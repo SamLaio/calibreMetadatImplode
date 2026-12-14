@@ -24,16 +24,21 @@
 - 保留人工判斷空間，避免自動誤刪
 - 可自訂比對規則與顯示方式
 
-## 使用方式
+## 設定與使用
 
-1. 在 calibre 書庫中開啟 `Find Duplicates`。
-2. 選擇要比對的條件與搜尋方式。
-3. 檢視外掛整理出的候選結果。
-4. 手動處理重複書目。
+若書庫工具列找不到按鈕，請先在「偏好設定 → 工具列與選單」把 `Find Duplicates` 加入主工具列。從「偏好設定 → 外掛」選取此外掛，按「設定外掛」可調整預設值。
+
+1. 開啟 Find Duplicates 的書籍比對視窗。第一次可選書名與作者皆完全相同，先找出最容易確認的一批。
+2. 檢查各組的 ISBN、語言、出版日期和格式。若要找名稱不同但檔案相同的副本，改用二進位比對。若書名含副標題或標點差異，再放寬文字比對。
+3. 將已確認為不同版本的項目標為例外，避免下次重複檢查。合併或刪除前先備份，逐本確認要保留的格式、封面與書目。
+
+![Find Duplicates 操作畫面](./docs/images/interface.png)
+
+重複書籍搜尋條件。先指定比對方式，再選擇書名與作者的相似程度。
 
 ## 安裝
 
-從 [本倉庫發行頁](https://github.com/SamLaio/calibreMetadatImplode/releases) 下載 `Find Duplicates-zh_TW-release.zip`，於 calibre「偏好設定 → 外掛 → 從檔案載入外掛」安裝並重新啟動。
+下載 [Find Duplicates-zh_TW-release.zip](https://github.com/SamLaio/calibreMetadatImplode/releases/latest/download/Find.Duplicates-zh_TW-release.zip)，於 calibre「偏好設定 → 外掛 → 從檔案載入外掛」安裝並重新啟動。
 
 ## 原始 GitHub
 

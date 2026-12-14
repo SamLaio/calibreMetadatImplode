@@ -6,15 +6,19 @@
 
 將電子書輸出為 Markdown，沿用 calibre TXTOutput 轉換核心，保留連結與圖片參照。
 
-安裝包見 [v1.3.17 發行頁](https://github.com/SamLaio/calibreMetadatImplode/releases/tag/v1.3.17)。
-
 ## 安裝與使用
 
-1. 在根目錄執行 `python -B build_release.py`，取得 `dist/Markdown Output-zh_TW-release.zip`。
+1. 下載 [Markdown Output-zh_TW-release.zip](https://github.com/SamLaio/calibreMetadatImplode/releases/latest/download/Markdown.Output-zh_TW-release.zip)，不必解壓縮。
 2. 在 calibre「偏好設定 → 外掛 → 從檔案載入外掛」安裝並重新啟動。
-3. 在轉換書本時選擇 MD／Markdown 輸出格式，再調整 Markdown 輸出選項。
+3. 選一本書，按「轉換書籍」，右上角輸出格式選 MD，再開啟左側的「Markdown 輸出」。
+4. 一般中文文件可先用 UTF-8，將「每行最多字元」設為 0（不限制）。若指定行寬，且希望沒有空白的中文段落也按行寬切開，再勾選「沒有空白時也強制換行」。
+5. 依需要加入目錄、保留連結及圖片參照。保留參照只表示文字中有圖片路徑，搬移 Markdown 時也要檢查圖片是否可用。按「確定」轉換，完成後從書籍格式開啟 MD 檢查換行與連結。
 
 此外掛直接提供中文，不依賴「正體中文補強」外掛。
+
+![Markdown Output 操作畫面](./docs/images/interface.png)
+
+Markdown 輸出設定。換行、目錄、連結、圖片參照與編碼可分別調整。
 
 ## 本倉庫修改
 

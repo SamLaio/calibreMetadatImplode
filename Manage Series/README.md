@@ -14,11 +14,15 @@
 
 ## 安裝與操作
 
-1. 從 [v1.3.24 發行頁](https://github.com/SamLaio/calibreMetadatImplode/releases/tag/v1.3.24) 下載 Manage Series 安裝包；自行打包請使用根目錄的 `build_release.py`，輸出為 `dist/Manage Series-zh_TW-release.zip`。
+1. 下載 [Manage Series-zh_TW-release.zip](https://github.com/SamLaio/calibreMetadatImplode/releases/latest/download/Manage.Series-zh_TW-release.zip)，不必解壓縮。
 2. 在 calibre「偏好設定 → 外掛 → 從檔案載入外掛」安裝，重新啟動 calibre。介面語言設為正體中文後會顯示「系列管理」。
 3. 在書庫選取要整理的書本，從工具列或「偏好設定 → 工具列和選單」加入的「系列管理」開啟視窗。
 4. 選擇系列欄位與名稱、設定起始整數，再調整書本順序。使用左右箭頭改變小數層級，例如 `1、1.1、1.2、2`；鎖定按鈕可保留指定編號。
 5. 檢查原有與新系列編號後按「確定」寫回書庫。「取消」不寫回。重複或逆序的編號會顯示警告。
+
+![Manage Series 操作畫面](./docs/images/interface.png)
+
+系列管理。上方設定系列與起始編號，表格並列原編號與新編號。
 
 ## 限制
 

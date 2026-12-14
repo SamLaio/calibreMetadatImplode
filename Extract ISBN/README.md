@@ -12,13 +12,17 @@
 
 ## 安裝與使用
 
-從 [v1.3.8 發行頁](https://github.com/SamLaio/calibreMetadatImplode/releases/tag/v1.3.8) 下載並安裝 `Extract ISBN-zh_TW-release.zip`，重新啟動 calibre。在「偏好設定 → 工具列與選單」加入「擷取 ISBN」，選取書籍後執行。使用正體中文介面時會載入 `zh_TW` 翻譯。
+在「偏好設定 → 外掛 → 從檔案載入外掛」安裝 [Extract ISBN-zh_TW-release.zip](https://github.com/SamLaio/calibreMetadatImplode/releases/latest/download/Extract.ISBN-zh_TW-release.zip)，重新啟動 calibre。在「偏好設定 → 工具列與選單」加入「擷取 ISBN」，選取書籍後執行。使用正體中文介面時會載入 `zh_TW` 翻譯。
 
 - 依 calibre 輸入格式偏好順序掃描，找到 ISBN 後停止嘗試其他格式。
 - 非 PDF 先掃書前、再反向掃書尾，最後掃中間內容。
 - PDF 不超過 15 頁時全掃；較長文件先掃前 10 頁，再反向掃最後 5 頁。
 - 預設單本使用執行緒，多本使用背景工作程序，每批 100 本。
 - 預設顯示結果並詢問是否套用，可從外掛設定調整。
+
+![Extract ISBN 操作畫面](./docs/images/interface.png)
+
+擷取 ISBN 設定。先核對掃描範圍與完成後的動作，再批次處理。
 
 ## 本地修正
 

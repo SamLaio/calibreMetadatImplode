@@ -8,13 +8,17 @@
 
 ![書庫建立器圖示](src/images/icon.png)
 
-工具列及視窗使用兩層書架圖示：左半虛線、右半彩色實線。資料夾、安裝包與內部外掛識別維持 `Virtual Library Builder`／`VirtualLibraryBuilder.zip`，升級既有外掛即可。
+工具列及視窗使用兩層書架圖示：左半虛線、右半彩色實線。資料夾、安裝包與內部外掛識別維持 `Virtual Library Builder`／[VirtualLibraryBuilder.zip](https://github.com/SamLaio/calibreMetadatImplode/releases/latest/download/VirtualLibraryBuilder.zip)，升級既有外掛即可。
 
 ## 安裝
 
-從檔案載入 `VirtualLibraryBuilder.zip`，重新啟動 calibre，按工具列「書庫建立器」。若按鈕未顯示，到「偏好設定 → 工具列與選單」加入。可在 calibre 原生快捷鍵設定自行指定按鍵，預設留空。
+從「偏好設定 → 外掛 → 從檔案載入外掛」選取 `VirtualLibraryBuilder.zip`，重新啟動 calibre，按工具列「書庫建立器」。若按鈕未顯示，到「偏好設定 → 工具列與選單」加入。可在 calibre 原生快捷鍵設定自行指定按鍵，預設留空。
 
 預設視窗加高，簡易／進階模式共用同一編輯區，切換時不改變清單與按鈕位置；仍可手動拉伸視窗高度。
+
+![Virtual Library Builder 操作畫面](./docs/images/interface.png)
+
+書庫建立器。左側選擇既有規則，右側編輯條件，下方檢查搜尋式。
 
 ## 工具列下拉：條件篩選器
 

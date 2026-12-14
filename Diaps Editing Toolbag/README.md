@@ -16,7 +16,7 @@
 
 ## 安裝與操作
 
-1. 在專案根目錄執行 `python build_release.py`，取得 `dist/Diaps Editing Toolbag-zh_TW-release.zip`。
+1. 下載 [Diaps Editing Toolbag-zh_TW-release.zip](https://github.com/SamLaio/calibreMetadatImplode/releases/latest/download/Diaps.Editing.Toolbag-zh_TW-release.zip)，不必解壓縮。
 2. 在 calibre「偏好設定 → 外掛 → 從檔案載入外掛」安裝 ZIP，重新啟動。外掛管理清單仍使用原名 **Diaps Editing Toolbag**，保留上游識別與設定。
 3. 開啟一本書的「編輯書本」視窗，從「外掛」選單使用三項工具；如需範圍切換與自訂設定，將工具加入外掛工具列後使用其下拉選單。
 4. 編輯標籤時指定標籤／屬性／值，再選擇移除或修改。一般模式比對完整屬性值；正規表示式從值的開頭比對。「沒有任何屬性」只比對完全沒有屬性的標籤。
@@ -24,6 +24,10 @@
 6. 處理完成後使用「查看變更差異」核對結果，再用編輯器「儲存」寫入書檔。每次處理前會建立檢查點。
 
 正體中文介面由原生 `translations/zh_TW.mo` 載入，來源 [zh_TW.po](./src/translations/zh_TW.po) 共 **71 條**訊息，於打包時編譯。標籤、屬性名稱、範本與內部設定值維持原樣，保留其他上游語言資源。標籤編輯與智慧標點視窗的「外掛說明」均提供內建中文操作文件。
+
+![Diaps Editing Toolbag 操作畫面](./docs/images/interface.png)
+
+進階智慧標點設定。選擇要處理的引號、破折號與省略號，再決定輸出形式。
 
 ## 限制與還原
 

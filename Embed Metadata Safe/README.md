@@ -24,9 +24,13 @@
 
 此外掛會回寫書庫中的書檔，請先備份。無法解析的 JSON 或 XML 不在目前的清理範圍內，處理結果與錯誤會顯示於完成摘要。
 
+![Embed Metadata Safe 操作畫面](./docs/images/interface.png)
+
+嵌入資料的模式設定。可固定只處理 EPUB，也可在執行時選擇格式。
+
 ## 安裝
 
-從 [本倉庫發行頁](https://github.com/SamLaio/calibreMetadatImplode/releases) 下載 `embed-metadata-safe.zip`，於 calibre「偏好設定 → 外掛 → 從檔案載入外掛」安裝並重新啟動。
+下載 [embed-metadata-safe.zip](https://github.com/SamLaio/calibreMetadatImplode/releases/latest/download/embed-metadata-safe.zip)，於 calibre「偏好設定 → 外掛 → 從檔案載入外掛」安裝並重新啟動。
 
 ## 原始 GitHub
 

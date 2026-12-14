@@ -6,12 +6,16 @@
 
 快速開啟 calibre 的快捷鍵偏好設定，或顯示目前已指定快捷鍵的清單。
 
-1. 執行根目錄 `python build_release.py`，安裝 `dist/Shortcuts Helper-zh_TW-release.zip`，重新啟動 calibre。
+1. 下載 [Shortcuts Helper-zh_TW-release.zip](https://github.com/SamLaio/calibreMetadatImplode/releases/latest/download/Shortcuts.Helper-zh_TW-release.zip)，在「偏好設定 → 外掛 → 從檔案載入外掛」選取 ZIP，重新啟動 calibre。
 2. 將介面語言設為正體中文；若工具列沒有顯示「快捷鍵助手」，在「偏好設定 → 工具列和選單」加入。
 3. 點擊工具列按鈕執行預設動作。從下拉選單直接開啟「快捷鍵偏好設定」、「目前快捷鍵」或外掛設定；設定頁可選擇直接點擊的預設動作。
 4. 目前快捷鍵清單提供動作、群組、預設及目前按鍵四欄，可搜尋、排序及標示自訂按鍵；關閉時保存視窗大小與欄寬。
 
 清單只顯示目前有指定按鍵的動作；這是檢視工具，不能在表格內改綁定。變更快捷鍵請使用 calibre 原生設定頁。其他外掛所提供的動作／群組名稱沿用其文字，不改寫按鍵、設定識別碼或自訂名稱。
+
+![Shortcuts Helper 操作畫面](./docs/images/interface.png)
+
+「目前快捷鍵」清單。從上方搜尋動作，比對預設按鍵與目前按鍵。
 
 ## 正體中文與修正
 

@@ -6,22 +6,26 @@
 
 與 Hardcover 同步清單、評分、書評、閱讀狀態、筆記與引文，並可從書籍內文擷取 ISBN。
 
-執行根目錄 `python build_release.py` 取得 `dist/Hardcover Sync-zh_TW-release.zip`，或從[本倉庫發行頁](https://github.com/SamLaio/calibreMetadatImplode/releases)取得對應附件。
-
 ## 安裝與使用
 
-1. 在根目錄執行 `python -B build_release.py`，取得 `dist/Hardcover Sync-zh_TW-release.zip`。
+1. 下載 [Hardcover Sync-zh_TW-release.zip](https://github.com/SamLaio/calibreMetadatImplode/releases/latest/download/Hardcover.Sync-zh_TW-release.zip)，不必解壓縮。
 2. 在 calibre「偏好設定 → 外掛 → 從檔案載入外掛」安裝並重新啟動。
-3. 在「偏好設定 → 外掛」自訂此外掛；依需要從「工具列與選單」加入按鈕，再設定帳號、欄位與同步方向。
+3. 在「偏好設定 → 外掛」搜尋 Hardcover Sync，按「設定外掛」，填入 Hardcover API 金鑰。若已在 Hardcover 書目外掛設定金鑰，可留空沿用。初次使用先保留每分鐘請求上限，取消勾選「自動將欄位變更上傳至 Hardcover」。
+4. 在「偏好設定 → 工具列與選單」加入 Hardcover Sync。首次使用時確認目前書庫的自訂欄位。若欄位尚未顯示，重新啟動 calibre。
+5. 選一本有 ISBN 的書，核對連結的書名及版本後，先從 Hardcover 下載資料，確認本機欄位符合預期。要由本機更新網站時再執行上傳。開啟自動上傳後，修改評分、書評、狀態、筆記或引文都可能更新遠端資料。
 
 若舊安裝出現兩個 Goodreads Sync，先核對並移除誤標為 HardCover 的 **Goodreads Sync 1.16.11**，再安裝真正的 Hardcover Sync。勿將兩個服務的帳號或 API 金鑰混用。
 
 此外掛直接提供中文，不依賴「正體中文補強」外掛。
 
+![Hardcover Sync 操作畫面](./docs/images/interface.png)
+
+Hardcover Sync 設定。先填 API 金鑰，再決定請求上限與是否自動上傳。
+
 ## 本倉庫修改
 
 - 採用上游 GitHub 0.4.0，保留 ISBN 版本連結與 API 錯誤提示；提供 178 個訊息目錄項目及三種正體中文語系名稱。
-- 維持上游 `hardcover_sync` 名稱空間、API 欄位與設定鍵，與 Goodreads Sync 可同時安裝；本地版號為 0.4.0.1。
+- 維持上游 `hardcover_sync` 名稱空間、API 欄位與設定鍵，與 Goodreads Sync 可同時安裝；本地版號為 0.4.0.2。
 - 原本名為 `HardCover Sync.zip` 的檔案其實是 Goodreads Sync 1.16.11。本專案沒有把那包舊 Goodreads 程式當作 Hardcover 發行。
 - 驗證獨立載入、中文設定頁、API 金鑰／限流／自動上傳設定儲存，以及與 Goodreads Sync 共存。
 
@@ -33,7 +37,7 @@
 
 ## 測試與限制
 
-本版在 Windows、calibre 9.18.0 通過 9 項測試：外掛載入、設定保存、Qt 選擇視窗、ISBN 與 Hardcover 識別碼寫入測試書庫、模擬 API 成功及錯誤回應，以及翻譯格式與語系別名。上述為 0.4.0.1 的既有測試範圍。
+0.4.0.1 在 Windows、calibre 9.18.0 通過 9 項測試：外掛載入、設定保存、Qt 選擇視窗、ISBN 與 Hardcover 識別碼寫入測試書庫、模擬 API 成功及錯誤回應，以及翻譯格式與語系別名。
 
 已使用本機儲存的 API 金鑰，在 calibre 9.18.0 成功驗證帳號並讀取真實清單、評分、閱讀狀態及書評；未執行遠端寫入或日常書庫回寫。
 

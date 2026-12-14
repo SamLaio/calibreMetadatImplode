@@ -46,7 +46,7 @@
 
 ## 安裝
 
-從 [本倉庫發行頁](https://github.com/SamLaio/calibreMetadatImplode/releases) 下載 `enhanced-search-and-replace.zip`，於 calibre「偏好設定 → 外掛 → 從檔案載入外掛」安裝並重新啟動「編輯書籍」。
+下載 [enhanced-search-and-replace.zip](https://github.com/SamLaio/calibreMetadatImplode/releases/latest/download/enhanced-search-and-replace.zip)，於 calibre「偏好設定 → 外掛 → 從檔案載入外掛」安裝並重新啟動「編輯書籍」。
 
 若曾安裝 `Text Regex P0` 或「純文字搜尋取代」，先移除舊名稱外掛，避免同時載入。
 

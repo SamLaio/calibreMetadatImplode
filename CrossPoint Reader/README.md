@@ -6,11 +6,17 @@
 
 將 CrossPoint 韌體的閱讀器作為 calibre 無線裝置，讀取 EPUB 書單、傳送及刪除書籍。這不是 USB 大量儲存裝置驅動。
 
-1. 執行根目錄 `python build_release.py`，安裝 `dist/CrossPoint Reader-zh_TW-release.zip`，重新啟動 calibre。同名外掛會取代舊版；若先前停用，請先在外掛偏好設定啟用。
+1. 下載 [CrossPoint Reader-zh_TW-release.zip](https://github.com/SamLaio/calibreMetadatImplode/releases/latest/download/CrossPoint.Reader-zh_TW-release.zip)，在「偏好設定 → 外掛 → 從檔案載入外掛」選取 ZIP，重新啟動 calibre。同名外掛會取代舊版；若先前停用，請先在外掛偏好設定啟用。
 2. 讓電腦與閱讀器位於同一可互通的網路，在閱讀器開啟檔案傳輸／calibre 無線模式。
 3. 從外掛偏好設定調整主機、WebSocket 連接埠與上傳路徑；預設為 `192.168.4.1`、`81`、`/`。HTTP 檔案服務使用閱讀器的連接埠 80。
 4. 驗證成功後才顯示裝置介面，接著使用 calibre「傳送到裝置」。上游的 EPUB 最佳化保留為選用功能，預設關閉，不會自動啟用改圖或改寫排版。
 5. 退出／停止外掛後，本次執行不會立即自動重連；從 calibre 的連線控制重新啟動，或重新啟動 calibre 後恢復偵測。
+
+首次傳送建議先保留預設的重試與逾時設定，選一本書測試。若要縮小圖片，才開啟「傳輸前最佳化 EPUB」，核對目標裝置與 JPEG 品質。彩色圖書若要保留色彩，請取消勾選「將圖片轉為灰階」。未確認前，請勿開啟覆蓋同名檔案。
+
+![CrossPoint Reader 操作畫面](./docs/images/interface.png)
+
+CrossPoint Reader 的裝置設定。主機與連接埠要配合閱讀器顯示的連線資訊。
 
 ## 本次上游更新
 

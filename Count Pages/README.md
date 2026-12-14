@@ -27,16 +27,22 @@ Goodreads 仍屬外部網站服務，實際連線結果可能受網站防護或�
 - 可搭配 Kindle APNX 或其他頁數工作流程
 - 內建正體中文介面語系
 
-## 使用方式
+## 設定與使用
 
-1. 先在 calibre 建好要存放結果的自訂欄位。
-2. 對選取書籍執行 `Count Pages`。
-3. 依需求選擇估算或下載來源。
-4. 將頁數、字數與可讀性統計寫回書庫。
+若書庫工具列找不到按鈕，請先在「偏好設定 → 工具列與選單」把 `Count Pages` 加入主工具列。從「偏好設定 → 外掛」選取此外掛，按「設定外掛」可調整預設值。
+
+1. 在「偏好設定 → 新增自訂欄位」建立兩個整數欄位，例如查詢名稱填 `pages`、`words`，欄名填「頁數」、「字數」。依提示重新啟動 calibre。已有合適欄位時可直接沿用。
+2. 在外掛的統計設定中，頁數選 `#pages`，字數選 `#words`。只需要頁數就只指定頁數欄。若選擇以字元估算頁數，再設定每頁字元數。
+3. 選一本有文字內容的書，從 Count Pages 選單執行本機統計。工作完成後核對書庫中的兩個欄位，再批次處理。
+4. 如需特定紙本版次的頁數，核對 ISBN 後再用下載功能。估算值會隨演算法而變，掃描圖片也可能沒有可統計的文字。
+
+![Count Pages 操作畫面](./docs/images/interface.png)
+
+Count Pages 的統計設定。先指定頁數與字數的寫入欄位，再選擇計算方式。
 
 ## 安裝
 
-從 [本倉庫發行頁](https://github.com/SamLaio/calibreMetadatImplode/releases) 下載 `Count Pages-zh_TW-release.zip`，於 calibre「偏好設定 → 外掛 → 從檔案載入外掛」安裝並重新啟動。
+下載 [Count Pages-zh_TW-release.zip](https://github.com/SamLaio/calibreMetadatImplode/releases/latest/download/Count.Pages-zh_TW-release.zip)，於 calibre「偏好設定 → 外掛 → 從檔案載入外掛」安裝並重新啟動。
 
 ## 原始 GitHub
 

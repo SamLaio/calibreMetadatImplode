@@ -12,7 +12,7 @@
 
 從多個 GitHub／Gitea 庫追蹤已安裝的 calibre 外掛。預設來源為 `SamLaio/calibreMetadatImplode`，每個來源可提供多支外掛。全新安裝預設只追蹤我們的庫；更新／重裝不覆蓋使用者既有來源，也保留空清單。0.2 新增 kiwidude68/calibre_plugins 的前綴發行模式，不要求上游提供我們的身分檔或 JSON。功能思路參考 [Obtainium](https://github.com/ImranR98/Obtainium) 的直接追蹤發行來源方式，沒有沿用其程式碼。
 
-1. 以根目錄 `python -B build_release.py` 打包，安裝 `dist/GitHub Plugin Updater-zh_TW-release.zip` 並重啟 calibre。
+1. 下載 [GitHub Plugin Updater-zh_TW-release.zip](https://github.com/SamLaio/calibreMetadatImplode/releases/latest/download/GitHub.Plugin.Updater-zh_TW-release.zip)，在「偏好設定 → 外掛 → 從檔案載入外掛」選取 ZIP，重新啟動 calibre。
 2. 從「偏好設定 → 進階」第二列左側的「GitHub 外掛更新」開啟，關閉後回到偏好設定首頁；不提供工具列按鈕，入口使用循環箭頭與下載箭頭的專用圖示。
 3. 按視窗左下方的「管理來源」，每行貼上一個完整 GitHub 或 Gitea HTTPS 網址，Release、分支與檔案網址會自動辨識所屬庫；仍相容 `owner/repo` 舊設定，介面統一顯示並保存完整庫網址；最多 30 個來源。
 4. 按「檢查更新」。檢查只下載 Release 資訊與 JSON 清單，不下載外掛 ZIP；各來源失敗個別列出，其他來源繼續檢查。
@@ -26,6 +26,10 @@
 未安裝項目的「目前版號」與「狀態」均只顯示「未安裝」。已安裝但無法載入的外掛才顯示「載入失敗」。
 
 Gitea 來源可在「管理來源」輸入完整 HTTPS 庫網址，私有庫另按「設定 Gitea Token」。需有附上 `plugins.json` 與 ZIP 的正式 Release；只有分支或 tag 不能更新。Token 依主機保存、不跟隨重新導向，GitHub Token 不會送至 Gitea。來源切換仍須確認綁定，套件身分及 SHA 驗證不變。目前不支援子路徑部署與跨主機附件儲存。
+
+![GitHub Plugin Updater 操作畫面](./docs/images/interface.png)
+
+GitHub 外掛更新器的版本比較清單。先核對更新來源，再勾選要安裝的項目。
 
 ## GitHub Token 與限流
 

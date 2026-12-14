@@ -16,11 +16,15 @@
 
 ## 安裝與使用
 
-1. 在專案根目錄執行 `python build_release.py`，取得 `dist/Traditional Chinese Supplement-zh_TW-release.zip`；也可從[本倉庫發行頁](https://github.com/SamLaio/calibreMetadatImplode/releases)下載對應附件。
+1. 下載 [Traditional Chinese Supplement-zh_TW-release.zip](https://github.com/SamLaio/calibreMetadatImplode/releases/latest/download/Traditional.Chinese.Supplement-zh_TW-release.zip)，不必解壓縮。
 2. 在 calibre「偏好設定 → 外掛 → 從檔案載入外掛」安裝。
 3. 關閉 Edit Book 並重新啟動 calibre，介面語言設為正體中文後自動生效。
 
 支援 `zh_TW`、`zh_Hant`、`zh_Hant_TW`。停用或移除外掛後重新啟動，即恢復原介面。
+
+![Traditional Chinese Supplement 操作畫面](./docs/images/interface.png)
+
+正體中文補強啟用後的「偏好設定 → 快捷鍵」畫面。展開群組可查看動作名稱與按鍵。
 
 ## 限制
 

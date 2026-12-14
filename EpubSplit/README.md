@@ -13,16 +13,22 @@
 - 保留必要資源與內部連結修正
 - HTML 解析器依序嘗試 `html5lib`、`lxml` 與 `html.parser`
 
-## 使用方式
+## 設定與使用
 
-1. 在 calibre 書庫中選取一本要拆分、且未受 DRM 保護的 EPUB。
-2. 開啟 `EpubSplit` 外掛。
-3. 選擇拆分位置與輸出方式。
-4. 讓外掛建立新的書籍條目。
+若書庫工具列找不到按鈕，請先在「偏好設定 → 工具列與選單」把 `EpubSplit` 加入主工具列。從「偏好設定 → 外掛」選取此外掛，按「設定外掛」可調整預設值。
+
+1. 設定頁的基本選項可決定建立新書時是否開啟書目編輯，另可指定要帶入的自訂欄位。初次使用建議保留編輯書目的步驟。
+2. 選取一本未受 DRM 保護的 EPUB，開啟 EpubSplit，依目錄核對章節範圍。要把連續幾章合成一冊，選取這幾節後建立一本新書。
+3. 若要每節各自成書，選「每個章節一本書」。先確認章名，避免輸出多本同名書籍。
+4. 填妥新書名稱與作者後，到書庫逐本開啟，核對章首、章尾、圖片及目錄。確認前請保留原書。
+
+![EpubSplit 操作畫面](./docs/images/interface.png)
+
+EpubSplit 的基本設定。可選擇建立新書時是否先編輯書目資料。
 
 ## 安裝
 
-從 [本倉庫發行頁](https://github.com/SamLaio/calibreMetadatImplode/releases) 下載 `EpubSplit-zh_TW-release.zip`，於 calibre「偏好設定 → 外掛 → 從檔案載入外掛」安裝並重新啟動。上游官方 ZIP 不含本倉庫的 EPUB3 修改。
+下載 [EpubSplit-zh_TW-release.zip](https://github.com/SamLaio/calibreMetadatImplode/releases/latest/download/EpubSplit-zh_TW-release.zip)，於 calibre「偏好設定 → 外掛 → 從檔案載入外掛」安裝並重新啟動。上游官方 ZIP 不含本倉庫的 EPUB3 修改。
 
 ## 原始 GitHub
 

@@ -10,12 +10,16 @@
 
 ## 安裝與操作
 
-1. 在專案根目錄執行 `python build_release.py`，取得 `dist/Columns Helper-zh_TW-release.zip`。
+1. 下載 [Columns Helper-zh_TW-release.zip](https://github.com/SamLaio/calibreMetadatImplode/releases/latest/download/Columns.Helper-zh_TW-release.zip)，不必解壓縮。
 2. 在 calibre「偏好設定 → 外掛 → 從檔案載入外掛」安裝 ZIP，重新啟動。介面語言設為正體中文後，按鈕顯示「欄位助手」。
 3. 如未顯示按鈕，從「偏好設定 → 工具列和選單」加入「欄位助手」。
 4. 開啟「瀏覽套組」，選取預設欄位，核對查詢名稱、資料類型、說明與範本，再按「建立選取項目」或「全部建立」。也可直接從主視窗的「快速建立」選單新增。
 5. 如需測試範本，先在主書庫選取一本書，再從套組預覽開啟範本測試器。
 6. 在主視窗核對欄位與順序，按「套用」儲存；新增欄位等變更會提示重新啟動 calibre。未套用就關閉，尚未儲存的欄位定義不會寫入書庫。
+
+![Columns Helper 操作畫面](./docs/images/interface.png)
+
+欄位助手主視窗。先從清單核對欄位名稱、類型與查詢名稱。
 
 ## 正體中文語言包
 

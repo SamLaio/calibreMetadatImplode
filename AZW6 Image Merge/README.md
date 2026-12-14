@@ -13,15 +13,21 @@
 
 ## 安裝
 
-建議直接安裝倉庫根目錄 `dist/` 內產生的 release zip：
+下載下列安裝包，保留 ZIP 原樣。
 
-- `AZW6 Image Merge-zh_TW-release.zip`
+- [AZW6 Image Merge-zh_TW-release.zip](https://github.com/SamLaio/calibreMetadatImplode/releases/latest/download/AZW6.Image.Merge-zh_TW-release.zip)
 
-也可由 [本倉庫發行頁](https://github.com/SamLaio/calibreMetadatImplode/releases) 下載同名 ZIP，於 calibre「偏好設定 → 外掛 → 從檔案載入外掛」安裝並重新啟動。
+於 calibre「偏好設定 → 外掛 → 從檔案載入外掛」安裝並重新啟動。
 
 如果你是從原始碼使用，請確保外掛內容保持在 `src/` 目錄結構下。
 
+![AZW6 Image Merge 操作畫面](./docs/images/interface.png)
+
+在「偏好設定 → 外掛」確認 AZW6 Image Merge 已載入。匯入時會自動尋找配對圖片檔。
+
 ## 使用方式
+
+此外掛隨匯入流程自動執行，不需要額外的工具列按鈕。若圖片沒有變化，先確認原始書檔與配對的圖片檔位於同一資料夾，再核對檔名。
 
 1. 先讓 Kindle for PC 下載出 AZW 主檔與對應的 `.azw.res` sidecar 檔。
 2. 如果書檔經過 DeDRM，主檔通常會變成 `.azw3`，這個外掛會在匯入時嘗試處理。

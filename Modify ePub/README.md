@@ -7,13 +7,17 @@
 
 直接清理、修補 EPUB 的內容、樣式、封面與中繼資料，避免為小幅修改而重新轉檔。
 
-1. 在 calibre 書庫選取要處理的 EPUB，開啟 Modify ePub。
-2. 勾選需要的處理選項並執行。
+1. 如果主工具列沒有 Modify ePub，先在「偏好設定 → 工具列與選單」加入按鈕。
+2. 在「偏好設定 → 外掛」開啟 Modify ePub 的設定，先保留儲存前確認。回到書庫選一本測試用的 EPUB，開啟 Modify ePub。第一次只勾選要修正的項目，例如更新封面，避免同時清理樣式而無法判斷差異。
 3. 檢查記錄後確認回寫；若停用儲存確認，外掛會直接回寫。操作前請先備份。
+
+![Modify ePub 操作畫面](./docs/images/interface.png)
+
+修改 ePub 選項。第一次建議只選一項，檢查結果後再組合其他操作。
 
 ## 安裝與打包
 
-從 [v1.3.19 發行頁](https://github.com/SamLaio/calibreMetadatImplode/releases/tag/v1.3.19) 下載 `Modify ePub-zh_TW-release.zip`，或在根目錄執行 `python -B build_release.py`。於 calibre「偏好設定 → 外掛 → 從檔案載入外掛」安裝後重新啟動。
+下載 [Modify ePub-zh_TW-release.zip](https://github.com/SamLaio/calibreMetadatImplode/releases/latest/download/Modify.ePub-zh_TW-release.zip)，或在根目錄執行 `python -B build_release.py`。於 calibre「偏好設定 → 外掛 → 從檔案載入外掛」安裝後重新啟動。
 
 ## 更新與本地修改
 

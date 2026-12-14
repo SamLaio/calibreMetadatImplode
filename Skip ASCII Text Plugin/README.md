@@ -12,12 +12,16 @@
 
 ## 安裝與使用
 
-1. 從 [v1.3.9 發行頁](https://github.com/SamLaio/calibreMetadatImplode/releases/tag/v1.3.9) 下載此外掛 ZIP。
+1. 下載 [Skip ASCII Text Plugin-zh_TW-release.zip](https://github.com/SamLaio/calibreMetadatImplode/releases/latest/download/Skip.ASCII.Text.Plugin-zh_TW-release.zip)，不必解壓縮。
 2. 在 calibre「偏好設定 → 外掛 → 從檔案載入外掛」安裝，重新啟動 calibre。
 3. 從「偏好設定 → 工具列與選單」加入「保留原文字元」。
 4. 點選按鈕，在設定視窗切換「啟用原文字元保留」，查看效果示意後按「儲存」。
 
 全新安裝預設啟用，舊安裝沿用原設定。按「取消」不套用變更。
+
+![Skip ASCII Text Plugin 操作畫面](./docs/images/interface.png)
+
+「保留原文字元」設定。勾選後可比較啟用前後的檔名示例。
 
 ## 本倉庫修改
 

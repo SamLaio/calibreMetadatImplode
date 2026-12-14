@@ -15,11 +15,15 @@
 
 ## 安裝與使用
 
-1. 在專案根目錄執行 `python build_release.py`，取得 `dist/CBZ Output-zh_TW-release.zip`。
+1. 下載 [CBZ Output-zh_TW-release.zip](https://github.com/SamLaio/calibreMetadatImplode/releases/latest/download/CBZ.Output-zh_TW-release.zip)，不必解壓縮。
 2. 從 calibre「偏好設定 → 外掛 → 從檔案載入外掛」安裝 ZIP，重新啟動。外掛清單顯示 **CBZ Output 0.1.1**。
 3. 若已裝舊 CBZ Output，同名外掛會被本版取代；本版使用獨立的新實作。
 4. 選取圖像為主的電子書，開啟「轉換書籍」，右上方輸出格式選 **CBZ**，再開始轉換。不需要工具列按鈕或額外設定。
 5. 完成後檢查封面、頁數及順序。來源書檔不會被外掛改寫。
+
+![CBZ Output 操作畫面](./docs/images/interface.png)
+
+轉換書籍視窗。右上角的輸出格式已選為 CBZ，左上角顯示輸入格式。
 
 ## 範圍與限制
 
