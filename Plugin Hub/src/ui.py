@@ -57,12 +57,12 @@ class PluginTable(QTableWidget):
 
 
 class UpdaterDialog(QDialog):
-    DEFAULT_WIDTHS = (48, 215, 90, 95, 170, 190, 110, 165)
+    DEFAULT_WIDTHS = (48, 215, 90, 95, 190, 170, 110, 165)
 
     def __init__(self, gui):
         super().__init__(gui)
         self.gui = gui
-        self.setWindowTitle(tr('Plugin Hub 0.4.4'))
+        self.setWindowTitle(tr('Plugin Hub 0.4.6'))
         available = self.screen().availableGeometry()
         self.prefs = hub_preferences()
         layout_state = self.prefs.get('main_layout', {})
@@ -101,7 +101,7 @@ class UpdaterDialog(QDialog):
         layout.addWidget(note)
         self.table = PluginTable(0, 8, self)
         self.table.setHorizontalHeaderLabels([tr('Select all'), tr('Plugin'), tr('Installed version'), tr('Source version'),
-                                              tr('Update source'), tr('Status'), tr('Official'), tr('Installation record')])
+                                              tr('Status'), tr('Update source'), tr('Official'), tr('Installation record')])
         self.table.setSelectionBehavior(QTableWidget.SelectionBehavior.SelectRows)
         self.table.setSelectionMode(QTableWidget.SelectionMode.SingleSelection)
         self.table.horizontalHeader().setSectionsClickable(True)
@@ -112,6 +112,9 @@ class UpdaterDialog(QDialog):
         widths = layout_state.get('widths')
         if not self.valid_dimensions(widths, self.table.columnCount()):
             widths = self.DEFAULT_WIDTHS
+        elif layout_state.get('status_column') != 4:
+            widths = list(widths)
+            widths[4], widths[5] = widths[5], widths[4]
         for col, width in enumerate(widths):
             self.table.setColumnWidth(col, width)
         layout.addWidget(self.table)
@@ -176,6 +179,7 @@ class UpdaterDialog(QDialog):
         self.prefs.refresh()
         self.prefs['main_layout'] = {
             'size': [size.width(), size.height()],
+            'status_column': 4,
             'widths': [self.table.columnWidth(i) for i in range(self.table.columnCount())],
         }
 
@@ -303,7 +307,7 @@ class UpdaterDialog(QDialog):
         if column == 1:
             QApplication.clipboard().setText(self.table.item(row, column).text())
             return
-        if column != 4:
+        if column != 5:
             item = self.table.item(row, 0)
             if self.process is None and item.flags() & Qt.ItemFlag.ItemIsUserCheckable:
                 item.setCheckState(Qt.CheckState.Unchecked if item.checkState() == Qt.CheckState.Checked
@@ -376,16 +380,21 @@ class UpdaterDialog(QDialog):
             origin_label = tr('Local file') if entry.get('origin') == 'local:file' else entry.get('origin') or tr('Unknown')
             if entry.get('project_match'):
                 origin_label = tr('This repository (hash match)')
-            for col, value in enumerate((entry['name'], current, '.'.join(map(str, entry['version'])), entry['repo'] or '—',
-                                        entry['status'], entry.get('symbol', '') + ' ' +
+            status = entry['status']
+            if (entry['current'] and entry['current'] == entry['version']
+                    and status.removesuffix(tr('; source provides no asset SHA')) in
+                    (tr('Identical content'), tr('Identical asset'))):
+                status = tr('Up to date')
+            for col, value in enumerate((entry['name'], current, '.'.join(map(str, entry['version'])), status,
+                                        entry['repo'] or '—', entry.get('symbol', '') + ' ' +
                                         '.'.join(map(str, entry.get('official_version', []))), origin_label), 1):
                 numeric = entry['current'] if col == 2 else entry['version'] if col == 3 else None
                 key = ((0, tuple(numeric)) if numeric else (1, ())) if col in (2, 3) else (0, value.casefold())
                 cell = SortItem(value, key)
-                cell.setToolTip(value)
-                if col == 5 and entry.get('mode') == 'calibre-official':
+                cell.setToolTip(entry['status'] if col == 4 else value)
+                if col == 4 and entry.get('mode') == 'calibre-official':
                     cell.setToolTip(value + '\n' + tr('The official index fingerprint tracks release information. The ZIP checksum tracks local changes.'))
-                if col == 4:
+                if col == 5:
                     cell.setToolTip(value + '\n' + tr('Installation record') + ' · ' + origin_label +
                                     '\n' + tr('Double-click to open the source page'))
                 self.table.setItem(row, col, cell)
@@ -645,7 +654,7 @@ class UpdaterDialog(QDialog):
             checkbox.setCheckState(Qt.CheckState.Unchecked)
             checkbox.setFlags(Qt.ItemFlag.NoItemFlags)
             self.table.setItem(row, 2, SortItem('.'.join(map(str, entry['current'])), (0, tuple(entry['current']))))
-            self.table.setItem(row, 5, SortItem(entry['status'], (0, entry['status'].casefold())))
+            self.table.setItem(row, 4, SortItem(entry['status'], (0, entry['status'].casefold())))
         if self.sort_column is not None:
             self.table.sortItems(self.sort_column, self.sort_order)
 

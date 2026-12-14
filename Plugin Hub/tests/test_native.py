@@ -515,6 +515,48 @@ class NativeTests(unittest.TestCase):
         self.assertEqual(result['installed'], [NAME], result)
         self.assertFalse(core.local_changed(core.installed_plugins()[NAME], self.bindings[NAME]))
 
+    def test_legacy_widths_follow_status_and_source(self):
+        prefs = ui.hub_preferences()
+        previous = prefs.get('main_layout', {})
+        self.addCleanup(prefs.__setitem__, 'main_layout', previous)
+        prefs['main_layout'] = {'widths': [70, 215, 90, 95, 223, 181, 110, 165]}
+        for _ in range(2):
+            dialog = ui.UpdaterDialog(None)
+            for col, title, width in [(4, 'Status', 181), (5, 'Update source', 223)]:
+                self.assertEqual(dialog.table.horizontalHeaderItem(col).text(), ui.tr(title))
+                self.assertEqual(dialog.table.columnWidth(col), width)
+            dialog.close()
+
+    def test_worker_disabled_backups_override_legacy_batch(self):
+        prefs = ui.hub_preferences()
+        self.addCleanup(prefs.__setitem__, 'auto_backup', prefs.get('auto_backup', True))
+        prefs['auto_backup'] = False
+        job, report = self.root / 'job.json', self.root / 'report.json'
+        job.write_text(json.dumps(dict(mode='install', entries=[], auto_backup=True)))
+        with patch.object(sys, 'argv', ['worker', str(job), str(report)]), patch.object(
+                core, 'backup_directory', side_effect=AssertionError('backup requested')), patch.object(
+                core, 'install', return_value={'installed': []}) as install:
+            core.worker()
+        self.assertEqual(json.loads(report.read_bytes()), {'installed': []})
+        self.assertFalse(install.call_args.kwargs['auto_backup'])
+        self.assertIsNone(install.call_args.args[2])
+
+    def test_status_summary_keeps_details_and_warnings(self):
+        dialog = ui.UpdaterDialog(None)
+        self.addCleanup(dialog.close)
+        base = dict(self.entry, current=[1, 0], version=[1, 0], eligible=False)
+        for detail in ('內容相同', '附件相同', '內容相同；來源未提供附件 SHA', '已是最新版',
+                       '官方發布資訊已變更', '同版內容不同', '本機檔案已變更'):
+            dialog.rows = [dict(base, status=detail)]
+            dialog.show_rows()
+            cell = dialog.table.item(0, 4)
+            self.assertEqual(cell.text(), '已是最新版' if detail.startswith(('內容相同', '附件相同')) else detail)
+            self.assertEqual(cell.toolTip(), detail)
+            self.assertEqual(dialog.rows[0]['status'], detail)
+        dialog.rows = [dict(base, version=[2, 0], status='內容相同')]
+        dialog.show_rows()
+        self.assertEqual(dialog.table.item(0, 4).text(), '內容相同')
+
     def test_batch_mixed_selection(self):
         dialog = ui.UpdaterDialog(None)
         self.addCleanup(dialog.close)
@@ -899,9 +941,9 @@ class NativeTests(unittest.TestCase):
         dialog.show_rows()
         dialog.header_clicked(1)
         with patch.object(ui, 'open_url') as open_browser:
-            dialog.table.cellDoubleClicked.emit(0, 4)
+            dialog.table.cellDoubleClicked.emit(0, 5)
             self.assertEqual(open_browser.call_args.args[0].toString(), 'https://github.com/Example/Alpha')
-            dialog.table.cellDoubleClicked.emit(1, 4)
+            dialog.table.cellDoubleClicked.emit(1, 5)
             self.assertEqual(open_browser.call_args.args[0].toString(), 'https://github.com/Example/Zulu')
             dialog.table.cellDoubleClicked.emit(0, 1)
             self.assertEqual(open_browser.call_count, 2)

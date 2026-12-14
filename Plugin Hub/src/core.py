@@ -138,7 +138,7 @@ def fetch(url, limit):
                 raise ValueError(tr('GitHub API quota exhausted or temporarily rate-limited. Retry after ') + datetime.fromtimestamp(until).astimezone().strftime('%Y-%m-%d %H:%M:%S %Z') + tr('.'))
         except (OSError, KeyError, TypeError, json.JSONDecodeError):
             pass
-    request = Request(url, headers={'User-Agent': 'calibre-plugin-hub/0.4.4'})
+    request = Request(url, headers={'User-Agent': 'calibre-plugin-hub/0.4.6'})
     if api and API_TOKEN:
         request.add_unredirected_header('Authorization', 'Bearer ' + validate_token(API_TOKEN))
     try:
@@ -898,7 +898,9 @@ def worker():
             if bindings != prefs.get('bindings', {}):
                 prefs['bindings'] = dict(bindings)
         elif job['mode'] in ('remove', 'files', 'install'):
-            auto_backup = job.get('auto_backup', prefs.get('auto_backup', True)) is not False
+            # Older dialogs can force the whole batch on for a single reinstall.
+            auto_backup = (prefs.get('auto_backup', True) is True
+                           and job.get('auto_backup', True) is True)
             backup_root = backup_directory(prefs, config_dir) if auto_backup else None
             if job['mode'] == 'remove':
                 result = remove_selected(job['entries'], prefs, backup_root)

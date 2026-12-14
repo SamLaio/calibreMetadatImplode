@@ -71,7 +71,7 @@ def fetch(url, limit, repo, token=None):
             if request is not None:
                 request.remove_header('Authorization')
             return request
-    request = Request(url, headers={'User-Agent': 'calibre-plugin-hub/0.4.4'})
+    request = Request(url, headers={'User-Agent': 'calibre-plugin-hub/0.4.6'})
     token = TOKENS.get(origin(repo), '') if token is None else token
     if token:
         if not re.fullmatch(r'[A-Za-z0-9_]{1,512}', token):

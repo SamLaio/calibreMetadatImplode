@@ -1,5 +1,5 @@
 msgid ""
-msgstr "Project-Id-Version: Plugin Hub 0.4.4\nLanguage: zh_Hant_TW\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=1; plural=0;\n"
+msgstr "Project-Id-Version: Plugin Hub 0.4.6\nLanguage: zh_Hant_TW\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=1; plural=0;\n"
 
 msgid "\nAutomatic backups: "
 msgstr "\n自動備份："
@@ -106,8 +106,8 @@ msgstr "安裝後檔案校驗不符。"
 msgid "GitHub API quota exhausted or temporarily rate-limited. Retry after "
 msgstr "GitHub API 額度已用完或暫時限流，請於 "
 
-msgid "Plugin Hub 0.4.4"
-msgstr "外掛中心 0.4.4"
+msgid "Plugin Hub 0.4.6"
+msgstr "外掛中心 0.4.6"
 
 msgid "Plugin Hub"
 msgstr "外掛中心"

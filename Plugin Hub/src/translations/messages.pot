@@ -106,7 +106,7 @@ msgstr ""
 msgid "GitHub API quota exhausted or temporarily rate-limited. Retry after "
 msgstr ""
 
-msgid "Plugin Hub 0.4.4"
+msgid "Plugin Hub 0.4.6"
 msgstr ""
 
 msgid "Plugin Hub"
