@@ -106,7 +106,7 @@ msgstr ""
 msgid "GitHub API quota exhausted or temporarily rate-limited. Retry after "
 msgstr ""
 
-msgid "Plugin Hub 0.4.2"
+msgid "Plugin Hub 0.4.3"
 msgstr ""
 
 msgid "Plugin Hub"
@@ -593,4 +593,16 @@ msgid "Invalid metadata"
 msgstr ""
 
 msgid "Cannot load plugin: "
+msgstr ""
+
+msgid "Up to date"
+msgstr ""
+
+msgid "Official release information changed"
+msgstr ""
+
+msgid "Same version (no official index baseline)"
+msgstr ""
+
+msgid "The official index fingerprint tracks release information. The ZIP checksum tracks local changes."
 msgstr ""

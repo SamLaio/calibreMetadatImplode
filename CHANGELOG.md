@@ -72,6 +72,14 @@
 | Manage Series 1.5.5.1 | 七項隔離測試及實際安裝包的原生 GUI 寫回、關閉重開驗證通過，涵蓋系列編號、自訂欄位、取消及資料保護。 |
 | Skip ASCII Text Plugin 1.0.1 | 10 項隔離測試通過，涵蓋 Unicode、切換與函式還原。 |
 
+## [v1.3.49](https://github.com/SamLaio/calibreMetadatImplode/releases/tag/v1.3.49) — 2026-12-15
+
+### Plugin Hub 0.4.3（外掛中心）
+
+- 已追蹤官方來源、版號相同且本機校驗相符的外掛會自動補登官方索引指紋，無須重新下載或安裝這些外掛。
+- 同版且指紋相符時顯示「已是最新版」。官方發布資訊有變更時另行提示，仍保留本機 ZIP 變更警示。
+- 指紋以官方 JSON 的外掛識別碼、版號、最後修改時間、檔案大小與下載網址計算。首次補登以當下的索引為準。若這些欄位都未變更，無法辨識官方同版換檔。
+
 ## [v1.3.48](https://github.com/SamLaio/calibreMetadatImplode/releases/tag/v1.3.48) — 2026-12-15
 
 ### Traditional Chinese Supplement 1.3.0（正體中文補強）

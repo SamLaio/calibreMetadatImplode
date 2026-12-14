@@ -62,7 +62,7 @@ class UpdaterDialog(QDialog):
     def __init__(self, gui):
         super().__init__(gui)
         self.gui = gui
-        self.setWindowTitle(tr('Plugin Hub 0.4.2'))
+        self.setWindowTitle(tr('Plugin Hub 0.4.3'))
         available = self.screen().availableGeometry()
         self.prefs = hub_preferences()
         layout_state = self.prefs.get('main_layout', {})
@@ -383,6 +383,8 @@ class UpdaterDialog(QDialog):
                 key = ((0, tuple(numeric)) if numeric else (1, ())) if col in (2, 3) else (0, value.casefold())
                 cell = SortItem(value, key)
                 cell.setToolTip(value)
+                if col == 5 and entry.get('mode') == 'calibre-official':
+                    cell.setToolTip(value + '\n' + tr('The official index fingerprint tracks release information. The ZIP checksum tracks local changes.'))
                 if col == 4:
                     cell.setToolTip(value + '\n' + tr('Installation record') + ' · ' + origin_label +
                                     '\n' + tr('Double-click to open the source page'))

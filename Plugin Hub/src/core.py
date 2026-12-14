@@ -138,7 +138,7 @@ def fetch(url, limit):
                 raise ValueError(tr('GitHub API quota exhausted or temporarily rate-limited. Retry after ') + datetime.fromtimestamp(until).astimezone().strftime('%Y-%m-%d %H:%M:%S %Z') + tr('.'))
         except (OSError, KeyError, TypeError, json.JSONDecodeError):
             pass
-    request = Request(url, headers={'User-Agent': 'calibre-plugin-hub/0.4.2'})
+    request = Request(url, headers={'User-Agent': 'calibre-plugin-hub/0.4.3'})
     if api and API_TOKEN:
         request.add_unredirected_header('Authorization', 'Bearer ' + validate_token(API_TOKEN))
     try:
@@ -413,6 +413,33 @@ def release_entries(repo, get=None):
     return result
 
 
+def official_fingerprint(entry):
+    # A release metadata fingerprint, never a checksum for the downloaded ZIP.
+    fields = {key: entry.get(key) for key in ('id', 'version', 'last_modified', 'size', 'url')}
+    return hashlib.sha256(json.dumps(fields, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
+
+
+def backfill_official(entries, installed, bindings):
+    matches = {}
+    for entry in entries:
+        name = entry['name']
+        binding = bindings.get(name, {})
+        if identity_matches(binding, entry):
+            matches.setdefault(name, []).append(entry)
+    for name, choices in matches.items():
+        binding = bindings[name]
+        local = installed.get(name)
+        if (len(choices) != 1 or not local or local.get('error') or binding.get('pending_switch')
+                or binding.get('official_fingerprint') or not local.get('package_sha256')
+                or local_changed(local, binding)):
+            continue
+        entry = choices[0]
+        if (entry.get('deprecated') or entry.get('error') or local['version'] != entry['version']
+                or not (binding.get('package_sha256') or binding.get('accepted_sha256') or binding.get('local_baseline'))):
+            continue
+        bindings[name] = dict(binding, official_fingerprint=official_fingerprint(entry))
+
+
 def plan(entry, installed, bindings, calibre_version, platform):
     current = installed.get(entry['name'])
     row = dict(entry, current=current['version'] if current else None, installed=current is not None, eligible=False,
@@ -435,6 +462,7 @@ def plan(entry, installed, bindings, calibre_version, platform):
           and not (binding.get('local_baseline') and binding['local_baseline'] == current.get('package_sha256'))):
         row['status'] = tr('Installed source changed; bind it again')
     elif entry.get('mode') in ('prefixed', 'single', 'calibre-official'):
+        official = entry.get('mode') == 'calibre-official'
         saved_digest = current.get('package_sha256') or (binding.get('package_sha256') if binding.get('accepted_sha256') == current['sha256'] else None)
         if (entry.get('zip_prefix') and saved_digest == binding.get('package_sha256')
                 and binding.get('upstream_sha256') == entry.get('observed_asset')):
@@ -446,13 +474,21 @@ def plan(entry, installed, bindings, calibre_version, platform):
         elif tuple(current['version']) < version(entry['version']):
             row['status'], row['eligible'] = tr('Update available'), True
         elif tuple(current['version']) == version(entry['version']):
-            if binding.get('asset_id') and entry.get('asset_id') and binding['asset_id'] != entry['asset_id']:
+            if official:
+                previous = binding.get('official_fingerprint')
+                if not previous:
+                    row['status'] = tr('Same version (no official index baseline)')
+                elif previous == official_fingerprint(entry):
+                    row['status'] = tr('Up to date')
+                else:
+                    row['status'] = tr('Official release information changed')
+            elif binding.get('asset_id') and entry.get('asset_id') and binding['asset_id'] != entry['asset_id']:
                 row['status'] = tr('Same version (asset replaced; content not verified)')
             else:
                 row['status'] = tr('Same version (asset changed or no checksum baseline)')
         else:
             row['status'] = tr('Remote version is older (select to downgrade)')
-        if not entry.get('package_sha256'):
+        if not official and not entry.get('package_sha256'):
             row['status'] += tr('; source provides no asset SHA')
     elif current['sha256'] == entry['sha256'] and not binding.get('local_baseline'):
         row['status'] = tr('Identical content')
@@ -550,6 +586,7 @@ def check(sources, bindings, official=False, refresh=True):
             entries, issues = calibre_official.directory(BLACKLISTED_PLUGINS, FETCH_CACHE, refresh)
             complete = not issues
             errors.extend(issues)
+            backfill_official(entries, installed, bindings)
             catalog.extend(entries)
         except Exception as error:
             errors.append(f'calibre: {error}')
@@ -762,6 +799,8 @@ def install(entries, bindings, backup_root, get=fetch, force=False, auto_backup=
                               'installed_from': {k: entry[k] for k in ('id', 'source', 'version')},
                               'digest_origin': ('manifest' if not external else
                                                 'asset' if entry.get('package_sha256') else 'local')}
+                    if official:
+                        record['official_fingerprint'] = official_fingerprint(entry)
                     if external:
                         record['asset_id'] = entry.get('asset_id')
                         record['upstream_sha256'] = entry.get('observed_asset') or entry.get('package_sha256')
@@ -854,6 +893,8 @@ def worker():
         bindings = Bindings(prefs.get('bindings', {}))
         if job['mode'] == 'check':
             result = check(job['sources'], bindings, job.get('official', False), job.get('refresh', True))
+            if bindings != prefs.get('bindings', {}):
+                prefs['bindings'] = dict(bindings)
         elif job['mode'] == 'remove':
             result = remove_selected(job['entries'], prefs, backup_directory(prefs, config_dir))
         elif job['mode'] == 'files':

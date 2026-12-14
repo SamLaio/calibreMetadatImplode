@@ -7,7 +7,7 @@ class PluginHub(PreferencesPlugin):
     name = 'Plugin Hub'
     description = tr('Manage plugins from calibre, GitHub and Gitea.')
     author = 'SamLiao & Codex'
-    version = (0, 4, 2)
+    version = (0, 4, 3)
     minimum_calibre_version = (9, 19, 0)
     supported_platforms = ['windows', 'osx', 'linux']
     category = 'Advanced'

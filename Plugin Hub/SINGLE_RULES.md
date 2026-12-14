@@ -1,6 +1,6 @@
 # 單庫單外掛來源規則
 
-適用於 Plugin Hub **0.4.2**。
+適用於 Plugin Hub **0.4.3**。
 
 - Hopkins1/TradSimpChinese 以正式發行標籤配對 TradSimpChinese_3_1_2.zip 等附件。
 - 其他沒有清單及專用規則的來源，若正式發行只有一個 ZIP（上限 32 MiB），檢查時會下載並核對大小及可用的 SHA-256。以語法樹讀取唯一外掛類別直接宣告的名稱與數字版號，不執行遠端程式。DoiiarX/NLCISBNPlugin 的日期標籤不作為版號。

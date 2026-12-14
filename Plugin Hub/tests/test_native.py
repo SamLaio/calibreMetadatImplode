@@ -106,6 +106,28 @@ class NativeTests(unittest.TestCase):
         self.assertEqual(result['installed'], [NAME], result)
         local = core.installed_plugins()
         self.assertEqual(bindings[NAME]['digest_origin'], 'local')
+        self.assertEqual(bindings[NAME].pop('official_fingerprint'), core.official_fingerprint(entry))
+        from calibre_plugins.plugin_hub import calibre_official
+        with patch.object(calibre_official, 'directory', return_value=([entry], [])), \
+                patch.object(calibre_official, 'download', side_effect=AssertionError('unexpected download')):
+            report = core.check([], bindings, official=True)
+        row = next(r for r in report['rows'] if r['name'] == NAME)
+        self.assertEqual(row['status'], core.tr('Up to date'))
+        self.assertEqual(row['observed_binding'], bindings[NAME])
+        baseline = copy.deepcopy(bindings)
+        for field, value in (('size', 123), ('last_modified', 'later'), ('url', 'other')):
+            changed = dict(entry, **{field: value})
+            core.backfill_official([changed], local, bindings)
+            self.assertEqual(bindings, baseline)
+            row = core.evaluate_catalog([changed], local, bindings, True, [])['rows']
+            item = next(r for r in row if r['name'] == NAME)
+            self.assertEqual(item['status'], core.tr('Official release information changed'))
+            self.assertFalse(item['eligible'])
+        for candidate in (dict(entry, version=[99]), dict(entry, id='other')):
+            previous = {NAME: dict(bindings[NAME])}
+            previous[NAME].pop('official_fingerprint')
+            core.backfill_official([candidate], local, previous)
+            self.assertNotIn('official_fingerprint', previous[NAME])
         self.assertEqual(bindings[NAME]['package_sha256'], hashlib.sha256(data).hexdigest())
         self.assertEqual(core.inventory({NAME: local[NAME]}, bindings, [entry], True)[0]['symbol'], '✓')
         with ZipFile(local[NAME]['path'], 'a') as z:
@@ -113,6 +135,9 @@ class NativeTests(unittest.TestCase):
         local = core.installed_plugins()
         row = core.inventory({NAME: local[NAME]}, bindings, [], False)[0]
         self.assertEqual(row['symbol'], '!')
+        bindings[NAME].pop('official_fingerprint')
+        core.backfill_official([entry], local, bindings)
+        self.assertNotIn('official_fingerprint', bindings[NAME])
         self.assertFalse(row['eligible'])
         bindings[NAME]['local_baseline'] = local[NAME]['package_sha256']
         self.assertEqual(core.inventory({NAME: local[NAME]}, bindings, [entry], True)[0]['symbol'], '△')
