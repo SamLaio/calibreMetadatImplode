@@ -1,17 +1,20 @@
 from qt.core import QApplication, QCheckBox, QComboBox, QEvent, QGroupBox, QLabel, QMenu, QObject, QSignalBlocker, QTimer, QWidget
 from calibre.gui2.actions import InterfaceAction
-from calibre.gui2.actions.polish import Polish
+from calibre.gui2.actions.polish import Polish, Report
+from calibre_plugins.traditional_chinese_supplement.polish_text import OPTIONS, polish_help, translate_report
 from calibre.utils.localization import get_lang
 from calibre_plugins.traditional_chinese_supplement.display import translate_widget
+from calibre_plugins.traditional_chinese_supplement.official import OFFICIAL
+from calibre_plugins.traditional_chinese_supplement.native_text import install_native_text, restore_native_text
 from calibre_plugins.traditional_chinese_supplement.preferences import install_toolbar_translation, restore_toolbar_translation
 from calibre_plugins.traditional_chinese_supplement.preferences import TEXT
 from calibre_plugins.traditional_chinese_supplement.shortcut_translation import install_shortcut_translation, restore_shortcut_translation
 import traceback
 
 
-# Match the original English too, so upstream Chinese translations take precedence.
+# Match only known labels, including specific upstream translations.
 LABELS = {
-    'subset': ('Su&bset all embedded fonts', '將所有內嵌字型子集化(&B)'),
+    'subset': ('Su&bset all embedded fonts', '精簡所有內嵌字型(&B)'),
     'do_cover': ('Update the co&ver in the book files', '更新書檔中的封面(&V)'),
     'remove_jacket': ('Remove a previously inserted book jac&ket', '移除先前插入的書籍簡介頁(&K)'),
     'compress_images': ('Losslessly compress &images', '無損壓縮圖片(&I)'),
@@ -21,7 +24,7 @@ LABELS = {
     'upgrade_book': ('Up&grade book internals', '升級書籍內部結構(&G)'),
 }
 HEADINGS = {
-    'Subsetting fonts': '字型子集化',
+    'Subsetting fonts': '精簡內嵌字型',
     'Update cover': '更新封面',
     'Remove book jacket': '移除書籍簡介頁',
     'Losslessly compress images': '無損壓縮圖片',
@@ -42,13 +45,13 @@ DOWNLOAD_HELP_ZH = (
 
 
 def translate_polish(dialog):
-    for name, (english, chinese) in LABELS.items():
+    for name, (english, chinese) in (LABELS | OPTIONS).items():
         checkbox = getattr(dialog, 'opt_' + name, None)
         if isinstance(checkbox, QCheckBox) and checkbox.text().replace('&', '') == english.replace('&', ''):
             checkbox.setText(chinese)
-    for name in LABELS:
+    for name in (*LABELS, *OPTIONS, 'polish'):
         old = dialog.help_text.get(name, '')
-        new = old
+        new = polish_help(name, old)
         for english, chinese in HEADINGS.items():
             new = new.replace('<h3>' + english + '</h3>', '<h3>' + chinese + '</h3>')
         if name == 'download_external_resources':
@@ -110,10 +113,20 @@ def translate_kfx(widget):
 def translate_window(widget):
     if isinstance(widget, Polish):
         translate_polish(widget)
+    elif isinstance(widget, Report):
+        translate_report(widget)
     elif is_kfx_config(widget):
         translate_kfx(widget)
     else:
         translate_widget(widget)
+
+
+def translate_native_actions(gui):
+    for owner in tuple(getattr(gui, 'iactions', {}).values()):
+        if type(owner).__module__.startswith('calibre.gui2.actions.'):
+            action = getattr(owner, 'qaction', None)
+            if action is not None and action.text() in OFFICIAL:
+                action.setText(OFFICIAL[action.text()])
 
 
 def translate_library_actions(gui):
@@ -130,13 +143,13 @@ def translate_library_actions(gui):
             actions.extend(menu.actions())
         for action in actions:
             text = action.text()
-            translated = TEXT.get(text, text)
+            translated = TEXT.get(text, OFFICIAL.get(text, text))
             if translated != text:
                 action.setText(translated)
 
 
 class TranslationFilter(QObject):
-    def start(self):
+    def start(self, *, editor=False):
         self.failures = set()
         self.pending_windows = set()
         self.refresh_timer = QTimer(self)
@@ -144,9 +157,11 @@ class TranslationFilter(QObject):
         self.refresh_timer.timeout.connect(self.refresh_shown_windows)
         self.active = get_lang().lower().replace('-', '_') in ('zh_tw', 'zh_hant', 'zh_hant_tw')
         if self.active:
+            self.native_hooks = [] if editor else install_native_text()
+            translate_native_actions(self.parent())
             translate_library_actions(self.parent())
             self.original_toolbar_data = install_toolbar_translation()
-            self.original_shortcuts = install_shortcut_translation(TEXT)
+            self.original_shortcuts = install_shortcut_translation(OFFICIAL | TEXT)
             app = QApplication.instance()
             app.installEventFilter(self)
             for widget in app.allWidgets():
@@ -164,6 +179,7 @@ class TranslationFilter(QObject):
 
     def stop(self):
         if getattr(self, 'active', False):
+            restore_native_text(self.native_hooks)
             restore_toolbar_translation(self.original_toolbar_data)
             restore_shortcut_translation(self.original_shortcuts)
         self.active = False

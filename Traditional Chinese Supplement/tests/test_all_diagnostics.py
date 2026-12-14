@@ -40,6 +40,31 @@ class AllDiagnosticsTests(unittest.TestCase):
                 translated = eval('_(' + repr(source) + ')', namespace)
                 self.assertRegex(translated, '[\u4e00-\u9fff]')
 
+    @unittest.skipUnless(hasattr(css, 'LINT_RULES'), '需要 kgcss 檢查器')
+    def test_kgcss_rules_and_positions(self):
+        from types import SimpleNamespace
+        for rule in css.LINT_RULES.values():
+            for template in rule.messages:
+                with self.subTest(template=template):
+                    args = tuple(f'ARG{i}' for i in range(5))
+                    source = template.format(*args)
+                    result = css.translated_message(SimpleNamespace(template=template, args=args, message=source))
+                    self.assertRegex(result, '[一-鿿]')
+                    self.assertCountEqual(re.findall('ARG.', source), re.findall('ARG.', result))
+        code = 'p{what:red}'
+        error = css.problem_to_error(css.lint_css(code).problems[0], css.Job('test.css', code, 10))
+        self.assertEqual(error.msg, '未知的屬性「what」')
+        self.assertEqual((error.name, error.line, error.col), ('test.css', 11, 2))
+        self.assertIn('property-no-unknown', error.HELP)
+
+    def test_stylelint_catalog(self):
+        samples = json.loads((FIXTURES / 'stylelint_messages_919.json').read_text(encoding='utf8'))
+        for sample in samples:
+            result = translate_css_message(sample['text'])
+            self.assertRegex(result, '[一-鿿]')
+            self.assertCountEqual(re.findall('ARG.', sample['text']), re.findall('ARG.', result))
+
+    @unittest.skipUnless(hasattr(css, 'message_to_error'), '需要 Stylelint 檢查器')
     def test_all_enabled_stylelint_rules_keep_metadata_and_values(self):
         samples = json.loads((FIXTURES / 'stylelint_messages_919.json').read_text(encoding='utf8'))
         self.assertEqual(len(samples), 36)

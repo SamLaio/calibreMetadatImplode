@@ -9,7 +9,7 @@
 | 項目 | 說明 |
 | --- | --- |
 | 專案來源 | [SamLaio/calibreMetadatImplode](https://github.com/SamLaio/calibreMetadatImplode) 整合上游程式、正體中文資源與本地修正。各外掛目錄保留原作者與授權資訊。 |
-| 整合發行版號 | [v1.3.47](https://github.com/SamLaio/calibreMetadatImplode/releases/tag/v1.3.47) 為整套附件的版號。下表列出原始碼中的外掛版號，可能高於已發布版本。 |
+| 整合發行版號 | [v1.3.48](https://github.com/SamLaio/calibreMetadatImplode/releases/tag/v1.3.48) 為整套附件的版號。下表列出原始碼中的外掛版號，可能高於已發布版本。 |
 | 專案層修改 | 各外掛原始碼置於各自的 `src/`。統一打包時排除隱藏檔、快取、`.po` 與自研外掛的 `messages.pot`，並將翻譯編譯為 `.mo`。 |
 
 ## 下載與安裝
@@ -33,7 +33,7 @@
 | [Skip ASCII Text Plugin](./Skip%20ASCII%20Text%20Plugin/README.md) | 保留檔名中的中文等原文字元，略過 ASCII 轉寫。 | 本倉庫獨立重寫，SamLiao & Codex；功能參考 [shiratori3/calibre-plugins v1.0.0](https://gitee.com/shiratori3/calibre-plugins/releases/tag/v1.0.0)，程式作者欄 Billy Zhou，原版採 BSD 3-Clause。 | **1.0.2** |
 | [Tag Cloud](./Tag%20Cloud/README.md) | 側欄／浮動書目詞雲，支援欄位勾選、點選篩書、已選詞置前與自訂配色。 | 本倉庫自行開發，SamLiao & Codex；無獨立上游。 | **0.1.8** |
 | [Toolbar Manager](./Toolbar%20Manager/README.md) | 單擊展開自訂外掛選單，右鍵管理工具列按鈕與外掛。 | 本倉庫自行開發；SamLiao & Codex。 | **1.1.0** |
-| [Traditional Chinese Supplement](./Traditional%20Chinese%20Supplement/README.md) | 補齊指定官方與第三方外掛視窗的正體中文顯示文字。 | 本倉庫自行開發；SamLiao & Codex。 | **1.2.2** |
+| [Traditional Chinese Supplement](./Traditional%20Chinese%20Supplement/README.md) | 以臺灣慣用的正體中文補譯與修訂 calibre 介面、修整報告及部分第三方外掛文字。 | 本倉庫自行開發；SamLiao & Codex。 | **1.3.0** |
 | [Virtual Library Builder](./Virtual%20Library%20Builder/README.md) | 建立、修改及刪除原生虛擬書庫，支援進階條件、整庫預覽與批次建立。 | 本倉庫自行開發，SamLiao & Codex；無獨立上游。 | **0.1.19** |
 ### 上游修訂外掛
 
@@ -81,7 +81,7 @@
 | Skip ASCII Text Plugin | 保留 Unicode，支援即時切換並避免覆蓋其他外掛替換的函式。 |
 | Tag Cloud | 提供側欄與浮動視窗、獨立快捷鍵、交集篩選及詞雲配色。 |
 | Toolbar Manager | 單擊展開自訂選單，雙欄編輯可排序及加入分隔線。保留主功能、多層子選單與右鍵管理。 |
-| Traditional Chinese Supplement | 補齊動態選單及偏好設定翻譯，修正目錄編輯器的標籤顯示、排序提示與展平按鈕。 |
+| Traditional Chinese Supplement | 審校 calibre 9.20 正體中文介面譯文，區分同譯的操作，修正修整報告的字型名稱及百分比，補譯 CSS 檢查訊息。 |
 | Virtual Library Builder | 可直接編輯搜尋式，套用搜尋與建立書庫均依編輯內容執行，支援條件群組。 |
 
 ### 上游修訂外掛

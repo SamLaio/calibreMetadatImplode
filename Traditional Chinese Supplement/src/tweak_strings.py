@@ -1,6 +1,6 @@
 # calibre 9.19 調校設定說明；設定識別字、可填值與程式範例保留原文。
 TWEAK_DOCS = {
-    'series_index_auto_increment': '''設定書本加入既有系列時，如何指派系列編號。除非指定固定的非整數，否則新編號一律為整數。可用值如下。
+    'series_index_auto_increment': '''設定書籍加入既有系列時，如何指派系列編號。除非指定固定的非整數，否則新編號一律為整數。可用值如下。
 
     next：大於目前最大編號的第一個可用整數。
     first_free：大於 0 的第一個可用整數。
@@ -15,7 +15,7 @@ TWEAK_DOCS = {
     series_index_auto_increment = 'next_free'
     series_index_auto_increment = 16.5
 
-若要在匯入或加入書本時套用以上規則，請將 use_series_auto_increment_tweak_when_importing 設為 True。預設為 False，此時匯入過程未明確提供編號的書本會使用 1；設為 True 則依 series_index_auto_increment 決定。這項設定僅適用於匯入時未提供編號的情況。如果匯入用的正規表示式已產生 series_index，或讀取書本詮釋資料的外掛已提供編號，一律採用該值。''',
+若要在匯入或加入書籍時套用以上規則，請將 use_series_auto_increment_tweak_when_importing 設為 True。預設為 False，此時匯入過程未明確提供編號的書籍會使用 1；設為 True 則依 series_index_auto_increment 決定。這項設定僅適用於匯入時未提供編號的情況。如果匯入用的正規表示式已產生 series_index，或讀取書籍中繼資料的外掛已提供編號，一律採用該值。''',
     'authors_completer_append_separator': '''設定完成作者姓名的自動補齊後，是否在文字末尾加入分隔字元，以自動開始補齊下一位作者。可填 True 或 False。''',
     'author_sort_copy_method': '''設定將作者名稱複製到 author_sort 時使用的演算法。下列 fn 代表名字，ln 代表姓氏。
 
@@ -71,15 +71,15 @@ author_name_copywords 列出的字詞只要出現在作者姓名中，就會使�
 未設定時，出版日期使用 MMM yyyy，時間戳記使用 dd MMM yyyy，last_modified_display_format 使用 dd MMM yyyy。''',
     'title_series_sorting': '''控制書庫檢視中書名與系列的排序方式。設為 'library_order' 時，使用書名排序欄位；除非您手動編輯過該欄位，否則會忽略開頭的 The、A 等冠詞。設為 'strictly_alphabetic' 時，直接依原本書名排序。例如 The Client 在 library_order 下排在 C，在 strictly_alphabetic 下排在 T。
 
-此設定影響 calibre 書庫的顯示，不影響裝置。變更前已加入的書本會保留原有排序，直到再次編輯書名。只要進入書名編輯後按 Enter，即使不修改文字，也足以更新排序；也可在批次編輯詮釋資料視窗使用「更新書名排序」一次更新多本書。''',
-    'sony_collection_renaming_rules': '''指定 SONY 藏書的重新命名規則，僅在詮釋資料管理設為自動時適用。標準欄位產生的藏書直接使用欄位值作為名稱，例如 series 欄位值為 Darkover 時，藏書名稱就是 Darkover。自訂欄位產生的藏書則會附加欄位名稱，例如自訂系列欄位 My Series 的值為 Darkover 時，預設名稱為 Darkover (My Series)。以下將 Darkover 稱為「值」，My Series 稱為「分類」。兩本書若產生相同的藏書名稱，就會放入同一個藏書。
+此設定影響 calibre 書庫的顯示，不影響裝置。變更前已加入的書籍會保留原有排序，直到再次編輯書名。只要進入書名編輯後按 Enter，即使不修改文字，也足以更新排序；也可在批次編輯中繼資料視窗使用「更新書名排序」一次更新多本書。''',
+    'sony_collection_renaming_rules': '''指定 SONY 藏書的重新命名規則，僅在中繼資料管理設為自動時適用。標準欄位產生的藏書直接使用欄位值作為名稱，例如 series 欄位值為 Darkover 時，藏書名稱就是 Darkover。自訂欄位產生的藏書則會附加欄位名稱，例如自訂系列欄位 My Series 的值為 Darkover 時，預設名稱為 Darkover (My Series)。以下將 Darkover 稱為「值」，My Series 稱為「分類」。兩本書若產生相同的藏書名稱，就會放入同一個藏書。
 
 可為標準或自訂欄位指定命名方式，例如把 Foo 改為 Foo (Tag)，或將多個欄位合併為同一組藏書。例如 series、#my_series_1、#my_series_2 的值都可產生 some_value (Series) 形式的名稱。
 
-兩項設定共同控制命名。sony_collection_renaming_rules 指定各詮釋資料欄位使用的分類名稱，語法如下：
+兩項設定共同控制命名。sony_collection_renaming_rules 指定各中繼資料欄位使用的分類名稱，語法如下：
     {'field_lookup_name':'category_name_to_use', 'lookup_name':'name', ...}
 
-sony_collection_name_template 使用與詮釋資料轉換規則及儲存範本相同的範本語言，將值與分類組合成藏書名稱。僅可使用 {category} 與 {value}；{value} 不會空白，{category} 可以空白。預設先放值，再將非空白分類放入括號：
+sony_collection_name_template 使用與中繼資料轉換規則及儲存範本相同的範本語言，將值與分類組合成藏書名稱。僅可使用 {category} 與 {value}；{value} 不會空白，{category} 可以空白。預設先放值，再將非空白分類放入括號：
     '{value} {category:|(|)}'
 
 下列前三個範例都假設未變更 sony_collection_name_template。
@@ -96,7 +96,7 @@ sony_collection_name_template 使用與詮釋資料轉換規則及儲存範本�
 4）與範例 2 相同，但將分類放在值前方並以冒號分隔，例如 Series: Darkover。需同時變更兩項設定：
     sony_collection_renaming_rules={'series':'Series', 'tags':'Tag'}
     sony_collection_name_template='{category:||: }{value}' ''',
-    'sony_collection_sorting_rules': '''指定 SONY 藏書的排序方式，僅在詮釋資料管理設為自動時適用。可針對各個藏書指定排序用的詮釋資料欄位。設定值為一份清單，每個項目包含產生藏書的欄位清單，以及提供排序值的欄位名稱。
+    'sony_collection_sorting_rules': '''指定 SONY 藏書的排序方式，僅在中繼資料管理設為自動時適用。可針對各個藏書指定排序用的中繼資料欄位。設定值為一份清單，每個項目包含產生藏書的欄位清單，以及提供排序值的欄位名稱。
 
 例如下列設定表示：由 pubdate 或 tags 產生的藏書依自訂欄位 #mydate 排序；由 series 產生的藏書依 series_index 排序；其餘藏書依 title 排序。
     [(['pubdate', 'tags'],'#mydate'), (['series'],'series_index'), (['*'], 'title')]
@@ -105,23 +105,23 @@ sony_collection_name_template 使用與詮釋資料轉換規則及儲存範本�
     [ ( [欄位清單], 排序欄位 ), ( [欄位清單], 排序欄位 ) ]
 
 預設為空白清單，表示沒有指定藏書排序規則。''',
-    'doubleclick_on_library_view': '''控制在書本清單上按兩下或按 Enter 的行為。可用值如下。
+    'doubleclick_on_library_view': '''控制在書籍清單上按兩下或按 Enter 的行為。可用值如下。
 
     open_viewer：開啟閱讀器（預設）。
     do_nothing：不執行動作。
-    show_book_details：顯示書本詳細資料。
-    show_locked_book_details：顯示鎖定的書本詳細資料。
+    show_book_details：顯示書籍詳細資料。
+    show_locked_book_details：顯示鎖定的書籍詳細資料。
     edit_cell：編輯儲存格。
-    edit_metadata：編輯詮釋資料。
+    edit_metadata：編輯中繼資料。
 
 選擇 open_viewer、show_book_details、show_locked_book_details 以外的值，會同時停用以單擊編輯欄位的功能。
 
 範例：doubleclick_on_library_view = 'do_nothing'
 
-也可控制書本清單按項目或按像素捲動；預設按項目捲動。''',
-    'gui_view_history_size': '''在「閱讀」按鈕上按右鍵，會顯示最近閱讀過的書本清單。此設定控制清單顯示的書本數量。''',
-    'change_book_details_font_size_by': '''調整側邊面板中書本詳細資料，以及詮釋資料編輯視窗中評註的字型大小。正數放大，負數縮小。也可用相應設定調整與 AI 對話的元件字型大小。''',
-    'preselect_first_completion': '''不預先選取第一個自動補齊項目時，您可以修改文字後直接按 Enter，輸入內容不會被符合的補齊項目覆蓋。若要採用補齊項目，則需先按 Tab 選取，再按 Enter。適合哪種方式，取決於書庫詮釋資料的狀況與您的編輯習慣。
+也可控制書籍清單按項目或按像素捲動；預設按項目捲動。''',
+    'gui_view_history_size': '''在「閱讀」按鈕上按右鍵，會顯示最近閱讀過的書籍清單。此設定控制清單顯示的書籍數量。''',
+    'change_book_details_font_size_by': '''調整側邊面板中書籍詳細資料，以及中繼資料編輯視窗中評註的字型大小。正數放大，負數縮小。也可用相應設定調整與 AI 對話的元件字型大小。''',
+    'preselect_first_completion': '''不預先選取第一個自動補齊項目時，您可以修改文字後直接按 Enter，輸入內容不會被符合的補齊項目覆蓋。若要採用補齊項目，則需先按 Tab 選取，再按 Enter。適合哪種方式，取決於書庫中繼資料的狀況與您的編輯習慣。
 
 當 preselect_first_completion 為 False 時，若希望 Tab 接受已輸入的文字，而非第一個補齊項目，可將 tab_accepts_uncompleted_text 設為 True。此時必須使用向下或向上方向鍵選取補齊項目。preselect_first_completion 為 True 時，會忽略 tab_accepts_uncompleted_text。''',
     'completion_mode': '''預設只顯示以您輸入文字開頭的補齊候選項目。將 completion_mode 設為 'contains'，可改為顯示任何包含該文字的項目。例如輸入 asi 時，可符合 Asimov 和 Quasimodo；預設只符合 Asimov。
@@ -130,14 +130,14 @@ sony_collection_name_template 使用與詮釋資料轉換規則及儲存範本�
 
 使用 'word-prefix' 時，可透過 extra_word_break_chars 指定額外的單字分隔字元。例如 extra_word_break_chars = '-' 時，輸入 fic 可同時符合 "Science Fiction" 和 "Science-Fiction"，而非僅符合前者。''',
     'many_libraries': '''「複製到書庫」與「快速切換」選單中的書庫，通常依使用頻率排序。當書庫數量超過指定門檻時，會改依字母順序排序。可在此設定門檻，預設為十個書庫。''',
-    'cover_drop_exclude': '''將 calibre 支援的圖片檔案拖放到「書本詳細資料」面板時，通常會將它設為封面。若要將某些圖片格式當作電子書檔案儲存，可在此列出格式。
+    'cover_drop_exclude': '''將 calibre 支援的圖片檔案拖放到「書籍詳細資料」面板時，通常會將它設為封面。若要將某些圖片格式當作電子書檔案儲存，可在此列出格式。
 
 範例：
     cover_drop_exclude = {'tiff', 'webp'}''',
-    'exclude_fields_on_paste': '''使用「編輯詮釋資料 → 複製詮釋資料／貼上詮釋資料」時，可指定不貼上的欄位。例如：
+    'exclude_fields_on_paste': '''使用「編輯中繼資料 → 複製中繼資料／貼上中繼資料」時，可指定不貼上的欄位。例如：
     exclude_fields_on_paste = ['cover', 'timestamp', '#mycolumn']
 
-這會排除封面、日期及自訂欄位 mycolumn。也可在「偏好設定 → 快捷鍵 → 編輯詮釋資料」中，為忽略此設定的貼上動作指定快捷鍵。''',
+這會排除封面、日期及自訂欄位 mycolumn。也可在「偏好設定 → 快捷鍵 → 編輯中繼資料」中，為忽略此設定的貼上動作指定快捷鍵。''',
     'template_editor_tab_stop_width': '''以「平均字元寬度」設定範本編輯器的定位點寬度。例如設為 1 時，一個定位點的寬度相當於一個平均字元的寬度。''',
     'value_for_undefined_numbers_when_sorting': '''指定排序時將未定義的數值視為多少。例如設為 -10，未定義數值就會當作 -10 排序。'maximum' 表示可用的最大數值，'minimum' 表示可用的最小數值。直接填入數字時，引號可省略。
 

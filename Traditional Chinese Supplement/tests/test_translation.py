@@ -58,6 +58,7 @@ class TranslationTests(unittest.TestCase):
         self.translator.start()
         dialog = self.dialog()
         before = list(dialog.all_actions)
+        dialog.help_text['subset'] = '<h3>精簡內嵌字型</h3>舊版說明'
         dialog.opt_subset.setChecked(True)
         dialog.show()
         self.app.processEvents()
@@ -69,6 +70,7 @@ class TranslationTests(unittest.TestCase):
             for heading in ui.HEADINGS:
                 self.assertNotIn('<h3>' + heading + '</h3>', dialog.help_label.text())
         self.assertEqual(list(dialog.all_actions), before)
+        self.assertIn('建議完成編輯後再精簡', dialog.help_text['subset'])
         self.assertTrue(dialog.opt_subset.isChecked())
         dialog.help_link_activated('#download_external_resources')
         self.assertIn('下載圖片', dialog.help_label.text())
@@ -90,13 +92,35 @@ class TranslationTests(unittest.TestCase):
         dialog.opt_subset.setText('官方已翻好的中文')
         dialog.opt_do_cover.setText('A future changed message')
         dialog.help_text['subset'] = '<h3>官方中文說明</h3>保留原文'
-        original = dialog.opt_embed.text()
+        dialog.opt_embed.setText('嵌入所有引用的字體(&E)')
         ui.translate_polish(dialog)
         ui.translate_polish(dialog)
         self.assertEqual(dialog.opt_subset.text(), '官方已翻好的中文')
         self.assertEqual(dialog.opt_do_cover.text(), 'A future changed message')
         self.assertEqual(dialog.help_text['subset'], '<h3>官方中文說明</h3>保留原文')
-        self.assertEqual(dialog.opt_embed.text(), original)
+        self.assertEqual(dialog.opt_embed.text(), '內嵌書中使用的字型(&E)')
+
+    def test_real_report_preserves_book_title_log_and_font_names(self):
+        self.translator.start()
+        parent = QDialog()
+        dialog = ui.Report(parent)
+        self.dialogs.extend([dialog, parent])
+        title = '正在將內嵌字體子集化'
+        report = ('## 正在將內嵌字體子集化\n\nSubsetting font: 字型 A & B\n\n'
+                  '字型已經從99.8%原始大小縮減成字型 A & B了\n\n'
+                  '字型已經從24.4%原始大小縮減成loksin Proportional-Vertical了\n\n'
+                  '已經將總字體大小縮減至原始的 41.7% 了\n\n未收錄的訊息')
+        dialog.show_report(title, 1, [], Mock(details=report), report)
+        dialog.show()
+        self.app.processEvents()
+        expected = [title, '正在精簡內嵌字型', '正在精簡字型：字型 A & B',
+                    '字型「字型 A & B」已縮減至原始大小的 99.8%',
+                    '字型「loksin Proportional-Vertical」已縮減至原始大小的 24.4%',
+                    '所有字型的總容量已縮減至原來的 41.7%', '未收錄的訊息']
+        self.assertEqual(dialog.view.toPlainText().splitlines(), expected)
+        ui.translate_report(dialog)
+        self.assertEqual(dialog.view.toPlainText().splitlines(), expected)
+        self.assertEqual(dialog.current_log, report)
 
     def test_other_dialog_is_untouched(self):
         self.translator.start()

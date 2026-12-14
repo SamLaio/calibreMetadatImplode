@@ -28,7 +28,7 @@ class LatePreferencesTests(unittest.TestCase):
         panel = BookshelfTab()
         for source, expected in (
             ('Text on the &divider', '分隔標題文字'),
-            ('The &current book highlight', '目前書本的醒目顏色'),
+            ('The &current book highlight', '目前書籍的醒目提示色彩'),
             ('&Recount pages', '重新計算頁數'),
             ('Draw text flush with the &bottom of the rendered cover', '文字緊貼顯示封面的底部'),
         ):

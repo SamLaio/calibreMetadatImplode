@@ -46,6 +46,38 @@ class DisplayTests(unittest.TestCase):
                     self.assertEqual(label.text(), target)
                     label.deleteLater()
 
+    def test_native_messages_and_scope(self):
+        from calibre_plugins.traditional_chinese_supplement.native_text import native_gettext
+        gui = {'__name__': 'calibre.gui2.dialogs.test'}
+        for source, translated, expected in (
+            ('Apply', '儲存', '套用'),
+            ('Save', '儲存', '儲存'),
+            ('Test author mapping rules', '編輯作者對應規則', '測試作者對應規則'),
+            ('Vacuum', '清空全文搜尋資料庫。這可能非常緩慢且佔用大量記憶體，具體取決於資料庫的大小。', '重整全文搜尋資料庫'),
+            ('Save to disk', '您正在將檔案儲存到 calibre 書庫中。這可能會使書庫損毀。「存至硬碟中」的意思是將檔案匯出至calibre書庫的任何地方', '書庫以外的位置'),
+        ):
+            gui['_'] = translate = native_gettext(lambda text: translated)
+            self.assertIn(expected, eval('_(' + repr(source) + ')', gui))
+            self.assertEqual(translate(source), translated)
+
+    def test_official_translations_are_exact_and_stable(self):
+        from calibre_plugins.traditional_chinese_supplement.official import OFFICIAL
+        label = QLabel(self.root('calibre.gui2.preferences'))
+        for source, target in OFFICIAL.items():
+            with self.subTest(source=source):
+                label.setText(source)
+                display.translate_widget(label)
+                self.assertEqual(label.text(), target)
+                display.translate_widget(label)
+                self.assertEqual(label.text(), target)
+        for text in ('我的書本詳細資料', '自訂字體名稱'):
+            label.setText(text)
+            display.translate_widget(label)
+            self.assertEqual(label.text(), text)
+        other = QLabel('書本詳細資料', self.root('dedrm'))
+        display.translate_widget(other)
+        self.assertEqual(other.text(), '書本詳細資料')
+
     def test_official_server_labels_preserve_values(self):
         root = self.root('calibre.gui2.preferences.server')
         label = QLabel('最大进程数:', root)
@@ -56,7 +88,7 @@ class DisplayTests(unittest.TestCase):
         spin.setValue(60)
         for widget in (label, combo, edit, spin):
             display.translate_widget(widget)
-        self.assertEqual(label.text(), '最大處理程序數：')
+        self.assertEqual(label.text(), '程序數上限：')
         self.assertEqual(combo.currentData(), 'cover_grid')
         self.assertEqual(combo.currentText(), 'cover_grid')
         self.assertEqual(edit.text(), '最大进程数')

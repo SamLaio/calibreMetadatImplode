@@ -5,6 +5,7 @@ from qt.core import QAction, QApplication
 from calibre.utils import localization
 from calibre.gui2.tweak_book.plugin import Tool
 from calibre_plugins.traditional_chinese_supplement.ui import TranslationFilter
+from calibre_plugins.traditional_chinese_supplement.native_text import BY_SOURCE, OFFICIAL
 from calibre_plugins.traditional_chinese_supplement.editor_strings import EDITOR_SCOPE, EDITOR_TEXT
 
 CHECK_SCOPE = 'calibre.ebooks.oeb.polish.check'
@@ -34,10 +35,11 @@ def install_editor_gettext():
     def for_editor(gettext):
         def translate(text, *args):
             translated = gettext(text, *args)
-            if translated in (text, *args[:1]) and translated in EDITOR_TEXT:
-                module = sys._getframe(1).f_globals.get('__name__', '')
-                if is_editor_module(module):
-                    return EDITOR_TEXT[translated]
+            replacement = BY_SOURCE.get((text, translated), OFFICIAL.get(translated))
+            if replacement is None and translated in (text, *args[:1]):
+                replacement = EDITOR_TEXT.get(translated)
+            if replacement is not None and is_editor_module(sys._getframe(1).f_globals.get('__name__', '')):
+                return replacement
             return translated
         return translate
 
@@ -61,7 +63,7 @@ def install_editor_gettext():
                     source = vars(cls).get(attribute)
                     if isinstance(source, str):
                         plain = unescape(source)
-                        translated = EDITOR_TEXT.get(plain)
+                        translated = OFFICIAL.get(plain, EDITOR_TEXT.get(plain))
                         if translated is not None:
                             setattr(cls, attribute, prepare_string_for_xml(translated) if attribute == 'HELP' else translated)
 
@@ -73,7 +75,7 @@ class TranslationTool(Tool):
 
     def __init__(self):
         self.translator = TranslationFilter(QApplication.instance())
-        self.translator.start()
+        self.translator.start(editor=True)
         if self.translator.active:
             install_editor_gettext()
 

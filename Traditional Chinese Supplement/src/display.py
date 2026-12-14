@@ -2,6 +2,7 @@ from qt.core import (QAbstractButton, QAbstractItemView, QAction, QGroupBox, QLa
                      QLineEdit, QMainWindow, QMenu, QPlainTextEdit, QTextEdit, QToolButton, QWidget)
 from calibre_plugins.traditional_chinese_supplement.strings import COMMON, SCOPES
 from calibre_plugins.traditional_chinese_supplement.editor_strings import EDITOR_SCOPE, EDITOR_TEXT
+from calibre_plugins.traditional_chinese_supplement.official import OFFICIAL
 from pathlib import Path
 import re
 import sys
@@ -94,6 +95,8 @@ def translate_widget(widget):
             if text_match is not None:
                 return text_match
         if scope.startswith('calibre.gui2'):
+            if text in OFFICIAL:
+                return OFFICIAL[text]
             text = text.replace(
                 ' (only one template dialog allowed)', '（同時只能開啟一個範本視窗）',
             )
@@ -120,7 +123,7 @@ def translate_widget(widget):
             getattr(widget, setter)(new)
     if scope.startswith('calibre.gui2'):
         title = widget.windowTitle()
-        new_title = translated(title)
+        new_title = translated(title) if title not in OFFICIAL else title
         if new_title != title:
             QWidget.setWindowTitle(widget, new_title)
     if scope == EDITOR_SCOPE:
@@ -129,12 +132,12 @@ def translate_widget(widget):
                 for getter, setter in ((action.text, action.setText), (action.toolTip, action.setToolTip),
                                        (action.statusTip, action.setStatusTip)):
                     old = getter()
-                    new = EDITOR_TEXT.get(old, old)
+                    new = EDITOR_TEXT.get(old, OFFICIAL.get(old, old))
                     if new != old:
                         setter(new)
         elif isinstance(widget, QMenu):
             old = widget.title()
-            new = EDITOR_TEXT.get(old, old)
+            new = EDITOR_TEXT.get(old, OFFICIAL.get(old, old))
             if new != old:
                 widget.setTitle(new)
     # Combo/list/table values can be program identifiers; never change their models.
@@ -142,6 +145,8 @@ def translate_widget(widget):
         not isinstance(widget, QToolButton) or scope.startswith('calibre.gui2')
     ):
         old = widget.text()
+        if isinstance(widget, QLabel) and old in OFFICIAL and scope.startswith('calibre.gui2.metadata'):
+            return
         new = translated(old)
         if scope.startswith('calibre.gui2') and isinstance(widget, QLabel):
             new = translate_save_help(new)

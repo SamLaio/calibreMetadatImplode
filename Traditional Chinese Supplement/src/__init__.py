@@ -5,9 +5,9 @@ __license__ = 'GPL v3'
 
 class TraditionalChineseSupplement(InterfaceActionBase, EditBookToolPlugin):
     name = 'Traditional Chinese Supplement'
-    description = '補齊指定 calibre 與第三方外掛視窗的正體中文顯示文字。'
+    description = '以臺灣慣用的正體中文補譯與修訂 calibre 介面、修整報告及部分第三方外掛文字。'
     author = 'SamLiao & Codex'
-    version = (1, 2, 2)
+    version = (1, 3, 0)
     minimum_calibre_version = (9, 17, 0)
     supported_platforms = ['windows', 'osx', 'linux']
     actual_plugin = 'calibre_plugins.traditional_chinese_supplement.ui:TranslationAction'

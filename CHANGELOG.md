@@ -72,6 +72,14 @@
 | Manage Series 1.5.5.1 | 七項隔離測試及實際安裝包的原生 GUI 寫回、關閉重開驗證通過，涵蓋系列編號、自訂欄位、取消及資料保護。 |
 | Skip ASCII Text Plugin 1.0.1 | 10 項隔離測試通過，涵蓋 Unicode、切換與函式還原。 |
 
+## [v1.3.48](https://github.com/SamLaio/calibreMetadatImplode/releases/tag/v1.3.48) — 2026-12-15
+
+### Traditional Chinese Supplement 1.3.0（正體中文補強）
+
+- 逐條審校 calibre 9.20 主訊息目錄中剩餘的 6,521 筆正體中文譯文，修訂 2,642 筆，保留 3,879 筆。統一採用臺灣常用的「字型」、「中繼資料」與「欄位」等用語。
+- 修正「重整資料庫」及匯出位置等說明，依英文原文區分「編輯」與「測試」等同譯操作。
+- 修整報告分別列出字型名稱和精簡後占原始大小的百分比，保留完整工作記錄。補譯 calibre 9.20 的 CSS 檢查訊息。
+
 ## [v1.3.47](https://github.com/SamLaio/calibreMetadatImplode/releases/tag/v1.3.47) — 2026-12-14
 
 ### Plugin Hub 0.4.2（外掛中心）

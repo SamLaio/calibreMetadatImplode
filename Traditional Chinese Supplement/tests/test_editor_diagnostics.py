@@ -47,7 +47,7 @@ class EditorDiagnosticsTests(unittest.TestCase):
             checker = grammar.GrammarCheck(root)
             windows.append(checker)
             self.assertEqual(checker.windowTitle(), '檢查文法')
-            self.assertIn('重新檢查書本', '\n'.join(c.toolTip() for c in checker.findChildren(QWidget)))
+            self.assertIn('重新檢查書籍', '\n'.join(c.toolTip() for c in checker.findChildren(QWidget)))
         finally:
             for window in windows:
                 window.close()

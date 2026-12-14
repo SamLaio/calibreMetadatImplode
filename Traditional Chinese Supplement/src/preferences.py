@@ -1,4 +1,5 @@
 from qt.core import QComboBox, QListWidget, QSpinBox, QDoubleSpinBox, QTabWidget, QTableWidget, QSignalBlocker
+from calibre_plugins.traditional_chinese_supplement.official import OFFICIAL
 from calibre_plugins.traditional_chinese_supplement.hover_strings import HOVER_TEXT
 from calibre_plugins.traditional_chinese_supplement.dialog_strings import DIALOG_OPTIONS, DIALOG_TEXT
 from calibre_plugins.traditional_chinese_supplement.tweak_strings import TWEAK_DOCS
@@ -18,7 +19,7 @@ def install_toolbar_translation():
         from qt.core import Qt
         value = original(model, index, role)
         if role in (Qt.ItemDataRole.DisplayRole, Qt.ItemDataRole.ToolTipRole):
-            return TEXT.get(value, value)
+            return TEXT.get(value, OFFICIAL.get(value, value))
         return value
 
     BaseModel.data = translated_data
@@ -74,9 +75,9 @@ TEXT = {
     'Minimum:': '最小值：', 'Maximum:': '最大值：', 'Outline': '外框',
     'Spine text downwards': '書脊文字向下排列', 'Make space for second line': '保留第二行空間',
     'Shelf height:': '書架高度：', 'Duration of hover animation:': '游標停留動畫時間：',
-    'Book height variation:': '書本高度變化：', 'Variable': '可變',
+    'Book height variation:': '書籍高度變化：', 'Variable': '可變',
     'Expand the hovered cover:': '展開游標停留的封面：',
-    'Shift books on the shelf to make room': '移動書架上的書本以騰出空間',
+    'Shift books on the shelf to make room': '移動書架上的書籍以騰出空間',
     'Show shadow for hovered cover': '為游標停留的封面顯示陰影',
     'Group divider style:': '群組分隔樣式：', 'Simple text': '簡單文字',
     'Text aligned to the right': '文字靠右對齊', 'Start shelves with divider': '書架以分隔標題開頭',
@@ -107,9 +108,9 @@ TEXT.update({
 
 RULE_HELP = {
     'You can control the color of columns in the book list by creating "rules" that tell calibre what color to use.':
-        '建立規則可控制書本清單的欄位顏色。',
+        '建立規則可控制書籍清單的欄位顏色。',
     'You can add icons to columns in the book list by creating "rules" that tell calibre what icon to use.':
-        '建立規則可在書本清單的欄位加入圖示。',
+        '建立規則可在書籍清單的欄位加入圖示。',
     'You can add emblems (small icons) that are displayed on the side of covers in the Cover grid by creating "rules" that tell calibre what image to use.':
         '建立規則可指定封面窗格中顯示在封面旁的徽章（小圖示）。',
     'You can add an emblem (small icon) that is displayed on or above the book spine in the bookshelf view by creating "rules" that tell calibre what image to use. Only the first emblem in the list that match the conditions will be displayed.':
@@ -129,8 +130,8 @@ TEXT.update({
     'Text on light spine background': '淺色書脊上的文字', 'Text on dark spine background': '深色書脊上的文字',
     'Outline on light spine background': '淺色書脊上的外框', 'Outline on dark spine background': '深色書脊上的外框',
     'Divider background': '分隔標題背景', 'Line on the divider': '分隔標題線條',
-    'Text on the divider': '分隔標題文字', 'The current book highlight': '目前書本的醒目顏色',
-    'The selected books highlight': '選取書本的醒目顏色', 'The current and selected book highlight': '目前且已選取書本的醒目顏色',
+    'Text on the divider': '分隔標題文字', 'The current book highlight': '目前書籍的醒目提示色彩',
+    'The selected books highlight': '選取書籍的醒目提示色彩', 'The current and selected book highlight': '目前且已選取書籍的醒目提示色彩',
     'Position of the emblem:': '徽章位置：', 'Duplicate rule': '複製規則',
     'Convert to advanced rule': '轉換為進階規則', 'Open icon folder': '開啟圖示資料夾',
     'Link and note icon size:': '連結與筆記圖示大小：',
@@ -169,7 +170,7 @@ TEXT.update({
 
 TEXT.update({'<p style="text-indent: 2em; font-size:smaller">\nIf you enable this option then you should set a keyboard shortcut to\nfocus the Tag browser under\n<code>Preferences-&gt;Shortcuts-&gt;Tag browser-&gt;Give\nthe Tag browser keyboard focus</code></p>': '<p>啟用後，請到「偏好設定 → 快捷鍵 → 標籤瀏覽器 → 讓標籤瀏覽器取得鍵盤焦點」設定快捷鍵。</p>', '<p>Note: <b>comments</b>-like columns will always\n                 be displayed at the end unless their "Heading position" is\n                 "Show heading to the side".</p>': '<p>注意：類似評註的欄位會顯示在最後，除非將「標題位置」設為「在側邊顯示標題」。</p>', '<p>View all the defined value icon rules, including template rules.\nRules are defined and edited in the Tag browser context menus. Rules can be deleted in\nthis dialog by selecting the Category cell then using the button, the delete key,\nor the context menu. The value icon rules are defined per-user, not per-library.</p>': '<p>顯示所有數值圖示規則，包括範本規則。請在標籤瀏覽器的右鍵選單建立及編輯規則。選取此處的分類儲存格後，可用按鈕、Delete 鍵或右鍵選單刪除規則。規則依使用者儲存，並由各書庫共用。</p>', "There are two kinds of caches that calibre uses to improve performance when rendering covers. A disk cache that is kept on your hard disk and stores the cover thumbnails and an in memory cache used to ensure flicker free rendering of covers. For best results, keep the memory cache small and the disk cache large, unless you have a lot of extra RAM in your computer and don't mind it being used by the memory cache.": 'calibre 使用兩種快取提升封面顯示效能：磁碟快取儲存封面縮圖，記憶體快取減少顯示閃爍。一般建議使用較小的記憶體快取與較大的磁碟快取；若記憶體充足，也可增加記憶體快取。'})
 TEXT.update({
-    'Double click to view the central book, instead of single click': '按兩下中央書本開啟閱讀',
+    'Double click to view the central book, instead of single click': '按兩下中央書籍開啟閱讀',
     'Cover browser position in the narrow layout:': '窄版配置中的封面瀏覽器位置：',
     'Show next cover during auto scroll after:': '自動捲動至下一個封面的間隔：',
     'Max. font size:': '最大字型大小：',
@@ -182,7 +183,7 @@ TEXT.update({
     'Unaccented characters match accented characters and punctuation is ignored': '不含重音的字元可比對含重音字元，並忽略標點符號',
     'Show text next to buttons in the search bar': '在搜尋列按鈕旁顯示文字',
     'Show saved searches as a hierarchy': '以階層顯示已儲存的搜尋',
-    'Use keyboard searching in the book list': '在書本清單使用鍵盤搜尋',
+    'Use keyboard searching in the book list': '在書籍清單使用鍵盤搜尋',
     'Keep current search when switching Virtual libraries': '切換虛擬書庫時保留目前搜尋',
     'Folders/path (path)': '資料夾／路徑 (path)',
     'Create rules to transform tags/authors/publishers': '建立標籤、作者與出版社的轉換規則',
@@ -200,11 +201,11 @@ TEXT.update({"<b>Grouped search terms</b> are search names that permit a query t
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    'adhoc。<p>在名稱欄輸入群組搜尋字詞，在數值欄輸入以逗號分隔的查詢欄位名稱，再按儲存。名稱一律轉為小寫，不能包含句點或使用階層名稱。<p>將群組搜尋字詞加入「製作使用者分類來源」，即可在標籤瀏覽器顯示自動使用者分類。多個名稱以逗號分隔。分類會彙整群組中各欄位的項目，可用來檢查重複項目、查找項目所在欄位或建立階層分類。評註等非分類欄位的數值不會出現在自動使用者分類中。',
  'You can add emblems (small icons) that are displayed on the side of covers in the Cover grid by creating "rules" that tell calibre what image to use. Click the "Add rule" button below to get started.': '建立規則可指定封面窗格中顯示在封面旁的徽章（小圖示）。按下「加入規則」即可開始。',
  'You can add an emblem (small icon) that is displayed on or above the book spine in the bookshelf view by creating "rules" that tell calibre what image to use. Only the first emblem in the list that match the conditions will be displayed. Click the "Add rule" button below to get started.': '建立規則可指定書架檢視中顯示在書脊上或上方的徽章（小圖示）。只會顯示清單中第一個符合條件的徽章，按下「加入規則」即可開始。',
- 'You can control the color of columns in the book list by creating "rules" that tell calibre what color to use. Click the "Add rule" button below to get started.': '建立規則可控制書本清單的欄位顏色，按下「加入規則」即可開始。',
- 'You can add icons to columns in the book list by creating "rules" that tell calibre what icon to use. Click the "Add rule" button below to get started.': '建立規則可在書本清單的欄位加入圖示，按下「加入規則」即可開始。',
+ 'You can control the color of columns in the book list by creating "rules" that tell calibre what color to use. Click the "Add rule" button below to get started.': '建立規則可控制書籍清單的欄位顏色，按下「加入規則」即可開始。',
+ 'You can add icons to columns in the book list by creating "rules" that tell calibre what icon to use. Click the "Add rule" button below to get started.': '建立規則可在書籍清單的欄位加入圖示，按下「加入規則」即可開始。',
  'Note that this option affects all searches, including saved searches and restrictions. Therefore, if you use this option, it is best to ensure that you always use prefixes in your saved searches. For example, use "series:Foundation" rather than just "Foundation" in a saved search.': '此選項會影響所有搜尋，包括已儲存的搜尋與搜尋限制。啟用時，建議在已儲存的搜尋中明確指定欄位，例如使用 '
                                                                                                                                                                                                                                                                                               'series:Foundation。',
- 'When you search for similar books by right clicking the book and selecting "Similar books", calibre constructs a search using the column lookup names specified below. By changing the lookup name to a grouped search term you can search multiple columns at once.': '在書本上按右鍵並選擇「類似的書籍」時，calibre '
+ 'When you search for similar books by right clicking the book and selecting "Similar books", calibre constructs a search using the column lookup names specified below. By changing the lookup name to a grouped search term you can search multiple columns at once.': '在書籍上按右鍵並選擇「類似的書籍」時，calibre '
                                                                                                                                                                                                                                                                          '會依下列欄位查詢名稱建立搜尋。使用群組搜尋字詞作為查詢名稱，即可同時搜尋多個欄位。'})
 
 
@@ -326,13 +327,13 @@ TEXT.update({
     'Press Enter to find the next matching rule': '按 Enter 尋找下一個符合的規則',
     'You can specify rules to transform HTML here. Click the "Add rule" button below to get started.': '您可以在此指定轉換 HTML 的規則，按下「加入規則」即可開始。',
     'Add alt text to images': '為圖片加入替代文字',
-    'AirDrop books': '透過 AirDrop 分享書本',
-    'Share the selected books via AirDrop': '透過 AirDrop 分享選取的書本',
+    'AirDrop books': '透過 AirDrop 分享書籍',
+    'Share the selected books via AirDrop': '透過 AirDrop 分享選取的書籍',
     'All actions': '所有動作',
-    'Show a menu of all available actions, including from third party plugins.\nThis menu is not available when looking at books on a device': '顯示所有可用動作的選單，包括第三方外掛的動作。\n瀏覽裝置上的書本時無法使用此選單。',
-    'Auto scroll through the book list, particularly useful with the cover browser open': '自動捲動書本清單，搭配封面瀏覽器使用時特別方便',
-    'Book list header menu': '書本清單欄位標題選單',
-    'Show the book list header context menu': '顯示書本清單欄位標題的右鍵選單',
+    'Show a menu of all available actions, including from third party plugins.\nThis menu is not available when looking at books on a device': '顯示所有可用動作的選單，包括第三方外掛的動作。\n瀏覽裝置上的書籍時無法使用此選單。',
+    'Auto scroll through the book list, particularly useful with the cover browser open': '自動捲動書籍清單，搭配封面瀏覽器使用時特別方便',
+    'Book list header menu': '書籍清單欄位標題選單',
+    'Show the book list header context menu': '顯示書籍清單欄位標題的右鍵選單',
     'Browse notes': '瀏覽備註',
     'Column tooltips': '欄位提示文字',
     'Define a custom tooltip for values in a column': '為欄位中的數值設定自訂提示文字',
@@ -340,16 +341,16 @@ TEXT.update({
     'Play a "Create your own Adventure" game, in which the story is written by an AI as you play it': '遊玩「創作自己的冒險故事」遊戲，由 AI 隨著遊戲進行撰寫故事',
     'Layout actions': '版面配置動作',
     "Save and restore layout item sizes, and add/remove/toggle layout items such as the search bar, tag browser, etc. Item sizes in saved layouts are saved as a percentage of the window size. Restoring a layout doesn't change the window size, instead fitting the items into the current window.": '儲存與還原版面項目的大小，並加入、移除或切換搜尋列、標籤瀏覽器等項目。項目大小會依視窗尺寸的百分比儲存；還原時會配合目前視窗大小調整項目。',
-    'Discuss book with AI': '與 AI 討論書本',
+    'Discuss book with AI': '與 AI 討論書籍',
     'AI generate cover': '使用 AI 產生封面',
-    'Generate covers for books using AI': '使用 AI 為書本產生封面',
+    'Generate covers for books using AI': '使用 AI 產生書籍封面',
     'Manage categories': '管理分類',
     'Manage categories: authors, tags, series, etc.': '管理作者、標籤、系列等分類',
-    'Open book folder': '開啟書本資料夾',
+    'Open book folder': '開啟書籍資料夾',
 })
 
 RULE_HELP.update({
-    'You can specify rules to transform HTML here.': '您可以在此指定轉換 HTML 的規則。',
+    'You can specify rules to transform HTML here.': '可在這裡設定 HTML 轉換規則。',
 })
 
 TEXT.update({
@@ -357,27 +358,27 @@ TEXT.update({
     'Main window layout': '主視窗版面配置',
     'Open With': '開啟方式',
     'Hardcover Sync': 'Hardcover 同步',
-    'Add data files to selected book records': '為選取的書本紀錄加入資料檔案',
+    'Add data files to selected book records': '為選取的書籍加入附加檔案',
     'Add multiple books from archive (ZIP/RAR/7z)': '從壓縮檔加入多本書（ZIP/RAR/7z）',
     'Bulk generate covers': '批次產生封面',
-    'Close all Book details windows': '關閉所有書本詳細資料視窗',
-    'Filter book list': '篩選書本清單',
+    'Close all Book details windows': '關閉所有書籍詳細資料視窗',
+    'Filter book list': '篩選書籍清單',
     'Generate covers individually': '逐本產生封面',
     'Give the Tag browser keyboard focus': '將鍵盤焦點移至標籤瀏覽器',
-    'Mark all selected books': '標記所有選取的書本',
-    'Mark books with text label': '以文字標籤標記書本',
-    'Open book data folder': '開啟書本資料檔案資料夾',
+    'Mark all selected books': '標記所有選取的書籍',
+    'Mark books with text label': '以文字標籤標記書籍',
+    'Open book data folder': '開啟書籍的附加資料夾',
     'Open the template documentation editor': '開啟範本文件編輯器',
     'Restore recently deleted': '還原最近刪除的項目',
     'Save and restore layout item sizes, and add/remove/toggle layout items such as the search bar, tag browser, etc. ': '儲存與還原版面項目的大小，並加入、移除或切換搜尋列、標籤瀏覽器等項目。',
-    'Show Book details in a separate locked window': '在獨立的鎖定視窗顯示書本詳細資料',
-    'Show Book details in a separate window': '在獨立視窗顯示書本詳細資料',
+    'Show Book details in a separate locked window': '在獨立視窗顯示並鎖定這本書的詳細資料',
+    'Show Book details in a separate window': '在獨立視窗顯示書籍詳細資料',
     'Show a menu of all available actions.': '顯示所有可用動作的選單。',
     'Show empty categories (columns)': '顯示空白分類（欄位）',
     'Show item tooltip in a dialog': '在對話框顯示項目提示文字',
-    'Show the Group by menu for grouping books in the Bookshelf view': '顯示書架檢視中用來分組書本的「分組依據」選單',
+    'Show the Group by menu for grouping books in the Bookshelf view': '顯示書架檢視中用來分組書籍的「分組依據」選單',
     'Show the Sort by menu': '顯示「排序依據」選單',
-    'Sort by number of books': '依書本數量排序',
+    'Sort by number of books': '依書籍數量排序',
     'Switch to last used Virtual library': '切換到上次使用的虛擬書庫',
     'Toggle average ratings': '切換平均評分顯示',
     'Toggle counts': '切換數量顯示',

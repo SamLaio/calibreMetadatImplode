@@ -52,9 +52,9 @@ class MainMenuTests(unittest.TestCase):
         shortcuts = [a.shortcut().toString() for a in self.actions]
         ui.translate_library_actions(self.gui)
         self.assertEqual([a.text() for a in self.actions], [
-            '開啟書本資料夾', '開啟書本資料檔案資料夾', '書本詳細資料',
-            '在獨立視窗顯示書本詳細資料', '在獨立的鎖定視窗顯示書本詳細資料',
-            '關閉所有書本詳細資料視窗',
+            '開啟書籍資料夾', '開啟書籍的附加資料夾', '書籍詳細資料',
+            '在獨立視窗顯示書籍詳細資料', '在獨立視窗顯示並鎖定這本書的詳細資料',
+            '關閉所有書籍詳細資料視窗',
         ])
         self.assertEqual([a.shortcut().toString() for a in self.actions], shortcuts)
         for i, (action, callback) in enumerate(zip(self.actions, callbacks)):
@@ -68,9 +68,9 @@ class MainMenuTests(unittest.TestCase):
         menu = self.gui.iactions['Show Book Details'].qaction.menu()
         late = menu.addAction('Close all Book details windows')
         self.filter.eventFilter(menu, QEvent(QEvent.Type.Show))
-        self.assertEqual(late.text(), '關閉所有書本詳細資料視窗')
+        self.assertEqual(late.text(), '關閉所有書籍詳細資料視窗')
         ui.translate_library_actions(self.gui)
-        self.assertEqual(late.text(), '關閉所有書本詳細資料視窗')
+        self.assertEqual(late.text(), '關閉所有書籍詳細資料視窗')
 
     def test_other_plugins_and_non_chinese_interface_stay_unchanged(self):
         owner = self.gui.iactions['Open Folder']

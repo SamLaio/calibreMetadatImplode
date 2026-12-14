@@ -65,8 +65,8 @@ class HoverTests(unittest.TestCase):
             buttons = {button.text(): button for button in view.findChildren(QPushButton)}
             document = QTextDocument()
             for label, tags in (
-                ('從主標題生成目錄(&M)', ('<h1>', '<h2>', '<h3>')),
-                ('從所有的標題中生成目錄(&A)', ('<h1>', '<h6>')),
+                ('依主標題產生目錄(&M)', ('<h1>', '<h2>', '<h3>')),
+                ('依所有標題產生目錄(&A)', ('<h1>', '<h6>')),
             ):
                 document.setHtml(buttons[label].toolTip())
                 for tag in tags:
