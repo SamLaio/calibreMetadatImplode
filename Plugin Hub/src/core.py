@@ -138,7 +138,7 @@ def fetch(url, limit):
                 raise ValueError(tr('GitHub API quota exhausted or temporarily rate-limited. Retry after ') + datetime.fromtimestamp(until).astimezone().strftime('%Y-%m-%d %H:%M:%S %Z') + tr('.'))
         except (OSError, KeyError, TypeError, json.JSONDecodeError):
             pass
-    request = Request(url, headers={'User-Agent': 'calibre-plugin-hub/0.4.3'})
+    request = Request(url, headers={'User-Agent': 'calibre-plugin-hub/0.4.4'})
     if api and API_TOKEN:
         request.add_unredirected_header('Authorization', 'Bearer ' + validate_token(API_TOKEN))
     try:
@@ -639,7 +639,7 @@ def validate_zip(package):
             raise ValueError(tr('The package contains duplicate or unsafe paths.'))
 
 
-def install_files(files, bindings, backup_root):
+def install_files(files, bindings, backup_root, auto_backup=True):
     import tempfile
     from calibre.customize.ui import load_plugin
     result = {'installed': [], 'failed': [], 'backups': [], 'installed_state': {}}
@@ -665,7 +665,7 @@ def install_files(files, bindings, backup_root):
                          url='', size=len(data), package_sha256=hashlib.sha256(data).hexdigest(),
                          fresh=current is None, replace=True, observed_sha256=current['sha256'] if current else '',
                          observed_package=current.get('package_sha256') if current else None)
-            outcome = install([entry], bindings, backup_root, get=lambda *args: data, force=True)
+            outcome = install([entry], bindings, backup_root, get=lambda *args: data, force=True, auto_backup=auto_backup)
             for key in ('installed', 'failed', 'backups'):
                 result[key].extend(outcome[key])
             result['installed_state'].update(outcome['installed_state'])
@@ -710,14 +710,14 @@ def install(entries, bindings, backup_root, get=fetch, force=False, auto_backup=
                     or entry.get('observed_binding', binding) != binding
                     or entry.get('observed_package', current.get('package_sha256')) != current.get('package_sha256')
                     or (not fresh and needs_confirmation
-                        and not (entry.get('replace') and auto_backup))):
+                        and not entry.get('replace'))):
                 raise ValueError(tr('Installed content changed since checking; check again.'))
             if (not fresh and not force and not entry.get('manual_replace') and not binding.get('local_baseline') and not binding.get('package_sha256')
                     and payload_digest(current['path']) != current['sha256']):
                 raise ValueError(tr('Installed content does not match its identity SHA. Resolve local changes first.'))
             incompatible = (official or not external) and (tuple(numeric_version) < version(entry['minimum_calibre_version'])
                                              or platform not in entry['supported_platforms'])
-            manual = (entry.get('manual_replace') and entry.get('replace') and auto_backup
+            manual = (entry.get('manual_replace') and entry.get('replace')
                       and not fresh and identity_matches(binding, entry)
                       and entry.get('local_package') == current.get('package_sha256'))
             if (name in BLACKLISTED_PLUGINS or incompatible
@@ -752,7 +752,7 @@ def install(entries, bindings, backup_root, get=fetch, force=False, auto_backup=
                         raise ValueError(tr('Package identity does not match the update manifest.'))
                 # Keep temporary rollback material even when retained backups are disabled.
                 backup = (Path(backup_root) / (datetime.now().strftime('%Y%m%d-%H%M%S-') + uuid4().hex[:12])
-                          if auto_backup else Path(temporary) / 'recovery')
+                          if auto_backup and not fresh else Path(temporary) / 'recovery')
                 backup.mkdir(parents=True)
                 safe_name = re.sub(r'[<>:"/\\|?*\x00-\x1f]', '_', name).strip(' .')[:100] or 'plugin'
                 old_version = '.'.join(map(str, current['version'])) if current['version'] else tr('Unknown version')
@@ -851,18 +851,20 @@ def remove_selected(entries, prefs, backup_root):
                     or not target.is_file() or target.is_symlink()
                     or digest(target) != entry.get('local_package')):
                 raise ValueError(tr('Installed content changed since checking; check again.'))
-            backup_root.mkdir(parents=True, exist_ok=True)
-            folder = Path(tempfile.mkdtemp(prefix='remove-', dir=backup_root))
-            previous = folder / target.name
-            shutil.copyfile(target, previous)
-            if digest(previous) != entry['local_package']:
-                raise ValueError(tr('File checksum mismatch after installation.'))
             bindings = dict(prefs.get('bindings', {}))
-            state = dict(name=name, package=previous.name, package_sha256=entry['local_package'],
-                         binding=bindings.pop(name, None), customization=config['plugin_customization'].get(name),
-                         disabled=name in config['disabled_plugins'], enabled=name in config['enabled_plugins'])
-            (folder / 'state.json').write_text(json.dumps(state, ensure_ascii=False, indent=2), encoding='utf-8')
-            result['backups'].append(str(folder))
+            binding = bindings.pop(name, None)
+            if backup_root is not None:
+                backup_root.mkdir(parents=True, exist_ok=True)
+                folder = Path(tempfile.mkdtemp(prefix='remove-', dir=backup_root))
+                previous = folder / target.name
+                shutil.copyfile(target, previous)
+                if digest(previous) != entry['local_package']:
+                    raise ValueError(tr('File checksum mismatch after installation.'))
+                state = dict(name=name, package=previous.name, package_sha256=entry['local_package'],
+                             binding=binding, customization=config['plugin_customization'].get(name),
+                             disabled=name in config['disabled_plugins'], enabled=name in config['enabled_plugins'])
+                (folder / 'state.json').write_text(json.dumps(state, ensure_ascii=False, indent=2), encoding='utf-8')
+                result['backups'].append(str(folder))
             remove_plugin(name)
             if name in config['plugins'] or target.exists():
                 raise ValueError(tr('Removal incomplete'))
@@ -895,14 +897,16 @@ def worker():
             result = check(job['sources'], bindings, job.get('official', False), job.get('refresh', True))
             if bindings != prefs.get('bindings', {}):
                 prefs['bindings'] = dict(bindings)
-        elif job['mode'] == 'remove':
-            result = remove_selected(job['entries'], prefs, backup_directory(prefs, config_dir))
-        elif job['mode'] == 'files':
-            result = install_files(job['files'], bindings, backup_directory(prefs, config_dir))
-        elif job['mode'] == 'install':
+        elif job['mode'] in ('remove', 'files', 'install'):
             auto_backup = job.get('auto_backup', prefs.get('auto_backup', True)) is not False
-            result = install(job['entries'], bindings, backup_directory(prefs, config_dir) if auto_backup else None,
-                             force=job.get('force') is True, auto_backup=auto_backup)
+            backup_root = backup_directory(prefs, config_dir) if auto_backup else None
+            if job['mode'] == 'remove':
+                result = remove_selected(job['entries'], prefs, backup_root)
+            elif job['mode'] == 'files':
+                result = install_files(job['files'], bindings, backup_root, auto_backup=auto_backup)
+            else:
+                result = install(job['entries'], bindings, backup_root,
+                                 force=job.get('force') is True, auto_backup=auto_backup)
         else:
             raise ValueError(tr('Unknown job mode.'))
         if result.get('installed') or result.get('removed'):

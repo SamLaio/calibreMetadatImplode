@@ -1,5 +1,5 @@
 msgid ""
-msgstr "Project-Id-Version: Plugin Hub 0.4.3\nLanguage: zh_TW\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=1; plural=0;\n"
+msgstr "Project-Id-Version: Plugin Hub 0.4.4\nLanguage: zh_TW\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=1; plural=0;\n"
 
 msgid "\nAutomatic backups: "
 msgstr "\n自動備份："
@@ -106,8 +106,8 @@ msgstr "安裝後檔案校驗不符。"
 msgid "GitHub API quota exhausted or temporarily rate-limited. Retry after "
 msgstr "GitHub API 額度已用完或暫時限流，請於 "
 
-msgid "Plugin Hub 0.4.3"
-msgstr "外掛中心 0.4.3"
+msgid "Plugin Hub 0.4.4"
+msgstr "外掛中心 0.4.4"
 
 msgid "Plugin Hub"
 msgstr "外掛中心"
@@ -446,7 +446,7 @@ msgid "Source unavailable"
 msgstr "追蹤來源無法使用"
 
 msgid "Local SHA-256 changed"
-msgstr "本機 SHA-256 已變更，更新將先備份再覆蓋"
+msgstr "本機 SHA-256 已變更，更新將覆蓋本機檔案"
 
 msgid "Deprecated"
 msgstr "官方已棄用"
@@ -502,8 +502,8 @@ msgstr "替換並追蹤此來源"
 msgid "Install"
 msgstr "安裝"
 
-msgid "Back up, replace the installed ZIP and track this source. Versions may differ across sources."
-msgstr "將先備份，再替換外掛並追蹤選定來源。不同來源的版號可能無法直接比較。"
+msgid "Replace the installed ZIP and track this source. Versions may differ across sources."
+msgstr "將替換外掛並追蹤選定來源。不同來源的版號可能無法直接比較。"
 
 msgid "Confirm installation"
 msgstr "確認安裝"
@@ -606,3 +606,9 @@ msgstr "版號相同（尚無官方索引指紋）"
 
 msgid "The official index fingerprint tracks release information. The ZIP checksum tracks local changes."
 msgstr "官方索引指紋用來比對發布資訊，本機 ZIP 校驗碼用來偵測檔案變更。"
+
+msgid "Remove {count} checked plugins without keeping backups?"
+msgstr "確定要移除勾選的 {count} 個外掛且不保留備份嗎？"
+
+msgid "These ZIPs will run code and replace matching plugins without keeping backups. Continue?"
+msgstr "這些 ZIP 會執行程式碼並覆蓋同名外掛，不會保留備份。確定要繼續嗎？"

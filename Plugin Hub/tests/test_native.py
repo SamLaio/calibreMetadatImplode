@@ -165,12 +165,13 @@ class NativeTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             calibre_official.parse(data[:-3], set())
 
-    def test_switch_requires_explicit_replace_and_backup(self):
+    def test_switch_requires_explicit_replace_and_respects_backup(self):
         entry = dict(self.entry, source='calibre:official', mode='calibre-official', package_sha256=None)
-        for replace, backup in [(False, True), (True, False), (True, True)]:
+        for replace, backup in [(False, True), (True, False)]:
             result = core.install([dict(entry, replace=replace)], self.bindings, self.root,
                                   lambda *args: self.data, force=True, auto_backup=backup)
-            self.assertEqual(bool(result['installed']), replace and backup, result)
+            self.assertEqual(bool(result['installed']), replace, result)
+            self.assertFalse(result['backups'])
 
     def test_browse_links_and_manual_width_after_filter(self):
         dialog = ui.UpdaterDialog(None)
@@ -449,6 +450,22 @@ class NativeTests(unittest.TestCase):
         self.assertIn('檢查完成', dialog.status.text())
         self.assertEqual({e['name'] for e in dialog.rows}, set(core.installed_plugins()))
 
+    def test_same_version_without_backup(self):
+        data = package(self.root / 'same.zip', (0, 1))
+        entry = dict(self.entry, version=[0, 1], size=len(data), package_sha256=hashlib.sha256(data).hexdigest(),
+                     sha256=core.payload_digest(self.root / 'same.zip'), eligible=False, status='same')
+        local = core.installed_plugins()[NAME]
+        row = core.inventory({NAME: local}, self.bindings, [entry], False)[0]
+        folder = self.root / 'backups'
+        folder.mkdir()
+        original = folder / 'existing.zip'
+        original.write_bytes(b'existing')
+        result = core.install([dict(row, replace=True)], self.bindings, folder, lambda *a: data, auto_backup=False)
+        self.assertEqual(result['installed'], [NAME], result)
+        self.assertFalse(result['backups'])
+        self.assertEqual(list(folder.iterdir()), [original])
+        self.assertEqual(original.read_bytes(), b'existing')
+
     def test_same_version_manual_checkbox_and_backup(self):
         dialog = ui.UpdaterDialog(None)
         self.addCleanup(dialog.close)
@@ -507,9 +524,12 @@ class NativeTests(unittest.TestCase):
         dialog.show_rows()
         dialog.toggle_all(0)
         self.assertEqual(len(dialog.selected()), 3)
+        self.addCleanup(dialog.auto_backup.setChecked, dialog.auto_backup.isChecked())
+        dialog.auto_backup.setChecked(False)
         with patch.object(ui.QMessageBox, 'question', return_value=ui.QMessageBox.StandardButton.Yes) as confirm, patch.object(dialog, 'start') as start:
             dialog.install_button.click()
         confirm.assert_not_called()
+        self.assertFalse(start.call_args.args[0]['auto_backup'])
         self.assertIn('Unknown', start.call_args.args[0]['skipped'])
         self.assertEqual([x['name'] for x in start.call_args.args[0]['entries']], ['New', 'Same'])
 
@@ -619,6 +639,33 @@ class NativeTests(unittest.TestCase):
         self.assertEqual(record['upstream_sha256'], core.digest(path))
         self.assertNotEqual(record['upstream_sha256'], record['package_sha256'])
         self.assertEqual(record['package_sha256'], core.digest(Path(plugin_dir) / (NAME + '.zip')))
+
+    def test_no_backup_local_install_and_removal(self):
+        dialog = ui.UpdaterDialog(None)
+        self.addCleanup(dialog.close)
+        self.addCleanup(dialog.auto_backup.setChecked, dialog.auto_backup.isChecked())
+        dialog.auto_backup.setChecked(False)
+        paths = [str(self.root / 'new.zip')]
+        with patch.object(ui.QFileDialog, 'getOpenFileNames', return_value=(paths, '')), patch.object(
+                ui.QMessageBox, 'question', return_value=ui.QMessageBox.StandardButton.Yes), patch.object(dialog, 'start') as start:
+            dialog.files_button.click()
+        job = start.call_args.args[0]
+        self.assertFalse(job['auto_backup'])
+        backup = self.root / 'disabled'
+        result = core.install_files(job['files'], self.bindings, backup, auto_backup=job['auto_backup'])
+        self.assertEqual(result['installed'], [NAME], result)
+        self.assertFalse(result['backups'])
+        self.assertFalse(backup.exists())
+        local = core.installed_plugins()[NAME]
+        item = dict(name=NAME, local_package=local['package_sha256'])
+        with patch.object(dialog, 'selected', return_value=[item]), patch.object(
+                ui.QMessageBox, 'exec', return_value=ui.QMessageBox.StandardButton.Yes), patch.object(dialog, 'start') as start:
+            dialog.remove_selected()
+        job = start.call_args.args[0]
+        self.assertFalse(job['auto_backup'])
+        result = core.remove_selected(job['entries'], {'bindings': self.bindings}, None)
+        self.assertEqual(result['removed'], [NAME], result)
+        self.assertFalse(result['backups'])
 
     def test_local_zip_batch(self):
         dialog = ui.UpdaterDialog(None)

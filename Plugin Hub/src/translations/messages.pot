@@ -106,7 +106,7 @@ msgstr ""
 msgid "GitHub API quota exhausted or temporarily rate-limited. Retry after "
 msgstr ""
 
-msgid "Plugin Hub 0.4.3"
+msgid "Plugin Hub 0.4.4"
 msgstr ""
 
 msgid "Plugin Hub"
@@ -502,7 +502,7 @@ msgstr ""
 msgid "Install"
 msgstr ""
 
-msgid "Back up, replace the installed ZIP and track this source. Versions may differ across sources."
+msgid "Replace the installed ZIP and track this source. Versions may differ across sources."
 msgstr ""
 
 msgid "Confirm installation"
@@ -605,4 +605,10 @@ msgid "Same version (no official index baseline)"
 msgstr ""
 
 msgid "The official index fingerprint tracks release information. The ZIP checksum tracks local changes."
+msgstr ""
+
+msgid "Remove {count} checked plugins without keeping backups?"
+msgstr ""
+
+msgid "These ZIPs will run code and replace matching plugins without keeping backups. Continue?"
 msgstr ""

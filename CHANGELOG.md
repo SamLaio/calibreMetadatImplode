@@ -72,6 +72,14 @@
 | Manage Series 1.5.5.1 | 七項隔離測試及實際安裝包的原生 GUI 寫回、關閉重開驗證通過，涵蓋系列編號、自訂欄位、取消及資料保護。 |
 | Skip ASCII Text Plugin 1.0.1 | 10 項隔離測試通過，涵蓋 Unicode、切換與函式還原。 |
 
+## [v1.3.50](https://github.com/SamLaio/calibreMetadatImplode/releases/tag/v1.3.50) — 2026-12-15
+
+### Plugin Hub 0.4.4（外掛中心）
+
+- 修正批次更新中只要有一支外掛重裝、降版或換源，就會強制保留整批備份的問題。
+- 取消勾選「自動備份」後，安裝期間的暫存回復檔會在作業結束時清除，不必等到重新啟動。既有備份不會自動刪除。
+- 從檔案安裝及移除外掛也會遵循備份設定。關閉備份時，移除前會提示不保留備份。
+
 ## [v1.3.49](https://github.com/SamLaio/calibreMetadatImplode/releases/tag/v1.3.49) — 2026-12-15
 
 ### Plugin Hub 0.4.3（外掛中心）

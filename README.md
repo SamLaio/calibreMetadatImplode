@@ -9,7 +9,7 @@
 | 項目 | 說明 |
 | --- | --- |
 | 專案來源 | [SamLaio/calibreMetadatImplode](https://github.com/SamLaio/calibreMetadatImplode) 整合上游程式、正體中文資源與本地修正。各外掛目錄保留原作者與授權資訊。 |
-| 整合發行版號 | [v1.3.49](https://github.com/SamLaio/calibreMetadatImplode/releases/tag/v1.3.49) 為整套附件的版號。下表列出原始碼中的外掛版號，可能高於已發布版本。 |
+| 整合發行版號 | [v1.3.50](https://github.com/SamLaio/calibreMetadatImplode/releases/tag/v1.3.50) 為整套附件的版號。下表列出原始碼中的外掛版號，可能高於已發布版本。 |
 | 專案層修改 | 各外掛原始碼置於各自的 `src/`。統一打包時排除隱藏檔、快取、`.po` 與自研外掛的 `messages.pot`，並將翻譯編譯為 `.mo`。 |
 
 ## 下載與安裝
@@ -29,7 +29,7 @@
 | [Export Folder](./exportFolder/README.md) | 從書庫右鍵選單直接匯出到預設資料夾。 | 本倉庫自行開發，SamLiao & Codex。 | **1.2.3** |
 | [GitHub Plugin Updater](./GitHub%20Plugin%20Updater/README.md) | 原有的 GitHub／Gitea 外掛更新器，支援勾選更新與備份。 | 本倉庫自行開發，SamLiao & Codex。 | **0.3.4** |
 | [Plugin Backup](./Plugin%20Backup/README.md) | 勾選或一次全部匯出／批次匯入第三方外掛與啟用狀態，可選是否包含設定；入口位於外掛偏好設定底部。 | 本倉庫自行開發，SamLiao & Codex。 | **0.1.1** |
-| [Plugin Hub](./Plugin%20Hub/README.md) | 外掛中心，整合 calibre 官方索引與 GitHub／Gitea，可搜尋安裝、追蹤更新與手動換源。 | 本倉庫自行開發，SamLiao & Codex；思路參考 Obtainium。 | **0.4.3** |
+| [Plugin Hub](./Plugin%20Hub/README.md) | 外掛中心，整合 calibre 官方索引與 GitHub／Gitea，可搜尋安裝、追蹤更新與手動換源。 | 本倉庫自行開發，SamLiao & Codex；思路參考 Obtainium。 | **0.4.4** |
 | [Skip ASCII Text Plugin](./Skip%20ASCII%20Text%20Plugin/README.md) | 保留檔名中的中文等原文字元，略過 ASCII 轉寫。 | 本倉庫獨立重寫，SamLiao & Codex；功能參考 [shiratori3/calibre-plugins v1.0.0](https://gitee.com/shiratori3/calibre-plugins/releases/tag/v1.0.0)，程式作者欄 Billy Zhou，原版採 BSD 3-Clause。 | **1.0.2** |
 | [Tag Cloud](./Tag%20Cloud/README.md) | 側欄／浮動書目詞雲，支援欄位勾選、點選篩書、已選詞置前與自訂配色。 | 本倉庫自行開發，SamLiao & Codex；無獨立上游。 | **0.1.8** |
 | [Toolbar Manager](./Toolbar%20Manager/README.md) | 單擊展開自訂外掛選單，右鍵管理工具列按鈕與外掛。 | 本倉庫自行開發；SamLiao & Codex。 | **1.1.0** |
@@ -77,7 +77,7 @@
 | Export Folder | 提供範本編輯器，依格式優先順序逐本匯出第一個可用格式。 |
 | GitHub Plugin Updater | 保留既有安裝包及設定，可與 Plugin Hub 並存。 |
 | Plugin Backup | 可備份指定外掛設定或完整設定及工具列配置，還原時保留本機書庫位置。 |
-| Plugin Hub | 自動補登官方索引指紋，分別提示官方發布資訊和本機檔案的變更。記住主視窗大小與八欄寬度。獨立外掛，首次開啟複製原更新器設定，之後各自管理。可比對本庫 ZIP 雜湊辨識未記錄來源的套件。加入官方搜尋、安裝來源紀錄及本機 SHA-256 變更警示，換源前強制備份。可拖曳調整搜尋列表，雙擊來源開啟網頁，補齊正體中文並修正官方相容性誤判。支援無清單單一 ZIP 及連續安裝，雙擊複製名稱、按已選來源直接批次更新、同版重裝、從檔案安裝及備份後移除。 |
+| Plugin Hub | 自動補登官方索引指紋，分別提示官方發布資訊和本機檔案的變更。記住主視窗大小與八欄寬度。獨立外掛，首次開啟複製原更新器設定，之後各自管理。可比對本庫 ZIP 雜湊辨識未記錄來源的套件。加入官方搜尋、安裝來源紀錄及本機 SHA-256 變更警示，更新、重裝、換源、從檔案安裝及移除均依自動備份設定執行。可拖曳調整搜尋列表，雙擊來源開啟網頁，補齊正體中文並修正官方相容性誤判。支援無清單單一 ZIP 及連續安裝，雙擊複製名稱、按已選來源直接批次更新、同版重裝、從檔案安裝及移除。 |
 | Skip ASCII Text Plugin | 保留 Unicode，支援即時切換並避免覆蓋其他外掛替換的函式。 |
 | Tag Cloud | 提供側欄與浮動視窗、獨立快捷鍵、交集篩選及詞雲配色。 |
 | Toolbar Manager | 單擊展開自訂選單，雙欄編輯可排序及加入分隔線。保留主功能、多層子選單與右鍵管理。 |

@@ -62,7 +62,7 @@ class UpdaterDialog(QDialog):
     def __init__(self, gui):
         super().__init__(gui)
         self.gui = gui
-        self.setWindowTitle(tr('Plugin Hub 0.4.3'))
+        self.setWindowTitle(tr('Plugin Hub 0.4.4'))
         available = self.screen().availableGeometry()
         self.prefs = hub_preferences()
         layout_state = self.prefs.get('main_layout', {})
@@ -543,11 +543,13 @@ class UpdaterDialog(QDialog):
         paths, _ = QFileDialog.getOpenFileNames(self, tr('Install from files'), '', 'ZIP (*.zip)')
         if not paths:
             return
-        prompt = tr('These ZIPs will run code. Matching plugins will be backed up and replaced. Continue?')
+        backup = self.auto_backup.isChecked()
+        prompt = (tr('These ZIPs will run code. Matching plugins will be backed up and replaced. Continue?')
+                  if backup else tr('These ZIPs will run code and replace matching plugins without keeping backups. Continue?'))
         if QMessageBox.question(self, tr('Install from files'), prompt + '\n' + '\n'.join(paths),
                                 QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
                                 QMessageBox.StandardButton.No) == QMessageBox.StandardButton.Yes:
-            self.start({'mode': 'files', 'files': paths})
+            self.start({'mode': 'files', 'files': paths, 'auto_backup': backup})
 
     def remove_selected(self):
         entries = [dict(name=e['name'], local_package=e.get('local_package'))
@@ -558,7 +560,10 @@ class UpdaterDialog(QDialog):
         box.setWindowTitle(tr('Remove plugins'))
         box.setIcon(QMessageBox.Icon.Warning)
         box.setTextFormat(Qt.TextFormat.PlainText)
-        box.setText(tr('Back up and remove {count} checked plugins?').format(count=len(entries)))
+        backup = self.auto_backup.isChecked()
+        prompt = (tr('Back up and remove {count} checked plugins?') if backup
+                  else tr('Remove {count} checked plugins without keeping backups?'))
+        box.setText(prompt.format(count=len(entries)))
         names = '\n'.join(e['name'] for e in entries)
         if len(entries) > 10:
             box.setDetailedText(names)
@@ -567,7 +572,7 @@ class UpdaterDialog(QDialog):
         box.setStandardButtons(QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No)
         box.setDefaultButton(QMessageBox.StandardButton.No)
         if box.exec() == QMessageBox.StandardButton.Yes:
-            self.start({'mode': 'remove', 'entries': entries})
+            self.start({'mode': 'remove', 'entries': entries, 'auto_backup': backup})
 
     def install_selected(self):
         if self.process is not None:
@@ -585,7 +590,7 @@ class UpdaterDialog(QDialog):
         if not ready:
             self.status.setText(tr('No actionable selections. See details below.'))
             return
-        backup = self.auto_backup.isChecked() or any(e['replace'] for e in ready)
+        backup = self.auto_backup.isChecked()
         self.start({'mode': 'install', 'entries': ready, 'force': False, 'auto_backup': backup,
                     'skipped': self.details.toPlainText()})
 
@@ -594,10 +599,10 @@ class UpdaterDialog(QDialog):
         text = f"{e['name']}：{e['status']}（{e['repo']}）"
         text += '\n' + ('.'.join(map(str, e.get('current') or [])) or '—') + ' → ' + '.'.join(map(str, e['version']))
         if e.get('replace'):
-            text += '\n' + tr('Back up, replace the installed ZIP and track this source. Versions may differ across sources.')
+            text += '\n' + tr('Replace the installed ZIP and track this source. Versions may differ across sources.')
         if any(e.get('mode') in ('prefixed', 'single', 'calibre-official') and not e.get('package_sha256') for e in entries):
             text += tr('\nSome sources provide no asset SHA; their published file digest cannot be verified. ZIP structure, name, version and compatibility will still be checked.')
-        auto_backup = self.auto_backup.isChecked() or any(e.get('replace') or e.get('reinstallable') for e in entries)
+        auto_backup = self.auto_backup.isChecked()
         text += tr('\nAutomatic backups: ') + (tr('Enabled; old packages and registry backups are kept.') if auto_backup else tr('Disabled; the previous version cannot be restored from here after completion.'))
         question = tr('Install and run code from these sources? Restart calibre once when finished.')
         answer = QMessageBox.question(self, tr('Confirm installation'), text + '\n' + question,
