@@ -1,0 +1,20 @@
+msgid ""
+msgstr "Project-Id-Version: Anobii Fetcher 1.1.0.2\nLanguage: zh_TW\nContent-Type: text/plain; charset=UTF-8\n"
+
+msgid "Download metadata and covers from Anobii"
+msgstr "從 Anobii 下載書目資料與封面。"
+
+msgid "Invalid Anobii book"
+msgstr "Anobii 書籍資料無效。"
+
+msgid "Anobii browser failed to start or render"
+msgstr "無法啟動瀏覽器或載入 Anobii 網頁。"
+
+msgid "Anobii search failed"
+msgstr "搜尋 Anobii 書籍失敗。"
+
+msgid "Anobii book parsing failed"
+msgstr "無法解析 Anobii 書籍資料。"
+
+msgid "Anobii cover download failed"
+msgstr "下載 Anobii 封面失敗。"

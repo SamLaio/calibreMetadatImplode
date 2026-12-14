@@ -34,6 +34,11 @@
 | Plugin Backup | v1.3.25 | 2026-11-22 | 0.1 |
 | Tag Cloud | v1.3.33 | 2026-11-27 | 0.1 |
 | Virtual Library Builder | v1.3.39 | 2026-11-28 | 0.1.6 |
+| Plugin Hub | v1.3.47 | 2026-12-14 | 0.4.2 |
+| Anobii Fetcher | v1.3.47 | 2026-12-14 | 1.1.0.2 |
+| ZIP-RAR to Comic Book | v1.3.47 | 2026-12-14 | 1.0.0.2 |
+| DeACSM | v1.3.47 | 2026-12-14 | 0.0.16.1 |
+| DeDRM | v1.3.47 | 2026-12-14 | 10.0.9.1 |
 
 ### calibre 9.19 相容性與核對紀錄
 
@@ -66,6 +71,23 @@
 | Traditional Chinese Supplement 1.2.1 | 通過 3 項主視窗選單與 11 項顯示回歸測試，以及原生主視窗驗證，1.2.0 的既有檢查範圍見各外掛更新紀錄。 |
 | Manage Series 1.5.5.1 | 七項隔離測試及實際安裝包的原生 GUI 寫回、關閉重開驗證通過，涵蓋系列編號、自訂欄位、取消及資料保護。 |
 | Skip ASCII Text Plugin 1.0.1 | 10 項隔離測試通過，涵蓋 Unicode、切換與函式還原。 |
+
+## [v1.3.47](https://github.com/SamLaio/calibreMetadatImplode/releases/tag/v1.3.47) — 2026-12-14
+
+### Plugin Hub 0.4.2（外掛中心）
+
+- 獨立安裝，保留 GitHub Plugin Updater 0.3.4。首次開啟會複製原更新器設定與權杖，之後各自儲存。
+- 關閉或從外掛中心重啟 calibre 時保存主視窗大小與八欄寬度。再次開啟時依螢幕可用範圍還原。
+- 整合 calibre 官方索引、GitHub 與 Gitea。支援搜尋、從檔案安裝、連續安裝、批次更新及移除。雙擊名稱可複製，雙擊來源可開啟網頁。
+- 支援符合條件的無清單單一 ZIP，修正官方套件相容性判斷。更新依所選來源執行，換源由使用者決定。
+- 分開顯示追蹤來源與安裝紀錄。缺少紀錄時，ZIP 與本庫 SHA-256 一致會標示「本庫（雜湊匹配）」。本機檔案變更以驚嘆號提醒。
+
+### 新收錄的外掛
+
+- Anobii Fetcher 1.1.0.2 以上游 Civa Lin 的 1.1.0 為基準，改寫 Python 3 書目與封面下載，加入正體中文提示。
+- ZIP-RAR to Comic Book 1.0.0.2 以上游 Saume 的 1.0.0 為基準，僅處理當前書籍，保留原格式與既有漫畫格式，提供正體中文說明。
+- DeACSM 0.0.16.1 以 Leseratte10 的 0.0.16 為基準，翻譯設定、借閱管理及部分提示。
+- DeDRM 10.0.9.1 以 noDRM 專案的 10.0.9 測試版為基準，獨立打包並翻譯設定介面與提示，不含 Obok。
 
 ## [v1.3.46](https://github.com/SamLaio/calibreMetadatImplode/releases/tag/v1.3.46) — 2026-12-13
 

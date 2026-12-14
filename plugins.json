@@ -4,6 +4,102 @@
   "source": "github:samlaio/calibremetadatimplode",
   "plugins": [
     {
+      "name": "DeACSM",
+      "version": [
+        0,
+        0,
+        16,
+        1
+      ],
+      "minimum_calibre_version": [
+        4,
+        0,
+        0
+      ],
+      "supported_platforms": [
+        "linux",
+        "osx",
+        "windows"
+      ],
+      "id": "samlaio.deacsm",
+      "asset": "DeACSM.zip",
+      "size": 438553,
+      "sha256": "cd33531324f60cdecf585069c5e172a1fcd0d20a61a05ac5b5baae6a7657e1b6",
+      "package_sha256": "ca8565198975a43f7aafbc1dac190be062ed9551d97ec8688559f40836c434ef"
+    },
+    {
+      "name": "DeDRM",
+      "version": [
+        10,
+        0,
+        9,
+        1
+      ],
+      "minimum_calibre_version": [
+        2,
+        0,
+        0
+      ],
+      "supported_platforms": [
+        "linux",
+        "osx",
+        "windows"
+      ],
+      "id": "samlaio.dedrm",
+      "asset": "DeDRM_plugin.zip",
+      "size": 776814,
+      "sha256": "56bf74e53fe9d20d6b99e6377f9a632374a41daa9f601562f29ff5965695b0d0",
+      "package_sha256": "ad53396f7a75e11e85fbd285c04f27acc4482ddd81bf80a48e1025d4a58329d6"
+    },
+    {
+      "name": "ZIP-RAR to Comic Book",
+      "version": [
+        1,
+        0,
+        0,
+        2
+      ],
+      "minimum_calibre_version": [
+        9,
+        19,
+        0
+      ],
+      "supported_platforms": [
+        "windows",
+        "osx",
+        "linux"
+      ],
+      "id": "samlaio.zip-rar-to-comic-book",
+      "asset": "SaumeZipToCbz-1_0_0_2.zip",
+      "size": 16271,
+      "sha256": "c0d9e30310f7ab3a3f125c1929583cc9bbdbbfd810c74b1006130182c4c0213b",
+      "package_sha256": "99bf5fec8695569651d4eb3a4cd2cbebe5bf8c8c89a8dde7ab31c391cde34603"
+    },
+    {
+      "name": "Anobii Fetcher",
+      "version": [
+        1,
+        1,
+        0,
+        2
+      ],
+      "minimum_calibre_version": [
+        9,
+        19,
+        0
+      ],
+      "supported_platforms": [
+        "windows",
+        "osx",
+        "linux"
+      ],
+      "id": "samlaio.anobii-fetcher",
+      "asset": "Anobii Fetcher.zip",
+      "size": 7742,
+      "sha256": "f5e4990d27d8f20a8b3bf6225f7e4d48043c097a53a702c4a3aca73b4bc137b2",
+      "package_sha256": "47b106adceee193fbd59aadfc36f6f6ad3f49a45508c52d437efd70d0940f6bd"
+    },
+    {
       "name": "Virtual Library Builder",
       "version": [
         0,
@@ -71,6 +167,29 @@
       "size": 73544,
       "sha256": "0fe4737ef9737160712b0e2bf3e22ed8213154f9bec62b02198bb463b970a63a",
       "package_sha256": "6609f154e1e5d69ee840cfa37e5ce642623d99c83537798adb49d610691f037a"
+    },
+    {
+      "name": "Plugin Hub",
+      "version": [
+        0,
+        4,
+        2
+      ],
+      "minimum_calibre_version": [
+        9,
+        19,
+        0
+      ],
+      "supported_platforms": [
+        "windows",
+        "osx",
+        "linux"
+      ],
+      "id": "samlaio.plugin-hub",
+      "asset": "Plugin Hub.zip",
+      "size": 82875,
+      "sha256": "7dd204c854bbb26aa443bdd0c786ec0d7a7ddf3bed57c4c3cf33021cc5f0dd43",
+      "package_sha256": "9b5973a9442df9f97de671bcf3150f65abc46c90de208db1c0884da801ae451e"
     },
     {
       "name": "CrossPoint Reader",

@@ -1,0 +1,440 @@
+msgid ""
+msgstr "Project-Id-Version: DeDRM 10.0.9.1\nLanguage: zh_TW\nContent-Type: text/plain; charset=UTF-8\n"
+
+msgid "<a href=\"http://www.foo.com/\">Plugin Help</a>"
+msgstr "<a href=\"http://www.foo.com/\">外掛說明</a>"
+
+msgid "Configuration:"
+msgstr "設定"
+
+msgid "Click to manage keys for ADE books with PassHash algorithm. <br/>Commonly used by Barnes and Noble"
+msgstr "管理 ADE PassHash 金鑰，常見於 Barnes &amp; Noble。"
+
+msgid "ADE PassHash (B&&N) ebooks"
+msgstr "ADE PassHash（B&&N）電子書"
+
+msgid "Click to manage keys for Kindle for Android ebooks"
+msgstr "管理 Android 版 Kindle 金鑰"
+
+msgid "Kindle for Android ebooks"
+msgstr "Android 版 Kindle 電子書"
+
+msgid "Click to manage eInk Kindle serial numbers for Kindle ebooks"
+msgstr "管理 Kindle 電子紙閱讀器序號"
+
+msgid "Kindle eInk ebooks"
+msgstr "Kindle 電子紙閱讀器"
+
+msgid "Click to manage keys for Kindle for Mac/PC ebooks"
+msgstr "管理 Mac／PC 版 Kindle 金鑰"
+
+msgid "Kindle for Mac/PC ebooks"
+msgstr "Mac／PC 版 Kindle 電子書"
+
+msgid "Click to manage keys for Adobe Digital Editions ebooks"
+msgstr "管理 Adobe Digital Editions 金鑰"
+
+msgid "Adobe Digital Editions ebooks"
+msgstr "Adobe Digital Editions 電子書"
+
+msgid "Click to manage PIDs for Mobipocket ebooks"
+msgstr "管理 Mobipocket PID"
+
+msgid "Mobipocket ebooks"
+msgstr "Mobipocket 電子書"
+
+msgid "Click to manage keys for eReader ebooks"
+msgstr "管理 eReader 金鑰"
+
+msgid "eReader ebooks"
+msgstr "eReader 電子書"
+
+msgid "Click to manage passphrases for Readium LCP ebooks"
+msgstr "管理 Readium LCP 通行密語"
+
+msgid "Readium LCP ebooks"
+msgstr "Readium LCP 電子書"
+
+msgid "Click to manage PDF file passphrases"
+msgstr "管理 PDF 檔案密碼"
+
+msgid "Adobe PDF passwords"
+msgstr "Adobe PDF 密碼"
+
+msgid "Deobfuscate EPUB fonts"
+msgstr "還原 EPUB 混淆字型"
+
+msgid "Deobfuscates fonts in EPUB files after DRM removal"
+msgstr "移除 DRM 後還原 EPUB 混淆字型"
+
+msgid "Remove watermarks"
+msgstr "移除浮水印"
+
+msgid "Tries to remove watermarks from files"
+msgstr "嘗試移除檔案中的浮水印"
+
+msgid "EInk Kindle Serial Number"
+msgstr "Kindle 電子紙閱讀器序號"
+
+msgid "Kindle for Android Key"
+msgstr "Android 版 Kindle 金鑰"
+
+msgid "Kindle for Mac and PC Key"
+msgstr "Mac／PC 版 Kindle 金鑰"
+
+msgid "Adobe Digital Editions Key"
+msgstr "Adobe Digital Editions 金鑰"
+
+msgid "Mobipocket PID"
+msgstr "Mobipocket PID"
+
+msgid "ADE PassHash Key"
+msgstr "ADE PassHash 金鑰"
+
+msgid "eReader Key"
+msgstr "eReader 金鑰"
+
+msgid "Readium LCP passphrase"
+msgstr "Readium LCP 通行密語"
+
+msgid "PDF passphrase"
+msgstr "PDF 密碼"
+
+msgid "{0} {1}: Manage {2}s"
+msgstr "{0} {1}：管理{2}"
+
+msgid "<a href=\"http://www.foo.com/\">Help</a>"
+msgstr "<a href=\"http://www.foo.com/\">說明</a>"
+
+msgid "{0}s that will be used to decrypt ebooks"
+msgstr "用於解密電子書的{0}"
+
+msgid "Create new {0}"
+msgstr "新增{0}"
+
+msgid "Delete highlighted key"
+msgstr "刪除選取的金鑰"
+
+msgid "Rename highlighted key"
+msgstr "重新命名選取的金鑰"
+
+msgid "Save highlighted key to a .{0} file"
+msgstr "將選取的金鑰儲存為 .{0} 檔案"
+
+msgid "WINEPREFIX:"
+msgstr "Wine 環境路徑（WINEPREFIX）"
+
+msgid "Import Existing Keyfiles"
+msgstr "匯入現有金鑰檔"
+
+msgid "Import *.{0} files (created using other tools)."
+msgstr "匯入其他工具建立的 *.{0} 檔案。"
+
+msgid "{0} {1}: Adding {2}"
+msgstr "{0} {1}：新增{2}"
+
+msgid "Skipped adding {0} duplicate / existing keys."
+msgstr "略過 {0} 個重複金鑰。"
+
+msgid "Added {0} new keys."
+msgstr "已新增 {0} 個金鑰。"
+
+msgid "Added {0} new keys, skipped adding {1} existing keys."
+msgstr "已新增 {0} 個金鑰，略過 {1} 個重複金鑰。"
+
+msgid "{0} {1}: Duplicate {2}"
+msgstr "{0} {1}：{2}重複"
+
+msgid "The new {1} is the same as the existing {1} named <strong>{0}</strong> and has not been added."
+msgstr "新{1}與現有的 <strong>{0}</strong> 相同，未新增。"
+
+msgid "This {0} is already in the list of {0}s has not been added."
+msgstr "清單已有這個{0}，未新增。"
+
+msgid "No {0} selected to rename. Highlight a keyfile first."
+msgstr "請先選取要重新命名的{0}。"
+
+msgid "{0} {1}: Confirm Rename"
+msgstr "{0} {1}：確認重新命名"
+
+msgid "Do you really want to rename the {2} named <strong>{0}</strong> to <strong>{1}</strong>?"
+msgstr "確定將{2} <strong>{0}</strong> 重新命名為 <strong>{1}</strong>？"
+
+msgid "{0} {1}: Confirm Delete"
+msgstr "{0} {1}：確認刪除"
+
+msgid "Do you really want to delete the {1} <strong>{0}</strong>?"
+msgstr "確定要刪除{1} <strong>{0}</strong>？"
+
+msgid "Select {0} files to import"
+msgstr "選擇要匯入的{0}檔案"
+
+msgid "{0} files"
+msgstr "{0}檔案"
+
+msgid "A key with the name <strong>{0}</strong> already exists!\nSkipping key file  <strong>{1}</strong>.\nRename the existing key and import again"
+msgstr "已有名為 <strong>{0}</strong> 的金鑰，已略過 <strong>{1}</strong>。"
+
+msgid "The key in file {0} is the same as the existing key <strong>{1}</strong> and has been skipped."
+msgstr "檔案 {0} 的金鑰與現有的 <strong>{1}</strong> 相同，已略過。"
+
+msgid "Imported <strong>{0:d}</strong> key {1}. "
+msgstr "已匯入 <strong>{0:d}</strong> 個金鑰檔。"
+
+msgid "Skipped <strong>{0:d}</strong> key {1}."
+msgstr "已略過 <strong>{0:d}</strong> 個金鑰檔。"
+
+msgid "No keyfile selected to export. Highlight a keyfile first."
+msgstr "請先選取要匯出的金鑰檔。"
+
+msgid "Save {0} File as..."
+msgstr "將{0}檔案另存為…"
+
+msgid "{0} Files"
+msgstr "{0}檔案"
+
+msgid "{0} {1}: Rename {0}"
+msgstr "{0} {1}：重新命名"
+
+msgid "New Key Name:"
+msgstr "新金鑰名稱"
+
+msgid "Enter a new name for this existing {0}."
+msgstr "請為{0}輸入新名稱。"
+
+msgid "Key name field cannot be empty!"
+msgstr "金鑰名稱不能空白。"
+
+msgid "Key name must be at <i>least</i> 4 characters long!"
+msgstr "金鑰名稱至少要有 4 個字元。"
+
+msgid "The key name <strong>{0}</strong> is already being used."
+msgstr "金鑰名稱 <strong>{0}</strong> 已存在。"
+
+msgid "Click \"OK\" to try and dump PassHash data \nfrom Adobe Digital Editions. This works if\nyou've opened your PassHash books in ADE before."
+msgstr "按「確定」嘗試讀取 Adobe Digital Editions 的 PassHash 資料。必須曾在 ADE 開啟相關書籍。"
+
+msgid "Unique Key Name:"
+msgstr "金鑰名稱（不可重複）"
+
+msgid "<p>Enter an identifying name for this new key.</p>"
+msgstr "<p>請為新金鑰輸入容易辨識的名稱。</p>"
+
+msgid "Hidden in the Android application data is a "
+msgstr "Android 應用程式資料內有一個"
+
+msgid "folder\nnamed '.adobe-digital-editions'. Please enter\nthe full path to that folder."
+msgstr "名為 .adobe-digital-editions 的隱藏資料夾，請輸入完整路徑。"
+
+msgid "Path:"
+msgstr "路徑"
+
+msgid "<p>Enter path to .adobe-digital-editions folder.</p>"
+msgstr "<p>輸入 .adobe-digital-editions 資料夾路徑。</p>"
+
+msgid "<p>It should be something that will help you remember "
+msgstr "<p>請使用容易辨識的名稱，"
+
+msgid "what personal information was used to create it."
+msgstr "以便日後辨認建立金鑰時使用的個人資料。"
+
+msgid "Base64 key string:"
+msgstr "Base64 金鑰字串"
+
+msgid "<p>Enter the Base64 key string</p>"
+msgstr "<p>輸入 Base64 金鑰字串。</p>"
+
+msgid "Username:"
+msgstr "使用者名稱"
+
+msgid "<p>Enter the PassHash username</p>"
+msgstr "<p>輸入 PassHash 使用者名稱。</p>"
+
+msgid "Password:"
+msgstr "密碼"
+
+msgid "<p>Enter the PassHash password</p>"
+msgstr "<p>輸入 PassHash 密碼。</p>"
+
+msgid "{0} {1}: Create New PassHash (B&N) Key"
+msgstr "{0} {1}：新增 PassHash（B&N）金鑰"
+
+msgid "--- Select key type ---"
+msgstr "請選擇金鑰類型"
+
+msgid "Adobe PassHash username & password"
+msgstr "Adobe PassHash 使用者名稱與密碼"
+
+msgid "Base64-encoded PassHash key string"
+msgstr "Base64 編碼的 PassHash 金鑰字串"
+
+msgid "Extract passhashes from Adobe Digital Editions"
+msgstr "從 Adobe Digital Editions 讀取 PassHash"
+
+msgid "Extract key from Nook Windows application"
+msgstr "從 Windows 版 Nook 讀取金鑰"
+
+msgid "Extract key from Nook Android application"
+msgstr "從 Android 版 Nook 讀取金鑰"
+
+msgid "This isn't the correct path, or the data is invalid."
+msgstr "路徑錯誤或資料無效。"
+
+msgid "Failed to extract keys. Is this the correct folder?"
+msgstr "無法讀取金鑰，請確認資料夾。"
+
+msgid "Failed to grab PassHash keys from ADE."
+msgstr "無法從 ADE 讀取 PassHash 金鑰。"
+
+msgid "Didn't find any PassHash keys in ADE."
+msgstr "在 ADE 中找不到 PassHash 金鑰。"
+
+msgid "Failed to import from Nook Microsoft Store app."
+msgstr "無法從 Microsoft Store 版 Nook 匯入。"
+
+msgid "Failed to import from Nook Study app."
+msgstr "無法從 Nook Study 匯入。"
+
+msgid "Didn't find any Nook keys in the Windows app."
+msgstr "在 Windows 應用程式中找不到 Nook 金鑰。"
+
+msgid "All fields are required!"
+msgstr "請填寫所有欄位。"
+
+msgid "Key data is no valid base64 string!"
+msgstr "金鑰資料不是有效的 Base64 字串。"
+
+msgid "Key generation failed."
+msgstr "無法產生金鑰。"
+
+msgid "{0} {1}: Create New eReader Key"
+msgstr "{0} {1}：新增 eReader 金鑰"
+
+msgid "<p>Enter an identifying name for this new key.\nIt should be something that will help you remember what personal information was used to create it."
+msgstr "<p>請為新金鑰輸入名稱，以便辨認建立時使用的個人資料。"
+
+msgid "Your Name:"
+msgstr "姓名"
+
+msgid "Enter the name for this eReader key, usually the name on your credit card.\nIt will only be used to generate this one-time key and won't be stored anywhere in calibre or on your computer.\n(ex: Mr Jonathan Q Smith)"
+msgstr "輸入 eReader 金鑰使用的姓名，通常為信用卡上的姓名。僅用於產生一次性金鑰，不會儲存在 calibre 或電腦中。"
+
+msgid "(Will not be saved in configuration data)"
+msgstr "（不會儲存於設定中）"
+
+msgid "Credit Card#:"
+msgstr "信用卡號"
+
+msgid "<p>Enter the last 8 digits of credit card number for this eReader key.\nThey will only be used to generate this one-time key and won't be stored anywhere in calibre or on your computer."
+msgstr "<p>輸入 eReader 金鑰使用的信用卡號末 8 碼。僅用於產生一次性金鑰，不會儲存在 calibre 或電腦中。"
+
+msgid "Numbers only in the credit card number field!"
+msgstr "信用卡號只能輸入數字。"
+
+msgid "Found key '{0}' in ADE - already present, skipping."
+msgstr "ADE 金鑰「{0}」已存在，略過。"
+
+msgid "Exception while checking for ADE keys"
+msgstr "檢查 ADE 金鑰時發生錯誤。"
+
+msgid "Found key '{0}' in DeACSM - already present, skipping."
+msgstr "DeACSM 金鑰「{0}」已存在，略過。"
+
+msgid "Exception while checking for DeACSM keys"
+msgstr "檢查 DeACSM 金鑰時發生錯誤。"
+
+msgid "{0} {1}: Getting Default Kindle for Mac/PC Key"
+msgstr "{0} {1}：取得 Mac／PC 版 Kindle 預設金鑰"
+
+msgid "<p>Enter an identifying name for the current default Kindle for Mac/PC key."
+msgstr "<p>請為目前的 Mac／PC 版 Kindle 預設金鑰輸入名稱。"
+
+msgid "The default encryption key for Kindle for Mac/PC could not be found."
+msgstr "找不到 Mac／PC 版 Kindle 的預設加密金鑰。"
+
+msgid "{0} {1}: Add New EInk Kindle Serial Number"
+msgstr "{0} {1}：新增 Kindle 電子紙閱讀器序號"
+
+msgid "EInk Kindle Serial Number:"
+msgstr "Kindle 電子紙閱讀器序號"
+
+msgid "Enter an eInk Kindle serial number. EInk Kindle serial numbers are 16 characters long and usually start with a 'B' or a '9'. Kindle Serial Numbers are case-sensitive, so be sure to enter the upper and lower case letters unchanged."
+msgstr "序號為 16 個字元，通常以 B 或 9 開頭，請保留大小寫。"
+
+msgid "Please enter an eInk Kindle Serial Number or click Cancel in the dialog."
+msgstr "請輸入 Kindle 電子紙閱讀器序號或按「取消」。"
+
+msgid "EInk Kindle Serial Numbers must be 16 characters long. This is {0:d} characters long."
+msgstr "序號必須為 16 個字元，目前為 {0:d} 個字元。"
+
+msgid "{0} {1}: Add new Kindle for Android Key"
+msgstr "{0} {1}：新增 Android 版 Kindle 金鑰"
+
+msgid "Choose Backup File"
+msgstr "選擇備份檔"
+
+msgid "Import Kindle for Android backup file."
+msgstr "匯入 Android 版 Kindle 備份檔。"
+
+msgid "<p>Enter an identifying name for the Android for Kindle key."
+msgstr "<p>請為 Android 版 Kindle 金鑰輸入名稱。"
+
+msgid "Import Kindle for Android backup file"
+msgstr "匯入 Android 版 Kindle 備份檔"
+
+msgid "Select Kindle for Android backup file to add"
+msgstr "選擇要加入的 Android 版 Kindle 備份檔"
+
+msgid "Kindle for Android backup files"
+msgstr "Android 版 Kindle 備份檔"
+
+msgid "Please choose a Kindle for Android backup file."
+msgstr "請選擇 Android 版 Kindle 備份檔。"
+
+msgid "Please enter a key name."
+msgstr "請輸入金鑰名稱。"
+
+msgid "{0} {1}: Add New Mobipocket PID"
+msgstr "{0} {1}：新增 Mobipocket PID"
+
+msgid "PID:"
+msgstr "PID"
+
+msgid "Enter a Mobipocket PID. Mobipocket PIDs are 8 or 10 characters long. Mobipocket PIDs are case-sensitive, so be sure to enter the upper and lower case letters unchanged."
+msgstr "Mobipocket PID 為 8 或 10 個字元，請保留大小寫。"
+
+msgid "Please enter a Mobipocket PID or click Cancel in the dialog."
+msgstr "請輸入 Mobipocket PID 或按「取消」。"
+
+msgid "Mobipocket PIDs must be 8 or 10 characters long. This is {0:d} characters long."
+msgstr "Mobipocket PID 必須為 8 或 10 個字元，目前為 {0:d} 個字元。"
+
+msgid "{0} {1}: Add new Readium LCP passphrase"
+msgstr "{0} {1}：新增 Readium LCP 通行密語"
+
+msgid "Readium LCP passphrase:"
+msgstr "Readium LCP 通行密語"
+
+msgid "Enter your Readium LCP passphrase"
+msgstr "輸入 Readium LCP 通行密語。"
+
+msgid "Please enter your LCP passphrase or click Cancel in the dialog."
+msgstr "請輸入 LCP 通行密語或按「取消」。"
+
+msgid "{0} {1}: Add new PDF passphrase"
+msgstr "{0} {1}：新增 PDF 密碼"
+
+msgid "PDF password:"
+msgstr "PDF 密碼"
+
+msgid "Enter the PDF file password."
+msgstr "輸入 PDF 檔案密碼。"
+
+msgid "Please enter a PDF password or click Cancel in the dialog."
+msgstr "請輸入 PDF 密碼或按「取消」。"
+
+msgid "{0}s"
+msgstr "{0}"
+
+msgid "Removes DRM from Adobe Adept (including Kobo), Barnes & Noble, Amazon Kindle, Mobipocket and eReader ebooks. Credit given to i♥cabbages and The Dark Reverser for the original stand-alone scripts."
+msgstr "處理 Adobe Adept（含 Kobo）、Barnes & Noble、Amazon Kindle、Mobipocket 與 eReader 電子書的 DRM。原始獨立程式由 i♥cabbages 和 The Dark Reverser 開發。"

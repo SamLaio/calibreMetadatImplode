@@ -15,6 +15,30 @@ ROOT = Path(__file__).resolve().parent
 GITEA_REPO = "https://git.samliao.idv.tw/sam/calibreMetadatImplode"
 PROJECTS = [
     {
+        "name": "DeACSM",
+        "compile_translations": True,
+        "source": ROOT / "DeACSM" / "src",
+        "output": ROOT / "dist" / "DeACSM.zip",
+    },
+    {
+        "name": "DeDRM",
+        "compile_translations": True,
+        "source": ROOT / "DeDRM" / "src",
+        "output": ROOT / "dist" / "DeDRM_plugin.zip",
+    },
+    {
+        "name": "ZIP-RAR to Comic Book",
+        "compile_translations": True,
+        "source": ROOT / "ZIP-RAR to Comic Book" / "src",
+        "output": ROOT / "dist" / "SaumeZipToCbz-1_0_0_2.zip",
+    },
+    {
+        "name": "Anobii Fetcher",
+        "compile_translations": True,
+        "source": ROOT / "Anobii Fetcher" / "src",
+        "output": ROOT / "dist" / "Anobii Fetcher.zip",
+    },
+    {
         "name": "Virtual Library Builder",
         "exclude_templates": True,
         "compile_translations": True,
@@ -34,6 +58,13 @@ PROJECTS = [
         "compile_translations": True,
         "source": ROOT / "GitHub Plugin Updater" / "src",
         "output": ROOT / "dist" / "GitHub Plugin Updater-zh_TW-release.zip",
+    },
+    {
+        "name": "Plugin Hub",
+        "exclude_templates": True,
+        "compile_translations": True,
+        "source": ROOT / "Plugin Hub" / "src",
+        "output": ROOT / "dist" / "Plugin Hub.zip",
     },
     {
         "name": "CrossPoint Reader",

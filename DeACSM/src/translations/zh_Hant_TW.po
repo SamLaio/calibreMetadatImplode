@@ -1,0 +1,141 @@
+msgid ""
+msgstr "Project-Id-Version: DeACSM 0.0.16.1\nLanguage: zh_Hant_TW\nContent-Type: text/plain; charset=UTF-8\n"
+
+msgid "Account information:"
+msgstr "帳號資訊"
+
+msgid "Link to ADE account"
+msgstr "連結 ADE 帳號"
+
+msgid "Create anonymous authorization"
+msgstr "建立匿名授權"
+
+msgid "Import activation from ADE (MacOS)"
+msgstr "從 ADE 匯入啟用資料（macOS）"
+
+msgid "Import activation from ADE (Windows)"
+msgstr "從 ADE 匯入啟用資料（Windows）"
+
+msgid "Import activation from ADE (Wine)"
+msgstr "從 ADE 匯入啟用資料（Wine）"
+
+msgid "Import existing activation backup (ZIP)"
+msgstr "匯入啟用資料備份（ZIP）"
+
+msgid "Connect anonymous auth to ADE account"
+msgstr "將匿名授權連結至 ADE 帳號"
+
+msgid "Authorize eReader over USB"
+msgstr "透過 USB 授權電子書閱讀器"
+
+msgid "Change ADE version"
+msgstr "變更 ADE 版本"
+
+msgid "Export account encryption key"
+msgstr "匯出帳號加密金鑰"
+
+msgid "Export account activation data"
+msgstr "匯出帳號啟用資料"
+
+msgid "Show loaned books"
+msgstr "顯示借閱書籍"
+
+msgid "Export ADE activation files"
+msgstr "匯出 ADE 啟用檔案"
+
+msgid "Import ADE activation file (ZIP)"
+msgstr "匯入 ADE 啟用檔案（ZIP）"
+
+msgid "Export ADE keys"
+msgstr "匯出 ADE 金鑰"
+
+msgid "Delete book entry from list"
+msgstr "從清單刪除書籍紀錄"
+
+msgid "Not authorized for any ADE ID"
+msgstr "尚未使用任何 ADE ID 授權"
+
+msgid "Authorized with ADE ID ("
+msgstr "已使用 ADE ID（"
+
+msgid "\non device "
+msgstr "\n裝置為 "
+
+msgid ", emulating "
+msgstr "，模擬版本為 "
+
+msgid "Authorized with an anonymous ADE ID\non device "
+msgstr "已使用匿名 ADE ID 授權\n裝置為 "
+
+msgid "ADE authorization seems to be corrupted"
+msgstr "ADE 授權資料可能已損毀"
+
+msgid "Done"
+msgstr "完成"
+
+msgid "Error"
+msgstr "錯誤"
+
+msgid "Failed"
+msgstr "失敗"
+
+msgid "Export failed"
+msgstr "匯出失敗"
+
+msgid "ADE activation failed"
+msgstr "ADE 啟用失敗"
+
+msgid "Login unsuccessful"
+msgstr "登入失敗"
+
+msgid "Book successfully returned"
+msgstr "已歸還書籍"
+
+msgid "Book return failed"
+msgstr "還書失敗"
+
+msgid "Book entry deleted without returning."
+msgstr "已刪除紀錄，書籍尚未歸還。"
+
+msgid "Error while deleting book entry"
+msgstr "刪除書籍紀錄時發生錯誤"
+
+msgid "Authorize eReader"
+msgstr "授權電子書閱讀器"
+
+msgid "Notify ACS server after successful fulfillment"
+msgstr "成功取得書籍後通知 ACS 伺服器"
+
+msgid "Default: True\n\nIf this is enabled, the ACS server will receive a notification once the ACSM has successfully been converted. \nThis is not strictly necessary, but it is what ADE does, so it's probably safer to just do it as well.\nAlso, it is required to be able to return loaned books."
+msgstr "預設開啟。與 ADE 相同，取得書籍後會通知 ACS 伺服器。歸還借閱書籍需要此功能。"
+
+msgid "Enable verbose debug logging"
+msgstr "啟用詳細除錯紀錄"
+
+msgid "Default: False\n\nIf this is enabled, the plugin debug logs will be more verbose which might be helpful in case of errors.\nHowever, it will also mean that private data like encryption keys or account credentials might end up in the logfiles."
+msgstr "預設關閉。詳細紀錄有助於排除錯誤，但可能包含加密金鑰或帳號憑證等私人資料。"
+
+msgid "Delete ACSM file after successful import"
+msgstr "成功匯入後刪除 ACSM 檔案"
+
+msgid "Default: False\n\nIf this is enabled, imported ACSM files will be automatically deleted after they've been converted into an EPUB or PDF. \nNote: This is experimental. It is possible that the ACSM will also be deleted if there's errors during import. \nIf you have an important ACSM file that you can't re-download if needed, do not enable this option."
+msgstr "預設關閉。轉為 EPUB 或 PDF 後會自動刪除 ACSM。此功能仍在測試，匯入失敗也可能誤刪檔案。若無法重新下載，請勿開啟。"
+
+msgid "Authorization deleted.\nClose and re-open this window to add a new authorization."
+msgstr "已刪除授權。\n請關閉並重新開啟此視窗以新增授權。"
+
+msgid "DeACSM: Manage loaned Books"
+msgstr "DeACSM 借閱管理"
+
+msgid "List of loaned books"
+msgstr "借閱書籍清單"
+
+msgid "Return book to library"
+msgstr "歸還書籍"
+
+msgid "Click the arrow button to return a loaned book to the library.\nClick the red X to delete the loan record without returning the book."
+msgstr "按箭頭即可還書。\n按紅色叉號只會刪除借閱紀錄，不會還書。"
+
+msgid "ACSM Input Plugin - Takes an Adobe ACSM file and converts that into a useable EPUB or PDF file. Python reimplementation of libgourou by Grégory Soutadé"
+msgstr "匯入 Adobe ACSM 檔案並取得 EPUB 或 PDF。以 Python 重新實作 Grégory Soutadé 的 libgourou。"
+

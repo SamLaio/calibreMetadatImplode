@@ -21,7 +21,7 @@ if not Path(config_dir).resolve().is_relative_to(ROOT / 'dist'):
     raise RuntimeError('Use an isolated calibre profile inside dist/.')
 
 TARGETS = {'CBZ Output', 'Embed Metadata Safe', 'Enhanced Search and Replace',
-           'Export Folder', 'GitHub Plugin Updater', 'Plugin Backup',
+           'Export Folder', 'GitHub Plugin Updater', 'Plugin Hub', 'Plugin Backup',
            'Skip ASCII Text Plugin', 'Tag Cloud', 'Toolbar Manager', 'Virtual Library Builder'}
 
 class LocalizationTests(unittest.TestCase):

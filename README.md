@@ -1,6 +1,6 @@
 # calibreMetadatImplode
 
-本專案維護 28 個可獨立安裝的 calibre 外掛。點選下表的外掛名稱可查看安裝方式、操作步驟與使用限制。
+本專案維護 33 個可獨立安裝的 calibre 外掛。點選下表的外掛名稱可查看安裝方式、操作步驟與使用限制。
 
 歷次升級、整合發行及詳細驗證紀錄見 [CHANGELOG](./CHANGELOG.md)。
 
@@ -9,7 +9,7 @@
 | 項目 | 說明 |
 | --- | --- |
 | 專案來源 | [SamLaio/calibreMetadatImplode](https://github.com/SamLaio/calibreMetadatImplode) 整合上游程式、正體中文資源與本地修正。各外掛目錄保留原作者與授權資訊。 |
-| 整合發行版號 | [v1.3.46](https://github.com/SamLaio/calibreMetadatImplode/releases/tag/v1.3.46) 為整套附件的版號。下表列出原始碼中的外掛版號，可能高於已發布版本。 |
+| 整合發行版號 | [v1.3.47](https://github.com/SamLaio/calibreMetadatImplode/releases/tag/v1.3.47) 為整套附件的版號。下表列出原始碼中的外掛版號，可能高於已發布版本。 |
 | 專案層修改 | 各外掛原始碼置於各自的 `src/`。統一打包時排除隱藏檔、快取、`.po` 與自研外掛的 `messages.pot`，並將翻譯編譯為 `.mo`。 |
 
 ## 下載與安裝
@@ -27,7 +27,8 @@
 | [Embed Metadata Safe](./Embed%20Metadata%20Safe/README.md) | 清理 EPUB 的特定損壞自訂欄位資料，再嵌入書庫中繼資料。 | [本倉庫自有外掛](./Embed%20Metadata%20Safe/)，作者為 SamLiao 及 codex；沒有獨立上游。 | **1.0.2** |
 | [Enhanced Search and Replace](./Enhanced%20Search%20and%20Replace/README.md) | Edit Book 全書文字類型勾選搜尋、定位與取代。 | 本倉庫自行開發；SamLiao & Codex，API 查核 Calibre v9.0.0／v9.17.0。 | **1.2.1** |
 | [Export Folder](./exportFolder/README.md) | 從書庫右鍵選單直接匯出到預設資料夾。 | 本倉庫自行開發，SamLiao & Codex。 | **1.2.3** |
-| [GitHub Plugin Updater](./GitHub%20Plugin%20Updater/README.md) | 追蹤 GitHub／Gitea 庫，先比身分檔與清單的內容 SHA，再比版號；勾選下載更新，可選自動備份。 | 本倉庫自行開發，SamLiao & Codex；思路參考 Obtainium。 | **0.3.4** |
+| [GitHub Plugin Updater](./GitHub%20Plugin%20Updater/README.md) | 原有的 GitHub／Gitea 外掛更新器，支援勾選更新與備份。 | 本倉庫自行開發，SamLiao & Codex。 | **0.3.4** |
+| [Plugin Hub](./Plugin%20Hub/README.md) | 外掛中心，整合 calibre 官方索引與 GitHub／Gitea，可搜尋安裝、追蹤更新與手動換源。 | 本倉庫自行開發，SamLiao & Codex；思路參考 Obtainium。 | **0.4.2** |
 | [Plugin Backup](./Plugin%20Backup/README.md) | 勾選或一次全部匯出／批次匯入第三方外掛與啟用狀態，可選是否包含設定；入口位於外掛偏好設定底部。 | 本倉庫自行開發，SamLiao & Codex。 | **0.1.1** |
 | [Skip ASCII Text Plugin](./Skip%20ASCII%20Text%20Plugin/README.md) | 保留檔名中的中文等原文字元，略過 ASCII 轉寫。 | 本倉庫獨立重寫，SamLiao & Codex；功能參考 [shiratori3/calibre-plugins v1.0.0](https://gitee.com/shiratori3/calibre-plugins/releases/tag/v1.0.0)，程式作者欄 Billy Zhou，原版採 BSD 3-Clause。 | **1.0.2** |
 | [Tag Cloud](./Tag%20Cloud/README.md) | 側欄／浮動書目詞雲，支援欄位勾選、點選篩書、已選詞置前與自訂配色。 | 本倉庫自行開發，SamLiao & Codex；無獨立上游。 | **0.1.8** |
@@ -42,6 +43,7 @@
 
 | 外掛及完整說明 | 簡介 | 上游來源與比對基準 | 本倉庫版號 |
 | --- | --- | --- | --- |
+| [Anobii Fetcher](./Anobii%20Fetcher/README.md) | 從 Anobii 取得書目及封面。 | Civa Lin（林雪凡）；[MobileRead](https://www.mobileread.com/forums/showthread.php?t=220081)，MIT，基準 **1.1.0**；SamLiao & Codex 改寫。 | **1.1.0.2** |
 | [AZW6 Image Merge](./AZW6%20Image%20Merge/README.md) | 將 Amazon AZW6 sidecar 高畫質圖片合併至主書檔。 | Andrew Timson；[HamsterExAstris/calibre-azw6-image-merge，提交 `63f76d4`](https://github.com/HamsterExAstris/calibre-azw6-image-merge/tree/63f76d46e19de901536b9bc7c1a02998f26c439b)，基準 **1.0.0**。 | **1.0.0.1** |
 | [Columns Helper](./Columns%20Helper/README.md) | 預覽、建立及管理自訂欄位與套組，提供範本測試、篩選及排序。 | Comfy.n；[MobileRead 官方討論串](https://www.mobileread.com/forums/showthread.php?t=372614)，基準 **2.1.1** 安裝包。 | **2.1.1.1** |
 | [Count Pages](./Count%20Pages/README.md) | 計算或下載頁數、字數與可讀性統計，寫入自訂欄位。 | Grant Drake；[kiwidude68/calibre_plugins/count_pages，提交 `d46d919`](https://github.com/kiwidude68/calibre_plugins/tree/d46d9197ac2f78e98f2a774a6afbf8d54d9ce68a/count_pages)，基準 **1.15.3**。 | **1.15.3.1** |
@@ -59,6 +61,9 @@
 | [Modify ePub](./Modify%20ePub/README.md) | 直接清理與修改 EPUB，免經轉檔流程。 | Grant Drake 等；[kiwidude68/calibre_plugins/modify_epub，提交 `683c996`](https://github.com/kiwidude68/calibre_plugins/tree/683c9968aa0302212ee88d769eb598788c88a8b1/modify_epub)，基準 **1.8.14**。 | **1.8.14.1** |
 | [Send to Kindle](./Send%20to%20Kindle/README.md) | 透過 calibre 電子郵件設定寄書到 Kindle，可指定寄送書名與檔名。 | BookFere／bookfere.com；[bookfere/Send-to-Kindle-Calibre-Plugin，標籤 `v1.1.1`](https://github.com/bookfere/Send-to-Kindle-Calibre-Plugin/tree/e57861e85fcddded1344d784e3c1d4cc4306520c)，基準 **1.1.1**。 | **1.1.1.1** |
 | [Shortcuts Helper](./Shortcuts%20Helper/README.md) | 快速開啟快捷鍵設定與目前清單，提供搜尋、排序與自訂按鍵標示。 | Comfy.n；[官方 1.1 附件](https://www.mobileread.com/forums/showthread.php?t=372349)，程式數字基準 **1.1.0**；GPL v3。 | **1.1.0.1** |
+| [DeACSM](./DeACSM/README.md) | 匯入 ACSM 並取得 EPUB 或 PDF。 | [Leseratte10](https://github.com/Leseratte10/acsm-calibre-plugin/releases/tag/v0.0.16)，基準 **0.0.16**。 | **0.0.16.1** |
+| [DeDRM](./DeDRM/README.md) | 電子書匯入處理。 | Apprentice Alf、Apprentice Harper、NoDRM、The Dark Reverser 和 i♥cabbages，[上游測試版](https://github.com/noDRM/DeDRM_tools/tree/3373d938749117989dfd0a42cc947bf338d3ffda)，基準 **10.0.9**。 | **10.0.9.1** |
+| [ZIP-RAR to Comic Book](./ZIP-RAR%20to%20Comic%20Book/README.md) | 為當前書籍的 ZIP／RAR 補上 CBZ／CBR。 | Saume；[MobileRead 原帖](https://www.mobileread.com/forums/showthread.php?t=309478)，GPL v3，基準 **1.0.0**。 | **1.0.0.2** |
 
 ## 各外掛修改摘要
 
@@ -70,7 +75,8 @@
 | Embed Metadata Safe | 嵌入前清理缺少 datatype 的自訂欄位資料，提供進度、取消及錯誤摘要。 |
 | Enhanced Search and Replace | 支援全書文字與 HTML 原始碼搜尋、正規表示式群組、即時預覽及批次取代復原。 |
 | Export Folder | 提供範本編輯器，依格式優先順序逐本匯出第一個可用格式。 |
-| GitHub Plugin Updater | 支援 GitHub 與 Gitea，核對固定識別碼與內容校驗值，安裝前備份並提供失敗回復。 |
+| GitHub Plugin Updater | 保留既有安裝包及設定，可與 Plugin Hub 並存。 |
+| Plugin Hub | 記住主視窗大小與八欄寬度。獨立外掛，首次開啟複製原更新器設定，之後各自管理。可比對本庫 ZIP 雜湊辨識未記錄來源的套件。加入官方搜尋、安裝來源紀錄及本機 SHA-256 變更警示，換源前強制備份。可拖曳調整搜尋列表，雙擊來源開啟網頁，補齊正體中文並修正官方相容性誤判。支援無清單單一 ZIP 及連續安裝，雙擊複製名稱、按已選來源直接批次更新、同版重裝、從檔案安裝及備份後移除。 |
 | Plugin Backup | 可備份指定外掛設定或完整設定及工具列配置，還原時保留本機書庫位置。 |
 | Skip ASCII Text Plugin | 保留 Unicode，支援即時切換並避免覆蓋其他外掛替換的函式。 |
 | Tag Cloud | 提供側欄與浮動視窗、獨立快捷鍵、交集篩選及詞雲配色。 |
@@ -82,6 +88,7 @@
 
 | 外掛 | 修改摘要 |
 | --- | --- |
+| Anobii Fetcher | 改用 Python 3、背景瀏覽器與公開書頁的 JSON-LD，保留 anobii_id，提供正體中文說明及錯誤訊息。 |
 | AZW6 Image Merge | 改用 calibre 內建 Pillow 辨識圖片格式，保留 JPEG 備援及 TIFF、WDP 對應。 |
 | Columns Helper | 提供原生正體中文介面，支援欄位預覽、篩選與範本測試。 |
 | Count Pages | 整合上游 Goodreads 網址修正，補齊正體中文提示並保護英文斷句模型。 |
@@ -99,10 +106,13 @@
 | Modify ePub | 整合上游封面替換及移除修正，保護原封面頁樣式與標題，保留邊距修正。 |
 | Send to Kindle | 依書庫範本產生寄送檔名，保留 Unicode 字元並修正偏好格式設定。 |
 | Shortcuts Helper | 補齊正體中文，修正 Qt 6 色彩、排序、自訂標記與表頭重複連接。 |
+| DeACSM | 新增正體中文設定、借閱管理及部分提示。 |
+| DeDRM | 獨立打包，新增正體中文設定介面與提示。 |
+| ZIP-RAR to Comic Book | 改為只處理當前書籍，保留原格式與既有漫畫格式，提供正體中文說明。 |
 
 ## calibre 9.19 相容性
 
-calibre 9.19 符合本倉庫全部 28 個外掛所宣告的最低版本要求。若使用較舊的 calibre，請先查看 [plugins.json](./plugins.json) 中各外掛的 `minimum_calibre_version`。
+calibre 9.19 符合本倉庫全部 33 個外掛所宣告的最低版本要求。若使用較舊的 calibre，請先查看 [plugins.json](./plugins.json) 中各外掛的 `minimum_calibre_version`。
 
 下表列出各外掛在 calibre 9.19 的既有驗證範圍。受測版號與詳細結果見 [相容性與核對紀錄](./CHANGELOG.md#calibre-919-相容性與核對紀錄)。
 
@@ -116,7 +126,8 @@ calibre 9.19 符合本倉庫全部 28 個外掛所宣告的最低版本要求。
 | Enhanced Search and Replace | 搜尋、取代、格式驗證、復原及編輯器儲存重開 |
 | EpubSplit | 安裝包初始化、圖示與多段版號顯示 |
 | Export Folder | EPUB 與 PDF 匯出、格式優先順序及範本編輯 |
-| GitHub Plugin Updater | 來源綁定、校驗值、存取權杖、限流、備份與失敗回復 |
+| GitHub Plugin Updater | GitHub／Gitea 清單、勾選更新與備份 |
+| Plugin Hub | 來源綁定、校驗值、存取權杖、限流、備份與失敗回復 |
 | Hardcover Sync | 首次設定欄位時提前關閉或正常確認 |
 | Manage Series | 系列編號、自訂欄位、取消、資料寫回與重開 |
 | Plugin Backup | 偏好設定入口、匯入匯出、停用狀態、覆蓋與失敗回復 |

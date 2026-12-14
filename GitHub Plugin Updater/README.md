@@ -2,6 +2,8 @@
 
 版本：**0.3.4**；作者：**SamLiao & Codex**；授權：**GPL v3**；最低 calibre：**9.19.0**。本倉庫自行開發。
 
+這是原有的 GitHub／Gitea 更新器，保留 0.3.4 的功能、安裝包與設定檔 `plugins/github_plugin_updater.json`。可與 [Plugin Hub](../Plugin%20Hub/README.md) 同時安裝。需要 calibre 官方索引、搜尋安裝、移除或手動換源時，請另裝 Plugin Hub。外掛中心首次開啟會複製既有設定（含權杖），之後兩邊各自儲存，互不覆寫。
+
 介面文字抽離為外掛自己的 gettext 語言包，隨 calibre 介面語言切換；提供英文與正體中文，其他語言回退英文。設定鍵、外掛 ID、書目資料及既有使用者設定不翻譯。
 
 建立自己的更新來源或了解比對流程，請看[來源庫建立與版本檢查指南](./SOURCE_GUIDE.md)。

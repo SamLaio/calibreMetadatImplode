@@ -1,0 +1,5 @@
+msgid ""
+msgstr "Project-Id-Version: ZIP-RAR to Comic Book 1.0.0.2\nLanguage: zh_TW\nContent-Type: text/plain; charset=UTF-8\n"
+
+msgid "Keep ZIP and RAR originals and add CBZ and CBR formats for the current book."
+msgstr "保留目前書籍的 ZIP／RAR 原檔，另加 CBZ／CBR 漫畫格式。"
