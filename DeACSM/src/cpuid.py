@@ -78,7 +78,7 @@ class CPUID(object):
     def __init__(self):
         if platform.machine() not in ("AMD64", "x86_64", "x86", "i686"):
             raise SystemError("Only available for x86")
-        
+
         if is_windows:
             if is_64bit:
                 # VirtualAlloc seems to fail under some weird
@@ -137,7 +137,7 @@ class CPUID(object):
         elif self.libc:
             # Seems to throw exception when the program ends and
             # libc is cleaned up before the object?
-            try: 
+            try:
                 self.libc.free.restype = None
                 self.libc.free.argtypes = [c_void_p]
                 self.libc.free(self.addr)
@@ -157,4 +157,3 @@ if __name__ == "__main__":
     print(" ".join(x.ljust(8) for x in ("CPUID", "A", "B", "C", "D")).strip())
     for eax, regs in valid_inputs():
         print("%08x" % eax, " ".join("%08x" % reg for reg in regs))
-

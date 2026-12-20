@@ -69,14 +69,22 @@ class Worker(Thread): # Get details
 
     def run(self):
         try:
+            # Goodreads intermittently serves a page with no embedded JSON, so
+            # a retry is worth it - but wait a little longer before each one
+            # rather than hammering the site, which is what gets us rate
+            # limited in the first place.
             retry = True
             retryCount = 0
             while retry and retryCount < 3:
+                if retryCount:
+                    time.sleep(retryCount * 1.0)
                 retryCount += 1
                 self.log('Get details attempt #%d'%retryCount)
                 retry = self.get_details()
-                if retry and retryCount < 3:
-                    time.sleep(1)
+            if retry:
+                self.log.error('Giving up on %r after %d attempts: Goodreads did not '
+                               'return usable book data.'
+                               %(self.url, retryCount))
         except:
             self.log.exception('get_details failed for url: %r'%self.url)
 
@@ -86,23 +94,35 @@ class Worker(Thread): # Get details
             self.log.info('    Worker log information')
             self.log.info('-------------------------------------------')
             self.log.info('Goodreads book url: %r'%self.url)
-            raw = self.browser.open_novisit(self.url, timeout=self.timeout).read().strip()
+            response = self.browser.open_novisit(self.url, timeout=self.timeout)
+            raw = response.read().strip()
         except Exception as e:
-            if callable(getattr(e, 'getcode', None)) and \
-                    e.getcode() == 404:
+            getcode = getattr(e, 'getcode', None)
+            status = getcode() if callable(getcode) else None
+            if status == 404:
                 self.log.error('URL malformed: %r'%self.url)
-                return
+                return False
             attr = getattr(e, 'args', [None])
             attr = attr if attr else [None]
-            if isinstance(attr[0], socket.timeout):
-                msg = 'Goodreads timed out. Try again later.'
-                self.log.error(msg)
+            if isinstance(e, socket.timeout) or isinstance(attr[0], socket.timeout):
+                self.log.warning('Goodreads timed out; retrying details request for %r'
+                                 % self.url)
+                return True
+            if status is not None and 500 <= status < 600:
+                self.log.warning('Goodreads returned HTTP %s; retrying details request '
+                                 'for %r' % (status, self.url))
+                return True
             else:
                 msg = 'Failed to make details query: %r'%self.url
                 self.log.exception(msg)
             return False
 
         #open('e:\\goodreads.html', 'wb').write(raw)
+        err = self.plugin.check_response(self.log, response, raw, self.url)
+        if err:
+            self.log.error(err)
+            return False
+
         raw_utf8 = raw.decode('utf-8', errors='replace')
 
         if '<title>404 - ' in raw_utf8:

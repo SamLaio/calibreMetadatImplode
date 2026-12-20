@@ -1,10 +1,20 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 
-# Takes an existing Adobe authorization in the plugin, 
+# Takes an existing Adobe authorization in the plugin,
 # writes that into the Windows registry so ADE can read and use it.
 
-# In progress ...
+'''
+Copyright (c) 2021-2023 Leseratte10
+This file is part of the ACSM Input Plugin by Leseratte10
+ACSM Input Plugin for Calibre / acsm-calibre-plugin
+
+For more information, see:
+https://github.com/Leseratte10/acsm-calibre-plugin
+'''
+
+# This implementation is currently in progress. It's outdated
+# and will not work in its current form. Please ignore it.
 
 try:
     from ctypes import windll
@@ -58,7 +68,7 @@ def GetUserNameWINAPI():
     while not GetUserNameW(buffer, byref(size)):
         buffer = create_unicode_buffer(len(buffer) * 2)
         size.value = len(buffer)
-    
+
     # Yes, it's actually implemented like that. Encode in UTF16 but only take the lowest byte of each character.
     return buffer.value.encode('utf-16-le')[::2]
 
@@ -91,7 +101,7 @@ def CryptProtectData(indata, entropy):
     return string_at(outdata.pbData, outdata.cbData)
 
 
-def GetMasterKey(): 
+def GetMasterKey():
 
     import os
 
@@ -99,10 +109,10 @@ def GetMasterKey():
         print("This script is for Windows!")
 
     verbose_logging = False
-    try: 
+    try:
         import calibre_plugins.deacsm.prefs as prefs
-        deacsmprefs = prefs.DeACSM_Prefs()
-        verbose_logging = deacsmprefs["detailed_logging"]
+        acsmprefs = prefs.ACSMInput_Prefs()
+        verbose_logging = acsmprefs["detailed_logging"]
     except:
         pass
 
@@ -112,14 +122,14 @@ def GetMasterKey():
     if verbose_logging:
         print("Serial: " + str(serial))
 
-    
+
     # Get CPU vendor:
     try:
         import cpuid
     except:
         import calibre_plugins.deacsm.cpuid as cpuid
 
-    import struct
+    import struct, binascii
     cpu = cpuid.CPUID()
     _, b, c, d = cpu(0)
     vendor = struct.pack("III", b, d, c)
@@ -131,7 +141,7 @@ def GetMasterKey():
     signature = struct.pack('>I', signature)[1:]
 
     if verbose_logging:
-        print("Signature: " + str(signature.hex()))
+        print("Signature: " + binascii.hexlify(signature).decode("ascii"))
 
     # Search for the username in the registry:
     user = None
@@ -161,11 +171,11 @@ def GetMasterKey():
     except ImportError:
         import _winreg as winreg
 
-    try: 
+    try:
         DEVICE_KEY_PATH = r'Software\Adobe\Adept\Device'
         regkey = winreg.OpenKey(winreg.HKEY_CURRENT_USER, DEVICE_KEY_PATH)
         device = winreg.QueryValueEx(regkey, 'key')[0]
-    except: 
+    except:
         print("Can't find encrypted device key.")
         return None
 
@@ -189,7 +199,7 @@ def GetMasterKey():
 
     if verbose_logging:
         print("Decrypted key: " + str(keykey))
-        
+
     return keykey
 
 

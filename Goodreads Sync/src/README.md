@@ -1,6 +1,11 @@
 # Goodreads Sync Plugin
 
-本倉庫版本 **1.17.6.1**；作者 **Grant Drake**；GPL v3；最低 calibre **5.0.0**。加入原生正體中文，支援書架、標籤、評分、書評與閱讀日期同步。操作與限制見[本倉庫說明](https://github.com/SamLaio/calibreMetadatImplode/tree/main/Goodreads%20Sync)。以下保留上游原始說明。
+本倉庫版本 **1.17.7.1**，上游基準 **1.17.7**，原作者 Grant Drake，授權 GPL v3，最低支援 calibre 5.0.0。
+
+先在外掛設定新增使用者並授權，再選取書籍執行「連結至 Goodreads」。比對清單顯示平均評分、評分數與書評數。網站限制自動讀取版本頁，暫時隱藏切換版本按鈕，可拖放正確的書籍網址到清單。同步前請確認方向。
+
+詳見[安裝與設定說明](https://github.com/SamLaio/calibreMetadatImplode/tree/v1.3.52/Goodreads%20Sync)。以下保留上游原始說明。
+
 [![MobileRead][mobileread-image]][mobileread-url]
 [![History][changelog-image]][changelog-url] 
 [![License][license-image]][license-url]

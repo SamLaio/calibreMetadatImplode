@@ -1,29 +1,29 @@
 msgid ""
-msgstr "Project-Id-Version: DeACSM 0.0.16.1\nLanguage: zh_TW\nContent-Type: text/plain; charset=UTF-8\n"
+msgstr "Project-Id-Version: ACSM Input 0.1.1.1\nLanguage: zh_TW\nContent-Type: text/plain; charset=UTF-8\n"
 
 msgid "Account information:"
 msgstr "帳號資訊"
 
-msgid "Link to ADE account"
-msgstr "連結 ADE 帳號"
+msgid "Link to Digital Editions account"
+msgstr "連結 Digital Editions 帳號"
 
 msgid "Create anonymous authorization"
 msgstr "建立匿名授權"
 
-msgid "Import activation from ADE (MacOS)"
-msgstr "從 ADE 匯入啟用資料（macOS）"
+msgid "Import activation from Digital Editions (MacOS)"
+msgstr "從 Digital Editions 匯入啟用資料（macOS）"
 
-msgid "Import activation from ADE (Windows)"
-msgstr "從 ADE 匯入啟用資料（Windows）"
+msgid "Import activation from Digital Editions (Windows)"
+msgstr "從 Digital Editions 匯入啟用資料（Windows）"
 
-msgid "Import activation from ADE (Wine)"
-msgstr "從 ADE 匯入啟用資料（Wine）"
+msgid "Import activation from Digital Editions (Wine)"
+msgstr "從 Digital Editions 匯入啟用資料（Wine）"
 
 msgid "Import existing activation backup (ZIP)"
 msgstr "匯入啟用資料備份（ZIP）"
 
-msgid "Connect anonymous auth to ADE account"
-msgstr "將匿名授權連結至 ADE 帳號"
+msgid "Connect anonymous auth to ByteBooks account"
+msgstr "將匿名授權連結至 ByteBooks 帳號"
 
 msgid "Authorize eReader over USB"
 msgstr "透過 USB 授權電子書閱讀器"
@@ -40,20 +40,20 @@ msgstr "匯出帳號啟用資料"
 msgid "Show loaned books"
 msgstr "顯示借閱書籍"
 
-msgid "Export ADE activation files"
+msgid "Export activation files"
 msgstr "匯出 ADE 啟用檔案"
 
-msgid "Import ADE activation file (ZIP)"
+msgid "Import DE activation file (ZIP)"
 msgstr "匯入 ADE 啟用檔案（ZIP）"
 
-msgid "Export ADE keys"
+msgid "Export Digital Editions keys"
 msgstr "匯出 ADE 金鑰"
 
 msgid "Delete book entry from list"
 msgstr "從清單刪除書籍紀錄"
 
-msgid "Not authorized for any ADE ID"
-msgstr "尚未使用任何 ADE ID 授權"
+msgid "Not authorized for any ID"
+msgstr "尚未授權任何帳號"
 
 msgid "Authorized with ADE ID ("
 msgstr "已使用 ADE ID（"
@@ -67,7 +67,7 @@ msgstr "，模擬版本為 "
 msgid "Authorized with an anonymous ADE ID\non device "
 msgstr "已使用匿名 ADE ID 授權\n裝置為 "
 
-msgid "ADE authorization seems to be corrupted"
+msgid "DE authorization seems to be corrupted"
 msgstr "ADE 授權資料可能已損毀"
 
 msgid "Done"
@@ -103,10 +103,10 @@ msgstr "刪除書籍紀錄時發生錯誤"
 msgid "Authorize eReader"
 msgstr "授權電子書閱讀器"
 
-msgid "Notify ACS server after successful fulfillment"
+msgid "Notify CS server after successful fulfillment"
 msgstr "成功取得書籍後通知 ACS 伺服器"
 
-msgid "Default: True\n\nIf this is enabled, the ACS server will receive a notification once the ACSM has successfully been converted. \nThis is not strictly necessary, but it is what ADE does, so it's probably safer to just do it as well.\nAlso, it is required to be able to return loaned books."
+msgid "Default: True\n\nIf this is enabled, the CS server will receive a notification once the ACSM has successfully been converted. \nThis is not strictly necessary, but it is what Digital Editions does, so it's probably safer to just do it as well.\nAlso, it is required to be able to return loaned books."
 msgstr "預設開啟。與 ADE 相同，取得書籍後會通知 ACS 伺服器。歸還借閱書籍需要此功能。"
 
 msgid "Enable verbose debug logging"
@@ -124,8 +124,8 @@ msgstr "預設關閉。轉為 EPUB 或 PDF 後會自動刪除 ACSM。此功能�
 msgid "Authorization deleted.\nClose and re-open this window to add a new authorization."
 msgstr "已刪除授權。\n請關閉並重新開啟此視窗以新增授權。"
 
-msgid "DeACSM: Manage loaned Books"
-msgstr "DeACSM 借閱管理"
+msgid "ACSM Input: Manage loaned Books"
+msgstr "ACSM Input 借閱管理"
 
 msgid "List of loaned books"
 msgstr "借閱書籍清單"
@@ -136,6 +136,15 @@ msgstr "歸還書籍"
 msgid "Click the arrow button to return a loaned book to the library.\nClick the red X to delete the loan record without returning the book."
 msgstr "按箭頭即可還書。\n按紅色叉號只會刪除借閱紀錄，不會還書。"
 
-msgid "ACSM Input Plugin - Takes an Adobe ACSM file and converts that into a useable EPUB or PDF file. Python reimplementation of libgourou by Grégory Soutadé"
-msgstr "匯入 Adobe ACSM 檔案並取得 EPUB 或 PDF。以 Python 重新實作 Grégory Soutadé 的 libgourou。"
+msgid "Takes an Adobe / ByteBooks ACSM file and converts that into a useable EPUB or PDF file. Formerly known as DeACSM."
+msgstr "匯入 Adobe 或 ByteBooks ACSM 檔案並取得 EPUB 或 PDF。原名 DeACSM。"
 
+
+msgid "No loaned books available"
+msgstr "目前沒有借閱書籍"
+
+msgid "Authorized with "
+msgstr "已授權帳號類型："
+
+msgid "Authorized with an anonymous "
+msgstr "已匿名授權："

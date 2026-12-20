@@ -72,6 +72,22 @@
 | Manage Series 1.5.5.1 | 七項隔離測試及實際安裝包的原生 GUI 寫回、關閉重開驗證通過，涵蓋系列編號、自訂欄位、取消及資料保護。 |
 | Skip ASCII Text Plugin 1.0.1 | 10 項隔離測試通過，涵蓋 Unicode、切換與函式還原。 |
 
+## [v1.3.52](https://github.com/SamLaio/calibreMetadatImplode/releases/tag/v1.3.52) — 2026-12-20
+
+### ACSM Input 0.1.1.1（原 DeACSM）
+
+- 升級至上游 0.1.1，支援 ByteBooks，保留正體中文設定與借閱管理。新的具名授權需使用 ByteBooks ID。
+- **升級前請先匯出帳號啟用資料，移除舊版 DeACSM 並重新啟動 calibre，再安裝 DeACSM.zip。** 安裝後搜尋 ACSM Input，核對帳號資訊。請勿同時啟用兩版。
+
+### Goodreads 1.10.1.1
+
+- 升級至上游 1.10.1，辨識空白或受限回應。詳細頁請求逾時或遇到伺服器暫時錯誤時，逐次延長等待，最多請求三次。保留本地書名、作者與識別碼比對。
+
+### Goodreads Sync 1.17.7.1
+
+- 升級至上游 1.17.7，連結清單新增平均評分、評分數與書評數，並補上正體中文提示。
+- 處理版本頁空白回應，暫時隱藏切換版本按鈕。可拖放正確的 Goodreads 書籍網址到比對清單。
+
 ## [v1.3.51](https://github.com/SamLaio/calibreMetadatImplode/releases/tag/v1.3.51) — 2026-12-15
 
 ### Plugin Hub 0.4.6（外掛中心）

@@ -65,7 +65,15 @@ class GoodreadsTests(unittest.TestCase):
         with patch('calibre_plugins.goodreads.worker.time.sleep') as sleep:
             self.worker.run()
         self.assertEqual(self.worker.get_details.call_count, 3)
-        self.assertEqual(sleep.call_count, 2)
+        self.assertEqual([c.args[0] for c in sleep.call_args_list], [1, 2])
+
+    def test_details_http_errors(self):
+        from urllib.error import HTTPError
+        for status, retry in [(404, False), (503, True)]:
+            self.worker.browser.open_novisit.side_effect = HTTPError(self.worker.url, status, '', {}, None)
+            self.assertIs(self.worker.get_details(), retry)
+        self.assertIsNone(self.plugin._classify_response(200, b'', 'url', True))
+        self.assertIn('202', self.plugin._classify_response(202, b'', 'url', True))
 
     def test_identify_fallback_after_identifier_mismatch(self):
         self.plugin.get_goodreads_id_from_identifiers = Mock(return_value='123')

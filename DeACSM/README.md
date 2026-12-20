@@ -1,27 +1,29 @@
-# DeACSM 0.0.16.1
+# ACSM Input 0.1.1.1
 
-拿到 `.acsm` 時，先用 **DeACSM**。這個小檔案包含向 Adobe 內容伺服器領取書籍所需的資料。把它加入 calibre 後，外掛會依購買或借閱授權下載 EPUB 或 PDF。實際格式由供應商決定，檔案仍可能受 Adobe DRM 保護。
+拿到 `.acsm` 時，先用 **ACSM Input**（原名 DeACSM）。這個小檔案包含向 Adobe 或 ByteBooks 內容伺服器領取書籍所需的資料。把它加入 calibre 後，外掛會依購買或借閱授權下載 EPUB 或 PDF。實際格式由供應商決定，檔案仍可能受 Adobe DRM 保護。
 
 ## 安裝與開啟設定
 
+舊版使用者先在 DeACSM 匯出並妥善保存啟用資料，移除舊外掛後重新啟動 calibre，再安裝新版。不要同時啟用兩版。
+
 1. 下載 [DeACSM.zip](https://github.com/SamLaio/calibreMetadatImplode/releases/latest/download/DeACSM.zip)，保留 ZIP 原樣。
 2. 在 calibre 的「偏好設定 → 外掛 → 從檔案載入外掛」選取 ZIP，確認安裝並重新啟動 calibre。也可使用外掛中心的「從檔案安裝」。
-3. 回到「偏好設定 → 外掛」，搜尋 `DeACSM`，選取後按「設定外掛」。先看「帳號資訊」。已有正確授權時可直接跳到備份與匯入。
+3. 回到「偏好設定 → 外掛」，搜尋 `ACSM Input`，選取後按「設定外掛」。先看「帳號資訊」。已有正確授權時可直接跳到備份與匯入。
 
 ## 第一次設定要選哪一項？
 
 請依自己的情況選一種方式，避免重複啟用。已有授權時，可用的按鈕會改變。
 
-![DeACSM 操作畫面](./docs/images/interface.png)
+![ACSM Input 設定畫面](./docs/images/interface.png)
 
-DeACSM 尚未授權時的設定頁。Windows 版可直接匯入本機 ADE 啟用資料。
+ACSM Input 尚未授權時的設定頁。Windows 版可直接匯入本機 ADE 啟用資料。
 
 | 目前狀況 | 操作 |
 | --- | --- |
-| 電腦上的 Adobe Digital Editions（ADE）已能閱讀這批書 | 按「從 ADE 匯入啟用資料（Windows）」。macOS 或 Linux 上會顯示對應的 macOS 或 Wine 選項。匯入後核對帳號。 |
-| 以前用 DeACSM 備份過授權 | 按「匯入啟用資料備份（ZIP）」，選取先前匯出的 `adobe_account_backup*.zip`。請勿選外掛安裝包。 |
-| 有 Adobe ID，這台電腦還沒啟用 | 按「連結 ADE 帳號」，選擇帳號提供者並登入。此方式會占用一次啟用額度。若詢問模擬的 ADE 版本，一般可先保留預設值。 |
-| 沒有帳號，且供應商允許匿名授權 | 按「建立匿名授權」。這批書可能綁定這次授權，請立即備份。日後連結 Adobe ID 有限制，請勿假設換機後可重新領取。 |
+| 電腦上的 Adobe Digital Editions（ADE）已能閱讀這批書 | 按「從 Digital Editions 匯入啟用資料（Windows）」。macOS 或 Linux 上的匯入選項依平台與可用元件而定。匯入後核對帳號。 |
+| 以前用 DeACSM 備份過授權 | 按「匯入啟用資料備份（ZIP）」，選取先前匯出的帳號啟用資料 ZIP。請勿選外掛安裝包。 |
+| 有 ByteBooks ID，需要新授權 | 按「連結 Digital Editions 帳號」，依提示登入 ByteBooks。此方式會占用一次啟用額度。 |
+| 沒有帳號，且供應商允許匿名授權 | 按「建立匿名授權」。這批書可能綁定這次授權，請立即備份。日後連結 ByteBooks ID 有限制，請勿假設換機後可重新領取。 |
 
 完成後按「確定」並套用偏好設定。若按鈕沒有更新，關閉設定頁再開啟，確認「帳號資訊」顯示預期帳號或匿名授權。
 
@@ -48,6 +50,8 @@ DeACSM 尚未授權時的設定頁。Windows 版可直接匯入本機 ADE 啟用
 
 ## 來源與版本
 
+本版沿用原有外掛識別碼，最低支援 calibre 3.48.0。新授權需使用 ByteBooks ID，既有授權請先確認帳號資訊。
+
 本庫修訂版加入正體中文設定、借閱管理及部分提示，部分上游訊息仍為英文。
 
-取自 Leseratte10 的 [DeACSM 0.0.16](https://github.com/Leseratte10/acsm-calibre-plugin/releases/tag/v0.0.16)，採 GPL v3。原包 DeACSM_0.0.16.zip 的 SHA-256 為 `b5f61ba27b9f5bcea57c1fb23d36cbc1bd8910a1f33af09375bbee3651870b50`。
+取自 Leseratte10 的 [ACSM Input 0.1.1](https://github.com/Leseratte10/acsm-calibre-plugin/releases/tag/v0.1.1)，採 GPL v3。安裝包沿用 `DeACSM.zip`，外掛顯示名稱為 ACSM Input。

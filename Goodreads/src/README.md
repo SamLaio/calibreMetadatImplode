@@ -1,6 +1,11 @@
 # Goodreads Plugin
 
-本倉庫版本 **1.10.0.1**；作者 **Grant Drake**；GPL v3；最低 calibre **2.0.0**。包含本地書名／作者比對、識別碼核對、系列與封面解析修正；目前操作與限制見[本倉庫說明](https://github.com/SamLaio/calibreMetadatImplode/tree/main/Goodreads)。以下保留上游原始說明。
+本倉庫版本 **1.10.1.1**，上游基準 **1.10.1**，原作者 Grant Drake，授權 GPL v3，最低支援 calibre 2.0.0。
+
+在「偏好設定 → 下載詮釋資料」啟用 Goodreads，再選書下載詮釋資料。保留本地書名、作者與識別碼比對。詳細頁請求逾時或遇到伺服器暫時錯誤時，分別等待一秒與兩秒再試，合計最多三次。受限回應可能寫入暫存 HTML，分享前請檢查內容。
+
+詳見[安裝與設定說明](https://github.com/SamLaio/calibreMetadatImplode/tree/v1.3.52/Goodreads)。以下保留上游原始說明。
+
 [![MobileRead][mobileread-image]][mobileread-url]
 [![History][changelog-image]][changelog-url]
 [![License][license-image]][license-url]

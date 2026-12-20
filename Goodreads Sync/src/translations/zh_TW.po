@@ -946,3 +946,15 @@ msgstr "{0}，將新增 {1} 本書"
 msgid "{0}, {1} warnings"
 msgstr "{0}，{1} 個警告"
 
+
+msgid "{0:.1f} ({1} ratings, {2} reviews)"
+msgstr "{0:.1f}（{1} 筆評分，{2} 篇書評）"
+
+msgid "{0:.1f} ({1} ratings)"
+msgstr "{0:.1f}（{1} 筆評分）"
+
+msgid "{0:.1f} ({1} reviews)"
+msgstr "{0:.1f}（{1} 篇書評）"
+
+msgid "Goodreads returned an empty response while loading editions. Please try again later."
+msgstr "載入版本時 Goodreads 傳回空白內容，請稍後再試。"

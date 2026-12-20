@@ -4,16 +4,16 @@
   "source": "github:samlaio/calibremetadatimplode",
   "plugins": [
     {
-      "name": "DeACSM",
+      "name": "ACSM Input",
       "version": [
         0,
-        0,
-        16,
+        1,
+        1,
         1
       ],
       "minimum_calibre_version": [
-        4,
-        0,
+        3,
+        48,
         0
       ],
       "supported_platforms": [
@@ -23,9 +23,9 @@
       ],
       "id": "samlaio.deacsm",
       "asset": "DeACSM.zip",
-      "size": 438553,
-      "sha256": "cd33531324f60cdecf585069c5e172a1fcd0d20a61a05ac5b5baae6a7657e1b6",
-      "package_sha256": "ca8565198975a43f7aafbc1dac190be062ed9551d97ec8688559f40836c434ef"
+      "size": 198794,
+      "sha256": "484f3e7b16cb8bd9ba6bcd459cad3f1c931fa853572ce1655b2a710895e57a8c",
+      "package_sha256": "08f5636625d75f5f6016d9a20232486e99fc98df5431871fca6ae2f20dce1ea7"
     },
     {
       "name": "DeDRM",
@@ -383,7 +383,7 @@
       "version": [
         1,
         17,
-        6,
+        7,
         1
       ],
       "minimum_calibre_version": [
@@ -398,9 +398,9 @@
       ],
       "id": "samlaio.goodreads-sync",
       "asset": "Goodreads Sync-zh_TW-release.zip",
-      "size": 382611,
-      "sha256": "707c6094ee086f8af3d1b18a33b322fb59384c87228d9676ee06681fdecf7eb5",
-      "package_sha256": "1d218efdbb25fcfa949bc6b62d51dd119291c309ad92ad35b594939dc855a9d4"
+      "size": 383886,
+      "sha256": "fec32246a94035a6b4a9da43d62a0dd965ad40795aa98d94f39c6a79f42265a2",
+      "package_sha256": "31ecde5510e5de67281044347cf50608d9a67ee33d38adc8a1ba05dee9da59a7"
     },
     {
       "name": "Hardcover Sync",
@@ -595,7 +595,7 @@
       "version": [
         1,
         10,
-        0,
+        1,
         1
       ],
       "minimum_calibre_version": [
@@ -610,9 +610,9 @@
       ],
       "id": "samlaio.goodreads",
       "asset": "Goodreads.zip",
-      "size": 96816,
-      "sha256": "e22849a21fd13502de123a68f53c98622a12a7d5abdd737a274432ac91a01daf",
-      "package_sha256": "2c6ce4d801bc1eba8549fa2ccc3cef2b1bc65f7587b1ffa91eccd299a64e817d"
+      "size": 98896,
+      "sha256": "f3c2ea7f61d718bed9bda7b6d1bb11d47eb9606fc8eec36cd7c62db6a3c5d4d3",
+      "package_sha256": "43864b6177c6e778b3fd6ec7465221ad69501083e747271c9851f01856bbef81"
     },
     {
       "name": "AZW6 Image Merge",

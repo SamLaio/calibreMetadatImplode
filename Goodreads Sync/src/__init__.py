@@ -20,7 +20,7 @@ class ActionGoodreadsSync(InterfaceActionBase):
     description             = '在 calibre 與 Goodreads 書架之間同步書籍、評分及閱讀進度'
     supported_platforms     = ['windows', 'osx', 'linux']
     author                  = 'Grant Drake'
-    version                 = (1, 17, 6, 1)
+    version                 = (1, 17, 7, 1)
     minimum_calibre_version = (5, 0, 0)
 
     #: This field defines the GUI plugin class that contains all the code

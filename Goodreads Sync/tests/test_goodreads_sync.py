@@ -53,8 +53,26 @@ class GoodreadsSyncTests(unittest.TestCase):
         self.gui.close()
         self.network.stop()
 
+    def test_rating_and_missing_data(self):
+        from calibre_plugins.goodreads_sync.dialogs import PickGoodreadsBookTableWidget
+        caches = Mock()
+        caches.get_calibre_ids_linked.return_value = []
+        table = PickGoodreadsBookTableWidget(self.gui, caches, 1)
+        book = dict(goodreads_title='Example', goodreads_author='Author', goodreads_series='', goodreads_id='1')
+        for rating, expected in [('4.25', '4.2（12 筆評分，3 篇書評）'), ('', ''), (None, '')]:
+            table.populate_table([dict(book, goodreads_average_rating=rating,
+                                       goodreads_ratings_count=12, goodreads_review_count=3)])
+            self.assertEqual(table.item(0, 4).text(), expected)
+
+    def test_empty_edition_response(self):
+        from calibre_plugins.goodreads_sync import core
+        with patch('calibre.browser') as browser, patch.object(core, 'error_dialog') as error:
+            browser.return_value.open_novisit.return_value.read.return_value = b''
+            self.assertIsNone(core.HttpHelper.get_edition_books_for_work_id(self, '1'))
+            error.assert_called_once()
+
     def test_version_and_direct_translation(self):
-        self.assertEqual(self.plugin.version, (1, 17, 6, 1))
+        self.assertEqual(self.plugin.version, (1, 17, 7, 1))
         self.assertEqual(cfg._('Select Goodreads user:'), '選擇 Goodreads 使用者：')
         labels = [x.text() for x in self.widget.findChildren(QLabel)]
         self.assertIn('選擇 Goodreads 使用者：', labels)
