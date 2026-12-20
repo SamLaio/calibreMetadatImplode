@@ -25,7 +25,7 @@ class UpdaterDialog(QDialog):
     def __init__(self, gui):
         super().__init__(gui)
         self.gui = gui
-        self.setWindowTitle(tr('GitHub Plugin Updater 0.3.5'))
+        self.setWindowTitle(tr('GitHub Plugin Updater 0.3.7'))
         self.resize(1000, 650)
         self.prefs = JSONConfig('plugins/github_plugin_updater')
         self.rows, self.process, self.temporary = [], None, None
@@ -81,7 +81,7 @@ class UpdaterDialog(QDialog):
         footer.addWidget(self.backup_settings_button)
         self.auto_backup = QCheckBox(tr('Automatic backups'), self)
         self.auto_backup.setChecked(self.prefs.get('auto_backup', True) is not False)
-        self.auto_backup.setToolTip(tr('Enabled: keep the old package and registry backup. Disabled: retain only temporary rollback files during installation.'))
+        self.auto_backup.setToolTip(tr('Keep the old ZIP, registry and private settings, which may contain credentials. When off, installation uses temporary recovery files only.'))
         self.auto_backup.toggled.connect(lambda checked: self.prefs.__setitem__('auto_backup', checked))
         footer.addWidget(self.auto_backup)
         footer.addStretch()
@@ -283,10 +283,12 @@ class UpdaterDialog(QDialog):
             error_dialog(self, tr('Duplicate source'), tr('Select only one source for each plugin.'), show=True)
             return
         text = '\n'.join(f"{e['name']}：{e['status']}（{e['repo']}）" for e in entries)
+        if any(e.get('rename_to') for e in entries):
+            text = tr('Upgrade the renamed plugins below and migrate settings and tracking? Backups may include account data. Conflicting files stop the upgrade.') + '\n\n' + text
         if any(e.get('mode') in ('prefixed', 'single') and not e.get('package_sha256') for e in entries):
             text += tr('\nSome sources provide no asset SHA; their published file digest cannot be verified. ZIP structure, name, version and compatibility will still be checked.')
         auto_backup = self.auto_backup.isChecked()
-        text += tr('\nAutomatic backups: ') + (tr('Enabled; old packages and registry backups are kept.') if auto_backup else tr('Disabled; the previous version cannot be restored from here after completion.'))
+        text += tr('\nAutomatic backups: ') + (tr('Enabled; packages, registry and private settings are kept. Protect backups containing credentials.') if auto_backup else tr('Disabled; the previous version cannot be restored from here after completion.'))
         if QMessageBox.question(self, tr('Confirm forced installation of selected plugins'), text + tr('\nDownload and overwrite from selected sources, including reinstalls or downgrades, and bind to these sources. Integrity and compatibility checks still apply. Restart afterward. Continue?')) == QMessageBox.StandardButton.Yes:
             self.start({'mode': 'install', 'entries': entries, 'force': True, 'auto_backup': auto_backup})
 
@@ -312,12 +314,15 @@ class UpdaterDialog(QDialog):
             error_dialog(self, tr('Cannot use backup folder'), str(error), show=True)
 
     def refresh_installed_rows(self, installed, states=None):
-        keys = {(e['source'], e['id']) for e in self.pending_entries if e['name'] in installed}
+        keys = {(e['source'], e['id']) for e in self.pending_entries if e.get('rename_to', e['name']) in installed}
         for row in range(self.table.rowCount()):
             checkbox = self.table.item(row, 0)
             entry = self.rows[checkbox.data(Qt.ItemDataRole.UserRole)]
             if (entry['source'], entry['id']) not in keys:
                 continue
+            if entry.get('rename_to'):
+                entry['name'] = entry.pop('rename_to')
+                self.table.item(row, 1).setText(entry['name'])
             sha = (states or {}).get(entry['name'], {}).get('sha256', entry['sha256'])
             entry.update(current=list(entry['version']), observed_sha256=sha, eligible=False,
                          status=tr('Updated (restart required)'))

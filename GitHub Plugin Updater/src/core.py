@@ -137,7 +137,7 @@ def fetch(url, limit):
                 raise ValueError(tr('GitHub API quota exhausted or temporarily rate-limited. Retry after ') + datetime.fromtimestamp(until).astimezone().strftime('%Y-%m-%d %H:%M:%S %Z') + tr('.'))
         except (OSError, KeyError, TypeError, json.JSONDecodeError):
             pass
-    request = Request(url, headers={'User-Agent': 'calibre-github-plugin-updater/0.3.5'})
+    request = Request(url, headers={'User-Agent': 'calibre-github-plugin-updater/0.3.7'})
     if api and API_TOKEN:
         request.add_unredirected_header('Authorization', 'Bearer ' + validate_token(API_TOKEN))
     try:
@@ -337,10 +337,38 @@ def release_entries(repo, get=None):
         if not asset or asset.get('size') != entry['size']:
             raise ValueError(tr('The manifest and release assets do not match.'))
         row = dict(entry, mode='manifest', source=source_id(repo), repo=repo, url=release_asset_url(repo, asset))
+        row.pop('rename_to', None)
         if gitea_source:
             row['identity_source'] = data.get('identity_source', data['source'])
         result.append(row)
     return result
+
+
+def clear_plugin_modules(module):
+    # Old and new ZIPs can share a Python package in the isolated installer.
+    import sys
+    import calibre_plugins
+    if module.startswith('calibre_plugins.'):
+        root = module.split('.')[1]
+        prefix = 'calibre_plugins.' + root
+        for key in tuple(sys.modules):
+            if key == prefix or key.startswith(prefix + '.'):
+                del sys.modules[key]
+        vars(calibre_plugins).pop(root, None)
+
+
+def can_rename(entry, old, installed, bindings):
+    local = installed[old]
+    binding = bindings.get(old, local.get('identity'))
+    publisher = dict(entry, source=entry.get('identity_source', entry['source']))
+    return (entry.get('mode') == 'manifest' and not entry.get('error')
+            and entry['name'] not in installed and entry['name'] not in bindings
+            and identity_matches(binding, entry) and not binding.get('pending_switch')
+            and identity_matches(local.get('identity'), publisher)
+            and sum(identity_matches(bindings.get(n, item.get('identity')), entry)
+                    for n, item in installed.items()) == 1
+            and local.get('version') and tuple(local['version']) < version(entry['version'])
+            and not local.get('error') and old not in ('Plugin Hub', 'GitHub Plugin Updater'))
 
 
 def plan(entry, installed, bindings, calibre_version, platform):
@@ -353,17 +381,25 @@ def plan(entry, installed, bindings, calibre_version, platform):
     if current is None:
         row['status'] = tr('Not installed')
         if entry.get('mode') == 'manifest':
-            # A rename is advisory only. Keep the new name uninstalled and unselectable.
             matches = [name for name, local in installed.items()
                        if identity_matches(bindings.get(name, local.get('identity')), entry)]
             if len(matches) == 1:
                 old = matches[0]
                 row['current'] = installed[old]['version']
                 row['status'] = tr('Renamed from {name}. Back up settings and upgrade manually.').format(name=old)
+                if can_rename(entry, old, installed, bindings):
+                    row = plan(dict(entry, name=old, rename_to=entry['name']), installed, bindings, calibre_version, platform)
+                    if row['eligible']:
+                        row.update(status=tr('Update and rename to {name}').format(name=entry['name']))
+                    else:
+                        row.pop('rename_to')
+                        row['installed'] = False
         return row
     binding = bindings.get(entry['name'])
     expected = {'source': entry['source'], 'id': entry['id']}
     local_identity = current.get('identity')
+    if entry.get('rename_to') and identity_matches(local_identity, dict(expected, source=entry.get('identity_source', entry['source']))):
+        local_identity = expected
     if binding is None and identity_matches(local_identity, expected):
         binding = expected
     if binding is None or {k: binding.get(k) for k in expected} != expected:
@@ -441,6 +477,7 @@ def check(sources, bindings):
 
 
 def install(entries, bindings, backup_root, get=fetch, force=False, auto_backup=True):
+    from .updater_settings import Settings
     import shutil
     import tempfile
     from datetime import datetime
@@ -452,14 +489,29 @@ def install(entries, bindings, backup_root, get=fetch, force=False, auto_backup=
     platform = 'windows' if iswindows else 'osx' if ismacos else 'linux'
     for entry in entries:
         name = entry['name']
+        target_name = entry.get('rename_to', name)
+        renaming = target_name != name
         try:
+            if renaming:
+                from calibre.customize.ui import initialized_plugins, remove_plugin
+                old_path = Path(plugin_dir) / (name + '.zip')
+                target = Path(plugin_dir) / (target_name + '.zip')
+                if (not target_name.strip(' .') or re.search(r'[\\/:*?"<>|\x00-\x1f]', target_name)
+                        or name not in installed or old_path.parent != Path(plugin_dir) or old_path.is_symlink()
+                        or Path(installed[name]['path']) != old_path or not old_path.is_file()
+                        or target.exists() or target.is_symlink() or target_name in BLACKLISTED_PLUGINS
+                        or any(p.name.casefold() == target_name.casefold() for p in initialized_plugins())
+                        or not can_rename(dict(entry, name=target_name), name, installed, bindings)
+                        or entry.get('fresh') or entry.get('replace')
+                        or sum(e.get('rename_to', e['name']).casefold() == target_name.casefold() for e in entries) != 1):
+                    raise ValueError(tr('Installed content changed since checking; check again.'))
             external = entry.get('mode') in ('prefixed', 'single')
             if entry.get('error'):
                 raise ValueError(entry['error'])
             current = installed.get(name)
             if not current or current['sha256'] != entry['observed_sha256']:
                 raise ValueError(tr('Installed content changed since checking; check again.'))
-            if not force and payload_digest(current['path']) != current['sha256']:
+            if (not force or renaming) and payload_digest(current['path']) != current['sha256']:
                 raise ValueError(tr('Installed content does not match its identity SHA. Resolve local changes first.'))
             incompatible = not external and (tuple(numeric_version) < version(entry['minimum_calibre_version'])
                                              or platform not in entry['supported_platforms'])
@@ -494,7 +546,7 @@ def install(entries, bindings, backup_root, get=fetch, force=False, auto_backup=
                 # Keep temporary rollback material even when retained backups are disabled.
                 backup = (Path(backup_root) / (datetime.now().strftime('%Y%m%d-%H%M%S-') + uuid4().hex[:12])
                           if auto_backup else Path(temporary) / 'recovery')
-                backup.mkdir(parents=True)
+                backup.mkdir(mode=0o700, parents=True)
                 safe_name = re.sub(r'[<>:"/\\|?*\x00-\x1f]', '_', name).strip(' .')[:100] or 'plugin'
                 old_version = '.'.join(map(str, current['version'])) if current['version'] else tr('Unknown version')
                 previous = backup / f'{safe_name}-{old_version}.zip'
@@ -505,28 +557,60 @@ def install(entries, bindings, backup_root, get=fetch, force=False, auto_backup=
                 state = {'name': name, 'version': current['version'], 'sha256': current['sha256'], 'package': previous.name,
                          'plugins': registry, 'disabled_plugins': sorted(disabled),
                          'enabled_plugins': sorted(enabled), 'plugin_customization': customization}
+                settings = Settings(plugin_dir, backup, name, target_name)
                 if auto_backup:
+                    if renaming:
+                        state['binding'] = bindings.get(name)
                     (backup / 'state.json').write_text(json.dumps(state, ensure_ascii=False, indent=2), encoding='utf-8')
                     result['backups'].append(str(backup))
-                target = Path(plugin_dir) / (name + '.zip')
+                target = Path(plugin_dir) / (target_name + '.zip')
                 had_target = target.is_file()
+                if renaming:
+                    module = next(type(p).__module__ for p in initialized_plugins() if p.name == name)
+                    clear_plugin_modules(module)
+                old_binding = bindings.get(name)
                 changed = False
                 try:
+                    settings.migrate()
                     cls = load_plugin(str(package))
-                    if cls.name != name or tuple(cls.version) != version(entry['version']):
+                    if cls.name != target_name or tuple(cls.version) != version(entry['version']):
                         raise ValueError(tr('The declared plugin name or version does not match the manifest.'))
                     if not external and (tuple(cls.minimum_calibre_version) != version(entry['minimum_calibre_version']) or list(cls.supported_platforms) != entry['supported_platforms']):
                         raise ValueError(tr('The declared compatibility does not match the manifest.'))
                     if tuple(numeric_version) < tuple(cls.minimum_calibre_version) or platform not in cls.supported_platforms:
                         raise ValueError(tr('The plugin is incompatible with this calibre version or platform.'))
                     was_disabled = is_disabled(name)
+                    if renaming and (had_target or target.is_symlink() or target.exists() or old_path.is_symlink()
+                                     or digest(previous) != digest(old_path) or payload_digest(previous) != current['sha256']):
+                        raise ValueError(tr('Installed content changed since checking; check again.'))
                     changed = True
+                    if renaming:
+                        remove_plugin(name)
+                        if name in config['plugins'] or old_path.exists():
+                            raise ValueError(tr('Installed content changed since checking; check again.'))
                     add_plugin(str(package))
-                    (disable_plugin if was_disabled else enable_plugin)(name)
-                    if digest(target) != package_sha:
+                    (disable_plugin if was_disabled else enable_plugin)(target_name)
+                    if target_name not in config['plugins'] or digest(target) != package_sha:
                         raise ValueError(tr('File checksum mismatch after installation.'))
+                    record = dict(id=entry['id'], source=entry['source'], accepted_sha256=content_sha,
+                                  package_sha256=package_sha)
+                    if external:
+                        record['asset_id'] = entry.get('asset_id')
+                    if renaming:
+                        if name in customization:
+                            updated = dict(customization)
+                            updated[target_name] = updated.pop(name)
+                            config['plugin_customization'] = updated
+                        bindings.pop(name, None)
+                    if hasattr(bindings, 'save'):
+                        bindings.save(target_name, record)
+                    bindings[target_name] = record
                 except Exception:
                     if changed:
+                        if renaming:
+                            if old_binding is not None:
+                                bindings[name] = old_binding
+                            shutil.copyfile(previous, old_path)
                         if had_target:
                             shutil.copyfile(previous, target)
                         else:
@@ -535,13 +619,14 @@ def install(entries, bindings, backup_root, get=fetch, force=False, auto_backup=
                         config['disabled_plugins'] = disabled
                         config['enabled_plugins'] = enabled
                         config['plugin_customization'] = customization
+                    settings.restore()
+                    if renaming:
+                        from calibre.customize.ui import initialize_plugins
+                        clear_plugin_modules(module)
+                        initialize_plugins()
                     raise
-                bindings[name] = {'id': entry['id'], 'source': entry['source'], 'accepted_sha256': content_sha,
-                                  'package_sha256': package_sha}
-                if external:
-                    bindings[name]['asset_id'] = entry.get('asset_id')
-                result['installed_state'][name] = {'sha256': content_sha}
-                result['installed'].append(name)
+                result['installed_state'][target_name] = {'sha256': content_sha}
+                result['installed'].append(target_name)
         except Exception as error:
             result['failed'].append(f'{name}：{error}')
     return result
@@ -567,7 +652,11 @@ def worker():
         API_TOKEN = validate_token(prefs.get('github_token', ''))
         from calibre_plugins.github_plugin_updater import gitea
         gitea.TOKENS = {host: validate_token(token) for host, token in prefs.get('gitea_tokens', {}).items()}
-        bindings = dict(prefs.get('bindings', {}))
+        class Bindings(dict):
+            def save(self, name, record):
+                prefs['bindings'] = {**self, name: record}
+
+        bindings = Bindings(prefs.get('bindings', {}))
         if job['mode'] == 'check':
             result = check(job['sources'], bindings)
             prefs['bindings'] = bindings
@@ -575,7 +664,6 @@ def worker():
             auto_backup = job.get('auto_backup', prefs.get('auto_backup', True)) is not False
             result = install(job['entries'], bindings, backup_directory(prefs, config_dir) if auto_backup else None,
                              force=job.get('force') is True, auto_backup=auto_backup)
-            prefs['bindings'] = bindings
         else:
             raise ValueError(tr('Unknown job mode.'))
     except Exception as error:

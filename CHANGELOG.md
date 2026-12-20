@@ -72,6 +72,15 @@
 | Manage Series 1.5.5.1 | 七項隔離測試及實際安裝包的原生 GUI 寫回、關閉重開驗證通過，涵蓋系列編號、自訂欄位、取消及資料保護。 |
 | Skip ASCII Text Plugin 1.0.1 | 10 項隔離測試通過，涵蓋 Unicode、切換與函式還原。 |
 
+## [v1.3.55](https://github.com/SamLaio/calibreMetadatImplode/releases/tag/v1.3.55) — 2026-12-20
+
+### GitHub Plugin Updater 0.3.7 與 Plugin Hub 0.4.9
+
+- 先更新使用中的更新器並重新啟動 calibre。當 GitHub 或 Gitea 的追蹤來源與套件 ID 唯一吻合且身分驗證通過時，可按「更新勾選」確認改名升級。更新器會移轉追蹤來源、啟用狀態和可辨識的設定。
+- DeACSM 升級為 ACSM Input 時，會複製設定與預設帳號目錄，保留舊目錄。自訂外部路徑請另行備份。升級後請重新啟動 calibre，核對帳號與借閱清單。
+- 自動備份包含舊版 ZIP、可辨識的設定檔與專屬資料夾。目的檔衝突時停止，安裝失敗時回復。關閉自動備份後只保留作業期間的暫存副本。
+- **備份未加密，可能含權杖或帳號授權資料，請限制存取。**
+
 ## [v1.3.54](https://github.com/SamLaio/calibreMetadatImplode/releases/tag/v1.3.54) — 2026-12-20
 
 ### GitHub Plugin Updater 0.3.5（GitHub 外掛更新器）

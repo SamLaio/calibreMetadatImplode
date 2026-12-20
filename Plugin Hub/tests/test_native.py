@@ -275,9 +275,36 @@ class NativeTests(unittest.TestCase):
         self.assertEqual(core.digest(Path(plugin_dir) / (NAME + '.zip')), self.entry['package_sha256'])
         self.assertTrue(is_disabled(NAME))
 
+    def private_settings(self):
+        import shutil
+        folder = Path(plugin_dir) / NAME
+        folder.mkdir()
+        self.addCleanup(shutil.rmtree, folder, ignore_errors=True)
+        config_file = Path(plugin_dir) / 'updater_native_fixture.json'
+        config_file.write_bytes(b'{"option": true}')
+        self.addCleanup(config_file.unlink, missing_ok=True)
+        nested = folder / 'account' / 'test.bin'
+        nested.parent.mkdir()
+        nested.write_bytes(b'fixture')
+        return config_file, nested
+
+    def test_backup_private_settings(self):
+        settings, nested = self.private_settings()
+        result = self.run_install()
+        self.assertFalse(result['failed'])
+        saved = Path(result['backups'][0]) / 'settings/plugins'
+        self.assertEqual((saved / settings.name).read_bytes(), settings.read_bytes())
+        self.assertEqual((saved / NAME / 'account/test.bin').read_bytes(), b'fixture')
+        self.assertFalse((saved / 'plugin_hub.json').exists())
+        self.assertFalse((saved / 'github_plugin_updater.json').exists())
+
     def test_no_backup_failure_still_rolls_back(self):
+        settings, nested = self.private_settings()
         before = dict(config['plugins'])
         def fail(path):
+            settings.write_bytes(b'changed')
+            nested.unlink()
+            nested.with_name('unwanted').write_bytes(b'partial')
             Path(plugin_dir, NAME + '.zip').write_bytes(b'broken')
             config['plugins'] = {}
             raise RuntimeError('模擬無備份安裝失敗')
@@ -288,6 +315,9 @@ class NativeTests(unittest.TestCase):
         self.assertEqual(dict(config['plugins']), before)
         self.assertEqual(core.digest(Path(plugin_dir) / (NAME + '.zip')), self.old_package_sha)
         self.assertTrue(is_disabled(NAME))
+        self.assertEqual(settings.read_bytes(), b'{"option": true}')
+        self.assertEqual(nested.read_bytes(), b'fixture')
+        self.assertFalse(nested.with_name('unwanted').exists())
 
     def test_auto_backup_checkbox_persists_and_install_job_uses_it(self):
         dialog = ui.UpdaterDialog(None)
@@ -541,19 +571,82 @@ class NativeTests(unittest.TestCase):
         self.assertFalse(install.call_args.kwargs['auto_backup'])
         self.assertIsNone(install.call_args.args[2])
 
-    def test_renamed_package_is_advisory_only(self):
-        local = {'DeACSM': dict(version=[0, 0, 16, 1])}
-        for source in core.PROJECT_SOURCES:
-            binding = dict(source=source, id='samlaio.deacsm')
-            new = dict(binding, name='ACSM Input', version=[0, 1, 1, 1], eligible=True, url='example')
-            def check(entries):
-                return core.inventory(local, {'DeACSM': binding}, entries, True)[0]
-            row = check([new])
-            self.assertIn('已改名為 ACSM Input', row['status'])
-            self.assertEqual(row['version'], new['version'])
-            self.assertFalse(row['eligible'] or row['manual_replace'] or row.get('url'))
-            for entries in ([], [dict(new, source=SOURCE)], [dict(new, id='other')], [new, new]):
-                self.assertEqual(check(entries)['status'], '追蹤來源無法使用')
+    def test_gitea_rename_requires_matching_publisher(self):
+        mirror = 'gitea:https://example.org/example/plugins'
+        bindings = {NAME: dict(self.bindings[NAME], source=mirror)}
+        for publisher, allowed in [(SOURCE, True), ('github:other/repo', False)]:
+            remote = dict(self.entry, name='Renamed', source=mirror, mode='manifest', identity_source=publisher)
+            with patch.object(core, 'release_entries', return_value=[remote]):
+                rows = core.check([remote['repo']], bindings)['rows']
+            row = next(r for r in rows if r.get('id') == remote['id'])
+            self.assertEqual(row['eligible'], allowed)
+            self.assertEqual(bool(row.get('rename_to')), allowed)
+
+    def test_renamed_manifest_update(self):
+        from calibre.customize.ui import remove_plugin
+        name = 'Updated Fixture'
+        path = self.root / 'renamed.zip'
+        with patch.dict(globals(), NAME=name):
+            data = package(path, (0, 2))
+        remote = dict(self.entry, name=name, mode='manifest', size=len(data),
+                      sha256=core.payload_digest(path), package_sha256=core.digest(path))
+        with patch.object(core, 'release_entries', return_value=[remote]):
+            rows = core.check([remote['repo']], self.bindings)['rows']
+        row = next(r for r in rows if r['name'] == NAME)
+        self.assertTrue(row['eligible'])
+        self.assertEqual(row['rename_to'], name)
+        dialog = ui.UpdaterDialog(None)
+        self.addCleanup(dialog.close)
+        dialog.rows = [row]
+        dialog.show_rows()
+        dialog.table.item(0, 0).setCheckState(Qt.CheckState.Checked)
+        with patch.object(dialog, 'start') as start, patch.object(ui.QMessageBox, 'question') as question:
+            question.return_value = ui.QMessageBox.StandardButton.No
+            dialog.install_selected()
+            start.assert_not_called()
+            question.return_value = ui.QMessageBox.StandardButton.Yes
+            dialog.install_selected()
+            job = start.call_args.args[0]
+        def install():
+            return core.install(job['entries'], self.bindings, self.root / 'backup',
+                                get=lambda *args: data, force=job['force'], auto_backup=False)
+        import shutil
+        settings, nested = self.private_settings()
+        migrated = Path(plugin_dir) / 'updated_fixture.json'
+        dest = Path(plugin_dir) / name
+        self.addCleanup(migrated.unlink, missing_ok=True)
+        self.addCleanup(shutil.rmtree, dest, ignore_errors=True)
+        migrated.write_bytes(b'existing')
+        self.assertTrue(install()['failed'])
+        self.assertEqual(migrated.read_bytes(), b'existing')
+        migrated.unlink()
+        target = Path(plugin_dir) / (name + '.zip')
+        target.write_bytes(b'keep')
+        try:
+            self.assertTrue(install()['failed'])
+            self.assertEqual(target.read_bytes(), b'keep')
+        finally:
+            target.unlink()
+        with patch('calibre.customize.ui.add_plugin', side_effect=RuntimeError('install failed')):
+            self.assertIn('install failed', str(install()['failed']))
+        self.assertIn(NAME, config['plugins'])
+        self.assertEqual(core.installed_plugins()[NAME]['version'], [0, 1])
+        self.assertEqual(core.digest(Path(plugin_dir) / (NAME + '.zip')), self.old_package_sha)
+        self.assertFalse(migrated.exists())
+        self.assertFalse(dest.exists())
+        self.assertEqual(nested.read_bytes(), b'fixture')
+        self.assertIn(NAME, self.bindings)
+        self.assertNotIn(name, self.bindings)
+        result = install()
+        self.assertEqual(result['failed'], [])
+        self.addCleanup(remove_plugin, name)
+        self.assertEqual(result['installed'], [name])
+        self.assertTrue(is_disabled(name))
+        self.assertNotIn(NAME, config['plugins'])
+        self.assertNotIn(NAME, self.bindings)
+        self.assertEqual(self.bindings[name]['source'], SOURCE)
+        self.assertEqual(migrated.read_bytes(), settings.read_bytes())
+        self.assertEqual((dest / 'account/test.bin').read_bytes(), b'fixture')
 
     def test_status_summary_keeps_details_and_warnings(self):
         dialog = ui.UpdaterDialog(None)
@@ -620,6 +713,7 @@ class NativeTests(unittest.TestCase):
         self.assertEqual(dialog.selected(), before)
 
     def test_remove_checked_plugins(self):
+        settings, nested = self.private_settings()
         dialog = ui.UpdaterDialog(None)
         self.addCleanup(dialog.close)
         self.assertFalse(dialog.remove_button.isEnabled())
@@ -642,6 +736,9 @@ class NativeTests(unittest.TestCase):
         self.assertIn(NAME, config['plugins'])
         result = core.remove_selected([entry], prefs, self.root)
         self.assertEqual(result['removed'], [NAME], result)
+        saved = Path(result['backups'][0]) / 'settings/plugins'
+        self.assertEqual((saved / settings.name).read_bytes(), settings.read_bytes())
+        self.assertEqual((saved / NAME / 'account/test.bin').read_bytes(), b'fixture')
         self.assertNotIn(NAME, config['plugins'])
         self.assertNotIn(NAME, prefs['bindings'])
         self.assertEqual(core.digest(Path(result['backups'][0]) / (NAME + '.zip')), self.old_package_sha)

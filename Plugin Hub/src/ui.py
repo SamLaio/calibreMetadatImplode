@@ -62,7 +62,7 @@ class UpdaterDialog(QDialog):
     def __init__(self, gui):
         super().__init__(gui)
         self.gui = gui
-        self.setWindowTitle(tr('Plugin Hub 0.4.7'))
+        self.setWindowTitle(tr('Plugin Hub 0.4.9'))
         available = self.screen().availableGeometry()
         self.prefs = hub_preferences()
         layout_state = self.prefs.get('main_layout', {})
@@ -161,7 +161,7 @@ class UpdaterDialog(QDialog):
         footer.addWidget(self.backup_settings_button)
         self.auto_backup = QCheckBox(tr('Automatic backups'), self)
         self.auto_backup.setChecked(self.prefs.get('auto_backup', True) is not False)
-        self.auto_backup.setToolTip(tr('Enabled: keep the old package and registry backup. Disabled: retain only temporary rollback files during installation.'))
+        self.auto_backup.setToolTip(tr('Keep the old ZIP, registry and private settings, which may contain credentials. When off, installation uses temporary recovery files only.'))
         self.auto_backup.toggled.connect(lambda checked: self.prefs.__setitem__('auto_backup', checked))
         footer.addWidget(self.auto_backup)
         footer.addStretch()
@@ -600,6 +600,12 @@ class UpdaterDialog(QDialog):
             self.status.setText(tr('No actionable selections. See details below.'))
             return
         backup = self.auto_backup.isChecked()
+        renames = [e['name'] + ' → ' + e['rename_to'] for e in ready if e.get('rename_to')]
+        if renames and QMessageBox.question(self, tr('Update selected'),
+                tr('Upgrade the renamed plugins below and migrate settings and tracking? Backups may include account data. Conflicting files stop the upgrade.') + '\n\n' + '\n'.join(renames),
+                QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+                QMessageBox.StandardButton.No) != QMessageBox.StandardButton.Yes:
+            return
         self.start({'mode': 'install', 'entries': ready, 'force': False, 'auto_backup': backup,
                     'skipped': self.details.toPlainText()})
 
@@ -612,7 +618,7 @@ class UpdaterDialog(QDialog):
         if any(e.get('mode') in ('prefixed', 'single', 'calibre-official') and not e.get('package_sha256') for e in entries):
             text += tr('\nSome sources provide no asset SHA; their published file digest cannot be verified. ZIP structure, name, version and compatibility will still be checked.')
         auto_backup = self.auto_backup.isChecked()
-        text += tr('\nAutomatic backups: ') + (tr('Enabled; old packages and registry backups are kept.') if auto_backup else tr('Disabled; the previous version cannot be restored from here after completion.'))
+        text += tr('\nAutomatic backups: ') + (tr('Enabled; packages, registry and private settings are kept. Protect backups containing credentials.') if auto_backup else tr('Disabled; the previous version cannot be restored from here after completion.'))
         question = tr('Install and run code from these sources? Restart calibre once when finished.')
         answer = QMessageBox.question(self, tr('Confirm installation'), text + '\n' + question,
                                       QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,

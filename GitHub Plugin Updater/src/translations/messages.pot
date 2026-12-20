@@ -91,10 +91,10 @@ msgstr ""
 msgid "Duplicate source"
 msgstr ""
 
-msgid "Enabled: keep the old package and registry backup. Disabled: retain only temporary rollback files during installation."
+msgid "Keep the old ZIP, registry and private settings, which may contain credentials. When off, installation uses temporary recovery files only."
 msgstr ""
 
-msgid "Enabled; old packages and registry backups are kept."
+msgid "Enabled; packages, registry and private settings are kept. Protect backups containing credentials."
 msgstr ""
 
 msgid "Failed to load"
@@ -106,7 +106,7 @@ msgstr ""
 msgid "GitHub API quota exhausted or temporarily rate-limited. Retry after "
 msgstr ""
 
-msgid "GitHub Plugin Updater 0.3.5"
+msgid "GitHub Plugin Updater 0.3.7"
 msgstr ""
 
 msgid "GitHub plugin updates"
@@ -443,4 +443,31 @@ msgid "Invalid token format. Paste only the token, not a URL or other text."
 msgstr ""
 
 msgid "Track GitHub and Gitea release sources, select plugin updates, and optionally back up before installation."
+msgstr ""
+
+msgid "Update and rename to {name}"
+msgstr ""
+
+msgid "Upgrade the renamed plugins below and migrate settings and tracking? Backups may include account data. Conflicting files stop the upgrade."
+msgstr ""
+
+msgid "Unsafe settings link: "
+msgstr ""
+
+msgid "Library in settings folder: "
+msgstr ""
+
+msgid "Unsupported settings file: "
+msgstr ""
+
+msgid "Invalid settings destination: "
+msgstr ""
+
+msgid "Backup is inside plugin settings: "
+msgstr ""
+
+msgid "Settings already exist: "
+msgstr ""
+
+msgid "Invalid DeACSM settings"
 msgstr ""

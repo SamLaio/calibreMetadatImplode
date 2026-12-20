@@ -1,5 +1,5 @@
 msgid ""
-msgstr "Project-Id-Version: GitHub Plugin Updater 0.3.5\nLanguage: zh_TW\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=1; plural=0;\n"
+msgstr "Project-Id-Version: GitHub Plugin Updater 0.3.7\nLanguage: zh_TW\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=1; plural=0;\n"
 
 msgid "\nAutomatic backups: "
 msgstr "\n自動備份："
@@ -91,11 +91,11 @@ msgstr "發行附件名稱重複。"
 msgid "Duplicate source"
 msgstr "來源重複"
 
-msgid "Enabled: keep the old package and registry backup. Disabled: retain only temporary rollback files during installation."
-msgstr "勾選：保留更新前舊包與登錄備份；不勾選：不保留備份，僅在安裝期間暫存供失敗回復。"
+msgid "Keep the old ZIP, registry and private settings, which may contain credentials. When off, installation uses temporary recovery files only."
+msgstr "勾選時保留舊版 ZIP、登錄與可辨識的設定檔及專屬資料夾，可能包含帳號憑證。關閉時只在安裝期間暫存供回復。"
 
-msgid "Enabled; old packages and registry backups are kept."
-msgstr "開啟，保留舊包與登錄備份。"
+msgid "Enabled; packages, registry and private settings are kept. Protect backups containing credentials."
+msgstr "開啟，保留舊包、登錄與外掛設定。備份可能含憑證，請妥善保管。"
 
 msgid "Failed to load"
 msgstr "載入失敗"
@@ -106,8 +106,8 @@ msgstr "安裝後檔案校驗不符。"
 msgid "GitHub API quota exhausted or temporarily rate-limited. Retry after "
 msgstr "GitHub API 額度已用完或暫時限流，請於 "
 
-msgid "GitHub Plugin Updater 0.3.5"
-msgstr "GitHub 外掛更新器 0.3.5"
+msgid "GitHub Plugin Updater 0.3.7"
+msgstr "GitHub 外掛更新器 0.3.7"
 
 msgid "GitHub plugin updates"
 msgstr "GitHub 外掛更新"
@@ -444,3 +444,30 @@ msgstr "Token 格式無效，請只貼上 Token，不要包含網址或其他文
 
 msgid "Track GitHub and Gitea release sources, select plugin updates, and optionally back up before installation."
 msgstr "追蹤 GitHub 與 Gitea 發行來源，勾選更新外掛，可選安裝前備份。"
+
+msgid "Update and rename to {name}"
+msgstr "可更新並改名為 {name}"
+
+msgid "Upgrade the renamed plugins below and migrate settings and tracking? Backups may include account data. Conflicting files stop the upgrade."
+msgstr "要更新下列改名外掛並移轉設定及追蹤來源嗎？備份可能包含帳號資料，請妥善保管。新舊設定衝突時會停止升級。"
+
+msgid "Unsafe settings link: "
+msgstr "設定路徑含連結，已停止操作："
+
+msgid "Library in settings folder: "
+msgstr "設定資料夾內含書庫，已停止操作："
+
+msgid "Unsupported settings file: "
+msgstr "無法備份此類型的設定檔："
+
+msgid "Invalid settings destination: "
+msgstr "無效的設定目的地："
+
+msgid "Backup is inside plugin settings: "
+msgstr "備份位置不可放在外掛設定資料夾內："
+
+msgid "Settings already exist: "
+msgstr "新版已有同名設定檔，已停止升級以避免覆蓋："
+
+msgid "Invalid DeACSM settings"
+msgstr "DeACSM 設定格式錯誤"

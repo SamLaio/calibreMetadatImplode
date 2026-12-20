@@ -266,6 +266,8 @@ def build_zip(source_dir: Path, output_zip: Path, compile_translations: bool = F
         compression=zipfile.ZIP_DEFLATED,
         compresslevel=9,
     ) as zf:
+        if project and project["name"] in ("Plugin Hub", "GitHub Plugin Updater"):
+            write_member(zf, "updater_settings.py", (ROOT / "shared/updater_settings.py").read_bytes())
         for file_path in sorted(source_dir.rglob("*")):
             if file_path.is_dir():
                 continue
