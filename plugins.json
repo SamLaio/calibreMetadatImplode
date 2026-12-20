@@ -173,7 +173,7 @@
       "version": [
         0,
         4,
-        6
+        7
       ],
       "minimum_calibre_version": [
         9,
@@ -187,9 +187,9 @@
       ],
       "id": "samlaio.plugin-hub",
       "asset": "Plugin Hub.zip",
-      "size": 85716,
-      "sha256": "d39c032c83a65c39eaf05b75292d147620cfdfd882427dd6855cff0fbf5fb660",
-      "package_sha256": "8b1c562f0951b3c08dc873fcea5855beac6827dd01ad4d125bf5ddfea5c215b3"
+      "size": 86484,
+      "sha256": "7f18a8a23baaf91375d69ed57afeb3e25d5d1b15930f2f65ed94a7a1687ac956",
+      "package_sha256": "8e0da8a58e1388dc3e02cb8a990df724eb2ac1206957eeba8441bc2afdb954e3"
     },
     {
       "name": "CrossPoint Reader",

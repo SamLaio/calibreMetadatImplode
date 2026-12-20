@@ -62,7 +62,7 @@ class UpdaterDialog(QDialog):
     def __init__(self, gui):
         super().__init__(gui)
         self.gui = gui
-        self.setWindowTitle(tr('Plugin Hub 0.4.6'))
+        self.setWindowTitle(tr('Plugin Hub 0.4.7'))
         available = self.screen().availableGeometry()
         self.prefs = hub_preferences()
         layout_state = self.prefs.get('main_layout', {})

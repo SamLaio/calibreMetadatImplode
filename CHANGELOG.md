@@ -72,6 +72,13 @@
 | Manage Series 1.5.5.1 | 七項隔離測試及實際安裝包的原生 GUI 寫回、關閉重開驗證通過，涵蓋系列編號、自訂欄位、取消及資料保護。 |
 | Skip ASCII Text Plugin 1.0.1 | 10 項隔離測試通過，涵蓋 Unicode、切換與函式還原。 |
 
+## [v1.3.53](https://github.com/SamLaio/calibreMetadatImplode/releases/tag/v1.3.53) — 2026-12-20
+
+### Plugin Hub 0.4.7（外掛中心）
+
+- 同一追蹤來源中，若只有一筆套件 ID 相符且名稱已變更，外掛中心會顯示新名稱與來源版號，提示手動升級。原有追蹤設定不變，也不會自動覆蓋舊外掛。
+- 例如 DeACSM 現在會顯示「已改名為 ACSM Input」。請先匯出帳號啟用資料，移除舊版並重新啟動 calibre，再從「新增非官方外掛」搜尋 ACSM Input，或從檔案安裝新版 DeACSM.zip。安裝後請核對帳號資訊。
+
 ## [v1.3.52](https://github.com/SamLaio/calibreMetadatImplode/releases/tag/v1.3.52) — 2026-12-20
 
 ### ACSM Input 0.1.1.1（原 DeACSM）

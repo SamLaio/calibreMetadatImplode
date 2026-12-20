@@ -1,5 +1,5 @@
 msgid ""
-msgstr "Project-Id-Version: Plugin Hub 0.4.6\nLanguage: zh_TW\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=1; plural=0;\n"
+msgstr "Project-Id-Version: Plugin Hub 0.4.7\nLanguage: zh_TW\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=1; plural=0;\n"
 
 msgid "\nAutomatic backups: "
 msgstr "\n自動備份："
@@ -106,8 +106,8 @@ msgstr "安裝後檔案校驗不符。"
 msgid "GitHub API quota exhausted or temporarily rate-limited. Retry after "
 msgstr "GitHub API 額度已用完或暫時限流，請於 "
 
-msgid "Plugin Hub 0.4.6"
-msgstr "外掛中心 0.4.6"
+msgid "Plugin Hub 0.4.7"
+msgstr "外掛中心 0.4.7"
 
 msgid "Plugin Hub"
 msgstr "外掛中心"
@@ -441,6 +441,9 @@ msgstr "存取權杖 格式無效，請只貼上 存取權杖，不要包含網�
 
 msgid "Track GitHub and Gitea release sources, select plugin updates, and optionally back up before installation."
 msgstr "追蹤 GitHub 與 Gitea 發行來源，勾選更新外掛，可選安裝前備份。"
+
+msgid "Renamed to {name}. Back up settings and follow the manual upgrade instructions."
+msgstr "已改名為 {name}，請先備份並依說明手動升級"
 
 msgid "Source unavailable"
 msgstr "追蹤來源無法使用"

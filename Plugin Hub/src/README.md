@@ -1,6 +1,6 @@
 # Plugin Hub（外掛中心）
 
-**0.4.6** · SamLiao & Codex · GPL v3 · calibre 9.19.0 以上
+**0.4.7** · SamLiao & Codex · GPL v3 · calibre 9.19.0 以上
 
 從 calibre 官方索引、GitHub 與 Gitea 搜尋及安裝外掛。可分別指定追蹤來源，檢查安裝內容是否變更，並依設定保留備份。由本倉庫自行開發，直接追蹤發行來源的構想參考 [Obtainium](https://github.com/ImranR98/Obtainium)。
 
@@ -9,7 +9,7 @@
 Plugin Hub 是獨立外掛，可與 GitHub Plugin Updater 0.3.4 並存。原更新器繼續管理 GitHub／Gitea 更新，外掛中心另提供官方索引、搜尋安裝、本機檔案安裝、移除及手動換源。
 
 1. 若想繼承原更新器的資料，先在原更新器儲存設定。無須移除它。首次開啟外掛中心時，會從 `plugins/github_plugin_updater.json` 複製來源、權杖、追蹤與安裝紀錄、自動備份設定及自訂備份路徑至 `plugins/plugin_hub.json`。已有外掛中心設定時不覆寫。兩者之後不會同步，請分別管理權杖。
-2. 在「偏好設定 → 外掛 → 從檔案載入外掛」選取 Plugin Hub.zip，重新啟動 calibre。
+2. 在「偏好設定 → 外掛 → 從檔案載入外掛」選取 [Plugin Hub.zip](https://github.com/SamLaio/calibreMetadatImplode/releases/latest/download/Plugin.Hub.zip)，重新啟動 calibre。
 3. 開啟「偏好設定 → 進階 → 外掛中心」，按「檢查更新」。預設開啟官方索引，可取消勾選。初次使用的 GitHub 來源是 SamLaio/calibreMetadatImplode。舊設定中的空來源清單會保留。
 
 ## 舊版升級後確認官方外掛狀態
@@ -20,7 +20,15 @@ Plugin Hub 是獨立外掛，可與 GitHub Plugin Updater 0.3.4 並存。原更�
 
 指紋取自官方 JSON 的外掛識別碼、版號、最後修改時間、檔案大小與下載網址。首次補登以當時的索引為準，無法回溯先前的差異。若上述欄位都沒變，就無法偵測官方同版換檔。本機 ZIP 仍獨立以 SHA-256 檢查。
 
+## 第一次指定更新來源
+
+1. 在「管理來源」加入要使用的 GitHub 或 Gitea 倉庫，儲存後按「檢查更新」。要使用官方目錄，請勾選「啟用 calibre 官方索引」。
+2. 如果狀態是「需要綁定來源」，點選外掛所在列，按「查看／切換來源」，核對外掛名稱、版本與倉庫後選擇追蹤來源。
+3. 只勾選要更新的項目，再按「更新勾選」。檢查下方結果，完成所有操作後再重新啟動 calibre。需要備份時，先從左下角設定備份資料夾並啟用自動備份。
+
 ## 使用
+
+若顯示「已改名為 ACSM Input」，請先在 DeACSM 匯出帳號啟用資料，移除舊版並重新啟動 calibre，再從「新增非官方外掛」搜尋 ACSM Input 或從檔案安裝新版 `DeACSM.zip`。安裝後核對帳號資訊。外掛中心僅在同一追蹤來源有唯一相同套件 ID 時提示改名，不會跨名稱覆蓋。
 
 「已是最新版」表示目前安裝的版號與追蹤來源一致，且套件內容、發布附件或官方索引指紋比對相符。將滑鼠移到「狀態」欄可查看比對依據。若同版內容不同、官方發布資訊已變更或本機檔案有異動，清單會另行提示。
 

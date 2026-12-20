@@ -106,7 +106,7 @@ msgstr ""
 msgid "GitHub API quota exhausted or temporarily rate-limited. Retry after "
 msgstr ""
 
-msgid "Plugin Hub 0.4.6"
+msgid "Plugin Hub 0.4.7"
 msgstr ""
 
 msgid "Plugin Hub"
@@ -440,6 +440,9 @@ msgid "Invalid token format. Paste only the token, not a URL or other text."
 msgstr ""
 
 msgid "Track GitHub and Gitea release sources, select plugin updates, and optionally back up before installation."
+msgstr ""
+
+msgid "Renamed to {name}. Back up settings and follow the manual upgrade instructions."
 msgstr ""
 
 msgid "Source unavailable"

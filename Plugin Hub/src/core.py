@@ -138,7 +138,7 @@ def fetch(url, limit):
                 raise ValueError(tr('GitHub API quota exhausted or temporarily rate-limited. Retry after ') + datetime.fromtimestamp(until).astimezone().strftime('%Y-%m-%d %H:%M:%S %Z') + tr('.'))
         except (OSError, KeyError, TypeError, json.JSONDecodeError):
             pass
-    request = Request(url, headers={'User-Agent': 'calibre-plugin-hub/0.4.6'})
+    request = Request(url, headers={'User-Agent': 'calibre-plugin-hub/0.4.7'})
     if api and API_TOKEN:
         request.add_unredirected_header('Authorization', 'Bearer ' + validate_token(API_TOKEN))
     try:
@@ -554,6 +554,11 @@ def inventory(installed, bindings, catalog, complete):
                    status=tr('Source unavailable') if binding.get('source') else tr('Source binding required'))
         if len(tracked) == 1:
             row.update(tracked[0])
+        elif not tracked and binding.get('id') and binding.get('source') != 'calibre:official':
+            matches = [e for e in catalog if identity_matches(binding, e)]
+            if len(matches) == 1 and not matches[0].get('source_error'):
+                renamed = matches[0]
+                row.update(version=renamed['version'], status=tr('Renamed to {name}. Back up settings and follow the manual upgrade instructions.').format(name=renamed['name']))
         if not official and complete and binding.get('source') == 'calibre:official':
             row.update(status=tr('No longer listed'), eligible=False)
         if warning or local.get('error'):

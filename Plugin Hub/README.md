@@ -1,6 +1,6 @@
 # Plugin Hub（外掛中心）
 
-**0.4.6** · SamLiao & Codex · GPL v3 · calibre 9.19.0 以上
+**0.4.7** · SamLiao & Codex · GPL v3 · calibre 9.19.0 以上
 
 從 calibre 官方索引、GitHub 與 Gitea 搜尋及安裝外掛。可分別指定追蹤來源，檢查安裝內容是否變更，並依設定保留備份。由本倉庫自行開發，直接追蹤發行來源的構想參考 [Obtainium](https://github.com/ImranR98/Obtainium)。
 
@@ -27,6 +27,12 @@ Plugin Hub 是獨立外掛，可與 GitHub Plugin Updater 0.3.4 並存。原更�
 3. 只勾選要更新的項目，再按「更新勾選」。檢查下方結果，完成所有操作後再重新啟動 calibre。需要備份時，先從左下角設定備份資料夾並啟用自動備份。
 
 ## 使用
+
+若顯示「已改名為 ACSM Input」，請先在 DeACSM 匯出帳號啟用資料，移除舊版並重新啟動 calibre，再從「新增非官方外掛」搜尋 ACSM Input 或從檔案安裝新版 `DeACSM.zip`。安裝後核對帳號資訊。外掛中心僅在同一追蹤來源有唯一相同套件 ID 時提示改名，不會跨名稱覆蓋。
+
+![外掛中心顯示 DeACSM 已改名為 ACSM Input](./docs/images/renamed.png)
+
+舊名稱與新版號會並列，完整升級提示可在狀態欄查看。
 
 「已是最新版」表示目前安裝的版號與追蹤來源一致，且套件內容、發布附件或官方索引指紋比對相符。將滑鼠移到「狀態」欄可查看比對依據。若同版內容不同、官方發布資訊已變更或本機檔案有異動，清單會另行提示。
 

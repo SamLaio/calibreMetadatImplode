@@ -9,7 +9,7 @@
 | 項目 | 說明 |
 | --- | --- |
 | 專案來源 | [SamLaio/calibreMetadatImplode](https://github.com/SamLaio/calibreMetadatImplode) 整合上游程式、正體中文資源與本地修正。各外掛目錄保留原作者與授權資訊。 |
-| 整合發行版號 | [v1.3.52](https://github.com/SamLaio/calibreMetadatImplode/releases/tag/v1.3.52) 為整套附件的版號。下表列出原始碼中的外掛版號，可能高於已發布版本。 |
+| 整合發行版號 | [v1.3.53](https://github.com/SamLaio/calibreMetadatImplode/releases/tag/v1.3.53) 為整套附件的版號。下表列出原始碼中的外掛版號，可能高於已發布版本。 |
 | 專案層修改 | 各外掛原始碼置於各自的 `src/`。統一打包時排除隱藏檔、快取、`.po` 與自研外掛的 `messages.pot`，並將翻譯編譯為 `.mo`。 |
 
 ## 下載與安裝
@@ -31,7 +31,7 @@
 | [Export Folder](./exportFolder/README.md) | 從書庫右鍵選單直接匯出到預設資料夾。 | 本倉庫自行開發，SamLiao & Codex。 | **1.2.3** |
 | [GitHub Plugin Updater](./GitHub%20Plugin%20Updater/README.md) | 從指定的 GitHub 或 Gitea 倉庫檢查已安裝的 calibre 外掛是否有新版。可勾選多支外掛一起更新，並選擇是否保留舊版備份。 | 本倉庫自行開發，SamLiao & Codex。 | **0.3.4** |
 | [Plugin Backup](./Plugin%20Backup/README.md) | 勾選或一次全部匯出／批次匯入第三方外掛與啟用狀態，可選是否包含設定；入口位於外掛偏好設定底部。 | 本倉庫自行開發，SamLiao & Codex。 | **0.1.1** |
-| [Plugin Hub](./Plugin%20Hub/README.md) | 從 calibre 官方索引、GitHub 或 Gitea 搜尋並安裝新外掛，也可從本機 ZIP 安裝。可為每支外掛指定更新來源，批次更新或移除外掛。 | 本倉庫自行開發，SamLiao & Codex；思路參考 Obtainium。 | **0.4.6** |
+| [Plugin Hub](./Plugin%20Hub/README.md) | 從 calibre 官方索引、GitHub 或 Gitea 搜尋並安裝新外掛，也可從本機 ZIP 安裝。可為每支外掛指定更新來源，批次更新或移除外掛。 | 本倉庫自行開發，SamLiao & Codex；思路參考 Obtainium。 | **0.4.7** |
 | [Skip ASCII Text Plugin](./Skip%20ASCII%20Text%20Plugin/README.md) | 保留檔名中的中文等原文字元，略過 ASCII 轉寫。 | 本倉庫獨立重寫，SamLiao & Codex；功能參考 [shiratori3/calibre-plugins v1.0.0](https://gitee.com/shiratori3/calibre-plugins/releases/tag/v1.0.0)，程式作者欄 Billy Zhou，原版採 BSD 3-Clause。 | **1.0.2** |
 | [Tag Cloud](./Tag%20Cloud/README.md) | 側欄／浮動書目詞雲，支援欄位勾選、點選篩書、已選詞置前與自訂配色。 | 本倉庫自行開發，SamLiao & Codex；無獨立上游。 | **0.1.8** |
 | [Toolbar Manager](./Toolbar%20Manager/README.md) | 單擊展開自訂外掛選單，右鍵管理工具列按鈕與外掛。 | 本倉庫自行開發；SamLiao & Codex。 | **1.1.0** |
@@ -79,7 +79,7 @@
 | Export Folder | 提供範本編輯器，依格式優先順序逐本匯出第一個可用格式。 |
 | GitHub Plugin Updater | 支援同版重裝與降版。關閉「自動備份」後，安裝結束即清除暫存回復檔，既有備份仍會保留。可與 Plugin Hub 同時使用，兩者的設定各自儲存。 |
 | Plugin Backup | 可備份指定外掛設定或完整設定及工具列配置，還原時保留本機書庫位置。 |
-| Plugin Hub | 首次開啟時會複製 GitHub Plugin Updater 的既有設定。分別提示官方發布資訊與本機檔案的變更。批次更新、重裝、降版、換源、從檔案安裝及移除都遵循「自動備份」設定。 |
+| Plugin Hub | 同來源、同套件 ID 的外掛改名時提示手動升級。首次開啟時會複製 GitHub Plugin Updater 的既有設定。分別提示官方發布資訊與本機檔案的變更。批次更新、重裝、降版、換源、從檔案安裝及移除都遵循「自動備份」設定。 |
 | Skip ASCII Text Plugin | 保留 Unicode，支援即時切換並避免覆蓋其他外掛替換的函式。 |
 | Tag Cloud | 提供側欄與浮動視窗、獨立快捷鍵、交集篩選及詞雲配色。 |
 | Toolbar Manager | 單擊展開自訂選單，雙欄編輯可排序及加入分隔線。保留主功能、多層子選單與右鍵管理。 |

@@ -541,6 +541,20 @@ class NativeTests(unittest.TestCase):
         self.assertFalse(install.call_args.kwargs['auto_backup'])
         self.assertIsNone(install.call_args.args[2])
 
+    def test_renamed_package_is_advisory_only(self):
+        local = {'DeACSM': dict(version=[0, 0, 16, 1])}
+        for source in core.PROJECT_SOURCES:
+            binding = dict(source=source, id='samlaio.deacsm')
+            new = dict(binding, name='ACSM Input', version=[0, 1, 1, 1], eligible=True, url='example')
+            def check(entries):
+                return core.inventory(local, {'DeACSM': binding}, entries, True)[0]
+            row = check([new])
+            self.assertIn('已改名為 ACSM Input', row['status'])
+            self.assertEqual(row['version'], new['version'])
+            self.assertFalse(row['eligible'] or row['manual_replace'] or row.get('url'))
+            for entries in ([], [dict(new, source=SOURCE)], [dict(new, id='other')], [new, new]):
+                self.assertEqual(check(entries)['status'], '追蹤來源無法使用')
+
     def test_status_summary_keeps_details_and_warnings(self):
         dialog = ui.UpdaterDialog(None)
         self.addCleanup(dialog.close)
