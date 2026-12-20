@@ -137,7 +137,7 @@ def fetch(url, limit):
                 raise ValueError(tr('GitHub API quota exhausted or temporarily rate-limited. Retry after ') + datetime.fromtimestamp(until).astimezone().strftime('%Y-%m-%d %H:%M:%S %Z') + tr('.'))
         except (OSError, KeyError, TypeError, json.JSONDecodeError):
             pass
-    request = Request(url, headers={'User-Agent': 'calibre-github-plugin-updater/0.3.1'})
+    request = Request(url, headers={'User-Agent': 'calibre-github-plugin-updater/0.3.5'})
     if api and API_TOKEN:
         request.add_unredirected_header('Authorization', 'Bearer ' + validate_token(API_TOKEN))
     try:
@@ -352,6 +352,14 @@ def plan(entry, installed, bindings, calibre_version, platform):
         return row
     if current is None:
         row['status'] = tr('Not installed')
+        if entry.get('mode') == 'manifest':
+            # A rename is advisory only. Keep the new name uninstalled and unselectable.
+            matches = [name for name, local in installed.items()
+                       if identity_matches(bindings.get(name, local.get('identity')), entry)]
+            if len(matches) == 1:
+                old = matches[0]
+                row['current'] = installed[old]['version']
+                row['status'] = tr('Renamed from {name}. Back up settings and upgrade manually.').format(name=old)
         return row
     binding = bindings.get(entry['name'])
     expected = {'source': entry['source'], 'id': entry['id']}

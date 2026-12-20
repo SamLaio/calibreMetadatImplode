@@ -1,8 +1,8 @@
 # GitHub 外掛更新器（GitHub Plugin Updater）
 
-版本：**0.3.4**；作者：**SamLiao & Codex**；授權：**GPL v3**；最低 calibre：**9.19.0**。本倉庫自行開發。
+版本：**0.3.5**；作者：**SamLiao & Codex**；授權：**GPL v3**；最低 calibre：**9.19.0**。本倉庫自行開發。
 
-這是原有的 GitHub／Gitea 更新器，保留 0.3.4 的功能、安裝包與設定檔 `plugins/github_plugin_updater.json`。可與 [Plugin Hub](../Plugin%20Hub/README.md) 同時安裝。需要 calibre 官方索引、搜尋安裝、移除或手動換源時，請另裝 Plugin Hub。外掛中心首次開啟會複製既有設定（含權杖），之後兩邊各自儲存，互不覆寫。
+這是原有的 GitHub／Gitea 更新器，沿用原安裝包名稱與設定檔 `plugins/github_plugin_updater.json`。可與 [Plugin Hub](../Plugin%20Hub/README.md) 同時安裝。需要 calibre 官方索引、搜尋安裝、移除或手動換源時，請另裝 Plugin Hub。外掛中心首次開啟會複製既有設定（含權杖），之後兩邊各自儲存，互不覆寫。
 
 介面文字抽離為外掛自己的 gettext 語言包，隨 calibre 介面語言切換；提供英文與正體中文，其他語言回退英文。設定鍵、外掛 ID、書目資料及既有使用者設定不翻譯。
 
@@ -23,7 +23,19 @@
 
 雙擊「更新來源」欄可用瀏覽器開啟該庫；排序後仍對應正確來源。
 
-未安裝項目的「目前版號」與「狀態」均只顯示「未安裝」。已安裝但無法載入的外掛才顯示「載入失敗」。
+未安裝的外掛通常顯示「未安裝」。已安裝但無法載入的外掛顯示「載入失敗」。
+
+### 外掛改名後如何升級
+
+按「檢查更新」後，若 GitHub 或 Gitea 清單中的新名稱尚未安裝，但同一來源與套件 ID 只對應一支已安裝的舊外掛，清單會在新名稱旁顯示現有版號，並在「狀態」指出原名。更新器優先採用已綁定的來源，未綁定時才比對安裝包的身分檔。改名項目不能勾選更新或重新綁定，也不計入可更新數量。
+
+以 DeACSM 為例，找到 ACSM Input 那一列，確認狀態為「原名 DeACSM，請先備份並手動升級」。先在 DeACSM 匯出帳號啟用資料，移除舊版並重新啟動 calibre，再從「偏好設定 → 外掛 → 從檔案載入外掛」安裝新版 `DeACSM.zip`。重新啟動後核對 ACSM Input 的帳號資訊，再檢查更新。
+
+![ACSM Input 列顯示原名 DeACSM 與手動升級提示](./docs/images/rename.png)
+
+目前版號 0.0.16.1 屬於舊版 DeACSM，來源版號 0.1.1.1 屬於 ACSM Input。
+
+### Gitea 來源
 
 Gitea 來源可在「管理來源」輸入完整 HTTPS 庫網址，私有庫另按「設定 Gitea Token」。需有附上 `plugins.json` 與 ZIP 的正式 Release；只有分支或 tag 不能更新。Token 依主機保存、不跟隨重新導向，GitHub Token 不會送至 Gitea。來源切換仍須確認綁定，套件身分及 SHA 驗證不變。目前不支援子路徑部署與跨主機附件儲存。
 
@@ -57,7 +69,7 @@ Token **以明文儲存在本機 calibre 設定** `plugins/github_plugin_updater
 
 ## 身分、SHA-256 與版號（JSON 來源）
 
-每個 ZIP 的 `github-plugin-identity.json` 保存固定 `id`、`source` 與內容 `sha256`。本機設定 `plugins/github_plugin_updater.json` 保存來源及綁定。固定 ID 不隨版號改動；0.3 不支援外掛改名遷移。更新器本身也列入清單，沿用同一流程並在獨立程序安裝，重啟後才載入新版。
+每個 ZIP 的 `github-plugin-identity.json` 保存固定 `id`、`source` 與內容 `sha256`。本機設定 `plugins/github_plugin_updater.json` 保存來源及綁定。固定 ID 不隨版號改動；改名時只顯示提示，不自動遷移。更新器本身也列入清單，沿用同一流程並在獨立程序安裝，重啟後才載入新版。
 
 1. 讀取本機 ZIP 身分檔的內容 `sha256`，與清單 `sha256` 比較；有身分檔時不重新掃描外掛內容。舊包沒有身分檔才計算內容 SHA 作為初次基準。相同便結束，不比較版號。
 2. SHA 不同，才比較 JSON 的版號及相容性。較新版提示「可更新」；同版不同 SHA 提示「同版內容不同（可勾選重裝）」；較舊版提示「遠端較舊（可勾選降版）」。這是檢查結果，不會自動下載或安裝。
@@ -91,16 +103,10 @@ Token **以明文儲存在本機 calibre 設定** `plugins/github_plugin_updater
 - 備份不是整個設定目錄的快照，不包含外掛私有 JSON、書庫或書檔；完整設定備份請使用 Plugin Backup。`state.json` 可能含自訂設定，請妥善保管。
 - 安裝在獨立 calibre 背景程序執行，保留啟用／停用狀態；不讓操作介面因網路請求卡住。中途關閉主程式、斷電或磁碟損壞不能保證自動回復，請使用保留的備份。
 - 不提供背景自動安裝、私有庫認證、無清單庫的猜測配對、新外掛首次安裝或跨來源自動選版。
-- SHA 只能核對下載內容與來源清單一致，不是作者簽章。加入來源代表信任其可執行程式；僅允許 GitHub HTTPS 下載並限制大小與重新導向。
+- SHA 只能核對下載內容與來源清單一致，不是作者簽章。加入來源代表信任其可執行程式；僅允許 GitHub 或已設定的 Gitea 來源透過 HTTPS 下載並限制大小與重新導向。
 - 快速檢查信任身分檔的內容 SHA，並非每次檢查都驗證本機所有程式是否遭修改；一般更新會核對舊包內容；明確勾選的強制安裝允許修復本機內容差異，依「自動備份」設定保留舊包，並完整驗證下載的新包。
 - 一般 JSON 來源的正式 Release 必須提供 `plugins.json`；kiwidude 前綴與 AZW6 單一發行模式例外。
 
 ## 驗證
 
-0.3.4 通過 7 項 Gitea 來源／認證／附件驗證、34 項原生 Qt／安裝／回復及 5 項打包檢查，另驗證五種語言環境的實際 ZIP 載入與翻譯占位符。
-
-0.3.2 在 Windows、calibre 9.19 通過：11 項既有核心、9 項前綴、9 項單一來源、8 項網路、31 項原生 Qt／安裝／回復及 3 項打包測試，涵蓋 JSON-only 檢查、SHA 優先、來源綁定、來源失敗隔離、同版／降版判斷及手動強制安裝、校驗失敗、身分／宣告不符、更新備份、停用狀態、安裝失敗回復、真正背景程序及自我更新／重啟按鈕狀態。另以原生主視窗確認「進階」區入口可開啟更新器、關閉後回到偏好設定首頁，入口位於第二列左側，且沒有工具列動作。所有設定與測試外掛均在 `dist/` 隔離目錄，不變更正式設定。
-
-0.3.3 調整狀態文字後，重新通過 11 項核心與 3 項打包測試。
-
-另實際讀取 kiwidude 的 247 筆發行：3 頁 JSON、25 支外掛、零配對錯誤、未下載 ZIP。另以一份 JSON 驗證 AZW6 單一來源，並在隔離設定確認上游 v1.0.0 缺少 imghdr 的載入錯誤，未實際安裝該上游原包。尚未驗收 macOS／Linux、中途斷電恢復。測試方式見 `tests/`；先打包，來源測試透過根目錄 `tests/run_plugin_test.py` 執行，例如 `python tests/run_plugin_test.py "GitHub Plugin Updater/tests/test_core.py"`；同樣執行 `test_network.py`、`test_prefixed.py`、`test_single.py`、`test_gitea.py`、`test_build.py`；`test_native.py` 使用 `calibre-debug -e` 並將 `CALIBRE_CONFIG_DIRECTORY` 指向 `dist/`。
+Windows、calibre 9.20.0 使用隔離設定與測試清單驗證改名提示、全選及來源綁定。未實測 macOS 或 Linux。

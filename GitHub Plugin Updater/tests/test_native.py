@@ -234,6 +234,35 @@ class NativeTests(unittest.TestCase):
             result = self.run_install()
         self.assertIn('已變更', result['failed'][0])
 
+    def test_renamed_manifest_plugin_is_display_only(self):
+        dialog = ui.UpdaterDialog(None)
+        self.addCleanup(dialog.close)
+        for source in (SOURCE, 'gitea:https://example.org/example/plugins'):
+            remote = dict(self.entry, name='Renamed', source=source, mode='manifest')
+            bindings = {NAME: dict(self.bindings[NAME], source=source)}
+            with patch.object(core, 'release_entries', return_value=[remote]):
+                result = core.check([remote['repo']], bindings)
+            row, = result['rows']
+            self.assertEqual(row['current'], [0, 1])
+            self.assertIn('原名 ' + NAME, row['status'])
+            self.assertFalse(row['installed'] or row['eligible'])
+            self.assertNotIn('Renamed', bindings)
+            dialog.rows = [row]
+            dialog.show_rows()
+            dialog.toggle_all(0)
+            self.assertEqual(dialog.selected(), [])
+
+    def test_rename_requires_unambiguous_source_and_id(self):
+        remote = dict(self.entry, name='Renamed', mode='manifest')
+        local = dict(version=[0, 1], identity=self.bindings[NAME])
+        def plan(installed, bindings):
+            return core.plan(remote, installed, bindings, (9, 20, 0), 'windows')
+        self.assertEqual(plan({NAME: local}, {})['current'], [0, 1])
+        for override in (dict(source='github:other/repo'), dict(id='different')):
+            binding = dict(self.bindings[NAME], **override)
+            self.assertIsNone(plan({NAME: local}, {NAME: binding})['current'])
+        self.assertIsNone(plan({NAME: local, 'Other': local}, {})['current'])
+
     def test_installed_inventory_reads_identity_sha_without_rescanning(self):
         with patch.object(core, 'payload_digest', side_effect=AssertionError('不應掃描內容')):
             current = core.installed_plugins()[NAME]

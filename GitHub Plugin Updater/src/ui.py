@@ -25,7 +25,7 @@ class UpdaterDialog(QDialog):
     def __init__(self, gui):
         super().__init__(gui)
         self.gui = gui
-        self.setWindowTitle(tr('GitHub Plugin Updater 0.3.4'))
+        self.setWindowTitle(tr('GitHub Plugin Updater 0.3.5'))
         self.resize(1000, 650)
         self.prefs = JSONConfig('plugins/github_plugin_updater')
         self.rows, self.process, self.temporary = [], None, None

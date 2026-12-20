@@ -12,7 +12,7 @@ if not Path(config_dir).resolve().is_relative_to(dist):
 app = Application([])
 old = add_plugin(str(dist / 'GitHub Plugin Updater-zh_TW-release.zip'))
 hub = add_plugin(str(dist / 'Plugin Hub.zip'))
-assert old.name == 'GitHub Plugin Updater' and old.version == (0, 3, 4)
+assert old.name == 'GitHub Plugin Updater' and old.version == (0, 3, 5)
 assert hub.name == 'Plugin Hub' and hub.version == (0, 4, 7)
 from calibre_plugins.plugin_hub import ui
 from calibre_plugins.github_plugin_updater import ui as old_ui

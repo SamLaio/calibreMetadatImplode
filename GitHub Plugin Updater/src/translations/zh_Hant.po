@@ -1,5 +1,5 @@
 msgid ""
-msgstr "Project-Id-Version: GitHub Plugin Updater 0.3.4\nLanguage: zh_Hant\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=1; plural=0;\n"
+msgstr "Project-Id-Version: GitHub Plugin Updater 0.3.5\nLanguage: zh_Hant\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=1; plural=0;\n"
 
 msgid "\nAutomatic backups: "
 msgstr "\n自動備份："
@@ -106,8 +106,8 @@ msgstr "安裝後檔案校驗不符。"
 msgid "GitHub API quota exhausted or temporarily rate-limited. Retry after "
 msgstr "GitHub API 額度已用完或暫時限流，請於 "
 
-msgid "GitHub Plugin Updater 0.3.4"
-msgstr "GitHub 外掛更新器 0.3.4"
+msgid "GitHub Plugin Updater 0.3.5"
+msgstr "GitHub 外掛更新器 0.3.5"
 
 msgid "GitHub plugin updates"
 msgstr "GitHub 外掛更新"
@@ -210,6 +210,9 @@ msgstr "發行超過 2000 筆，未完成掃描，不採用部分結果。"
 
 msgid "Multiple stable releases have the same plugin version; cannot select uniquely."
 msgstr "相同外掛版號有多個正式發行，無法唯一配對。"
+
+msgid "Renamed from {name}. Back up settings and upgrade manually."
+msgstr "原名 {name}，請先備份並手動升級"
 
 msgid "Not installed"
 msgstr "未安裝"

@@ -7,7 +7,7 @@ class GitHubPluginUpdater(PreferencesPlugin):
     name = 'GitHub Plugin Updater'
     description = tr('Track GitHub and Gitea release sources, select plugin updates, and optionally back up before installation.')
     author = 'SamLiao & Codex'
-    version = (0, 3, 4)
+    version = (0, 3, 5)
     minimum_calibre_version = (9, 19, 0)
     supported_platforms = ['windows', 'osx', 'linux']
     category = 'Advanced'

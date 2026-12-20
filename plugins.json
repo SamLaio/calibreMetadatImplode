@@ -150,7 +150,7 @@
       "version": [
         0,
         3,
-        4
+        5
       ],
       "minimum_calibre_version": [
         9,
@@ -164,9 +164,9 @@
       ],
       "id": "samlaio.github-plugin-updater",
       "asset": "GitHub Plugin Updater-zh_TW-release.zip",
-      "size": 73544,
-      "sha256": "0fe4737ef9737160712b0e2bf3e22ed8213154f9bec62b02198bb463b970a63a",
-      "package_sha256": "6609f154e1e5d69ee840cfa37e5ce642623d99c83537798adb49d610691f037a"
+      "size": 73910,
+      "sha256": "81c4ee3afde57902c244106c181f04612c67aaef09adfd84b04892b74b22b8f2",
+      "package_sha256": "8db141ee49eabadf27816fc6e7da243be8d0472b3ce440d28c80bd083855291e"
     },
     {
       "name": "Plugin Hub",

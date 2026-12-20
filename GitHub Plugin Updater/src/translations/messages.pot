@@ -106,7 +106,7 @@ msgstr ""
 msgid "GitHub API quota exhausted or temporarily rate-limited. Retry after "
 msgstr ""
 
-msgid "GitHub Plugin Updater 0.3.4"
+msgid "GitHub Plugin Updater 0.3.5"
 msgstr ""
 
 msgid "GitHub plugin updates"
@@ -209,6 +209,9 @@ msgid "More than 2000 releases; scan incomplete, partial results are not used."
 msgstr ""
 
 msgid "Multiple stable releases have the same plugin version; cannot select uniquely."
+msgstr ""
+
+msgid "Renamed from {name}. Back up settings and upgrade manually."
 msgstr ""
 
 msgid "Not installed"
