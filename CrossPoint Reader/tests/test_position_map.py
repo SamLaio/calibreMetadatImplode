@@ -42,7 +42,7 @@ def write_fixture(path, *, long=True, first_prefix='', stale=False, indented=Fal
     def xhtml(body):
         return ('<html xmlns="http://www.w3.org/1999/xhtml" '
                 'xmlns:epub="http://www.idpf.org/2007/ops"><head><title>Fixture</title></head>'
-                '<body>' + indent + body + indent + '</body></html>')
+                '<body id="start">' + indent + body + indent + '</body></html>')
 
     with ZipFile(path, 'w') as epub:
         epub.writestr('mimetype', 'application/epub+zip', compress_type=ZIP_STORED)
@@ -74,7 +74,7 @@ def write_fixture(path, *, long=True, first_prefix='', stale=False, indented=Fal
                          r'<\1opf:\2', opf)
         epub.writestr('OPS/book.opf', opf)
         epub.writestr('OPS/nav.xhtml', xhtml('<nav epub:type="toc"><ol>'
-                      '<li><a href="first.xhtml">First</a></li>'
+                      '<li><a href="first.xhtml#start">First</a></li>'
                       '<li><a href="next.xhtml">Next</a></li></ol></nav>'))
         epub.writestr('OPS/first.xhtml', xhtml('<main>' + heading + first_prefix + paragraph + filler + '</main>'))
         epub.writestr('OPS/next.xhtml', xhtml('<h1>Next chapter</h1><p>The next chapter opens here.</p>'))
@@ -194,6 +194,8 @@ class PositionMapTest(unittest.TestCase):
         self.assertEqual(position_map['status'], 'mapped')
         self.assert_ranges(position_map, source, optimized)
         self.assertGreater(len(optimized), 2)
+        with ZipFile(self.output) as output:
+            self.assertIn(b'href="first.xhtml#start"', output.read('OPS/nav.xhtml'))
 
         _, second_start, _ = position_map['spine'][1]
         second_fragment = (0, *anchor_at(position_map['sourceText'][0], second_start + 13))

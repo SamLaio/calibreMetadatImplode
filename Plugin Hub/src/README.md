@@ -1,5 +1,7 @@
 # Plugin Hub（外掛中心）
 
+[查看操作步驟與介面截圖](https://github.com/SamLaio/calibreMetadatImplode/blob/main/Plugin%20Hub/README.md)
+
 **0.4.9** · SamLiao & Codex · GPL v3 · calibre 9.19.0 以上
 
 從 calibre 官方索引、GitHub 與 Gitea 搜尋及安裝外掛。可分別指定追蹤來源，檢查安裝內容是否變更，並依設定保留備份。由本倉庫自行開發，直接追蹤發行來源的構想參考 [Obtainium](https://github.com/ImranR98/Obtainium)。
@@ -52,6 +54,12 @@ Plugin Hub 是獨立外掛，可與 GitHub Plugin Updater 並存。原更新器�
 - 點選已安裝外掛名稱，按「查看／切換來源」。選「只追蹤」不替換檔案，下次勾選更新即套用已選來源。「替換並追蹤此來源」可重裝、降級或換源。
 - 上次安裝來源取自本工具的安裝紀錄。缺少安裝紀錄時，若本機 ZIP 的 SHA-256 與本庫 GitHub 或 Gitea 清單的同名套件完全一致，顯示「本庫（雜湊匹配）」。僅供辨識，不改動安裝紀錄或更新來源。舊綁定只表示追蹤來源。官方欄的 ✓ 表示官方安裝紀錄相符，○ 表示其他來源，△ 表示無法確認安裝來源。這三種情況均有官方同名項目。✕ 表示未收錄，? 表示無法查詢。
 - **!** 表示本機檔案與上次基準不符，仍可勾選更新，成功後重設摘要。點選該列並按「查看／切換來源」，可接受目前內容或查看候選來源。接受新基準不會把修改版認定為原來源的套件。
+
+## 本倉庫的兩站更新清單
+
+GitHub 與 Gitea 提供同一批外掛。以 GitHub `v1.4.0` 和 Gitea `v1.4.0.1` 為例，末尾的 `.1` 只用來區分 Gitea 發行版。更新器比較各外掛自己的版號和內容摘要。只改包內說明也可能顯示同版內容不同。
+
+每站根目錄快照與正式發行附件均稱為 `plugins.json`。GitHub 使用 `dist/plugins.json`，Gitea 使用 `dist/gitea/plugins.json`。更新器讀取所選站台的正式發行附件。詳見[來源設定與發布步驟](./SOURCE_GUIDE.md#三發布與加入來源)及[清單規格](./MANIFEST.md)。
 
 ## 無清單的外部來源
 

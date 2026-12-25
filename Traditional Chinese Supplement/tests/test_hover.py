@@ -75,10 +75,25 @@ class HoverTests(unittest.TestCase):
             self.assertIn('最上層', buttons['展平目錄(&F)'].toolTip())
 
     def test_preference_panels_have_no_remaining_english_help(self):
+        translator = ui.TranslationFilter()
+        self.addCleanup(translator.stop)
+        with patch.object(ui, 'get_lang', return_value='zh_TW'):
+            translator.start()
         for name in ('look_feel', 'adding', 'behavior', 'search', 'metadata_sources', 'tweaks'):
             with self.subTest(panel=name):
                 module = importlib.import_module('calibre.gui2.preferences.' + name)
                 panel = module.ConfigWidget()
+                if name == 'look_feel':
+                    shortcut = panel.findChild(QWidget, 'fs_help_msg').text()
+                    self.assertEqual(shortcut % 'Ctrl+F11', '可按 Ctrl+F11 鍵切換全螢幕模式。')
+                    self.assertEqual(panel.findChild(QWidget, 'tb_hierarchy_separator_label').text(), '所選分類的階層分隔符號(&L)：')
+                    self.assertEqual(panel.findChild(QWidget, 'opt_cover_grid_book_look').text(), '以實體書樣式顯示封面(&Y)')
+                    self.assertEqual(panel.findChild(QWidget, 'book_look_shadow_label').text(), '書籍陰影濃度(&S)：')
+                elif name == 'adding':
+                    self.assertIn('選擇不加入的檔案也會刪除', panel.label_2.text())
+                    self.assertIn('只將檔案副本放入此資料夾', panel.label_2.text())
+                elif name == 'behavior':
+                    self.assertEqual(panel.reset_confirmation_button.text(), '管理已停用的確認對話框(&C)…')
                 widgets = [panel, *panel.findChildren(QWidget)]
                 for widget in widgets:
                     translate_widget(widget)

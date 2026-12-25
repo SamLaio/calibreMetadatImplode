@@ -29,7 +29,7 @@ class CrossPointDevice(DeviceConfig, DevicePlugin):
     description = tr("CrossPoint Reader wireless device")
     supported_platforms = ['windows', 'osx', 'linux']
     author = 'CrossPoint Reader'
-    version = (0, 2, 8, 2)
+    version = (0, 2, 10, 1)
     minimum_calibre_version = (9, 19, 0)
 
     # Invalid USB vendor info to avoid USB scans matching.
@@ -37,8 +37,8 @@ class CrossPointDevice(DeviceConfig, DevicePlugin):
     PRODUCT_ID = [0xFFFF]
     BCD = [0xFFFF]
 
-    FORMATS = ['epub']
-    ALL_FORMATS = ['epub']
+    FORMATS = ['epub', 'xtc', 'xtch']
+    ALL_FORMATS = ['epub', 'xtc', 'xtch']
     SUPPORTS_SUB_DIRS = True
     MUST_READ_METADATA = False
     MANAGES_DEVICE_PRESENCE = True
@@ -52,6 +52,7 @@ class CrossPointDevice(DeviceConfig, DevicePlugin):
         super().__init__(path)
         self.is_connected = False
         self._running = True
+        self._eject_misses = None
         self._last_presence_check = 0.0
         self._retry_at = 0.0
         self.device_host = None
@@ -71,10 +72,6 @@ class CrossPointDevice(DeviceConfig, DevicePlugin):
 
     # Device discovery / presence
     def _discover(self):
-        now = time.monotonic()
-        if now - self.last_discovery < 2.0:
-            return None, None
-        self.last_discovery = now
         host, port = ws_client.discover_device(
             timeout=1.0,
             debug=PREFS['debug'],
@@ -118,10 +115,19 @@ class CrossPointDevice(DeviceConfig, DevicePlugin):
                 return None
             self._last_presence_check = now
             return self
-        if not force_refresh and now < self._retry_at:
+        if now - self.last_discovery < 2.0:
+            return None
+        if (not force_refresh or self._eject_misses is not None) and now < self._retry_at:
             return None
         self._debug_enabled = PREFS['debug']
+        self.last_discovery = now
         host, port = self._discover()
+        if self._eject_misses is not None:
+            # 只計算實際探索，避免把節流或單次遺失的 UDP 回覆當成離線。
+            self._eject_misses = 0 if host else self._eject_misses + 1
+            if self._eject_misses >= 2:
+                self._eject_misses = None
+            return None
         if not host:
             return None
         self.device_host, self.device_port = host, port
@@ -241,7 +247,7 @@ class CrossPointDevice(DeviceConfig, DevicePlugin):
         config_widget.save()
 
     def _list_files_recursive(self, path='/'):
-        """Return a flat list of (lpath, size) for all EPUB files on device."""
+        """Return a flat list of (lpath, size) for all book files on device."""
         results = []
         try:
             entries = self._read_file_entries(path)
@@ -258,7 +264,7 @@ class CrossPointDevice(DeviceConfig, DevicePlugin):
                 entry_path = path + '/' + name
             if entry.get('isDirectory'):
                 results.extend(self._list_files_recursive(entry_path))
-            elif entry.get('isEpub'):
+            elif entry.get('isEpub') or os.path.splitext(name)[1].lstrip('.').lower() in self.FORMATS:
                 results.append((entry_path, entry.get('size', 0)))
         return results
 
@@ -300,7 +306,7 @@ class CrossPointDevice(DeviceConfig, DevicePlugin):
                                 [(key, mc.entry_from_metadata(size, m))])
             # Last resort, opt-in: download the EPUB to read its exact identity,
             # for library books whose on-device filename doesn't match the title.
-            if meta is None and fetch_metadata:
+            if meta is None and fetch_metadata and lpath.lower().endswith('.epub'):
                 m = self._fetch_epub_identity(lpath)
                 if m is not None:
                     meta = m
@@ -483,17 +489,20 @@ class CrossPointDevice(DeviceConfig, DevicePlugin):
         if base_path != '/' and base_path.endswith('/'):
             base_path = base_path[:-1]
 
-        optimize_enabled = bool(PREFS['optimize'])
+        epub_count = 0
+        if PREFS['optimize']:
+            names = tuple(names)
+            epub_count = sum(os.path.splitext(name)[1].lower() == '.epub' for name in names)
         opt_profile = None
         summary_ui = None
-        if optimize_enabled:
+        if epub_count:
             from .optimizer import resolve_profile
             _, opt_profile = resolve_profile(PREFS['device_target'], self.device_model)
             # Open the live optimizer dialog up-front so the user sees steps stream.
             try:
                 from . import summary as summary_ui
                 summary_ui.begin(tr("Optimizing %d book(s) for %s…") % (
-                    len(files), opt_profile['label']))
+                    epub_count, opt_profile['label']))
             except Exception as exc:
                 summary_ui = None
                 self._log(tr("[CrossPoint] could not open optimizer dialog: {0}").format(exc))
@@ -543,7 +552,7 @@ class CrossPointDevice(DeviceConfig, DevicePlugin):
             # Optionally optimize the EPUB to a temp file before uploading.
             send_path = filepath
             opt_temp = None
-            if optimize_enabled and filepath.lower().endswith('.epub'):
+            if epub_count and filepath.lower().endswith('.epub'):
                 step_cb = summary_ui.step if summary_ui is not None else None
                 opt_temp, summary = self._optimize_book(filepath, opt_profile,
                                                         step_cb=step_cb)
@@ -901,16 +910,18 @@ class CrossPointDevice(DeviceConfig, DevicePlugin):
 
 
     def eject(self):
-        self.stop_plugin()
+        self._clear_connection()
+        self._eject_misses = 0
 
     def is_dynamically_controllable(self):
         return 'crosspoint'
 
     def is_running(self):
-        return self._running
+        return self._running and self._eject_misses is None
 
     def start_plugin(self):
         self._running = True
+        self._eject_misses = None
         self._retry_at = self.last_discovery = 0.0
 
     def stop_plugin(self):

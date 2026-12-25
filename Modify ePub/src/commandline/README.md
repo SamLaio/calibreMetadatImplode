@@ -1,6 +1,6 @@
 ## 從命令列執行 Modify ePub
 
-`me.py` 可直接修改磁碟上的 EPUB，無需先加入書庫。請先安裝 calibre 與本倉庫的 Modify ePub **1.8.11**；最低 calibre 為 **3.48.0**。腳本會載入已安裝的外掛。
+`me.py` 可直接修改磁碟上的 EPUB，無需先加入書庫。請先安裝 calibre 與本倉庫的 Modify ePub **1.8.15.1**；最低 calibre 為 **3.48.0**。腳本會載入已安裝的外掛。
 
 ### 查看選項
 

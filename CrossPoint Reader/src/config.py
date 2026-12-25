@@ -74,7 +74,7 @@ class CrossPointConfigWidget(QWidget):
         self.socket_timeout.setRange(5, 300)
         self.socket_timeout.setSuffix(tr(" s"))
         self.debug = QCheckBox(tr("Enable debug logging"), self)
-        self.fetch_metadata = QCheckBox(tr("Fetch metadata for side-loaded books (downloads each once on connect)"), self)
+        self.fetch_metadata = QCheckBox(tr("Fetch metadata for side-loaded EPUBs (downloads unmatched files once on connect)"), self)
         self.send_to_root = QCheckBox(tr("Send to root (ignore any template)"), self)
         self.overwrite_existing = QCheckBox(tr("Overwrite file if it already exists on the device"), self)
 

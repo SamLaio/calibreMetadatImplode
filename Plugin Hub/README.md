@@ -65,6 +65,12 @@ Plugin Hub 是獨立外掛，可與 GitHub Plugin Updater 並存。原更新器�
 
 外掛中心的已安裝清單。選取一列可查看或切換來源，左側核取方塊用於批次操作。
 
+## 本倉庫的兩站更新清單
+
+GitHub 與 Gitea 提供同一批外掛。以 GitHub `v1.4.0` 和 Gitea `v1.4.0.1` 為例，末尾的 `.1` 只用來區分 Gitea 發行版。更新器比較各外掛自己的版號和內容摘要。只改包內說明也可能顯示同版內容不同。
+
+每站根目錄快照與正式發行附件均稱為 `plugins.json`。GitHub 使用 `dist/plugins.json`，Gitea 使用 `dist/gitea/plugins.json`。更新器讀取所選站台的正式發行附件。詳見[來源設定與發布步驟](./SOURCE_GUIDE.md#三發布與加入來源)及[清單規格](./MANIFEST.md)。
+
 ## 無清單的外部來源
 
 在「管理來源」貼上倉庫網址即可。支援 TradSimpChinese 的版號檔名、NLCISBNPlugin 的日期標籤與 calibre-xtc 的外層目錄。無清單且未命中特殊規則時，檢查更新會下載唯一的 ZIP 附件（上限 32 MiB），只讀取程式宣告，不執行外掛。多個 ZIP 或動態產生名稱與版號時可能需要另設配對規則。

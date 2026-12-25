@@ -143,3 +143,56 @@ HOVER_TEXT.update({
     '<p>Export the current stored template to a file. The file contains\nthe name, the template, and the documentation.</p>': '將目前的儲存範本匯出到檔案，包含名稱、範本與說明文件。',
     'Open a template tester dialog to use a template to test stored templates': '開啟範本測試視窗，使用範本來測試儲存範本',
 })
+
+# calibre 9.21
+HOVER_TEXT.update({
+    '<p>Check this box to make Quickview show books only in the\ncurrent Virtual library. If unchecked, Quickview ignores Virtual libraries.</p>':
+        '<p>勾選後，快速檢視只顯示目前虛擬書庫中的書籍。取消勾選後，快速檢視會忽略虛擬書庫的限制。</p>',
+    '<p>Check this box to make Quickview change the column being examined\nwhen the column in the book list is changed using the cursor arrow keys. If\nunchecked then only row changes are taken into account.</p>':
+        '<p>勾選後，用方向鍵切換書籍清單中的欄位時，快速檢視也會切換檢視的欄位。取消勾選後，只有切換書籍列時才會更新。</p>',
+    "<p>Check the box for an item if it is to be displayed as a\nhierarchical tree in the Tag browser. For example, if you check\n'tags' then tags of the form 'Mystery.English'\nand 'Mystery.Thriller' will be displayed with English and Thriller\nboth under 'Mystery'. If 'tags' is not checked\nthen the tags will be displayed each on their own line. The separator between\nthe levels, the period by default, can be chosen for each category below the\nlist.</p>\n<p>The categories 'authors', 'publisher', 'news', 'formats', and 'rating'\ncannot be hierarchical.</p>\n<p>User categories are always hierarchical and so do not appear in this list.</p>":
+        '<p>在標籤瀏覽器中，勾選的分類會以樹狀階層顯示。例如勾選「標籤」後，Mystery.English 和 Mystery.Thriller 會在 Mystery 底下分別顯示為 English 和 Thriller。若未勾選，每個標籤會各佔一列。可在清單下方為各分類選擇階層分隔符號，預設為半形句點（.）。</p>'
+        '<p>作者、出版社、新聞、格式和評分不支援階層顯示。</p><p>使用者分類一律以階層顯示，因此不列在此處。</p>',
+    "<p>The text that separates the levels of the items in the\ncategory selected above. For example, if the separator for 'tags' is ' / ' then\nthe tag 'Fiction / Fantasy / Urban' is displayed as Urban under Fantasy under\nFiction. Choose a separator that does not otherwise occur in the names of the\nitems, as names that contain it are split at every occurrence. The separators\nwith spaces around them are needed for names that have spaces around the\nseparator, such as the BISAC subject headings.</p>\n<p>Searches using a leading period to match an item and its children, such\nas tags:\"=.Fiction\", use the separator of the searched category.</p>":
+        '<p>設定上方所選分類的階層分隔符號。例如將「標籤」的分隔符號設為「 / 」，標籤「Fiction / Fantasy / Urban」就會在 Fiction 下顯示 Fantasy，再於 Fantasy 下顯示 Urban。'
+        '名稱中每次出現分隔符號都會切分階層，請選擇不會用於其他用途的符號。若名稱中的分隔符號前後有空格（例如 BISAC 主題標目），請選擇前後含空格的分隔符號。</p>'
+        '<p>以半形句點開頭來搜尋項目及其子項目時（例如 tags:"=.Fiction"），會使用搜尋對象所屬分類的分隔符號。</p>',
+    '<p>Choose how Tag browser subcategories are displayed when\nthere are more items than the limit. Select by first\nletter to see an A, B, C list. Choose partitioned to\nhave a list of fixed-sized groups. Set to disabled\nif you never want subcategories. Note that by first letter is only\nused when sorting by name. When sorting by number of books or average\nrating, partitioned is always used.</p>':
+        '<p>設定標籤瀏覽器的項目超過上限時，如何顯示子分類。依首字母分組會列出 A、B、C 等字母，分割則按固定項目數分組。若一律不顯示子分類，請選擇停用。'
+        '只有依名稱排序時才能按首字母分組。依書籍數量或平均評分排序時，一律按固定項目數分組。</p>',
+    '<p>If a Tag browser category has more than this number of items, it is divided\nup into subcategories. If the partition method is set to disable, this value is ignored.\nSet to zero to disable partitioning.</p>':
+        '<p>標籤瀏覽器中，分類的項目數超過此值時會分成子分類。若分割方式設為停用，則忽略此值。設為 0 可停用分割。</p>',
+    'Enter the URL to search. It should contain the string {author}\nwhich will be replaced by the author name. For example,\nhttps://www.google.com/search?q={author}. Note: the author name is already URL-encoded.':
+        '請輸入搜尋網址，網址須包含 {author}，例如 https://www.google.com/search?q={author}。\n搜尋時會將這個預留位置替換為已完成網址編碼的作者姓名。',
+    'Draw the covers so that they look like physical books, with a shaded spine, rounded page edges and a drop shadow. The cover files are not changed.':
+        '以實體書樣式顯示封面，加上書脊明暗效果、圓弧狀的書頁邊緣與投影。封面檔案不會變更。',
+    'How dark the shadow under covers drawn as books is. The shadow is most visible on a light background. Zero means no shadow.':
+        '設定以實體書樣式顯示封面時，書籍下方陰影的濃度。陰影在淺色背景下最明顯。設為 0 則不顯示陰影。',
+    'By default, calibre will automatically add only known e-book files.\nThis option tells calibre to add all file types, except those\nthat have been explicitly ignored below.\n\nNote that if any of the "Rules to filter added files" in the\n"Adding actions" tab match a file, the first matching rule decides\nwhether the file is added, even if its extension is ignored below.\nThis option and the list of ignored extensions are used only\nfor files that match no rule.':
+        '預設只會自動加入 calibre 能辨識的電子書檔案。勾選後，除了下方指定要忽略的副檔名，所有類型的檔案都會自動加入。\n\n'
+        '若檔案符合「加入動作」分頁中「過濾加入檔案的規則」的任何一條規則，會由第一條符合的規則決定是否加入，即使下方已指定忽略該副檔名也一樣。只有在檔案不符合任何規則時，才會套用此選項與忽略副檔名清單。',
+    'If set, this option will cause calibre to check if a file\n being automatically added is already in the calibre library.\n If it is, a message will pop up asking you whether\n you want to add it anyway. Note that the file is removed\n from the folder before you are asked, so if you choose\n not to add it, it is discarded.':
+        '勾選後，自動加入檔案時會先檢查 calibre 書庫中是否已有相同檔案。若有，會詢問您是否仍要加入。\n請注意，詢問前就會先從資料夾移除檔案。若選擇不加入，檔案就會被丟棄。',
+    '<p>Auto-merge: If books with similar titles and authors are found, merge the incoming formats automatically into existing book records. The box to the right controls what happens when an existing record already has the incoming format. Note that this option also affects the Copy to library action.</p>\n<p>Title match ignores leading indefinite articles ("the", "a", "an"), punctuation, case, etc. Every author of the incoming book must also be an author of the existing book, ignoring case and order. The existing book may have additional authors. If you choose to overwrite duplicate formats, the existing file can be replaced even when the author lists differ.</p>':
+        '<p>自動合併會在找到書名與作者相近的書籍時，將新加入的格式併入現有書籍記錄。若已有相同格式，處理方式由右側的選項決定。此設定也會影響「複製到書庫」動作。</p>'
+        '<p>比對書名時會忽略開頭的冠詞（the、a、an）、標點符號、大小寫等。新書的每位作者都必須列在現有書籍的作者名單中，比對時會忽略大小寫和排列順序。現有書籍可以有其他作者。若選擇覆寫重複格式，即使作者名單不同，現有檔案仍可能遭到覆寫。</p>',
+    'Auto-merge: If books with similar titles and authors are found, merge the incoming formats (files) automatically into\nexisting book records. This box controls what happens when an existing record already has\nthe incoming format:\n\nIgnore duplicate incoming formats - means that existing formats in your calibre library will not be replaced\nOverwrite existing duplicate formats - means that existing formats in your calibre library will be replaced\nCreate new record if there are duplicate formats - means that if any incoming format already exists, a new book entry containing all the incoming formats will be created\n\nTitle matching ignores leading indefinite articles ("the", "a", "an"), punctuation, case, etc.\nEvery author of the incoming book must also be an author of the existing book, ignoring case and order.\nThe existing book may have additional authors. If you choose to overwrite duplicate formats,\nthe existing file can be replaced even when the author lists differ.':
+        '自動合併會在找到書名與作者相近的書籍時，將新加入的格式（檔案）併入現有書籍記錄。\n若已有相同格式，請在這裡選擇處理方式。\n\n'
+        '忽略新加入的重複格式，保留書庫中現有的檔案。\n'
+        '覆寫現有的重複格式，以新檔案取代書庫中現有的檔案。\n'
+        '若有重複格式則建立新記錄。只要任何一種格式已存在，\n就會建立一筆包含本次加入的所有格式的新書籍記錄。\n\n'
+        '比對書名時會忽略開頭的冠詞（the、a、an）、標點符號、大小寫等。\n'
+        '新書的每位作者都必須列在現有書籍的作者名單中，比對時會忽略大小寫和排列順序。\n'
+        '現有書籍可以有其他作者。若選擇覆寫重複格式，即使作者名單不同，現有檔案仍可能遭到覆寫。',
+    '<p>You can specify rules to add/ignore files here. These will be used when recursively adding books from folders and when automatically adding books.':
+        '<p>在此設定要加入或忽略哪些檔案的規則。從資料夾及其所有子資料夾加入書籍，或自動加入書籍時，都會套用這些規則。</p>',
+    "Set the default timeout for network fetches by plugins that use this setting. calibre's own network operations use their own timeouts.":
+        '設定採用此選項的外掛透過網路取得資料時的預設逾時時間。\ncalibre 本身的網路操作各有自己的逾時設定。',
+    "<p>Hierarchical items are separated by periods, or\n                  by the separator chosen for 'Saved Searches' in Preferences /\n                  Look & feel / Tag browser / Hierarchy and searching.\n                  Changing this box will also change the 'Saved Searches' box\n                  in Preferences / Look & feel / Tag browser /\n                  Hierarchy and searching</p>":
+        '<p>階層項目以半形句點（.）分隔，或使用「偏好設定／介面外觀／標籤瀏覽器／階層與搜尋」中為「已儲存的搜尋」選擇的分隔符號。變更此選項也會同步變更該處「已儲存的搜尋」的勾選狀態。</p>',
+    '<p>Normally, the metadata download system will keep only a single result without an ISBN per metadata source. Results with different ISBNs are kept separately, unless they have the same title and authors. This option will cause it to keep all results without an ISBN returned from every metadata source. Useful if you only use one or two sources and want to select individual results from them by hand. Note that results with identical title/author/identifiers are still merged, and that sources that prefer results with ISBNs will still ignore their results without an ISBN if they also returned results with an ISBN.':
+        '<p>下載中繼資料時，預設每個來源只保留一筆沒有 ISBN 的結果。ISBN 不同的結果會分開保留，除非書名和作者都相同。勾選後，會保留各來源傳回的所有無 ISBN 結果，適合只用一兩個來源且想手動挑選結果的人。</p>'
+        '<p>書名、作者和識別碼都相同的結果仍會合併。若來源優先採用有 ISBN 的結果，且同時傳回有 ISBN 和沒有 ISBN 的結果，仍會忽略沒有 ISBN 的結果。</p>',
+    '<p>Sources that use the shared browser, such as Amazon, are allowed at least 120 seconds after the first match, as the browser can take a while to start.':
+        '<p>瀏覽器啟動需要時間，因此對於 Amazon 等使用共用瀏覽器的來源，找到第一筆符合的結果後，至少會再等候 120 秒。</p>',
+})

@@ -1,32 +1,23 @@
-import json
 import re
 
-COLUMN_LABEL = "hardcover_lists"
+from calibre.utils.localization import get_lang
+
 COLUMN_KEY = "#hardcover_lists"
-COLUMN_NAME = "Hardcover Lists"
 BOOK_DETAILS_PREF = "book_display_fields"
+TRANSLATED_COLUMNS_PREF = "hardcover_sync_translated_columns"
 
 TEXT_DISPLAY = {"description": ""}
 
-RATING_COLUMN_LABEL = "hc_rating"
 RATING_COLUMN_KEY = "#hc_rating"
-RATING_COLUMN_NAME = "Rating"
 RATING_DISPLAY = {"allow_half_stars": True}
 
-REVIEW_COLUMN_LABEL = "review"
 REVIEW_COLUMN_KEY = "#review"
-REVIEW_COLUMN_NAME = "Review"
 # A long-text (comments-style) column rendered as HTML, matching the column a
 # user would create by hand for reviews.
 REVIEW_DISPLAY = {"interpret_as": "html", "heading_position": "hide"}
 
-NOTES_COLUMN_LABEL = "hc_notes"
 NOTES_COLUMN_KEY = "#hc_notes"
-NOTES_COLUMN_NAME = "Notes"
-
-QUOTES_COLUMN_LABEL = "hc_quotes"
 QUOTES_COLUMN_KEY = "#hc_quotes"
-QUOTES_COLUMN_NAME = "Quotes"
 
 # A long-text column shown as plain text, with the comments-style editor. Used
 # for the Notes and Quotes columns, which can hold multiple journal entries.
@@ -69,9 +60,7 @@ def format_quote_entry(entry: str, page) -> str:
     return f"p{page}: {entry}"
 
 
-STATUS_COLUMN_LABEL = "hc_status"
 STATUS_COLUMN_KEY = "#hc_status"
-STATUS_COLUMN_NAME = "Status"
 # Hardcover user_book_statuses, in shelf order. The ids are stable on the API.
 STATUS_VALUES = (
     (1, "Want to Read"),
@@ -188,251 +177,87 @@ def _db(gui):
 
 def _existing_custom_column(db, label):
     query = db.backend.execute(
-        "SELECT id, label, datatype, is_multiple, display "
+        "SELECT id, name, datatype, is_multiple "
         "FROM custom_columns WHERE label=?",
         (label,),
     )
     row = next(iter(query), None)
     if row is None:
         return None
-    try:
-        display = json.loads(row[4]) if row[4] else {}
-    except (TypeError, ValueError):
-        display = {}
     return {
         "num": row[0],
-        "label": row[1],
+        "name": row[1],
         "datatype": row[2],
         "is_multiple": bool(row[3]),
-        "display": display,
     }
 
 
-def _delete_column(db, label):
-    try:
-        db.delete_custom_column(label=label)
-    except KeyError:
-        db.backend.delete_custom_column(label=label)
+def has_lists_column(db) -> bool:
+    if db is None:
+        return False
+    field = db.field_metadata.get(COLUMN_KEY)
+    return bool(field and field["datatype"] == "text" and field["is_multiple"])
 
 
-def _migrate_column_to_tags(db, gui) -> bool:
-    from .lists import lists_text_to_field_value, normalize_lists_display
+def _ensure_column(gui, key, default, translated, datatype, display) -> bool:
+    db = _db(gui)
+    label = key[1:]
+    multiple = key == COLUMN_KEY
+    existing = _existing_custom_column(db, label)
+    # calibre 延後到重啟才刪欄，同名重建會失敗並遺失原資料。
+    if existing and (
+        existing["datatype"] != datatype
+        or existing["is_multiple"] != multiple
+        or existing["name"] != default
+    ):
+        return False
 
-    saved = {}
-    for book_id in db.all_book_ids():
-        value = db.field_for(COLUMN_KEY, book_id)
-        text = normalize_lists_display(value)
-        if text:
-            saved[book_id] = text
+    name = default
+    if get_lang().lower().replace("-", "_") in ("zh_tw", "zh_hant", "zh_hant_tw"):
+        # 使用者可能已將翻譯過的標題改回英文。重建的欄位則有新編號。
+        done = db.pref(TRANSLATED_COLUMNS_PREF) or {}
+        if existing and done.get(key) == existing["num"]:
+            return False
+        conflict = db.backend.execute("SELECT 1 FROM custom_columns WHERE name=?", (translated,))
+        if not next(iter(conflict), None):
+            name = translated
 
-    _delete_column(db, COLUMN_LABEL)
-    db.create_custom_column(
-        COLUMN_LABEL, COLUMN_NAME, "text", True, display=TEXT_DISPLAY
-    )
-
-    updates = {
-        book_id: lists_text_to_field_value(text)
-        for book_id, text in saved.items()
-    }
-    if updates:
-        db.set_field(COLUMN_KEY, updates)
+    if existing is None:
+        num = db.create_custom_column(label, name, datatype, multiple, display=dict(display))
+        _ensure_key_in_book_details(db, key)
+    elif name != default:
+        num = existing["num"]
+        db.set_custom_column_metadata(num, name=name)
+    else:
+        return False
+    if name == translated:
+        db.set_pref(TRANSLATED_COLUMNS_PREF, {**done, key: num})
     gui.library_view.model().reset()
     return True
 
 
 def ensure_hardcover_lists_column(gui) -> bool:
-    """Ensure the Hardcover Lists tags-like column exists and is shown in book details."""
-    db = _db(gui)
-    changed = False
-
-    display = _existing_custom_column(db, "hardcover_lists_view")
-    if display is not None:
-        _delete_column(db, "hardcover_lists_view")
-        changed = True
-
-    existing = _existing_custom_column(db, COLUMN_LABEL)
-    if existing is None:
-        db.create_custom_column(
-            COLUMN_LABEL, COLUMN_NAME, "text", True, display=TEXT_DISPLAY
-        )
-        changed = True
-    elif existing["datatype"] != "text":
-        _delete_column(db, COLUMN_LABEL)
-        db.create_custom_column(
-            COLUMN_LABEL, COLUMN_NAME, "text", True, display=TEXT_DISPLAY
-        )
-        changed = True
-    elif not existing["is_multiple"]:
-        changed = _migrate_column_to_tags(db, gui) or changed
-
-    if _ensure_field_in_book_details(db):
-        changed = True
-
-    if changed:
-        gui.library_view.model().reset()
-    return changed
-
-
-def _enable_half_stars(db, existing) -> bool:
-    """Turn on half stars for an existing rating column that lacks it."""
-    if existing.get("display", {}).get("allow_half_stars"):
-        return False
-    display = dict(existing.get("display") or {})
-    display["allow_half_stars"] = True
-    db.set_custom_column_metadata(existing["num"], display=display)
-    return True
+    return _ensure_column(gui, COLUMN_KEY, "Hardcover Lists", "Hardcover 書單", "text", TEXT_DISPLAY)
 
 
 def ensure_hc_rating_column(gui) -> bool:
-    """Ensure the hc_rating star column (with half stars) exists."""
-    db = _db(gui)
-    changed = False
-
-    existing = _existing_custom_column(db, RATING_COLUMN_LABEL)
-    if existing is None:
-        db.create_custom_column(
-            RATING_COLUMN_LABEL,
-            RATING_COLUMN_NAME,
-            "rating",
-            False,
-            display=dict(RATING_DISPLAY),
-        )
-        changed = True
-    elif existing["datatype"] != "rating":
-        _delete_column(db, RATING_COLUMN_LABEL)
-        db.create_custom_column(
-            RATING_COLUMN_LABEL,
-            RATING_COLUMN_NAME,
-            "rating",
-            False,
-            display=dict(RATING_DISPLAY),
-        )
-        changed = True
-    elif _enable_half_stars(db, existing):
-        changed = True
-
-    if _ensure_key_in_book_details(db, RATING_COLUMN_KEY):
-        changed = True
-
-    if changed:
-        gui.library_view.model().reset()
-    return changed
+    return _ensure_column(gui, RATING_COLUMN_KEY, "Rating", "Hardcover 評分", "rating", RATING_DISPLAY)
 
 
 def ensure_hc_review_column(gui) -> bool:
-    """Ensure a long-text Review column exists, without touching an existing one.
-
-    Reviews sync to the ``#review`` column. If the user already has one (any
-    long-text/comments column with that label), we leave its settings alone and
-    only create the column when it is missing. Also removes the obsolete
-    ``hc_review`` column from earlier builds.
-    """
-    db = _db(gui)
-    changed = False
-
-    if _existing_custom_column(db, "hc_review") is not None:
-        _delete_column(db, "hc_review")
-        fieldlist = list(db.pref(BOOK_DETAILS_PREF) or ())
-        if any(field == "#hc_review" for field, _ in fieldlist):
-            db.set_pref(
-                BOOK_DETAILS_PREF,
-                [
-                    (field, show)
-                    for field, show in fieldlist
-                    if field != "#hc_review"
-                ],
-            )
-        changed = True
-
-    existing = _existing_custom_column(db, REVIEW_COLUMN_LABEL)
-    if existing is None:
-        db.create_custom_column(
-            REVIEW_COLUMN_LABEL,
-            REVIEW_COLUMN_NAME,
-            "comments",
-            False,
-            display=dict(REVIEW_DISPLAY),
-        )
-        _ensure_key_in_book_details(db, REVIEW_COLUMN_KEY)
-        changed = True
-
-    if changed:
-        gui.library_view.model().reset()
-    return changed
+    return _ensure_column(gui, REVIEW_COLUMN_KEY, "Review", "書評", "comments", REVIEW_DISPLAY)
 
 
 def ensure_hc_status_column(gui) -> bool:
-    """Ensure the hc_status enumeration column exists and shows in book details."""
-    db = _db(gui)
-    changed = False
-
-    existing = _existing_custom_column(db, STATUS_COLUMN_LABEL)
-    if existing is None:
-        db.create_custom_column(
-            STATUS_COLUMN_LABEL,
-            STATUS_COLUMN_NAME,
-            "enumeration",
-            False,
-            display=dict(STATUS_DISPLAY),
-        )
-        changed = True
-    elif existing["datatype"] != "enumeration":
-        _delete_column(db, STATUS_COLUMN_LABEL)
-        db.create_custom_column(
-            STATUS_COLUMN_LABEL,
-            STATUS_COLUMN_NAME,
-            "enumeration",
-            False,
-            display=dict(STATUS_DISPLAY),
-        )
-        changed = True
-
-    if _ensure_key_in_book_details(db, STATUS_COLUMN_KEY):
-        changed = True
-
-    if changed:
-        gui.library_view.model().reset()
-    return changed
-
-
-def _ensure_long_text_column(gui, label, name, key) -> bool:
-    """Ensure a long-text (comments) column exists and shows in book details."""
-    db = _db(gui)
-    changed = False
-
-    existing = _existing_custom_column(db, label)
-    if existing is None:
-        db.create_custom_column(
-            label, name, "comments", False, display=dict(JOURNAL_DISPLAY)
-        )
-        changed = True
-    elif existing["datatype"] != "comments":
-        _delete_column(db, label)
-        db.create_custom_column(
-            label, name, "comments", False, display=dict(JOURNAL_DISPLAY)
-        )
-        changed = True
-
-    if _ensure_key_in_book_details(db, key):
-        changed = True
-
-    if changed:
-        gui.library_view.model().reset()
-    return changed
+    return _ensure_column(gui, STATUS_COLUMN_KEY, "Status", "閱讀狀態", "enumeration", STATUS_DISPLAY)
 
 
 def ensure_hc_notes_column(gui) -> bool:
-    """Ensure the hc_notes long-text column exists."""
-    return _ensure_long_text_column(
-        gui, NOTES_COLUMN_LABEL, NOTES_COLUMN_NAME, NOTES_COLUMN_KEY
-    )
+    return _ensure_column(gui, NOTES_COLUMN_KEY, "Notes", "筆記", "comments", JOURNAL_DISPLAY)
 
 
 def ensure_hc_quotes_column(gui) -> bool:
-    """Ensure the hc_quotes long-text column exists."""
-    return _ensure_long_text_column(
-        gui, QUOTES_COLUMN_LABEL, QUOTES_COLUMN_NAME, QUOTES_COLUMN_KEY
-    )
+    return _ensure_column(gui, QUOTES_COLUMN_KEY, "Quotes", "摘錄", "comments", JOURNAL_DISPLAY)
 
 
 def _ensure_key_in_book_details(db, key) -> bool:
@@ -449,22 +274,3 @@ def _ensure_key_in_book_details(db, key) -> bool:
     fieldlist.insert(insert_idx, (key, True))
     db.set_pref(BOOK_DETAILS_PREF, fieldlist)
     return True
-
-
-def _ensure_field_in_book_details(db) -> bool:
-    fieldlist = list(db.pref(BOOK_DETAILS_PREF) or ())
-    updated = False
-
-    if any(field == "#hardcover_lists_view" for field, _ in fieldlist):
-        fieldlist = [
-            (field, show)
-            for field, show in fieldlist
-            if field != "#hardcover_lists_view"
-        ]
-        db.set_pref(BOOK_DETAILS_PREF, fieldlist)
-        updated = True
-
-    if _ensure_key_in_book_details(db, COLUMN_KEY):
-        updated = True
-
-    return updated

@@ -1,6 +1,6 @@
 # calibreMetadatImplode
 
-本專案維護 33 個可獨立安裝的 calibre 外掛。點選下表的外掛名稱可查看安裝方式、操作步驟與使用限制。
+本專案收錄 33 支 calibre 外掛，本次發行提供 32 支獨立安裝包。點選下表的外掛名稱可查看安裝方式、操作步驟與使用限制。
 
 歷次升級、整合發行及詳細驗證紀錄見 [CHANGELOG](./CHANGELOG.md)。
 
@@ -9,7 +9,7 @@
 | 項目 | 說明 |
 | --- | --- |
 | 專案來源 | [SamLaio/calibreMetadatImplode](https://github.com/SamLaio/calibreMetadatImplode) 整合上游程式、正體中文資源與本地修正。各外掛目錄保留原作者與授權資訊。 |
-| 整合發行版號 | [v1.3.55](https://github.com/SamLaio/calibreMetadatImplode/releases/tag/v1.3.55) 為整套附件的版號。下表列出原始碼中的外掛版號，可能高於已發布版本。 |
+| 整合發行版號 | [GitHub v1.4.0](https://github.com/SamLaio/calibreMetadatImplode/releases/tag/v1.4.0) 對應 [Gitea v1.4.0.1](https://git.samliao.idv.tw/sam/calibreMetadatImplode/releases/tag/v1.4.0.1)。個別外掛版號見下表。 |
 | 專案層修改 | 各外掛原始碼置於各自的 `src/`。統一打包時排除隱藏檔、快取、`.po` 與自研外掛的 `messages.pot`，並將翻譯編譯為 `.mo`。 |
 
 ## 下載與安裝
@@ -20,6 +20,8 @@
 **DeACSM 升級提醒**　新版顯示名稱為 ACSM Input，安裝包仍為 `DeACSM.zip`。建議先匯出帳號啟用資料。使用 Plugin Hub 0.4.9 或 GitHub Plugin Updater 0.3.7 以上可勾選 DeACSM 更新，自動複製預設設定與帳號目錄。手動安裝時請先移除舊版並重啟 calibre。詳見[升級與設定步驟](./DeACSM/README.md)。
 
 ## 各外掛簡介、來源與版號
+
+下表列出本批清單中的 32 支外掛。DeDRM 未列入本次發行。
 
 ### 自研及獨立重寫外掛
 
@@ -35,7 +37,7 @@
 | [Skip ASCII Text Plugin](./Skip%20ASCII%20Text%20Plugin/README.md) | 保留檔名中的中文等原文字元，略過 ASCII 轉寫。 | 本倉庫獨立重寫，SamLiao & Codex；功能參考 [shiratori3/calibre-plugins v1.0.0](https://gitee.com/shiratori3/calibre-plugins/releases/tag/v1.0.0)，程式作者欄 Billy Zhou，原版採 BSD 3-Clause。 | **1.0.2** |
 | [Tag Cloud](./Tag%20Cloud/README.md) | 側欄／浮動書目詞雲，支援欄位勾選、點選篩書、已選詞置前與自訂配色。 | 本倉庫自行開發，SamLiao & Codex；無獨立上游。 | **0.1.8** |
 | [Toolbar Manager](./Toolbar%20Manager/README.md) | 單擊展開自訂外掛選單，右鍵管理工具列按鈕與外掛。 | 本倉庫自行開發；SamLiao & Codex。 | **1.1.0** |
-| [Traditional Chinese Supplement](./Traditional%20Chinese%20Supplement/README.md) | 以臺灣慣用的正體中文補譯與修訂 calibre 介面、修整報告及部分第三方外掛文字。 | 本倉庫自行開發；SamLiao & Codex。 | **1.3.0** |
+| [Traditional Chinese Supplement](./Traditional%20Chinese%20Supplement/README.md) | 以臺灣慣用的正體中文補譯與修訂 calibre 介面、修整報告及部分第三方外掛文字。 | 本倉庫自行開發；SamLiao & Codex。 | **1.3.1** |
 | [Virtual Library Builder](./Virtual%20Library%20Builder/README.md) | 建立、修改及刪除原生虛擬書庫，支援進階條件、整庫預覽與批次建立。 | 本倉庫自行開發，SamLiao & Codex；無獨立上游。 | **0.1.19** |
 ### 上游修訂外掛
 
@@ -50,8 +52,7 @@
 | [AZW6 Image Merge](./AZW6%20Image%20Merge/README.md) | 將 Amazon AZW6 sidecar 高畫質圖片合併至主書檔。 | Andrew Timson；[HamsterExAstris/calibre-azw6-image-merge，提交 `63f76d4`](https://github.com/HamsterExAstris/calibre-azw6-image-merge/tree/63f76d46e19de901536b9bc7c1a02998f26c439b)，基準 **1.0.0**。 | **1.0.0.1** |
 | [Columns Helper](./Columns%20Helper/README.md) | 預覽、建立及管理自訂欄位與套組，提供範本測試、篩選及排序。 | Comfy.n；[MobileRead 官方討論串](https://www.mobileread.com/forums/showthread.php?t=372614)，基準 **2.1.1** 安裝包。 | **2.1.1.1** |
 | [Count Pages](./Count%20Pages/README.md) | 計算或下載頁數、字數與可讀性統計，寫入自訂欄位。 | Grant Drake；[kiwidude68/calibre_plugins/count_pages，提交 `d46d919`](https://github.com/kiwidude68/calibre_plugins/tree/d46d9197ac2f78e98f2a774a6afbf8d54d9ce68a/count_pages)，基準 **1.15.3**。 | **1.15.3.1** |
-| [CrossPoint Reader](./CrossPoint%20Reader/README.md) | 將 CrossPoint 閱讀器作為無線裝置，傳送與讀取 EPUB 書單；先驗證服務再切換裝置介面。 | CrossPoint Reader；[官方 v0.2.8](https://github.com/crosspoint-reader/calibre-plugins/tree/54f73d7e31dedc66c987ba3801fce92d286eccfa)，MIT；基準 **0.2.8**。 | **0.2.8.2** |
-| [DeDRM](./DeDRM/README.md) | 電子書匯入處理。 | Apprentice Alf、Apprentice Harper、NoDRM、The Dark Reverser 和 i♥cabbages，[上游測試版](https://github.com/noDRM/DeDRM_tools/tree/3373d938749117989dfd0a42cc947bf338d3ffda)，基準 **10.0.9**。 | **10.0.9.1** |
+| [CrossPoint Reader](./CrossPoint%20Reader/README.md) | 將 CrossPoint 閱讀器作為無線裝置，傳送與讀取 EPUB、XTC 與 XTCH 書單，先驗證服務再切換裝置介面。 | CrossPoint Reader；[官方 v0.2.10](https://github.com/crosspoint-reader/calibre-plugins/tree/6eefd7a838e85281d1c92729f508e84d09e1a615)，MIT；基準 **0.2.10**。 | **0.2.10.1** |
 | [Diaps Editing Toolbag](./Diaps%20Editing%20Toolbag/README.md) | 在編輯書本中批次編輯 HTML 標籤、轉換西文智慧標點及 CSS cm／em 單位。 | DiapDealer（Doug Massay）；[dougmassay/toolbag-calibre-plugin，提交 `4589e1a`](https://github.com/dougmassay/toolbag-calibre-plugin/tree/4589e1ad30421d1a7698fc26464cb20336a61771)，基準 **0.5.0**。 | **0.5.0.1** |
 | [EpubSplit](./EpubSplit/README.md) | 按目錄或章節將 EPUB 拆成多本新書。 | Jim Miller；[JimmXinu/EpubSplit，標籤 `v3.12.0`](https://github.com/JimmXinu/EpubSplit/tree/a0b31ea9c0c9b439329574c4752b24eaaab67f72)，基準 **3.12.0**。 | **3.12.0.2** |
 | [Extract ISBN](./Extract%20ISBN/README.md) | 從電子書內文擷取 ISBN，確認後更新書庫識別碼。 | Grant Drake；[kiwidude68/calibre_plugins/extract_isbn，提交 `2a2dbb2`](https://github.com/kiwidude68/calibre_plugins/tree/2a2dbb2469ec6e68179cd71ba943db240045d097/extract_isbn)，程式宣告 **1.6.7**。 | **1.6.7.1** |
@@ -59,10 +60,10 @@
 | [Generate Cover](./Generate%20Cover/README.md) | 用圖片與書目資料製作自訂封面。 | Grant Drake；[kiwidude68/calibre_plugins/generate_cover](https://github.com/kiwidude68/calibre_plugins/tree/cd41919f50ce650c45f652f05bbb4327f243a171/generate_cover)，基準 2.5.4。 | **2.5.4.2** |
 | [Goodreads](./Goodreads/README.md) | 從 Goodreads 下載書籍中繼資料與封面。 | Grant Drake；[上游](https://github.com/kiwidude68/calibre_plugins/tree/eebb28bb23bce7d57606ff2084ff1d5edd2bf37a/goodreads)，基準 **1.10.1**。 | **1.10.1.1** |
 | [Goodreads Sync](./Goodreads%20Sync/README.md) | 同步 Goodreads 書架、評分、書評與閱讀進度。 | Grant Drake；[上游](https://github.com/kiwidude68/calibre_plugins/tree/867f04ec02a02777c5d527222ca82f4f47ee9859/goodreads_sync)，基準 **1.17.7**。 | **1.17.7.1** |
-| [Hardcover Sync](./HardCover%20Sync/README.md) | 同步 Hardcover 清單與閱讀資料，擷取書籍 ISBN。 | Juan York；[jojuyo/calibre-hardcover-sync-plugin](https://github.com/jojuyo/calibre-hardcover-sync-plugin)，上游 GitHub 發行基準 **0.4.0**。 | **0.4.0.2** |
+| [Hardcover Sync](./HardCover%20Sync/README.md) | 同步 Hardcover 清單與閱讀資料，擷取書籍 ISBN。 | Juan York；[jojuyo/calibre-hardcover-sync-plugin](https://github.com/jojuyo/calibre-hardcover-sync-plugin)，上游 GitHub 發行基準 **0.4.0**。 | **0.4.0.3** |
 | [Manage Series](./Manage%20Series/README.md) | 集中調整系列名稱、順序、整數及小數編號，支援鎖定與自訂系列欄位。 | Grant Drake；[kiwidude68/calibre_plugins/manage_series，提交 `c01cf614`](https://github.com/kiwidude68/calibre_plugins/tree/c01cf614f0c6da3c996d7010a0fbba4a68623f66/manage_series)，基準 **1.5.5**。 | **1.5.5.1** |
 | [Markdown Output](./Markdown%20Output/README.md) | 將書籍轉為 Markdown，保留連結與圖片參照。 | The_book；[原始討論串](https://www.mobileread.com/forums/showthread.php?t=328999)，本機安裝包基準 **1.0.3**。 | **1.0.3.1** |
-| [Modify ePub](./Modify%20ePub/README.md) | 直接清理與修改 EPUB，免經轉檔流程。 | Grant Drake 等；[kiwidude68/calibre_plugins/modify_epub，提交 `683c996`](https://github.com/kiwidude68/calibre_plugins/tree/683c9968aa0302212ee88d769eb598788c88a8b1/modify_epub)，基準 **1.8.14**。 | **1.8.14.1** |
+| [Modify ePub](./Modify%20ePub/README.md) | 直接清理與修改 EPUB，免經轉檔流程。 | Grant Drake 等；[kiwidude68/calibre_plugins/modify_epub，提交 `9bb4e54`](https://github.com/kiwidude68/calibre_plugins/tree/9bb4e541aeb5dd97cebe9a69dc90eccc747e960d/modify_epub)，基準 **1.8.15**。 | **1.8.15.1** |
 | [Send to Kindle](./Send%20to%20Kindle/README.md) | 透過 calibre 電子郵件設定寄書到 Kindle，可指定寄送書名與檔名。 | BookFere／bookfere.com；[bookfere/Send-to-Kindle-Calibre-Plugin，標籤 `v1.1.1`](https://github.com/bookfere/Send-to-Kindle-Calibre-Plugin/tree/e57861e85fcddded1344d784e3c1d4cc4306520c)，基準 **1.1.1**。 | **1.1.1.1** |
 | [Shortcuts Helper](./Shortcuts%20Helper/README.md) | 快速開啟快捷鍵設定與目前清單，提供搜尋、排序與自訂按鍵標示。 | Comfy.n；[官方 1.1 附件](https://www.mobileread.com/forums/showthread.php?t=372349)，程式數字基準 **1.1.0**；GPL v3。 | **1.1.0.1** |
 | [ZIP-RAR to Comic Book](./ZIP-RAR%20to%20Comic%20Book/README.md) | 為當前書籍的 ZIP／RAR 補上 CBZ／CBR。 | Saume；[MobileRead 原帖](https://www.mobileread.com/forums/showthread.php?t=309478)，GPL v3，基準 **1.0.0**。 | **1.0.0.2** |
@@ -83,7 +84,7 @@
 | Skip ASCII Text Plugin | 保留 Unicode，支援即時切換並避免覆蓋其他外掛替換的函式。 |
 | Tag Cloud | 提供側欄與浮動視窗、獨立快捷鍵、交集篩選及詞雲配色。 |
 | Toolbar Manager | 單擊展開自訂選單，雙欄編輯可排序及加入分隔線。保留主功能、多層子選單與右鍵管理。 |
-| Traditional Chinese Supplement | 審校 calibre 9.20 正體中文介面譯文，區分同譯的操作，修正修整報告的字型名稱及百分比，補譯 CSS 檢查訊息。 |
+| Traditional Chinese Supplement | 補譯批次編輯中繼資料、偏好設定提示與自動加入檔案的警告，修訂介面用語、修整報告及 CSS 檢查訊息。 |
 | Virtual Library Builder | 可直接編輯搜尋式，套用搜尋與建立書庫均依編輯內容執行，支援條件群組。 |
 
 ### 上游修訂外掛
@@ -95,8 +96,7 @@
 | AZW6 Image Merge | 改用 calibre 內建 Pillow 辨識圖片格式，保留 JPEG 備援及 TIFF、WDP 對應。 |
 | Columns Helper | 提供原生正體中文介面，支援欄位預覽、篩選與範本測試。 |
 | Count Pages | 整合上游 Goodreads 網址修正，補齊正體中文提示並保護英文斷句模型。 |
-| CrossPoint Reader | 改善裝置探索、連線檢查、失敗冷卻、閱讀位置對照與 EPUB 拆分。 |
-| DeDRM | 獨立打包，新增正體中文設定介面與提示。 |
+| CrossPoint Reader | 支援 XTC 與 XTCH，修正退出後重連及 EPUB 拆分錨點，保留裝置驗證、冷卻與閱讀位置對照。 |
 | Diaps Editing Toolbag | 補齊正體中文介面與說明，修正 Qt 6 相容性、批次錯誤處理與快捷鍵衝突。 |
 | EpubSplit | 保留完整上游版號，修正多段版號造成的初始化與圖示問題。 |
 | Extract ISBN | 修正 ISBN-10 小寫 x 校驗、PDF 書尾掃描方向與缺少格式的提示。 |
@@ -104,10 +104,10 @@
 | Generate Cover | 支援自動縮字、背景切換、批次取消及設定匯入，修正旋轉文字處理。 |
 | Goodreads | 保留書名、作者及識別碼比對，新增受限回應辨識與逐次延長的重試間隔。 |
 | Goodreads Sync | 保留正體中文與語系別名，連結清單新增評分及書評統計。 |
-| Hardcover Sync | 提供獨立名稱空間與正體中文介面，修正關閉視窗或切換書庫後的快取回呼。 |
+| Hardcover Sync | 提供正體中文介面，將六個預設英文欄名改為中文，保留自訂標題及欄位設定。 |
 | Manage Series | 修正 Qt 6 相容性、自訂系列欄位選取與小數累加精度。 |
 | Markdown Output | 提供獨立中文設定頁，修正新版 calibre 相容性。 |
-| Modify ePub | 整合上游封面替換及移除修正，保護原封面頁樣式與標題，保留邊距修正。 |
+| Modify ePub | 替換書籍簡介頁時保留原位置，新增時辨識書首封面，保留封面與 CSS 邊距修正。 |
 | Send to Kindle | 依書庫範本產生寄送檔名，保留 Unicode 字元並修正偏好格式設定。 |
 | Shortcuts Helper | 補齊正體中文，修正 Qt 6 色彩、排序、自訂標記與表頭重複連接。 |
 | ZIP-RAR to Comic Book | 改為只處理當前書籍，保留原格式與既有漫畫格式，提供正體中文說明。 |
@@ -144,8 +144,12 @@ calibre 9.19 符合本倉庫全部 33 個外掛所宣告的最低版本要求。
 
 ## GitHub 與 Gitea 更新來源清單
 
-在專案根目錄執行 `python build_release.py`，即可在 `dist/` 產生各外掛的 ZIP 安裝包與更新清單。根目錄的 [plugins.json](./plugins.json) 保存 GitHub 清單快照，包含外掛識別碼、版號、檔名、大小及 SHA-256 校驗值。
+在專案根目錄執行 `python build_release.py`，即可在 `dist/` 產生各外掛的 ZIP 安裝包與更新清單。各站根目錄的 [plugins.json](./plugins.json) 保存該站的清單快照，包含外掛識別碼、版號、檔名、大小及 SHA-256 校驗值。
 
-GitHub 使用 `dist/plugins.json`，Gitea 使用 `dist/gitea/plugins.json`。兩邊的附件均命名為 `plugins.json`，共用相同的 ZIP、外掛識別碼與校驗值。
+GitHub 使用 `dist/plugins.json`，Gitea 使用 `dist/gitea/plugins.json`。Gitea 的整合版號在同批 GitHub 版號後加上 `.1`。兩站的清單附件均命名為 `plugins.json`，共用相同的 ZIP、外掛版號、識別碼與校驗值。
 
-詳見[清單格式與發布方式](./GitHub%20Plugin%20Updater/MANIFEST.md)及[來源庫建立與版本檢查指南](./GitHub%20Plugin%20Updater/SOURCE_GUIDE.md)。
+例如，同批 GitHub `v1.4.1` 對應 Gitea `v1.4.1.1`。更新器依個別外掛的版號和內容摘要判斷更新。若只修改安裝包內的文件，外掛版號會維持不變，更新器可能提示同版內容不同。
+
+維護者可用 `python -B build_release.py --next-version` 查詢下一個 GitHub 整合版號。以同批標籤執行 `python -B build_release.py --gitea-version v1.4.0` 會得到 `v1.4.0.1`。這兩個指令只顯示版號，不會清空建置目錄、打包或發布。
+
+詳見[清單格式與發布方式](./GitHub%20Plugin%20Updater/MANIFEST.md)及[GitHub 與 Gitea 來源設定及版本檢查指南](./GitHub%20Plugin%20Updater/SOURCE_GUIDE.md)。

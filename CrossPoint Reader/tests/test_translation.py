@@ -49,6 +49,7 @@ class TranslationTests(unittest.TestCase):
         try:
             self.assertEqual(widget.debug.text(), '啟用偵錯記錄')
             self.assertEqual(widget.optimize.text(), '傳輸前最佳化 EPUB')
+            self.assertIn('EPUB 中繼資料', widget.fetch_metadata.text())
             self.assertIn('主機', [x.text() for x in widget.findChildren(QLabel)])
             self.assertFalse(widget.optimize.isChecked())
             widget.host.setText('192.0.2.20')
@@ -73,6 +74,22 @@ class TranslationTests(unittest.TestCase):
             self.assertEqual(dialog.header.text(), '最佳化完成。')
         finally:
             dialog.dlg.close()
+
+    def test_xtc_upload_skips_epub_optimizer(self):
+        device = Plugin(str(ARCHIVE))
+        device._file_exists_on_device = Mock(return_value=None)
+        device._optimize_book = Mock()
+        driver = importlib.import_module(Plugin.__mro__[1].__module__)
+        with (TemporaryDirectory(dir=ROOT / 'dist') as temp,
+              patch.object(driver, 'PREFS', dict(config.PREFS.defaults, optimize=True)),
+              patch.object(summary, 'begin') as begin, patch.object(ws, 'upload_file') as upload):
+            for suffix in ('xtc', 'xtch'):
+                path = Path(temp) / ('sample.' + suffix)
+                path.write_bytes(b'abc')
+                self.assertEqual(device.upload_books([str(path)], iter([path.name])), [('/' + path.name, 3)])
+                self.assertEqual(upload.call_args.args[3:5], (path.name, str(path)))
+        begin.assert_not_called()
+        device._optimize_book.assert_not_called()
 
     def test_translation_does_not_change_wire_protocol(self):
         with TemporaryDirectory(dir=ROOT / 'dist') as temp:

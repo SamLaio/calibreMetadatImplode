@@ -1,4 +1,4 @@
-from .book_details import COLUMN_KEY, _db
+from .book_details import COLUMN_KEY, _db, has_lists_column
 from .config import PLUGIN_PREFS
 from .lists import (
     get_hardcover_book_ref,
@@ -59,7 +59,7 @@ def save_lists_cache_entry(
 def restore_lists_cache_to_column(gui) -> list[int]:
     """Fill stale column values from the plugin cache. Returns updated book ids."""
     db = _db(gui)
-    if db is None or COLUMN_KEY not in db.field_metadata:
+    if not has_lists_column(db):
         return []
 
     cache = get_lists_cache()

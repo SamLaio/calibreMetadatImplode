@@ -1,3 +1,4 @@
+import os
 import sys
 import unittest
 from contextlib import ExitStack
@@ -11,7 +12,7 @@ from calibre.utils.config import config_dir
 if (ROOT / 'dist').resolve() not in Path(config_dir).resolve().parents:
     raise SystemExit('請使用 dist 下的獨立設定目錄。')
 from calibre.customize.zipplugin import loader
-loader.load(str(ROOT / 'dist/Hardcover Sync-zh_TW-release.zip'))
+loader.load(os.environ.get('HC_TEST_ARCHIVE', str(ROOT / 'dist/Hardcover Sync-zh_TW-release.zip')))
 from calibre_plugins.hardcover_sync import ui, lists_cache
 from calibre.gui2 import Application
 from qt.core import QDialog, QMainWindow, QTimer
@@ -24,7 +25,8 @@ class InitializationLifecycleTests(unittest.TestCase):
 
     def setUp(self):
         self.gui = QMainWindow()
-        self.cache = SimpleNamespace(field_metadata={lists_cache.COLUMN_KEY: {}},
+        field = {'datatype': 'text', 'is_multiple': True}
+        self.cache = SimpleNamespace(field_metadata={lists_cache.COLUMN_KEY: field},
                                      all_book_ids=lambda: [7], set_field=Mock())
         self.gui.current_db = SimpleNamespace(new_api=self.cache)
         self.action = SimpleNamespace(gui=self.gui, _refresh_books_in_ui=Mock(),
@@ -80,6 +82,16 @@ class InitializationLifecycleTests(unittest.TestCase):
         with patch.object(ui, 'ensure_hardcover_lists_column') as ensure:
             ui.HardcoverSyncAction._setup_book_details(self.action)
         ensure.assert_not_called()
+
+    def test_single_value_lists_skip_cache_and_selection_updates(self):
+        self.cache.field_metadata[lists_cache.COLUMN_KEY]['is_multiple'] = False
+        self.action._manual_refresh = False
+        self.action._fetch_status = None
+        with patch.object(lists_cache, 'get_lists_cache') as get_cache:
+            self.assertEqual(lists_cache.restore_lists_cache_to_column(self.gui), [])
+            get_cache.assert_not_called()
+        ui.HardcoverSyncAction._update_lists_for_selection(self.action)
+        self.cache.set_field.assert_not_called()
 
 
 if __name__ == '__main__':

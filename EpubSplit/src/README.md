@@ -1,5 +1,7 @@
 # EpubSplit
 
+[查看操作步驟與介面截圖](https://github.com/SamLaio/calibreMetadatImplode/blob/main/EpubSplit/README.md)
+
 版本：**3.12.0.2（本倉庫修訂版）**；最低 calibre：**3.48.0**；作者：**Jim Miller**；授權：GPL v3。上游固定基準為官方 3.12.0。
 
 `EpubSplit` 是把一本 EPUB 拆成多本新書的 calibre 外掛。
@@ -28,25 +30,10 @@
 
 - [JimmXinu/EpubSplit](https://github.com/JimmXinu/EpubSplit)
 
-## 結構
-
-- `src/`：外掛原始碼
-- `src/translations/`：語系檔，包含正體中文
-
-## 打包
-
-在倉庫根目錄執行：
-
-```powershell
-python build_release.py
-```
-
-發布 zip 會輸出到 `dist/EpubSplit-zh_TW-release.zip`。
-
-更新紀錄見 [CHANGELOG](./CHANGELOG.md)。
+安裝包根目錄包含外掛程式與 [更新紀錄](./CHANGELOG.md)，語系檔放在 `translations/`。
 
 ## 更新紀錄
 
 - **3.12.0.2（2026-11-27）**：修正初始化僅接受三段版號而中斷的問題，完整顯示上游基準與本地修訂版號，恢復工具列圖示及按鈕連線；維護腳本支援任意段數，保留完整上游基準、只遞增最後本地修訂段，並修正 Windows 跨磁碟暫存檔取代問題。
 
-`src/version_update.py` 是版號維護工具：`test`／`release` 均只遞增最後一段本地修訂次數，也可明確傳入完整數字段；更新後仍須同步說明並使用根目錄 `build_release.py` 打包。
+倉庫中的 `src/version_update.py` 支援指定完整版號。`test` 與 `release` 都會遞增最後一段，因此同一批修訂只設定一次版號。重建時直接執行根目錄的 `build_release.py`，不要重複進版。

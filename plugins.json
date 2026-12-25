@@ -28,30 +28,6 @@
       "package_sha256": "08f5636625d75f5f6016d9a20232486e99fc98df5431871fca6ae2f20dce1ea7"
     },
     {
-      "name": "DeDRM",
-      "version": [
-        10,
-        0,
-        9,
-        1
-      ],
-      "minimum_calibre_version": [
-        2,
-        0,
-        0
-      ],
-      "supported_platforms": [
-        "linux",
-        "osx",
-        "windows"
-      ],
-      "id": "samlaio.dedrm",
-      "asset": "DeDRM_plugin.zip",
-      "size": 776814,
-      "sha256": "56bf74e53fe9d20d6b99e6377f9a632374a41daa9f601562f29ff5965695b0d0",
-      "package_sha256": "ad53396f7a75e11e85fbd285c04f27acc4482ddd81bf80a48e1025d4a58329d6"
-    },
-    {
       "name": "ZIP-RAR to Comic Book",
       "version": [
         1,
@@ -164,9 +140,9 @@
       ],
       "id": "samlaio.github-plugin-updater",
       "asset": "GitHub Plugin Updater-zh_TW-release.zip",
-      "size": 79497,
-      "sha256": "bbd174ec495fa1c361d28c9c412f950d23f154a93f230fb9b4073360bb27445c",
-      "package_sha256": "90407ff4f76c4311a8ca7e839c1d07657547b99bcfa9e475e45185fcfaf25439"
+      "size": 79936,
+      "sha256": "3233059232b50599609cd5b590fd862f51cc35ad6e76670348edde1b9fd70d97",
+      "package_sha256": "87a56ce225d114f0f759d9677099b7ef184c7883d0c44862c9dfd3c908d8b9c0"
     },
     {
       "name": "Plugin Hub",
@@ -187,17 +163,17 @@
       ],
       "id": "samlaio.plugin-hub",
       "asset": "Plugin Hub.zip",
-      "size": 92324,
-      "sha256": "606baf2c88ee1c5a584bdf959125229eb0add87a1abedca32c185be50d363022",
-      "package_sha256": "b58bb5b60d017060d2be15616989885e337e2ae1585eac48a143cd25a5f45708"
+      "size": 92984,
+      "sha256": "5a056c72a69194860b46762f3f0c2e9f9e69a245d385d727fc725e88aa11f09a",
+      "package_sha256": "831231a50e258d66a12954564a1f5ec66f5c6b92571e5caab095d1f70c37e4f9"
     },
     {
       "name": "CrossPoint Reader",
       "version": [
         0,
         2,
-        8,
-        2
+        10,
+        1
       ],
       "minimum_calibre_version": [
         9,
@@ -211,9 +187,9 @@
       ],
       "id": "samlaio.crosspoint-reader",
       "asset": "CrossPoint Reader-zh_TW-release.zip",
-      "size": 53946,
-      "sha256": "a5e9b48c3cf70f3139ad0abf89bd18412ba083a750a4b96c412caec83e3875b1",
-      "package_sha256": "fc1d3d15387efadbd66a13383c2d7ff9375ea55589f53b95b0863fe5a626c463"
+      "size": 54408,
+      "sha256": "c9add07c2e37219b0c975ac0a9607c197c1974817efcbac6303791ef3f4cb935",
+      "package_sha256": "11bd565cacc0c52a60512c60ca1123d9ce7fdecf3fe1560f94f6cd829444a76b"
     },
     {
       "name": "Shortcuts Helper",
@@ -408,7 +384,7 @@
         0,
         4,
         0,
-        2
+        3
       ],
       "minimum_calibre_version": [
         7,
@@ -422,9 +398,9 @@
       ],
       "id": "samlaio.hardcover-sync",
       "asset": "Hardcover Sync-zh_TW-release.zip",
-      "size": 79279,
-      "sha256": "c0092d6d763ba2071785cb6523983aacab36e2bf5ad7e920155a5278488c8ea8",
-      "package_sha256": "1aeb44d2bdecca406a23f1264cc195f138110a20a078745050282ec1ce49a927"
+      "size": 82477,
+      "sha256": "2095edacc9ba00113930dfd426a1f788c3cbac4d7db314cc0c537983539f88ff",
+      "package_sha256": "545ae3a016ec38126b08625aa7e9c2c45b8453b6558859fb6fab4a76584c94bd"
     },
     {
       "name": "Markdown Output",
@@ -455,7 +431,7 @@
       "version": [
         1,
         3,
-        0
+        1
       ],
       "minimum_calibre_version": [
         9,
@@ -469,9 +445,9 @@
       ],
       "id": "samlaio.traditional-chinese-supplement",
       "asset": "Traditional Chinese Supplement-zh_TW-release.zip",
-      "size": 245264,
-      "sha256": "a1e745d347f6a35e6f1c42a794739cd54c43bfc0430755680d66468dcca712e3",
-      "package_sha256": "9d8a6b67d32b95b56cb4ef44fa9054b6d7f7dc7496d1e33ebd547caa4cf6b5cf"
+      "size": 255344,
+      "sha256": "0e39debefd55baf78363ad505f5b4a32f4864b929336b6f9cc3f0e5453fd3494",
+      "package_sha256": "5b413947cc63f9915b1acff954ad9d7d989067b10625118e2b491efaba997640"
     },
     {
       "name": "Enhanced Search and Replace",
@@ -666,7 +642,7 @@
       "version": [
         1,
         8,
-        14,
+        15,
         1
       ],
       "minimum_calibre_version": [
@@ -681,9 +657,9 @@
       ],
       "id": "samlaio.modify-epub",
       "asset": "Modify ePub-zh_TW-release.zip",
-      "size": 194964,
-      "sha256": "2dd5365d60da6e818c694a935615c55c7bf641c8d75067c06ff62f32d12cc7c4",
-      "package_sha256": "d8b81b3bea6ced168aad3f76b78a8310357cc148c262a35e470fd15f609bd894"
+      "size": 201670,
+      "sha256": "ea26c051715cc12e71f90389ca006f806b78f55b373b3d25e0f1fd65de851940",
+      "package_sha256": "504548a0420644c606dfa21bb08a832f7cccc9394355c780a711f2ee9694af45"
     },
     {
       "name": "Find Duplicates",
@@ -729,9 +705,9 @@
       ],
       "id": "samlaio.epubsplit",
       "asset": "EpubSplit-zh_TW-release.zip",
-      "size": 563010,
-      "sha256": "0a49c89bcb893df847cbc1fe210fc39cf84298f29b47ead23d262e63dbf0d66a",
-      "package_sha256": "b2f6516c8664a91c2de75a673eb7fc097ded4b6f6769ad697f159f7d16ab2a46"
+      "size": 563145,
+      "sha256": "f0081df76200cfa9ab043857b3b06e293c79a6aaa0fcf25cfba33fd5130ed707",
+      "package_sha256": "e7f79b4ef2ce09a5650338db6b56e357925b836982a4c5a64d360a58250b97f0"
     },
     {
       "name": "Count Pages",

@@ -3407,3 +3407,27 @@ OFFICIAL.update({
     '{} 不能為空': '{} 不可留空',
     '還剩大約 {}': '約剩 {}',
 })
+
+# calibre 9.21 批次編輯視窗在填入本數前使用的原文。
+OFFICIAL.update({
+    'Editing metadata for one book': '正在編輯 1 本書籍的中繼資料',
+    'Editing metadata for {} books': '正在編輯 {} 本書籍的中繼資料',
+    '&Transform tags/authors': '轉換標籤／作者(&T)',
+    'Create rules to transform metadata by clicking the buttons below. The rules will be applied to all selected books when you click OK.':
+        '按下方按鈕建立中繼資料轉換規則。按下「確定」後，規則會套用至所有選取的書籍。',
+    'Transform &tags': '轉換標籤(&T)',
+    'Transform &authors': '轉換作者(&A)',
+    'Transform &publishers': '轉換出版社(&P)',
+    'Transform &series': '轉換系列(&S)',
+})
+
+# calibre 9.21 的偏好設定會在建立介面後才填入全螢幕快捷鍵。
+OFFICIAL.update({
+    'You can press the %s key to toggle full screen mode.': '可按 %s 鍵切換全螢幕模式。',
+    'Separator between &levels for the selected category:': '所選分類的階層分隔符號(&L)：',
+    'Draw covers like ph&ysical books': '以實體書樣式顯示封面(&Y)',
+    'Strength of the book &shadow:': '書籍陰影濃度(&S)：',
+    '<b>WARNING:</b> Files in the above folder will be deleted after being added to calibre. If duplicates are being checked for, files you choose not to add are deleted as well. Place only copies of your files in this folder.':
+        '<b>警告！</b>上方資料夾中的檔案加入 calibre 後就會刪除。若啟用重複檢查，您選擇不加入的檔案也會刪除。請只將檔案副本放入此資料夾。',
+    'Manage disabled &confirmation dialogs...': '管理已停用的確認對話框(&C)…',
+})

@@ -8,6 +8,7 @@ from unittest.mock import patch
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from test_translation import plugin
+from calibre_plugins.traditional_chinese_supplement import ui
 from calibre_plugins.traditional_chinese_supplement.display import translate_widget
 from calibre_plugins.traditional_chinese_supplement.dialog_strings import DIALOG_TEXT
 from calibre.gui2 import Application
@@ -16,15 +17,38 @@ from calibre.ebooks.metadata.book.base import Metadata
 from calibre.gui2.preferences.create_custom_column import CreateCustomColumn
 from calibre.gui2.preferences.coloring import RuleEditor, pref_name_map
 from calibre.gui2.dialogs.palette import PaletteConfig
+from calibre.gui2.dialogs.metadata_bulk import MetadataBulkDialog
 from calibre.gui2.dialogs.template_dialog import TemplateDialog
 from calibre.gui2.dialogs.plugin_updater import PluginUpdaterDialog, FILTER_NOT_INSTALLED, Category
-from qt.core import QComboBox, QLineEdit, QPlainTextEdit, QWidget
+from qt.core import QComboBox, QLabel, QLineEdit, QPlainTextEdit, QWidget
 
 
 class DialogTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.app = Application.instance() or Application([])
+
+    def test_bulk_metadata_titles_and_transform_rules(self):
+        db = LibraryDatabase(self.enterContext(TemporaryDirectory()))
+        self.addCleanup(db.close)
+        for i in range(6):
+            db.new_api.create_book_entry(Metadata(f'Book {i}', ['Author']))
+        db.data.refresh()
+        translator = ui.TranslationFilter()
+        self.addCleanup(translator.stop)
+        with patch.object(ui, 'get_lang', return_value='zh_TW'), patch.object(MetadataBulkDialog, 'exec', return_value=0):
+            translator.start()
+            for count in (1, 6):
+                dialog = MetadataBulkDialog(None, list(range(count)), SimpleNamespace(db=db), 0, lambda: None)
+                self.addCleanup(dialog.close)
+                self.assertEqual(dialog.windowTitle(), f'正在編輯 {count} 本書籍的中繼資料')
+                tabs = dialog.central_widget
+                self.assertEqual(tabs.tabText(tabs.indexOf(dialog.transform_tab)), '轉換標籤／作者(&T)')
+                self.assertTrue(any('套用至所有選取的書籍' in label.text()
+                                    for label in dialog.transform_tab.findChildren(QLabel)))
+                for field, expected in (('tags', '標籤(&T)'), ('authors', '作者(&A)'),
+                                        ('publishers', '出版社(&P)'), ('series', '系列(&S)')):
+                    self.assertEqual(getattr(dialog, 'button_transform_' + field).text(), '轉換' + expected)
 
     def test_native_dialogs_preserve_inputs_and_option_values(self):
         with TemporaryDirectory() as temporary:

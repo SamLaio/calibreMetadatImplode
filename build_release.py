@@ -1,18 +1,22 @@
 from __future__ import annotations
 
+from http.client import HTTPException
 from pathlib import Path
+from urllib.request import urlopen
 import hashlib
 import json
 import os
 import re
 import shutil
 import subprocess
+import sys
 import tempfile
 import zipfile
 
 
 ROOT = Path(__file__).resolve().parent
 GITEA_REPO = "https://git.samliao.idv.tw/sam/calibreMetadatImplode"
+GITHUB_RELEASE_TAG = re.compile(r"(v[0-9]+\.[0-9]+)\.([0-9]+)")
 PROJECTS = [
     {
         "name": "DeACSM",
@@ -346,7 +350,34 @@ def build_manifest() -> None:
         json.dumps(gitea_manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
+def next_release_version() -> str:
+    url = "https://api.github.com/repos/SamLaio/calibreMetadatImplode/releases/latest"
+    with urlopen(url, timeout=10) as response:
+        release = json.load(response)
+    if not isinstance(release, dict) or release.get("draft") is not False or release.get("prerelease") is not False:
+        raise ValueError("無法確認 GitHub 最新正式發行版")
+    tag = release.get("tag_name")
+    if tag == "v1.3.55":
+        return "v1.4.0"
+    match = GITHUB_RELEASE_TAG.fullmatch(tag) if isinstance(tag, str) else None
+    if not match:
+        raise ValueError("GitHub 正式版標籤須為 vX.Y.Z")
+    return f"{match[1]}.{int(match[2]) + 1}"
+
+
 def main() -> None:
+    args = sys.argv[1:]
+    if args == ["--next-version"]:
+        try:
+            print(next_release_version())
+        except (OSError, HTTPException, ValueError) as exc:
+            raise SystemExit(f"無法決定下一個整合版號：{exc}") from exc
+        return
+    if len(args) == 2 and args[0] == "--gitea-version" and GITHUB_RELEASE_TAG.fullmatch(args[1]):
+        print(args[1] + ".1")
+        return
+    if args:
+        raise SystemExit("用法：python -B build_release.py [--next-version | --gitea-version vX.Y.Z]")
     clean_dist()
     for project in PROJECTS:
         build_zip(project["source"], project["output"], project.get("compile_translations", False))

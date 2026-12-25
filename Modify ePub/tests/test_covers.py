@@ -17,12 +17,55 @@ spec.loader.exec_module(plugin)
 from lxml import etree
 from calibre_plugins.modify_epub.container import ExtendedContainer
 from calibre_plugins.modify_epub.covers import CoverUpdater
+from calibre_plugins.modify_epub import jacket
 from calibre_plugins.modify_epub.modify import BookModifier
 from calibre.ebooks.oeb.transforms.cover import CoverManager
 import calibre.ebooks.oeb.polish.opf as opf
 
 
 class CoverTests(unittest.TestCase):
+    def test_jacket_reading_order(self):
+        guide = '<guide><reference type="cover" href="first.xhtml"/></guide>'
+        marker = '<meta name="calibre-content" content="jacket"/>'
+        for case, version, prop, end, expected in (
+            ('no cover', '2.0', '', False, ['calibre_jacket', 'first', 'last']),
+            ('guide', '2.0', '', False, ['first', 'calibre_jacket', 'last']),
+            ('title page', '3.0', 'calibre:title-page', False, ['first', 'calibre_jacket', 'last']),
+            ('landmark', '3.0', '', False, ['first', 'calibre_jacket', 'last']),
+            ('append', '3.0', '', True, ['first', 'last', 'calibre_jacket']),
+            ('replace', '3.0', '', True, ['first', 'last']),
+        ):
+            with self.subTest(case=case), tempfile.TemporaryDirectory(dir=ROOT / 'dist') as folder:
+                root = Path(folder)
+                (root / 'META-INF').mkdir()
+                (root / 'META-INF/container.xml').write_text(
+                    '<container xmlns="urn:oasis:names:tc:opendocument:xmlns:container"><rootfiles>'
+                    '<rootfile full-path="book.opf" media-type="application/oebps-package+xml"/>'
+                    '</rootfiles></container>')
+                nav = ''
+                if case == 'landmark':
+                    nav = '<item id="nav" href="toc/nav.xhtml" media-type="application/xhtml+xml" properties="nav"/>'
+                    (root / 'toc').mkdir()
+                    (root / 'toc/nav.xhtml').write_text(
+                        '<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops">'
+                        '<head/><body><nav epub:type="landmarks"><a epub:type="cover" href="../first.xhtml#start">'
+                        'Cover</a></nav></body></html>')
+                (root / 'book.opf').write_text(
+                    f'<package xmlns="http://www.idpf.org/2007/opf" version="{version}"><manifest>'
+                    f'<item id="first" href="first.xhtml" media-type="application/xhtml+xml" properties="{prop}"/>'
+                    f'<item id="last" href="last.xhtml" media-type="application/xhtml+xml"/>{nav}</manifest>'
+                    '<spine><itemref idref="first"/><itemref idref="last"/></spine>'
+                    f'{guide if case == "guide" else ""}</package>')
+                for page in ('first', 'last'):
+                    meta = marker if case == 'replace' and page == 'first' else ''
+                    (root / (page + '.xhtml')).write_text(
+                        f'<html xmlns="http://www.w3.org/1999/xhtml"><head>{meta}</head><body/></html>')
+                book = ExtendedContainer(folder, Mock())
+                with patch.object(jacket, 'render_jacket', return_value='updated'):
+                    jacket.add_replace_jacket(book, Mock(), None, None, end)
+                self.assertEqual([item.get('id') for item in book.get_spine_items()], expected)
+                self.assertEqual(book.get_raw('first.xhtml' if case == 'replace' else 'jacket.xhtml'), 'updated')
+
     def test_remove_cover_constructor_and_call(self):
         container = SimpleNamespace(is_drm_encrypted=lambda: False)
         job = SimpleNamespace(log=Mock())

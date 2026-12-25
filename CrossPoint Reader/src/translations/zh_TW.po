@@ -9,8 +9,8 @@ msgstr " 秒"
 msgid "Enable debug logging"
 msgstr "啟用偵錯記錄"
 
-msgid "Fetch metadata for side-loaded books (downloads each once on connect)"
-msgstr "讀取自行放入書籍的中繼資料（連線時各下載一次）"
+msgid "Fetch metadata for side-loaded EPUBs (downloads unmatched files once on connect)"
+msgstr "讀取自行放入的 EPUB 中繼資料（連線時僅下載尚未配對的檔案）"
 
 msgid "Send to root (ignore any template)"
 msgstr "傳送到根目錄（忽略範本）"

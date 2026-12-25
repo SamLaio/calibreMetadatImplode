@@ -51,7 +51,7 @@ class PresenceTests(unittest.TestCase):
     def test_invalid_or_unreachable_file_service_never_connects(self):
         for response in ({}, [None], [{'name': 'bad'}], TimeoutError('offline')):
             with self.subTest(response=response):
-                self.device._retry_at = 0
+                self.device.start_plugin()
                 self.device._http_get_json = Mock()
                 if isinstance(response, Exception):
                     self.device._http_get_json.side_effect = response
@@ -81,6 +81,39 @@ class PresenceTests(unittest.TestCase):
         self.device._discover.assert_not_called()
         self.device.start_plugin()
         self.assertIs(self.device.detect_managed_devices([]), self.device)
+
+    def test_eject_waits_for_two_consecutive_misses_but_stop_stays_stopped(self):
+        self.device._http_get_json = Mock(return_value=[])
+        present, absent = ('127.0.0.1', 81), (None, None)
+        self.device._discover.side_effect = [absent, present, absent, absent, present]
+        with patch.object(driver.time, 'monotonic', return_value=100) as clock:
+            self.device.eject()
+            for now in (110, 113, 116, 117):
+                clock.return_value = now
+                self.assertIsNone(self.device.detect_managed_devices([]))
+                self.assertFalse(self.device.is_running())
+            clock.return_value = 119
+            self.assertIsNone(self.device.detect_managed_devices([]))
+            self.assertTrue(self.device.is_running())
+            clock.return_value = 122
+            self.assertIs(self.device.detect_managed_devices([]), self.device)
+            self.device.stop_plugin()
+            clock.return_value = 140
+            self.assertIsNone(self.device.detect_managed_devices([]))
+            self.assertFalse(self.device.is_running())
+
+    def test_mixed_formats_only_download_epub_for_metadata(self):
+        self.assertEqual(self.device.FORMATS, ['epub', 'xtc', 'xtch'])
+        self.assertEqual(self.device.ALL_FORMATS, self.device.FORMATS)
+        self.device._build_library_index = Mock(return_value=None)
+        self.device._http_get_json = Mock(return_value=[
+            dict(name=n, isDirectory=False, isEpub=False, size=10)
+            for n in ('one.XTC', 'two.xtch', 'three.EPUB', 'other.txt')])
+        self.device._fetch_epub_identity = Mock(return_value=None)
+        with patch.object(driver, 'PREFS', {'fetch_metadata': True, 'host': '127.0.0.1'}):
+            books = self.device.books()
+        self.assertEqual([b.lpath for b in books], ['/one.XTC', '/two.xtch', '/three.EPUB'])
+        self.device._fetch_epub_identity.assert_called_once_with('/three.EPUB')
 
     def test_books_uses_native_booklist_and_failure_is_not_an_empty_library(self):
         self.device._build_library_index = Mock(return_value=None)
@@ -113,7 +146,7 @@ class PresenceTests(unittest.TestCase):
             self.device._http_base = lambda: f'http://127.0.0.1:{server.server_port}'
             self.assertIsNone(self.device.detect_managed_devices([]))
             state['good'] = True
-            self.device._retry_at = 0
+            self.device.start_plugin()
             self.assertIs(self.device.detect_managed_devices([]), self.device)
             state['good'] = False
             self.assertIsNone(self.device.detect_managed_devices([], force_refresh=True))

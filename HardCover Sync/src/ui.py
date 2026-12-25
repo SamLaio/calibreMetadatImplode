@@ -36,6 +36,7 @@ from calibre_plugins.hardcover_sync.book_details import (
     ensure_hc_review_column,
     ensure_hc_status_column,
     format_quote_entry,
+    has_lists_column,
     hardcover_rating_to_calibre,
     hardcover_status_to_calibre,
     join_journal_entries,
@@ -522,7 +523,7 @@ class HardcoverSyncAction(InterfaceAction):
         if not getattr(self.gui, "current_db", None):
             return
         db = _db(self.gui)
-        if COLUMN_KEY not in db.field_metadata:
+        if not has_lists_column(db):
             return
 
         book_ids = self._selected_book_ids()
@@ -690,6 +691,9 @@ class HardcoverSyncAction(InterfaceAction):
             return
 
         db = _db(self.gui)
+        if not has_lists_column(db):
+            self._update_fetch_status(fetch_id, results)
+            return
         updates = {}
         status_results = {}
         changed = 0
@@ -749,6 +753,8 @@ class HardcoverSyncAction(InterfaceAction):
         if not getattr(self.gui, "current_db", None):
             return
         db = _db(self.gui)
+        if not has_lists_column(db):
+            return
         books = self._books_with_hardcover_ids(db, book_ids)
         self._queue_books_for_fetch(books, show_loading=False)
 
@@ -759,6 +765,8 @@ class HardcoverSyncAction(InterfaceAction):
         if not getattr(self.gui, "current_db", None):
             return
         db = _db(self.gui)
+        if not has_lists_column(db):
+            return
         book_ids = list(self._menu_book_ids) or self._selected_book_ids()
         if not book_ids:
             info_dialog(
@@ -3288,6 +3296,8 @@ class HardcoverSyncAction(InterfaceAction):
         if not getattr(self.gui, "current_db", None) or not book_ids:
             return
         db = _db(self.gui)
+        if not has_lists_column(db):
+            return
         updates = {}
         for book_id in book_ids:
             if not db.has_id(book_id):

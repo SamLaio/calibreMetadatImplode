@@ -1,28 +1,84 @@
-# Repository Conventions
+# 專案維護規範
 
-This repository keeps several calibre plugins side by side. Follow these conventions when making changes:
+## 文件與溝通語言
 
-- Keep each plugin in its existing top-level folder, with source code under `src/`.
-- Preserve the current folder names, filenames, and release artifact names unless there is a clear reason to change them.
-- Use `build_release.py` as the single release-packaging entry point.
-- GitHub 為主要發行來源，Gitea 同步備份相同 commit、tag、Release 與附件，不另設 `test release` 流程。依當次授權完成提交、推送及發行時，兩邊使用同一版號與 ZIP；GitHub 使用 `dist/plugins.json`，Gitea 使用 `dist/gitea/plugins.json`，上傳附件名均為 `plugins.json`。Gitea 清單保留原套件身分與 SHA，僅改追蹤來源；補上或更新清單不另加版號。
-- Keep generated output in `dist/` only.
-- Do not commit build artifacts, Python bytecode, or cache directories.
-- Exclude hidden files, `__pycache__`, and `.po` sources from release zips, matching the current build script behavior.
-- Exclude self-developed `messages.pot` templates from release zips; preserve existing upstream packaging until that plugin is versioned for a packaging change.
-- Prefer small, direct Python changes over adding new tooling or abstractions.
-- Match the existing code style in `build_release.py`: standard library only, `pathlib.Path`, explicit helper functions, and straightforward control flow.
-- Write release notes, release descriptions, and release summaries in Traditional Chinese; keep English only for upstream names, filenames, or quoted source text when necessary.
-- 有上游來源的外掛，本倉庫版號一律採「完整上游基準版號.x」：完整保留上游所有數字段，不修改、截短或假設固定段數；最後另加一段本倉庫修訂次數，從 `.1` 起，同一上游基準每次本地改版依序遞增為 `.2`、`.3`。例如上游 `1.5.0.1.0`，本倉庫第二次修訂為 `1.5.0.1.0.2`。更換上游基準後，修訂次數從 `.1` 重新計算。程式宣告、介面、內外層 README、更新紀錄與發行說明必須一致；上游來源欄保留原始基準版號，歷史發行紀錄不回改。自有外掛及整合發行版號各自管理。
-- 修改程式後、每次推送前，必須重新核對根目錄 README、受影響外掛的 README、更新紀錄，以及本次發行說明（若有），確認來源、作者、版號、修改點與實際程式一致；先補齊或更正說明，再提交與推送。外層 README 保留各外掛的簡介、來源、版號與簡短修改摘要總表；各外掛 README 保留用途、安裝操作、必要限制與來源，刪除冗長核對過程、重複聲明及不影響使用的細節。
+本專案使用**正體中文（臺灣用語）**。本檔（`AGENTS.md`）及其他自撰文件的標題、內文、表格、圖說與範例說明都須遵守此規定。介面文字、回覆、進度報告、操作說明、技能文件、更新紀錄、發行說明與摘要也適用。識別字、API、指令、檔名、路徑、產品名、上游專有名稱、既有翻譯、必要引文及第三方授權保留原文。使用者當次明確指示優先。
+
+## 外掛目錄與建置
+
+- 每支 calibre 外掛沿用現有的頂層資料夾，原始碼放在各自的 `src/`。僅修改該外掛目錄內的檔案，涉及共用功能時才調整其他目錄。
+- 除非有明確理由，沿用現有資料夾、檔案及發行附件的名稱。
+- 一律使用 `build_release.py` 打包。建置產物只存放在 `dist/`。不得提交建置產物、Python 位元組碼或快取目錄。
+- GitHub 為主要發行來源，Gitea 備份同批程式碼與外掛 ZIP。兩站各用自己的根目錄 `plugins.json`、發行提交、標籤及整合版號。依下方「整合發行版號」與「發行檔案與上傳規則」辦理，不另設測試發行流程。
+- 依現有建置腳本的規則，安裝包排除隱藏檔、`__pycache__` 與 `.po` 翻譯原始檔。自研外掛另排除 `messages.pot` 範本。上游外掛沿用既有打包方式，待該外掛因打包方式變更而進版時再調整。
+- 優先採用簡單、直接的 Python 修改，避免引入不必要的工具或抽象層。沿用 `build_release.py` 的寫法，只用標準函式庫，以 `pathlib.Path` 處理路徑，使用職責明確的輔助函式及簡單的控制流程。
+
+## 外掛 ZIP 與清單產出前版本檢查
+
+- 使用者明確指定版本時優先。逐支依套件識別碼核對 GitHub 上次正式發行的附件 `plugins.json` 中的已發布版號。若該次未收錄，回查最近一次收錄該外掛的正式發行紀錄。不可用本機產物、單一標籤或其他外掛的發布紀錄推算。無法確認時保留現有版號與既有發布檔，列明待確認事項。
+- **每支外掛在兩次正式發行之間最多進版一次。** 上次正式發布後，首次變更程式或執行行為時才進版。此後新增功能、修正、重複建置、安裝測試、提交、推送、建立標籤或草稿都沿用本次版號，直到正式發布。全套重建或發布時，未修改的外掛維持原版號。不得用新程式覆蓋已正式發布的產物。
+- **上游修訂外掛**先直接查原作者最新發行版本，核對上游程式或安裝包的版號。採用新版時先整合上游並套回本地修改，再以「完整上游版號.x」編號。完整保留每一段數字，不截短、不假設固定段數。首次採用或更換上游基準時，尾碼從 `.1` 起算。同一基準下，以上次正式發布的尾碼加一，例如上次為 `1.5.0.1.0.2`，本次有修改就用 `1.5.0.1.0.3`，發布前再改仍用同一版號。
+- **自研及獨立重寫外掛**依各自上次正式版號正常進位，例如 `0.4.9` 到 `0.4.10`，不另加上游修訂尾碼。整合發行版號獨立管理。
+- 僅重建相同來源、更新操作說明、整理授權、壓縮檔內容或發布附件時維持同版，核對來源、執行檔或套件的 SHA-256 與發布說明，不移動既有程式碼標籤。
+- 核對外掛類別的 `version`、介面、內外層 README、兩站建置清單、整合版本紀錄及發行說明，確保版號一致。上游來源欄保留原始基準版號，歷史發行紀錄不回改。
+
+## 整合發行版號
+
+- **GitHub** 準備新一批時執行 `python -B build_release.py --next-version`，依 GitHub 最新正式發行版計算並記下本批三段版號。本次依使用者指定從 `v1.3.55` 直接進到 `v1.4.0`。之後每次正式發行只遞增第三段。發布前的修改、重建、測試、提交、推送、建立標籤或草稿均沿用本批版號。
+- **Gitea** 以同批 GitHub 版號為基準，固定追加一段 `.1` 作為 Gitea 的標籤與發行版號。例如執行 `python -B build_release.py --gitea-version v1.4.0` 會得到 `v1.4.0.1`。即使 GitHub 已先發布，仍取該批實際 GitHub 標籤，不能重新查詢下一版或累加上次 Gitea 的尾碼。
+
+| 批次 | GitHub | Gitea |
+| --- | --- | --- |
+| 本次 | `v1.4.0` | `v1.4.0.1` |
+| 下次 | `v1.4.1` | `v1.4.1.1` |
+
+- 兩站同一批只計一次。重試、補上或更新清單都不再進版。各外掛版號不隨總版號變動。發行前核對本批來源與兩站版號，無法確認時停止發行並說明。查詢版號不授權發布。
+
+## 文件分工
+
+README 以功能、安裝及使用為主，開發、建置、測試及簽章沿用專門文件，無慣例時用 docs/development.md。根目錄 CHANGELOG.md 隨原始碼維護，發版時依對應紀錄整理發行說明，忽略的文件不可作唯一紀錄。兩者固定採版本、日期、新增／修改／刪除內容，只列已完成且提交的變更，不加狀態標籤、免責敘述、測試紀錄、內部歷程或待辦。整理文件不授權發布。
+
+- 修改程式後、每次推送前，必須重新核對根目錄 README、受影響外掛的 README、更新紀錄，以及本次發行說明（若有），確認來源、作者、版號、修改點與實際程式一致。先補齊或更正說明，再提交與推送。外層 README 保留各外掛的簡介、來源、版號與簡短修改摘要總表。各外掛 README 保留用途、安裝操作、必要限制與來源，刪除冗長核對過程、重複聲明及不影響使用的細節。
 - 各外掛子資料夾的 README.md 須以正體中文寫清楚用途、安裝、設定與使用方法。依實際介面列出設定入口、主要選項、建議值與儲存方式，並用一個常見情境逐步說明如何操作及確認結果。若無須設定或會自動執行，須明列啟用方式、觸發條件與結果查看位置。
 - 每支外掛的 README.md 至少附一張實際介面截圖，搭配替代文字與圖說，放在相關操作步驟附近。無獨立視窗時，截取 calibre 中的操作入口或執行結果。使用測試資料，避免顯示私人書庫、帳號、權杖、金鑰或個人路徑。新圖存於該外掛的 docs/images/，以相對路徑引用，不放入 src/ 或安裝 ZIP。
 - 功能、設定或介面變更時，同步更新受影響的說明與截圖，保留仍適用的上游操作說明。提交及推送前核對版號、安裝包名稱、下載連結、圖文與實際介面。若另有套件內 README，須同步核對操作文字，避免引用 ZIP 內沒有的圖片。
 - 根目錄 README 的每張外掛表格（含簡介、修改摘要及相容性驗證表）均須在各自分類內，依外掛英文顯示名稱由 A 到 Z 排序，忽略大小寫與 Markdown 連結語法。新增或改名時同步調整各表。提交及推送前，核對同分類的簡介與修改摘要名稱及順序一致，對照 plugins.json 確認無重複或遺漏。相容性表只列已驗證的項目。
-- 根目錄 CHANGELOG 格式慣例：每次發行僅一個 `## [v版本](https://github.com/SamLaio/calibreMetadatImplode/releases/tag/v版本) — YYYY-MM-DD`，直接連到相同版本的 GitHub Release；同次明細使用 `### 明細名稱` 與條列，不另立日期式二級標題。版本由新到舊排列；每次提交與推送前檢查整份標題、連結及層級一致。
-- **提交、推送與發布必須分別取得使用者明確指示。** 預設只做本機修改、測試、版號與文件更新，以及輸出 `dist/` 測試包；不得自行 commit、push、建立或推送 tag、建立或發布 GitHub Release、上傳發行附件，或觸發發布流程。
-- 「修改」「執行」「出一版」「本機測試版」「加版號」「更新 README／慣例」均不代表授權提交、推送或發布。只要求 commit 不得推定可以 push；只要求 push 不得推定可以 release。
-- 授權只適用於使用者當次明確指定的改動與操作。先前某次的 `commit & push & release` 不會延續授權後續新改動；完成該次操作後，下一批改動一律回到本機模式，等候新的明確指示。使用者說「不要發布」時，該批改動不得推送或建立遠端發行。
-- When publishing changes, always land the final commit on `main`: if work happens on a topic branch, merge it back into `main` first, then commit or finalize any release work from `main`, and only then push and create the release.
+- 根目錄 `CHANGELOG.md` 的每次發行僅用一個 `## [v版本](https://github.com/SamLaio/calibreMetadatImplode/releases/tag/v版本) — YYYY-MM-DD`，直接連到相同版本的 GitHub 發行頁。同次明細使用 `### 明細名稱` 與條列，不另立日期式二級標題。版本由新到舊排列。每次提交與推送前檢查整份文件的標題、連結及層級是否一致。
 
-If you need to update a plugin, make the change inside that plugin's own folder and keep the rest of the repository untouched unless the change is shared.
+## Git 操作授權
+
+- 暫存、分支、歷史與遠端變更也須當次明確授權。
+- **提交、推送與發布必須分別取得使用者明確指示。** 預設只做本機修改、測試、版號與文件更新，以及輸出 `dist/` 測試包。不得自行提交、推送、建立或推送標籤、在 GitHub 或 Gitea 建立或發布發行版本、上傳發行附件，或觸發發布流程。
+- 「修改」「執行」「出一版」「本機測試版」「加版號」「更新 README／慣例」均不代表授權提交、推送或發布。只要求提交，不代表可以推送。只要求推送，不代表可以發布。
+- 授權只適用於使用者當次明確指定的改動與操作。先前的提交、推送及發布授權不適用於後續變更。完成該次操作後，下一批改動一律回到本機模式，等候新的明確指示。使用者說「不要發布」時，該批改動不得推送或建立遠端發行。
+- 各站的最終發行提交都須落在各自的 `main` 分支。若在功能分支開發，先合併回 `main`，再完成發行提交，之後才依授權推送及發布。Gitea 專用的清單提交只留在 Gitea。
+
+## Orca 四角色協作（單一對話）
+
+每項專案任務先由外層 Codex 依 `switch-orca` 判斷是否需要 Orca。能安全獨力完成的簡單工作直接處理並驗證，不載入角色或版本。需要分工才選 Plus 或 Pro 100，交由原對話的 Mai 統籌。一般問答直接回答。子代理不再選版或派工，不另開一般對話。若缺少選版技能，說明限制，勿省略複雜或高風險工作的分工與驗收。
+
+## 提交前檢查
+
+核對需求、必要驗證、相關文件、差異與暫存清單，排除無關變更、秘密與建置產物。
+
+## 推送前檢查
+
+完成提交檢查，核對遠端、分支、待推送提交與版本。
+
+## 發布前檢查
+
+核對來源提交、版本、發行說明、必要測試、產物與附件內容。本機打包與遠端發布分開處理。驗證受影響外掛安裝及更新流程。
+
+## 發行檔案與上傳規則
+
+- 用 `build_release.py` 將外掛 ZIP 直接輸出至 `dist/`，不建立版號子目錄。建置產物不提交。解壓逐檔比對來源，核對套件 SHA-256 與下載來源。
+- **GitHub** 發行提交的根目錄 `plugins.json` 使用本批 `dist/plugins.json`。只上傳本批清單列出的 `dist/` 根層 ZIP 和 `dist/plugins.json`。**禁止將 Gitea 清單提交、推送或上傳到 GitHub**，包含改名後的副本。
+- **Gitea** 取得相應授權後，依序執行以下步驟。
+  1. 在獨立工作副本從 Gitea 目前的 `main` 接續，合併同批 GitHub 發行提交，保留兩站既有歷史。若有清單以外的未預期差異，先釐清原因，不得強制推送。
+  2. 將本批實際建置的 `dist/gitea/plugins.json` 原樣複製，覆蓋該副本根目錄的 `plugins.json`。確認兩檔 SHA-256 相同，且與 GitHub 發行提交相比，只有根目錄清單不同。
+  3. 依同批 GitHub 版號自動算出 Gitea 版號。僅向 Gitea 推送該站的發行提交與標籤，發布時上傳同批 ZIP 和這份 `plugins.json`。禁止將 Gitea 專用提交或標籤同步回 GitHub。
+- 上傳前逐站列出附件，禁止遞迴上傳整個 `dist/`。確認每站只有一份 `plugins.json`，GitHub 的 `source` 為 `github:` 來源，Gitea 的 `source` 為 `gitea:` 來源且 `identity_source` 與 GitHub 的 `source` 相同。兩站的 `plugins` 必須完全一致。
+
+## 簽章設定慣例
+
+外掛套件簽章需求待確認。沿用既有秘密存放方式，只記錄位置與用途，不讀取或輸出私鑰、密碼，不自行新增金鑰或憑證。

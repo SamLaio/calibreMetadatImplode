@@ -1,10 +1,10 @@
-# GitHub 更新清單規格（schema 1）
+# GitHub 與 Gitea 更新清單規格（第 1 版）
 
-每個來源以 `github:owner/repo` 小寫作為來源 ID；每支外掛另有穩定且唯一的 `id`。不要以版本或下載檔名組成 ID。來源之間不共用綁定，不跨來源比較版號。
+每支外掛使用固定且唯一的 `id`，不要把版號或檔名當成識別碼。更新器分開追蹤兩站的來源，只在使用者指定的來源內比較外掛版號。
 
 ## 清單
 
-最新正式 Release 的 `plugins.json`：
+以下以 GitHub 正式發行附件 `plugins.json` 為例。
 
 ```json
 {
@@ -27,9 +27,18 @@
 }
 ```
 
-`name`、`version`、`minimum_calibre_version`、`supported_platforms` 必須與 calibre 外掛類別宣告一致；`asset` 必須為同次 Release 中唯一的 `.zip` 附件名稱，`size` 為 ZIP 位元組數。GitHub 上傳時會將附件名稱的空白改為句點；清單保留本機原檔名，更新器先比對原名，找不到時再比對空白轉句點的附件名。JSON 不指定任意下載網址，更新器由 GitHub API 對應同次 Release 的附件，避免外部網址注入。
+`name`、`version`、`minimum_calibre_version`、`supported_platforms` 須與 calibre 外掛類別的宣告相符。`asset` 是同批發行中唯一的 ZIP 附件名稱，`size` 是檔案的位元組數。若 GitHub 將檔名中的空白改為句點，更新器會先比對原名，再比對改名後的附件。下載位置由該站的發行附件決定，清單不接受任意下載網址。
 
-專用鏡像清單可將頂層 `source` 設為 `gitea:https://主機/擁有者/庫名`，並以 `identity_source` 保留 ZIP 內原本的套件來源；`plugins`、附件名稱及所有 SHA 不變。`build_release.py` 同時輸出 `dist/plugins.json` 與 `dist/gitea/plugins.json`，分別供對應來源使用，附件名仍為 `plugins.json`。
+## 兩站清單的差異
+
+| 項目 | GitHub | Gitea |
+| --- | --- | --- |
+| 建置檔案 | `dist/plugins.json` | `dist/gitea/plugins.json` |
+| 本倉庫的 `source` | `github:samlaio/calibremetadatimplode` | `gitea:https://git.samliao.idv.tw/sam/calibremetadatimplode` |
+| `identity_source` | 省略，沿用 `source` | 與 GitHub 的 `source` 相同 |
+| 整合標籤範例 | `v1.4.0` | `v1.4.0.1` |
+
+兩站的 `plugins` 陣列完全相同，包含外掛版號、檔名、大小與兩種 SHA-256。整合版號只用於發行標籤，不寫進外掛的 `version`。Gitea 沿用 GitHub 套件身分，無須重打 ZIP。
 
 ## 包內身分檔
 
@@ -47,18 +56,17 @@ ZIP 根層 `github-plugin-identity.json`：
 
 ## 製作順序
 
-1. 維護者先更新程式宣告、版號與說明；內容改變時遞增版號。
-2. 先封裝程式、說明與翻譯等內容，計算內容 SHA 後放入身分檔；固定 ZIP 項目順序、時間戳與權限，排除產物、快取與翻譯原始檔。
-3. 完成並關閉 ZIP 後，計算其位元組大小及完整 ZIP SHA-256，寫入 JSON 的 `size` 與 `package_sha256`；`sha256` 則與身分檔的內容 SHA 相同。兩者均不由版號文字產生。
-4. 本倉庫以 `build_release.py` 統一完成上述步驟，輸出至 `dist/`。維護根目錄清單快照，發布時同批上傳 `plugins.json` 與所有列出的 ZIP。
-5. 不使用來源檔案修改時間當作版號或雜湊輸入；內容相同應可重現相同 ZIP。內容 SHA 改變時必須更新受影響外掛版號；只有封裝方式不同而內容 SHA 相同時，不視為外掛更新。
+1. 核對上次正式發行的清單。程式或介面行為有變更時，每支外掛在兩次正式發行之間最多進版一次。只更新說明或重新打包時，沿用原版號。
+2. 執行 `python -B build_release.py`。腳本排除快取和翻譯原始檔，固定檔案順序、時間戳與權限。先計算內容摘要，再寫入身分檔。
+3. 關閉 ZIP 後計算檔案大小及完整檔案的 SHA-256，分別填入 `size` 與 `package_sha256`。核對 `sha256` 與包內身分檔一致。只改包內說明也會改變內容摘要，更新器可能顯示同版內容不同。
+4. 依[兩站發行步驟](./SOURCE_GUIDE.md#三發布與加入來源)分別同步根目錄快照和附件。每站只上傳該站的 `plugins.json` 與清單列出的 ZIP。不得將 Gitea 清單上傳至 GitHub。
 
-GitHub API 使用[最新正式 Release](https://docs.github.com/en/rest/releases/releases#get-the-latest-release)，公開庫無須認證；遇到 API 限流則顯示錯誤，稍後再試，不改追蹤來源。
+GitHub API 依[最新正式發行版](https://docs.github.com/en/rest/releases/releases#get-the-latest-release)取得附件。公開倉庫可匿名查詢，遇到頻率限制時請稍後再試。
 
 ## 內容 SHA 的確切算法
 
-SHA-256 初始輸入為 UTF-8／ASCII 位元組 `calibre-plugin-content-v1` 加一個 NUL 位元組。按 ZIP 項目檔名的字串升序處理所有檔案，跳過目錄與根層 `github-plugin-identity.json`。每個檔案依序加入：UTF-8 檔名位元組長度（8 位元組無號大端序）、UTF-8 檔名、解壓後檔案大小（8 位元組無號大端序）、解壓後完整內容。最後輸出小寫十六進位摘要。長度欄位避免不同路徑／內容組合混淆；ZIP 時間、權限、壓縮方式與身分檔不納入內容 SHA。
+SHA-256 初始輸入為 UTF-8／ASCII 位元組 `calibre-plugin-content-v1` 加一個 NUL 位元組。按 ZIP 項目檔名的字串升序處理所有檔案，跳過目錄與根層 `github-plugin-identity.json`。每個檔案依序加入：UTF-8 檔名位元組長度（8 位元組無號大端序）、UTF-8 檔名、解壓後檔案大小（8 位元組無號大端序）、解壓後完整內容。最後輸出小寫十六進位摘要。長度欄位避免不同路徑／內容組合混淆。ZIP 時間、權限、壓縮方式與身分檔不納入內容 SHA。
 
-更新檢查僅比較身分檔與清單的 `sha256`；下載後另驗 `package_sha256` 及實際內容 SHA。身分檔本身不是防竄改簽章，來源與 ID 仍須獨立核對。
+更新檢查僅比較身分檔與清單的 `sha256`。下載後另驗 `package_sha256` 及實際內容 SHA。身分檔本身不是防竄改簽章，來源與 ID 仍須獨立核對。
 
-下載網址會附加 GitHub 附件 ID；同名重新上傳後 ID 改變，避免 CDN 回傳舊版清單或 ZIP。
+下載網址會附加 GitHub 附件 ID。同名重新上傳後 ID 改變，避免 CDN 回傳舊版清單或 ZIP。

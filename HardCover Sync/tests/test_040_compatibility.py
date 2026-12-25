@@ -4,6 +4,7 @@ import os
 import sys
 import tempfile
 import unittest
+from contextlib import closing
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import Mock, patch
@@ -19,9 +20,9 @@ from calibre.db.legacy import LibraryDatabase
 from calibre.ebooks.metadata.book.base import Metadata
 from qt.core import QApplication, QAction, QMainWindow
 ARCHIVE = Path(os.environ.get('HC_TEST_ARCHIVE', str(ROOT / 'dist/Hardcover Sync-zh_TW-release.zip')))
-EXPECTED = tuple(map(int, os.environ.get('HC_EXPECTED_VERSION', '0.4.0.2').split('.')))
+EXPECTED = tuple(map(int, os.environ.get('HC_EXPECTED_VERSION', '0.4.0.3').split('.')))
 plugin_class = loader.load(str(ARCHIVE))
-from calibre_plugins.hardcover_sync import config as cfg, ui
+from calibre_plugins.hardcover_sync import book_details, config as cfg, ui
 from calibre_plugins.hardcover_sync.hcl_graphql import client
 from calibre_plugins.hardcover_sync.cull_isbn import isbn_lookup as lookup, isbn_select_dialog as select
 from calibre_plugins.hardcover_sync.cull_isbn.isbn_scan import FoundIsbn
@@ -40,6 +41,91 @@ class CompatibilityTests(unittest.TestCase):
 
     def tearDown(self):
         self.block.stop()
+
+    def column_library(self):
+        folder = tempfile.TemporaryDirectory(dir=config_dir)
+        self.addCleanup(folder.cleanup)
+        db = LibraryDatabase(folder.name)
+        self.addCleanup(db.close)
+        return SimpleNamespace(current_db=db, library_view=Mock())
+
+    def test_default_column_names(self):
+        gui = self.column_library()
+        db = gui.current_db.new_api
+        columns = (
+            (ui.ensure_hardcover_lists_column, 'hardcover_lists', 'Hardcover Lists', 'Hardcover 書單'),
+            (ui.ensure_hc_rating_column, 'hc_rating', 'Rating', 'Hardcover 評分'),
+            (ui.ensure_hc_review_column, 'review', 'Review', '書評'),
+            (ui.ensure_hc_status_column, 'hc_status', 'Status', '閱讀狀態'),
+            (ui.ensure_hc_notes_column, 'hc_notes', 'Notes', '筆記'),
+            (ui.ensure_hc_quotes_column, 'hc_quotes', 'Quotes', '摘錄'),
+        )
+        for ensure, label, english, chinese in columns:
+            with self.subTest(label=label), patch.object(book_details, 'get_lang') as language:
+                language.return_value = 'en'
+                self.assertTrue(ensure(gui))
+                before = book_details._existing_custom_column(db, label)
+                self.assertEqual(before['name'], english)
+                language.return_value = 'zh_TW'
+                self.assertTrue(ensure(gui))
+                self.assertEqual(book_details._existing_custom_column(db, label), dict(before, name=chinese))
+                self.assertFalse(ensure(gui))
+                language.return_value = 'en'
+                self.assertFalse(ensure(gui))
+
+    @patch.object(book_details, 'get_lang', return_value='zh_Hant_TW')
+    def test_custom_titles_conflicts_and_legacy_lists(self, _lang):
+        gui = self.column_library()
+        db = gui.current_db.new_api
+        db.create_custom_column('hardcover_lists', 'Hardcover Lists', 'text', False)
+        db.create_custom_column('hc_rating', 'rating', 'rating', False)
+        db.create_custom_column('review', 'Review ', 'comments', False)
+        db.create_custom_column('hc_notes', 'Notes', 'comments', False)
+        db.create_custom_column('other', '筆記', 'text', False)
+        db.create_custom_column('hc_status', '個人進度', 'text', False)
+        rows = 'SELECT * FROM custom_columns ORDER BY id'
+        before = list(db.backend.execute(rows))
+        for ensure in (ui.ensure_hardcover_lists_column, ui.ensure_hc_rating_column,
+                       ui.ensure_hc_review_column, ui.ensure_hc_notes_column, ui.ensure_hc_status_column):
+            ensure(gui)
+        self.assertEqual(list(db.backend.execute(rows)), before)
+        self.assertTrue(ui.ensure_hc_quotes_column(gui))
+        self.assertEqual(book_details._existing_custom_column(db, 'hc_quotes')['name'], '摘錄')
+
+    @patch.object(book_details, 'get_lang', return_value='zh_TW')
+    def test_restored_english_titles_are_preserved_per_library(self, _lang):
+        with tempfile.TemporaryDirectory(dir=config_dir) as folder:
+            with closing(LibraryDatabase(folder)) as db:
+                gui = SimpleNamespace(current_db=db, library_view=Mock())
+                cache = db.new_api
+                rating = cache.create_custom_column('hc_rating', 'Rating', 'rating', False)
+                self.assertTrue(ui.ensure_hc_rating_column(gui))
+                self.assertTrue(ui.ensure_hc_notes_column(gui))
+                notes = book_details._existing_custom_column(cache, 'hc_notes')['num']
+                cache.set_custom_column_metadata(rating, name='Rating')
+                cache.set_custom_column_metadata(notes, name='Notes')
+            with closing(LibraryDatabase(folder)) as db:
+                gui.current_db = db
+                self.assertFalse(ui.ensure_hc_rating_column(gui))
+                self.assertFalse(ui.ensure_hc_notes_column(gui))
+                self.assertEqual(db.new_api.field_metadata['#hc_rating']['name'], 'Rating')
+                self.assertEqual(db.new_api.field_metadata['#hc_notes']['name'], 'Notes')
+
+        other = self.column_library()
+        other.current_db.new_api.create_custom_column('hc_rating', 'Rating', 'rating', False)
+        self.assertTrue(ui.ensure_hc_rating_column(other))
+
+    @patch.object(book_details, 'get_lang', return_value='zh_Hant')
+    def test_rename_preserves_hidden_rating_and_display(self, _lang):
+        gui = self.column_library()
+        db = gui.current_db.new_api
+        db.create_custom_column('hc_rating', 'Rating', 'rating', False,
+                                display={'allow_half_stars': False, 'description': '保留'})
+        db.set_pref(book_details.BOOK_DETAILS_PREF, [('authors', True)])
+        before = list(db.backend.execute('SELECT id, display FROM custom_columns'))
+        self.assertTrue(ui.ensure_hc_rating_column(gui))
+        self.assertEqual(list(db.backend.execute('SELECT id, display FROM custom_columns')), before)
+        self.assertEqual([list(v) for v in db.pref(book_details.BOOK_DETAILS_PREF)], [['authors', True]])
 
     def test_load_config_and_legacy_settings(self):
         self.assertEqual(self.plugin.version, EXPECTED)
