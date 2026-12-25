@@ -1,0 +1,50 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Apply and reload"
+msgstr ""
+
+msgid "Changes apply the next time you open Edit metadata in this library."
+msgstr ""
+
+msgid "Check Wrap to show the column name above the input field. Long names and comment boxes are checked by default."
+msgstr ""
+
+msgid "Choose Apply and reload to update the current layout immediately, or OK to apply changes the next time you open Edit metadata."
+msgstr ""
+
+msgid "Column layout"
+msgstr ""
+
+msgid "Column name"
+msgstr ""
+
+msgid "Custom Column Layout"
+msgstr ""
+
+msgid "Drag columns to reorder them. In two-column mode, the left column fills first."
+msgstr ""
+
+msgid "Layout settings saved. Reopen Edit metadata to see the changes."
+msgstr ""
+
+msgid "Lookup name"
+msgstr ""
+
+msgid "Move down"
+msgstr ""
+
+msgid "Move up"
+msgstr ""
+
+msgid "Reorder custom columns and choose which names appear above their input fields when editing metadata."
+msgstr ""
+
+msgid "Restore default order"
+msgstr ""
+
+msgid "This library has no visible custom columns to edit."
+msgstr ""
+
+msgid "Wrap"
+msgstr ""

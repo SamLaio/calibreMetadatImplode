@@ -1,6 +1,6 @@
 # GitHub 來源設定及版本檢查指南
 
-適用於 Plugin Hub **0.4.9**。本工具支援公開的 GitHub 倉庫。自建來源可使用本文的 JSON 清單。kiwidude68/calibre_plugins 可直接使用內建[前綴發行規則](./PREFIX_RULES.md)，不要求上游改動。AZW6 Image Merge 則使用[單庫單外掛規則](./SINGLE_RULES.md)。其他無清單來源可自動辨識唯一 ZIP 的固定名稱及版號宣告，詳見單庫單外掛規則。
+適用於 Plugin Hub **0.4.10**。本工具支援公開的 GitHub 倉庫。自建來源可使用本文的 JSON 清單。kiwidude68/calibre_plugins 可直接使用內建[前綴發行規則](./PREFIX_RULES.md)，不要求上游改動。AZW6 Image Merge 則使用[單庫單外掛規則](./SINGLE_RULES.md)。其他無清單來源可自動辨識唯一 ZIP 的固定名稱及版號宣告，詳見單庫單外掛規則。
 
 ## 一、建立來源庫
 

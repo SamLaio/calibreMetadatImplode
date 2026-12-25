@@ -106,7 +106,7 @@ msgstr ""
 msgid "GitHub API quota exhausted or temporarily rate-limited. Retry after "
 msgstr ""
 
-msgid "Plugin Hub 0.4.9"
+msgid "Plugin Hub 0.4.10"
 msgstr ""
 
 msgid "Plugin Hub"
@@ -641,4 +641,19 @@ msgid "Settings already exist: "
 msgstr ""
 
 msgid "Invalid DeACSM settings"
+msgstr ""
+
+msgid "Double-click to open plugin options. Ctrl+double-click to copy the name."
+msgstr ""
+
+msgid "Plugin options"
+msgstr ""
+
+msgid "Restart calibre before opening options for this plugin."
+msgstr ""
+
+msgid "This plugin has no configurable options."
+msgstr ""
+
+msgid "Could not open plugin options."
 msgstr ""

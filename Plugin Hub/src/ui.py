@@ -3,6 +3,8 @@ import json
 import tempfile
 from pathlib import Path
 
+from calibre.customize import InterfaceActionBase, PluginInstallationType
+from calibre.customize.ui import find_plugin
 from calibre.gui2 import error_dialog, info_dialog, open_local_file, open_url
 from calibre.utils.config import JSONConfig, config_dir
 from calibre.utils.ipc.launch import Worker
@@ -43,10 +45,14 @@ class PluginTable(QTableWidget):
 
     def mouseDoubleClickEvent(self, event):
         item = self.itemAt(event.position().toPoint())
-        if event.button() == Qt.MouseButton.LeftButton and item and item.column() == 0:
-            self.skip_release = True
-            if not self.first_click or self.first_click != (item, item.checkState()):
+        if event.button() == Qt.MouseButton.LeftButton and item:
+            if item.column() == 1 and event.modifiers() & Qt.KeyboardModifier.ControlModifier:
+                QApplication.clipboard().setText(item.text())
                 return
+            if item.column() == 0:
+                self.skip_release = True
+                if not self.first_click or self.first_click != (item, item.checkState()):
+                    return
         super().mouseDoubleClickEvent(event)
 
     def mouseReleaseEvent(self, event):
@@ -62,7 +68,7 @@ class UpdaterDialog(QDialog):
     def __init__(self, gui):
         super().__init__(gui)
         self.gui = gui
-        self.setWindowTitle(tr('Plugin Hub 0.4.9'))
+        self.setWindowTitle(tr('Plugin Hub 0.4.10'))
         available = self.screen().availableGeometry()
         self.prefs = hub_preferences()
         layout_state = self.prefs.get('main_layout', {})
@@ -79,6 +85,7 @@ class UpdaterDialog(QDialog):
         self.skipped = ''
         self.sort_column, self.sort_order = None, Qt.SortOrder.AscendingOrder
         self.session_local = getattr(gui, '_plugin_hub_local', None)
+        self.pending_restart = getattr(gui, '_plugin_hub_pending_restart', set())
         self.restart_required = bool(getattr(gui, '_plugin_hub_updated', False))
         layout = QVBoxLayout(self)
         self.catalog = []
@@ -108,7 +115,7 @@ class UpdaterDialog(QDialog):
         self.table.horizontalHeader().sectionClicked.connect(self.header_clicked)
         self.table.horizontalHeaderItem(0).setToolTip(tr('Click to select all; click again to deselect all'))
         self.table.setEditTriggers(QTableWidget.EditTrigger.NoEditTriggers)
-        self.table.cellDoubleClicked.connect(self.open_source)
+        self.table.cellDoubleClicked.connect(self.double_clicked)
         widths = layout_state.get('widths')
         if not self.valid_dimensions(widths, self.table.columnCount()):
             widths = self.DEFAULT_WIDTHS
@@ -303,18 +310,36 @@ class UpdaterDialog(QDialog):
                 for row in range(self.table.rowCount())
                 if self.table.item(row, 0).checkState() == Qt.CheckState.Checked]
 
-    def open_source(self, row, column):
-        if column == 1:
-            QApplication.clipboard().setText(self.table.item(row, column).text())
-            return
-        if column != 5:
-            item = self.table.item(row, 0)
+    def double_clicked(self, row, column):
+        item = self.table.item(row, 0)
+        if column not in (1, 5):
             if self.process is None and item.flags() & Qt.ItemFlag.ItemIsUserCheckable:
                 item.setCheckState(Qt.CheckState.Unchecked if item.checkState() == Qt.CheckState.Checked
                                    else Qt.CheckState.Checked)
             return
-        entry = self.rows[self.table.item(row, 0).data(Qt.ItemDataRole.UserRole)]
-        self.visit_source(entry)
+        entry = self.rows[item.data(Qt.ItemDataRole.UserRole)]
+        if column == 5:
+            self.visit_source(entry)
+        elif self.process is None:
+            self.open_options(entry)
+
+    def open_options(self, entry):
+        name = entry['name']
+        title = tr('Plugin options')
+        if not entry.get('installed', entry['current'] is not None):
+            return info_dialog(self, title, tr('Not installed'), show=True)
+        try:
+            plugin = find_plugin(name)
+            if (name in self.pending_restart or plugin is None or plugin.installation_type != PluginInstallationType.EXTERNAL
+                    or list(plugin.version) != entry['current']):
+                return info_dialog(self, title, tr('Restart calibre before opening options for this plugin.'), show=True)
+            if not plugin.is_customizable():
+                return info_dialog(self, title, tr('This plugin has no configurable options.'), show=True)
+            if isinstance(plugin, InterfaceActionBase) and not getattr(plugin, 'actual_iaction_plugin_loaded', False):
+                return info_dialog(self, title, tr('Restart calibre before opening options for this plugin.'), show=True)
+            plugin.do_user_config(self.gui)
+        except Exception as error:
+            error_dialog(self, title, tr('Could not open plugin options.'), det_msg=str(error), show=True)
 
     @staticmethod
     def visit_source(entry):
@@ -392,6 +417,8 @@ class UpdaterDialog(QDialog):
                 key = ((0, tuple(numeric)) if numeric else (1, ())) if col in (2, 3) else (0, value.casefold())
                 cell = SortItem(value, key)
                 cell.setToolTip(entry['status'] if col == 4 else value)
+                if col == 1:
+                    cell.setToolTip(value + '\n' + tr('Double-click to open plugin options. Ctrl+double-click to copy the name.'))
                 if col == 4 and entry.get('mode') == 'calibre-official':
                     cell.setToolTip(value + '\n' + tr('The official index fingerprint tracks release information. The ZIP checksum tracks local changes.'))
                 if col == 5:
@@ -721,8 +748,10 @@ class UpdaterDialog(QDialog):
                 self.details.setPlainText('\n'.join(result['errors']))
             else:
                 self.restart_required = self.restart_required or bool(result.get('removed') or result.get('installed'))
+                self.pending_restart.update(result.get('installed', []))
                 if self.restart_required and self.gui is not None:
                     self.gui._plugin_hub_updated = True
+                    self.gui._plugin_hub_pending_restart = self.pending_restart
                     self.gui._plugin_hub_local = result.get('local', self.session_local)
                 self.restart_button.setEnabled(self.restart_required)
                 if 'local' in result:

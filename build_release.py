@@ -218,6 +218,13 @@ PROJECTS = [
         "source": ROOT / "Send to Kindle" / "src",
         "output": ROOT / "dist" / "Send to Kindle-zh_TW-release.zip",
     },
+    {
+        "name": "Custom Column Layout",
+        "exclude_templates": True,
+        "compile_translations": True,
+        "source": ROOT / "Custom Column Layout" / "src",
+        "output": ROOT / "dist" / "Custom Column Layout.zip",
+    },
 ]
 
 

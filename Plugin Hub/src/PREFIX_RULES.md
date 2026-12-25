@@ -1,6 +1,6 @@
 # 前綴發行來源規則
 
-適用於 Plugin Hub **0.4.9**。第一版內建 `https://github.com/kiwidude68/calibre_plugins`，貼入「管理來源」即可使用，不需要該庫提供 `plugins.json`。另支援 AZW6 單庫單外掛規則，其他庫可用 JSON 清單或符合條件的單一 ZIP；本版沒有通用規則編輯器。
+適用於 Plugin Hub **0.4.10**。第一版內建 `https://github.com/kiwidude68/calibre_plugins`，貼入「管理來源」即可使用，不需要該庫提供 `plugins.json`。另支援 AZW6 單庫單外掛規則，其他庫可用 JSON 清單或符合條件的單一 ZIP；本版沒有通用規則編輯器。
 
 ## 外掛如何配對
 

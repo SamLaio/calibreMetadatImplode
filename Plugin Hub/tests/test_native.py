@@ -682,34 +682,88 @@ class NativeTests(unittest.TestCase):
         self.assertIn('Unknown', start.call_args.args[0]['skipped'])
         self.assertEqual([x['name'] for x in start.call_args.args[0]['entries']], ['New', 'Same'])
 
-    def test_double_click_checkbox_space_and_name(self):
+    def double_click_first_row(self, table, col, offset=12, modifiers=Qt.KeyboardModifier.NoModifier):
         from qt.core import QMouseEvent, QEvent, QPointF
+        left = Qt.MouseButton.LeftButton
+        rect = table.visualItemRect(table.item(0, col))
+        pos = QPointF(rect.left() + offset if offset > 0 else rect.right() + offset, rect.center().y())
+        for kind in (QEvent.Type.MouseButtonPress, QEvent.Type.MouseButtonRelease,
+                     QEvent.Type.MouseButtonDblClick, QEvent.Type.MouseButtonRelease):
+            buttons = Qt.MouseButton.NoButton if kind == QEvent.Type.MouseButtonRelease else left
+            app.sendEvent(table.viewport(), QMouseEvent(kind, pos, pos, left, buttons, modifiers))
+
+    def test_double_click_checkbox_space_and_name(self):
         dialog = ui.UpdaterDialog(None)
         self.addCleanup(dialog.close)
         dialog.show()
         app.processEvents()
         table = dialog.table
         item = table.item(0, 0)
-        left = Qt.MouseButton.LeftButton
         for col, offset in [(0, 8), (0, -6), (2, 12), (0, 8)]:
-            rect = table.visualItemRect(table.item(0, col))
-            pos = QPointF(rect.left() + offset if offset > 0 else rect.right() + offset, rect.center().y())
             before = item.checkState()
-            for kind in (QEvent.Type.MouseButtonPress, QEvent.Type.MouseButtonRelease,
-                         QEvent.Type.MouseButtonDblClick, QEvent.Type.MouseButtonRelease):
-                buttons = Qt.MouseButton.NoButton if kind == QEvent.Type.MouseButtonRelease else left
-                app.sendEvent(table.viewport(), QMouseEvent(kind, pos, pos, left, buttons, Qt.KeyboardModifier.NoModifier))
+            self.double_click_first_row(table, col, offset)
             self.assertNotEqual(before, item.checkState(), (col, offset))
 
-    def test_double_click_name_copies_without_checking(self):
-        dialog = ui.UpdaterDialog(None)
+    def test_double_click_name_opens_sorted_plugin_and_ctrl_copies_without_checking(self):
+        gui = ui.QDialog()
+        dialog = ui.UpdaterDialog(gui)
         self.addCleanup(dialog.close)
+        base = dict(self.entry, current=[0, 1], status='可更新', eligible=True)
+        dialog.rows = [dict(base, name='Zulu'), base]
+        dialog.show_rows()
         dialog.table.setColumnWidth(1, 50)
         dialog.header_clicked(1)
+        dialog.show()
+        app.processEvents()
+        self.assertEqual(dialog.table.item(0, 1).text(), NAME)
+        self.assertIn('Ctrl', dialog.table.item(0, 1).toolTip())
+        dialog.table.item(0, 0).setCheckState(Qt.CheckState.Checked)
         before = dialog.selected()
-        with patch.object(ui, 'QApplication') as application:
+        fixture = ui.find_plugin(NAME)
+        with (patch.object(fixture, 'is_customizable', return_value=True),
+              patch.object(fixture, 'actual_iaction_plugin_loaded', True, create=True),
+              patch.object(fixture, 'do_user_config') as configure,
+              patch.object(ui, 'QApplication') as application, patch.object(ui, 'info_dialog') as info):
+            self.double_click_first_row(dialog.table, 1)
+            configure.assert_called_once_with(gui)
+            application.clipboard.assert_not_called()
+            self.double_click_first_row(dialog.table, 1, modifiers=Qt.KeyboardModifier.ControlModifier)
+            application.clipboard().setText.assert_called_once_with(NAME)
+            info.assert_not_called()
+            configure.assert_called_once()
+        self.assertEqual(dialog.selected(), before)
+
+    def test_double_click_name_unavailable_busy_or_error(self):
+        dialog = ui.UpdaterDialog(None)
+        self.addCleanup(dialog.close)
+        dialog.rows = [dict(self.entry, current=[0, 1], status='可更新', eligible=True)]
+        dialog.show_rows()
+        before = dialog.selected()
+        fixture = ui.find_plugin(NAME)
+        with (patch.object(ui, 'info_dialog') as info, patch.object(ui, 'error_dialog') as error,
+              patch.object(fixture, 'is_customizable', return_value=False) as customizable,
+              patch.object(fixture, 'do_user_config', side_effect=ValueError('failed')) as configure):
+            dialog.process = object()
             dialog.table.cellDoubleClicked.emit(0, 1)
-            application.clipboard().setText.assert_called_once_with(dialog.table.item(0, 1).text())
+            dialog.process = None
+            info.assert_not_called()
+            customizable.assert_not_called()
+            dialog.table.cellDoubleClicked.emit(0, 1)
+            self.assertIn('沒有可設定的選項', info.call_args.args[2])
+            customizable.return_value = True
+            dialog.table.cellDoubleClicked.emit(0, 1)
+            self.assertIn('重新啟動', info.call_args.args[2])
+            with patch.object(fixture, 'actual_iaction_plugin_loaded', True, create=True):
+                dialog.pending_restart.add(NAME)
+                dialog.table.cellDoubleClicked.emit(0, 1)
+                dialog.pending_restart.clear()
+                configure.assert_not_called()
+                dialog.table.cellDoubleClicked.emit(0, 1)
+                self.assertEqual(error.call_args.kwargs['det_msg'], 'failed')
+            dialog.rows[0]['installed'] = False
+            dialog.table.cellDoubleClicked.emit(0, 1)
+            self.assertEqual(info.call_args.args[2], ui.tr('Not installed'))
+            configure.assert_called_once()
         self.assertEqual(dialog.selected(), before)
 
     def test_remove_checked_plugins(self):
@@ -1051,7 +1105,7 @@ class NativeTests(unittest.TestCase):
                        dict(base, name='Alpha', repo='Example/Alpha')]
         dialog.show_rows()
         dialog.header_clicked(1)
-        with patch.object(ui, 'open_url') as open_browser:
+        with patch.object(ui, 'open_url') as open_browser, patch.object(ui, 'info_dialog'):
             dialog.table.cellDoubleClicked.emit(0, 5)
             self.assertEqual(open_browser.call_args.args[0].toString(), 'https://github.com/Example/Alpha')
             dialog.table.cellDoubleClicked.emit(1, 5)
@@ -1160,6 +1214,7 @@ core.worker()
             dialog.temporary = tempfile.TemporaryDirectory(dir=ROOT / 'dist')
             dialog.finished(0, None)
             self.assertTrue(dialog.restart_required)
+            self.assertIn(name, dialog.pending_restart)
             self.assertTrue(dialog.restart_button.isEnabled())
             self.assertEqual(dialog.prefs['bindings'][name]['accepted_sha256'], stamp['sha256'])
             from unittest.mock import Mock

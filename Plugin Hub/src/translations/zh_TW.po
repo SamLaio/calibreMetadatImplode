@@ -1,5 +1,5 @@
 msgid ""
-msgstr "Project-Id-Version: Plugin Hub 0.4.9\nLanguage: zh_TW\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=1; plural=0;\n"
+msgstr "Project-Id-Version: Plugin Hub 0.4.10\nLanguage: zh_TW\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=1; plural=0;\n"
 
 msgid "\nAutomatic backups: "
 msgstr "\n自動備份："
@@ -106,8 +106,8 @@ msgstr "安裝後檔案校驗不符。"
 msgid "GitHub API quota exhausted or temporarily rate-limited. Retry after "
 msgstr "GitHub API 額度已用完或暫時限流，請於 "
 
-msgid "Plugin Hub 0.4.9"
-msgstr "外掛中心 0.4.9"
+msgid "Plugin Hub 0.4.10"
+msgstr "外掛中心 0.4.10"
 
 msgid "Plugin Hub"
 msgstr "外掛中心"
@@ -642,3 +642,18 @@ msgstr "新版已有同名設定檔，已停止升級以避免覆蓋："
 
 msgid "Invalid DeACSM settings"
 msgstr "DeACSM 設定格式錯誤"
+
+msgid "Double-click to open plugin options. Ctrl+double-click to copy the name."
+msgstr "按兩下開啟外掛選項，按住 Ctrl 再按兩下複製名稱。"
+
+msgid "Plugin options"
+msgstr "外掛選項"
+
+msgid "Restart calibre before opening options for this plugin."
+msgstr "請先重新啟動 calibre，再開啟此外掛的選項。"
+
+msgid "This plugin has no configurable options."
+msgstr "此外掛沒有可設定的選項。"
+
+msgid "Could not open plugin options."
+msgstr "無法開啟外掛選項。"

@@ -1,6 +1,6 @@
 # calibreMetadatImplode
 
-本專案收錄 33 支 calibre 外掛，本次發行提供 32 支獨立安裝包。點選下表的外掛名稱可查看安裝方式、操作步驟與使用限制。
+本專案收錄 34 支 calibre 外掛，本批提供 33 支獨立安裝包。點選下表的外掛名稱可查看安裝方式、操作步驟與使用限制。
 
 歷次升級、整合發行及詳細驗證紀錄見 [CHANGELOG](./CHANGELOG.md)。
 
@@ -9,7 +9,7 @@
 | 項目 | 說明 |
 | --- | --- |
 | 專案來源 | [SamLaio/calibreMetadatImplode](https://github.com/SamLaio/calibreMetadatImplode) 整合上游程式、正體中文資源與本地修正。各外掛目錄保留原作者與授權資訊。 |
-| 整合發行版號 | [GitHub v1.4.2](https://github.com/SamLaio/calibreMetadatImplode/releases/tag/v1.4.2)。個別外掛版號見下表。 |
+| 整合發行版號 | [GitHub v1.4.3](https://github.com/SamLaio/calibreMetadatImplode/releases/tag/v1.4.3)。個別外掛版號見下表。 |
 | 專案層修改 | 各外掛原始碼置於各自的 `src/`。統一打包時排除隱藏檔、快取、`.po` 與自研外掛的 `messages.pot`，並將翻譯編譯為 `.mo`。 |
 
 ## 下載與安裝
@@ -21,19 +21,20 @@
 
 ## 各外掛簡介、來源與版號
 
-下表列出本批清單中的 32 支外掛。DeDRM 未列入本次發行。
+下表列出本批清單中的 33 支外掛。DeDRM 未列入本次發行。
 
 ### 自研及獨立重寫外掛
 
 | 外掛及完整說明 | 簡介 | 開發與功能參考來源 | 本倉庫版號 |
 | --- | --- | --- | --- |
 | [CBZ Output](./CBZ%20Output/README.md) | 依閱讀順序擷取書中圖片，保留封面並封裝為檔名不碰撞的 CBZ。 | 本倉庫獨立重寫，SamLiao & Codex；功能構想參考 [huyumars/calibre-cbz-convertor](https://github.com/huyumars/calibre-cbz-convertor)，見[設計記事](./CBZ%20Output/NOTES.md)。 | **0.1.1** |
+| [Custom Column Layout](./Custom%20Column%20Layout/README.md) | 單本及批次編輯共用書庫的自訂欄位順序，可逐欄選擇是否將欄名放在輸入列上方。 | 本倉庫自行開發，SamLiao & Codex。 | **0.1** |
 | [Embed Metadata Safe](./Embed%20Metadata%20Safe/README.md) | 清理 EPUB 的特定損壞自訂欄位資料，再嵌入書庫中繼資料。 | [本倉庫自有外掛](./Embed%20Metadata%20Safe/)，作者為 SamLiao 及 codex；沒有獨立上游。 | **1.0.2** |
 | [Enhanced Search and Replace](./Enhanced%20Search%20and%20Replace/README.md) | Edit Book 全書文字類型勾選搜尋、定位與取代。 | 本倉庫自行開發；SamLiao & Codex，API 查核 Calibre v9.0.0／v9.17.0。 | **1.2.1** |
 | [Export Folder](./exportFolder/README.md) | 從書庫右鍵選單直接匯出到預設資料夾。 | 本倉庫自行開發，SamLiao & Codex。 | **1.2.3** |
 | [GitHub Plugin Updater](./GitHub%20Plugin%20Updater/README.md) | 從指定的 GitHub 倉庫檢查已安裝的 calibre 外掛是否有新版。可勾選多支外掛一起更新，並選擇是否保留舊版備份。 | 本倉庫自行開發，SamLiao & Codex。 | **0.3.7** |
 | [Plugin Backup](./Plugin%20Backup/README.md) | 勾選或一次全部匯出／批次匯入第三方外掛與啟用狀態，可選是否包含設定；入口位於外掛偏好設定底部。 | 本倉庫自行開發，SamLiao & Codex。 | **0.1.1** |
-| [Plugin Hub](./Plugin%20Hub/README.md) | 從 calibre 官方索引、GitHub 搜尋並安裝新外掛，也可從本機 ZIP 安裝。可為每支外掛指定更新來源，批次更新或移除外掛。 | 本倉庫自行開發，SamLiao & Codex；思路參考 Obtainium。 | **0.4.9** |
+| [Plugin Hub](./Plugin%20Hub/README.md) | 從 calibre 官方索引、GitHub 搜尋並安裝新外掛，也可從本機 ZIP 安裝。按兩下已安裝外掛的名稱即可開啟設定，也可指定更新來源、批次更新或移除外掛。 | 本倉庫自行開發，SamLiao & Codex；思路參考 Obtainium。 | **0.4.10** |
 | [Skip ASCII Text Plugin](./Skip%20ASCII%20Text%20Plugin/README.md) | 保留檔名中的中文等原文字元，略過 ASCII 轉寫。 | 本倉庫獨立重寫，SamLiao & Codex；功能參考 [shiratori3/calibre-plugins v1.0.0](https://gitee.com/shiratori3/calibre-plugins/releases/tag/v1.0.0)，程式作者欄 Billy Zhou，原版採 BSD 3-Clause。 | **1.0.2** |
 | [Tag Cloud](./Tag%20Cloud/README.md) | 側欄／浮動書目詞雲，支援欄位勾選、點選篩書、已選詞置前與自訂配色。 | 本倉庫自行開發，SamLiao & Codex；無獨立上游。 | **0.1.8** |
 | [Toolbar Manager](./Toolbar%20Manager/README.md) | 單擊展開自訂外掛選單，右鍵管理工具列按鈕與外掛。 | 本倉庫自行開發；SamLiao & Codex。 | **1.1.0** |
@@ -75,12 +76,13 @@
 | 外掛 | 修改摘要 |
 | --- | --- |
 | CBZ Output | 依閱讀順序封裝圖片，處理同名檔案並保留封面。 |
+| Custom Column Layout | 可拖曳排序、逐欄勾選折行。在單本編輯按「套用並重載」即可看到新排版，並保留未儲存的內容。 |
 | Embed Metadata Safe | 嵌入前清理缺少 datatype 的自訂欄位資料，提供進度、取消及錯誤摘要。 |
 | Enhanced Search and Replace | 支援全書文字與 HTML 原始碼搜尋、正規表示式群組、即時預覽及批次取代復原。 |
 | Export Folder | 提供範本編輯器，依格式優先順序逐本匯出第一個可用格式。 |
 | GitHub Plugin Updater | 支援改名升級、自動遷移設定、備份專屬資料夾與失敗回復。可與 Plugin Hub 並存，設定各自儲存。 |
 | Plugin Backup | 可備份指定外掛設定或完整設定及工具列配置，還原時保留本機書庫位置。 |
-| Plugin Hub | 支援改名升級、自動遷移設定、備份專屬資料夾與失敗回復。可批次更新、換源及移除外掛。 |
+| Plugin Hub | 支援改名升級、自動遷移設定、備份專屬資料夾與失敗回復。主清單按兩下名稱開啟設定，按住 Ctrl 再按兩下可複製名稱。 |
 | Skip ASCII Text Plugin | 保留 Unicode，支援即時切換並避免覆蓋其他外掛替換的函式。 |
 | Tag Cloud | 提供側欄與浮動視窗、獨立快捷鍵、交集篩選及詞雲配色。 |
 | Toolbar Manager | 單擊展開自訂選單，雙欄編輯可排序及加入分隔線。保留主功能、多層子選單與右鍵管理。 |
@@ -116,12 +118,14 @@
 
 | 外掛 | 驗證範圍 |
 | --- | --- |
+| Custom Column Layout | 依書庫排序、單本及批次編輯、逐欄折行、還原與停用 |
 | Hardcover Sync | 首次設定、既有欄位名稱與同步資料保留 |
+| Plugin Hub | 主清單排序後開啟外掛設定、儲存與取消、複製名稱及保留勾選狀態 |
 | Traditional Chinese Supplement | 主視窗、內建閱讀器、AI 與 Kobo 設定、微調及規則原值、修整報告與背景工作環境隔離 |
 
 ## calibre 9.19 相容性
 
-calibre 9.19 符合本倉庫全部 33 個外掛所宣告的最低版本要求。若使用較舊的 calibre，請先查看 [plugins.json](./plugins.json) 中各外掛的 `minimum_calibre_version`。
+Custom Column Layout 需要 calibre 9.21.0 以上。其餘 33 支外掛所宣告的最低版本均不高於 9.19。若使用較舊的 calibre，請先查看 [plugins.json](./plugins.json) 中各外掛的 `minimum_calibre_version`。
 
 下表列出各外掛在 calibre 9.19 的既有驗證範圍。受測版號與詳細結果見 [相容性與核對紀錄](./CHANGELOG.md#calibre-919-相容性與核對紀錄)。
 

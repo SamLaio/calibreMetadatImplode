@@ -138,7 +138,7 @@ def fetch(url, limit):
                 raise ValueError(tr('GitHub API quota exhausted or temporarily rate-limited. Retry after ') + datetime.fromtimestamp(until).astimezone().strftime('%Y-%m-%d %H:%M:%S %Z') + tr('.'))
         except (OSError, KeyError, TypeError, json.JSONDecodeError):
             pass
-    request = Request(url, headers={'User-Agent': 'calibre-plugin-hub/0.4.9'})
+    request = Request(url, headers={'User-Agent': 'calibre-plugin-hub/0.4.10'})
     if api and API_TOKEN:
         request.add_unredirected_header('Authorization', 'Bearer ' + validate_token(API_TOKEN))
     try:

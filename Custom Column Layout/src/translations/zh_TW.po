@@ -1,0 +1,50 @@
+msgid ""
+msgstr "Project-Id-Version: Custom Column Layout 0.1\nLanguage: zh_TW\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Apply and reload"
+msgstr "套用並重載"
+
+msgid "Changes apply the next time you open Edit metadata in this library."
+msgstr "下次在此書庫開啟「編輯中繼資料」時套用變更。"
+
+msgid "Check Wrap to show the column name above the input field. Long names and comment boxes are checked by default."
+msgstr "勾選「折行」可將欄名顯示在輸入列上方。長欄名和註解框預設勾選。"
+
+msgid "Choose Apply and reload to update the current layout immediately, or OK to apply changes the next time you open Edit metadata."
+msgstr "按「套用並重載」立即更新目前的排版。按「確定」則於下次開啟編輯視窗時套用。"
+
+msgid "Column layout"
+msgstr "欄位排版"
+
+msgid "Column name"
+msgstr "欄名"
+
+msgid "Custom Column Layout"
+msgstr "自訂欄位排版"
+
+msgid "Drag columns to reorder them. In two-column mode, the left column fills first."
+msgstr "拖曳即可調整順序。雙欄模式會先排左欄，再排右欄。"
+
+msgid "Layout settings saved. Reopen Edit metadata to see the changes."
+msgstr "已儲存排版設定。請重新開啟編輯中繼資料視窗查看變更。"
+
+msgid "Lookup name"
+msgstr "查詢鍵"
+
+msgid "Move down"
+msgstr "下移"
+
+msgid "Move up"
+msgstr "上移"
+
+msgid "Reorder custom columns and choose which names appear above their input fields when editing metadata."
+msgstr "編輯中繼資料時，可調整自訂欄位的順序，並逐欄選擇是否將欄名顯示在輸入列上方。"
+
+msgid "Restore default order"
+msgstr "還原預設順序"
+
+msgid "This library has no visible custom columns to edit."
+msgstr "此書庫沒有可顯示並編輯的自訂欄位。"
+
+msgid "Wrap"
+msgstr "折行"
