@@ -9,7 +9,7 @@
 | 項目 | 說明 |
 | --- | --- |
 | 專案來源 | [SamLaio/calibreMetadatImplode](https://github.com/SamLaio/calibreMetadatImplode) 整合上游程式、正體中文資源與本地修正。各外掛目錄保留原作者與授權資訊。 |
-| 整合發行版號 | [GitHub v1.4.0](https://github.com/SamLaio/calibreMetadatImplode/releases/tag/v1.4.0) 對應 [Gitea v1.4.0.1](https://git.samliao.idv.tw/sam/calibreMetadatImplode/releases/tag/v1.4.0.1)。個別外掛版號見下表。 |
+| 整合發行版號 | [GitHub v1.4.0](https://github.com/SamLaio/calibreMetadatImplode/releases/tag/v1.4.0)。個別外掛版號見下表。 |
 | 專案層修改 | 各外掛原始碼置於各自的 `src/`。統一打包時排除隱藏檔、快取、`.po` 與自研外掛的 `messages.pot`，並將翻譯編譯為 `.mo`。 |
 
 ## 下載與安裝
@@ -31,9 +31,9 @@
 | [Embed Metadata Safe](./Embed%20Metadata%20Safe/README.md) | 清理 EPUB 的特定損壞自訂欄位資料，再嵌入書庫中繼資料。 | [本倉庫自有外掛](./Embed%20Metadata%20Safe/)，作者為 SamLiao 及 codex；沒有獨立上游。 | **1.0.2** |
 | [Enhanced Search and Replace](./Enhanced%20Search%20and%20Replace/README.md) | Edit Book 全書文字類型勾選搜尋、定位與取代。 | 本倉庫自行開發；SamLiao & Codex，API 查核 Calibre v9.0.0／v9.17.0。 | **1.2.1** |
 | [Export Folder](./exportFolder/README.md) | 從書庫右鍵選單直接匯出到預設資料夾。 | 本倉庫自行開發，SamLiao & Codex。 | **1.2.3** |
-| [GitHub Plugin Updater](./GitHub%20Plugin%20Updater/README.md) | 從指定的 GitHub 或 Gitea 倉庫檢查已安裝的 calibre 外掛是否有新版。可勾選多支外掛一起更新，並選擇是否保留舊版備份。 | 本倉庫自行開發，SamLiao & Codex。 | **0.3.7** |
+| [GitHub Plugin Updater](./GitHub%20Plugin%20Updater/README.md) | 從指定的 GitHub 倉庫檢查已安裝的 calibre 外掛是否有新版。可勾選多支外掛一起更新，並選擇是否保留舊版備份。 | 本倉庫自行開發，SamLiao & Codex。 | **0.3.7** |
 | [Plugin Backup](./Plugin%20Backup/README.md) | 勾選或一次全部匯出／批次匯入第三方外掛與啟用狀態，可選是否包含設定；入口位於外掛偏好設定底部。 | 本倉庫自行開發，SamLiao & Codex。 | **0.1.1** |
-| [Plugin Hub](./Plugin%20Hub/README.md) | 從 calibre 官方索引、GitHub 或 Gitea 搜尋並安裝新外掛，也可從本機 ZIP 安裝。可為每支外掛指定更新來源，批次更新或移除外掛。 | 本倉庫自行開發，SamLiao & Codex；思路參考 Obtainium。 | **0.4.9** |
+| [Plugin Hub](./Plugin%20Hub/README.md) | 從 calibre 官方索引、GitHub 搜尋並安裝新外掛，也可從本機 ZIP 安裝。可為每支外掛指定更新來源，批次更新或移除外掛。 | 本倉庫自行開發，SamLiao & Codex；思路參考 Obtainium。 | **0.4.9** |
 | [Skip ASCII Text Plugin](./Skip%20ASCII%20Text%20Plugin/README.md) | 保留檔名中的中文等原文字元，略過 ASCII 轉寫。 | 本倉庫獨立重寫，SamLiao & Codex；功能參考 [shiratori3/calibre-plugins v1.0.0](https://gitee.com/shiratori3/calibre-plugins/releases/tag/v1.0.0)，程式作者欄 Billy Zhou，原版採 BSD 3-Clause。 | **1.0.2** |
 | [Tag Cloud](./Tag%20Cloud/README.md) | 側欄／浮動書目詞雲，支援欄位勾選、點選篩書、已選詞置前與自訂配色。 | 本倉庫自行開發，SamLiao & Codex；無獨立上游。 | **0.1.8** |
 | [Toolbar Manager](./Toolbar%20Manager/README.md) | 單擊展開自訂外掛選單，右鍵管理工具列按鈕與外掛。 | 本倉庫自行開發；SamLiao & Codex。 | **1.1.0** |
@@ -128,7 +128,7 @@ calibre 9.19 符合本倉庫全部 33 個外掛所宣告的最低版本要求。
 | Enhanced Search and Replace | 搜尋、取代、格式驗證、復原及編輯器儲存重開 |
 | EpubSplit | 安裝包初始化、圖示與多段版號顯示 |
 | Export Folder | EPUB 與 PDF 匯出、格式優先順序及範本編輯 |
-| GitHub Plugin Updater | GitHub／Gitea 清單、勾選更新與備份 |
+| GitHub Plugin Updater | GitHub 清單、勾選更新與備份 |
 | Hardcover Sync | 首次設定欄位時提前關閉或正常確認 |
 | Manage Series | 系列編號、自訂欄位、取消、資料寫回與重開 |
 | Plugin Backup | 偏好設定入口、匯入匯出、停用狀態、覆蓋與失敗回復 |
@@ -142,14 +142,8 @@ calibre 9.19 符合本倉庫全部 33 個外掛所宣告的最低版本要求。
 
 實際裝置傳輸及所有第三方外掛組合尚未完整驗證。
 
-## GitHub 與 Gitea 更新來源清單
+## 檢查外掛更新
 
-在專案根目錄執行 `python build_release.py`，即可在 `dist/` 產生各外掛的 ZIP 安裝包與更新清單。各站根目錄的 [plugins.json](./plugins.json) 保存該站的清單快照，包含外掛識別碼、版號、檔名、大小及 SHA-256 校驗值。
+在 Plugin Hub 或 GitHub Plugin Updater 的「管理來源」加入本倉庫的 [GitHub 網址](https://github.com/SamLaio/calibreMetadatImplode)，儲存後按「檢查更新」。更新器會讀取[最新正式發行的清單](https://github.com/SamLaio/calibreMetadatImplode/releases/latest/download/plugins.json)，依個別外掛的版號與內容摘要比對。僅更新包內說明時，版號會維持不變，更新器可能提示同版內容不同。
 
-GitHub 使用 `dist/plugins.json`，Gitea 使用 `dist/gitea/plugins.json`。Gitea 的整合版號在同批 GitHub 版號後加上 `.1`。兩站的清單附件均命名為 `plugins.json`，共用相同的 ZIP、外掛版號、識別碼與校驗值。
-
-例如，同批 GitHub `v1.4.1` 對應 Gitea `v1.4.1.1`。更新器依個別外掛的版號和內容摘要判斷更新。若只修改安裝包內的文件，外掛版號會維持不變，更新器可能提示同版內容不同。
-
-維護者可用 `python -B build_release.py --next-version` 查詢下一個 GitHub 整合版號。以同批標籤執行 `python -B build_release.py --gitea-version v1.4.0` 會得到 `v1.4.0.1`。這兩個指令只顯示版號，不會清空建置目錄、打包或發布。
-
-詳見[清單格式與發布方式](./GitHub%20Plugin%20Updater/MANIFEST.md)及[GitHub 與 Gitea 來源設定及版本檢查指南](./GitHub%20Plugin%20Updater/SOURCE_GUIDE.md)。
+[根目錄清單](./plugins.json) 列出外掛識別碼、版號、檔名、大小及 SHA-256。建立自訂更新來源時，請參閱[清單格式](./GitHub%20Plugin%20Updater/MANIFEST.md)與[來源設定指南](./GitHub%20Plugin%20Updater/SOURCE_GUIDE.md)。

@@ -140,9 +140,9 @@
       ],
       "id": "samlaio.github-plugin-updater",
       "asset": "GitHub Plugin Updater-zh_TW-release.zip",
-      "size": 79936,
-      "sha256": "3233059232b50599609cd5b590fd862f51cc35ad6e76670348edde1b9fd70d97",
-      "package_sha256": "87a56ce225d114f0f759d9677099b7ef184c7883d0c44862c9dfd3c908d8b9c0"
+      "size": 79101,
+      "sha256": "a11e714169e2934e3cd76030cf2739b88902ed79497a60302aa88a4cfee2326b",
+      "package_sha256": "259cfb37afcd89a194adc0f868f01fe22bb7c58c4c867734ec13f60791d0060f"
     },
     {
       "name": "Plugin Hub",
@@ -163,9 +163,9 @@
       ],
       "id": "samlaio.plugin-hub",
       "asset": "Plugin Hub.zip",
-      "size": 92984,
-      "sha256": "5a056c72a69194860b46762f3f0c2e9f9e69a245d385d727fc725e88aa11f09a",
-      "package_sha256": "831231a50e258d66a12954564a1f5ec66f5c6b92571e5caab095d1f70c37e4f9"
+      "size": 92324,
+      "sha256": "4b4f0e0280543b8760e47430e0bd6dac5f8656498d112be35ec56f99dc8340a9",
+      "package_sha256": "b07432a7cf68a13f2697c0b6f02bebcd078fc2179076abe4aac09b13872e1b6f"
     },
     {
       "name": "CrossPoint Reader",

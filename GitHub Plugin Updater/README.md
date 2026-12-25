@@ -2,19 +2,19 @@
 
 版本：**0.3.7**；作者：**SamLiao & Codex**；授權：**GPL v3**；最低 calibre：**9.19.0**。本倉庫自行開發。
 
-這是原有的 GitHub／Gitea 更新器，沿用原安裝包名稱與設定檔 `plugins/github_plugin_updater.json`。可與 [Plugin Hub](../Plugin%20Hub/README.md) 同時安裝。需要 calibre 官方索引、搜尋安裝、移除或手動換源時，請另裝 Plugin Hub。外掛中心首次開啟會複製既有設定（含權杖），之後兩邊各自儲存，互不覆寫。
+這是原有的 GitHub 更新器，沿用原安裝包名稱與設定檔 `plugins/github_plugin_updater.json`。可與 [Plugin Hub](../Plugin%20Hub/README.md) 同時安裝。需要 calibre 官方索引、搜尋安裝、移除或手動換源時，請另裝 Plugin Hub。外掛中心首次開啟會複製既有設定（含權杖），之後兩邊各自儲存，互不覆寫。
 
 介面文字抽離為外掛自己的 gettext 語言包，隨 calibre 介面語言切換；提供英文與正體中文，其他語言回退英文。設定鍵、外掛 ID、書目資料及既有使用者設定不翻譯。
 
-建立自己的更新來源或了解比對流程，請看[GitHub 與 Gitea 來源設定及版本檢查指南](./SOURCE_GUIDE.md)。
+建立自己的更新來源或了解比對流程，請看[GitHub 來源設定及版本檢查指南](./SOURCE_GUIDE.md)。
 
 ## 用途與安裝
 
-從多個 GitHub／Gitea 庫追蹤已安裝的 calibre 外掛。預設來源為 `SamLaio/calibreMetadatImplode`，每個來源可提供多支外掛。全新安裝預設只追蹤我們的庫；更新／重裝不覆蓋使用者既有來源，也保留空清單。0.2 新增 kiwidude68/calibre_plugins 的前綴發行模式，不要求上游提供我們的身分檔或 JSON。功能思路參考 [Obtainium](https://github.com/ImranR98/Obtainium) 的直接追蹤發行來源方式，沒有沿用其程式碼。
+從多個 GitHub 庫追蹤已安裝的 calibre 外掛。預設來源為 `SamLaio/calibreMetadatImplode`，每個來源可提供多支外掛。全新安裝預設只追蹤我們的庫；更新／重裝不覆蓋使用者既有來源，也保留空清單。0.2 新增 kiwidude68/calibre_plugins 的前綴發行模式，不要求上游提供我們的身分檔或 JSON。功能思路參考 [Obtainium](https://github.com/ImranR98/Obtainium) 的直接追蹤發行來源方式，沒有沿用其程式碼。
 
 1. 下載 [GitHub Plugin Updater-zh_TW-release.zip](https://github.com/SamLaio/calibreMetadatImplode/releases/latest/download/GitHub.Plugin.Updater-zh_TW-release.zip)，在「偏好設定 → 外掛 → 從檔案載入外掛」選取 ZIP，重新啟動 calibre。
 2. 從「偏好設定 → 進階」第二列左側的「GitHub 外掛更新」開啟，關閉後回到偏好設定首頁；不提供工具列按鈕，入口使用循環箭頭與下載箭頭的專用圖示。
-3. 按視窗左下方的「管理來源」，每行貼上一個完整 GitHub 或 Gitea HTTPS 網址，Release、分支與檔案網址會自動辨識所屬庫；仍相容 `owner/repo` 舊設定，介面統一顯示並保存完整庫網址；最多 30 個來源。
+3. 按視窗左下方的「管理來源」，每行貼上一個完整 GitHub HTTPS 網址，Release、分支與檔案網址會自動辨識所屬庫；仍相容 `owner/repo` 舊設定，介面統一顯示並保存完整庫網址；最多 30 個來源。
 4. 按「檢查更新」。檢查只下載 Release 資訊與 JSON 清單，不下載外掛 ZIP；各來源失敗個別列出，其他來源繼續檢查。
 5. 新包有來源身分檔時自動記住綁定；舊包或切換分支時，勾選對應項目，按「綁定勾選來源」確認。每支外掛只綁定一個來源，同名不自動接管。
 6. 勾選欄標題為「全選」，點一下勾選所有可選項目，再點一下取消全選；未安裝的不可選項目保持不勾選。勾選已安裝項目，按「更新勾選」並確認後，才下載，依「自動備份」設定保留舊包，再強制安裝；可同版重裝、降版或改綁勾選來源。確認視窗會列出各項原狀態；同一支外掛只能勾選一個來源。完成後按「重新啟動 calibre」載入新版；按鈕預設灰色，至少一支外掛成功更新才啟用，包含更新器自身。清單不會清空或重抓，只更新成功項目的版號與狀態，其他項目及勾選保留。
@@ -32,7 +32,7 @@
 3. 更新器會將 `plugins/deacsm.json` 複製到 `plugins/ACSMInput/ACSMInput.json`，並將 `plugins/DeACSM/` 的資料複製到 `plugins/ACSMInput/`，包含預設的 `account/`。舊版的 `modules/` 只備份，不移入新版。舊目錄保留。
 4. 重新啟動 calibre，開啟 ACSM Input 設定，核對帳號資訊、選項和借閱清單。若原本使用外部授權路徑，請另外備份該位置並確認新版能存取。
 
-只有 GitHub 或 Gitea 清單的新版、追蹤來源與套件 ID 唯一吻合，且舊安裝包的身分檔符合發行來源時，才能勾選改名升級。新名稱已被占用時不會覆蓋。成功後追蹤來源與啟用狀態會轉到新名稱。
+只有 GitHub 清單的新版、追蹤來源與套件 ID 唯一吻合，且舊安裝包的身分檔符合發行來源時，才能勾選改名升級。新名稱已被占用時不會覆蓋。成功後追蹤來源與啟用狀態會轉到新名稱。
 
 ![勾選 DeACSM 更新並改名為 ACSM Input](./docs/images/rename.png)
 
@@ -42,10 +42,6 @@
 
 確認視窗會提示備份可能包含帳號資料。若新版已有同名設定檔，更新器會停止，請先核對兩邊資料。
 
-### Gitea 來源
-
-Gitea 來源可在「管理來源」輸入完整 HTTPS 庫網址，私有庫另按「設定 Gitea Token」。需有附上 `plugins.json` 與 ZIP 的正式 Release；只有分支或 tag 不能更新。Token 依主機保存、不跟隨重新導向，GitHub Token 不會送至 Gitea。來源切換仍須確認綁定，套件身分及 SHA 驗證不變。目前不支援子路徑部署與跨主機附件儲存。
-
 ![GitHub Plugin Updater 操作畫面](./docs/images/interface.png)
 
 GitHub 外掛更新器的版本比較清單。先核對更新來源，再勾選要安裝的項目。
@@ -54,7 +50,7 @@ GitHub 外掛更新器的版本比較清單。先核對更新來源，再勾選�
 
 「管理來源」左下方的「設定 GitHub Token」可輸入選填的 Fine-grained PAT；選擇 Public repositories，維持唯讀即可。輸入採遮罩顯示，確定後保存，留空確定可清除；取消不變更設定。Token 只放在送往 `api.github.com` 的授權標頭，不會傳給 Release ZIP、JSON 附件或重新導向網址，也不放入背景工作檔。
 
-Token **以明文儲存在本機 calibre 設定** `plugins/github_plugin_updater.json`；匯出完整設定備份時可能包含，請妥善保管。這個 Token 只用於提高公開庫 API 額度，GitHub 仍只支援公開庫；Gitea 可另設主機 Token 存取私有庫。
+Token **以明文儲存在本機 calibre 設定** `plugins/github_plugin_updater.json`；匯出完整設定備份時可能包含，請妥善保管。這個 Token 只用於提高公開庫 API 額度，GitHub 仍只支援公開庫。
 
 匿名 API 額度由同一出口 IP 共用，通常每小時 60 次；登入一般為每小時 5,000 次，仍可能遇到次要限流。API JSON 快取 5 分鐘，ZIP 不快取；快取及限流等待依 Token 分開，換 Token 後不沿用匿名冷卻。遇到 403／429 限流依 GitHub 的恢復時間或 Retry-After 等待；未提供時間時至少等待 60 秒，期間不再發出未快取的 API 請求。Token 無效或到期會另行提示，不會把一般權限錯誤誤認成限流。
 
@@ -93,11 +89,11 @@ Token **以明文儲存在本機 calibre 設定** `plugins/github_plugin_updater
 
 更新成功後，清單只刷新成功項目的目前版號與狀態，不重新抓取全部來源；新內容 SHA 同步記入綁定紀錄。更新器本身也使用同一流程，重啟 calibre 後才載入新版程式。
 
-## 本倉庫的兩站更新清單
+## 本倉庫的更新清單
 
-GitHub 與 Gitea 提供同一批外掛。以 GitHub `v1.4.0` 和 Gitea `v1.4.0.1` 為例，末尾的 `.1` 只用來區分 Gitea 發行版。更新器比較各外掛自己的版號和內容摘要。只改包內說明也可能顯示同版內容不同。
+更新器從最新正式發行的附件讀取 `plugins.json`，比對各外掛的版號和內容摘要。只修改包內文件時，版號會維持不變，更新器可能提示同版內容不同。
 
-每站根目錄快照與正式發行附件均稱為 `plugins.json`。GitHub 使用 `dist/plugins.json`，Gitea 使用 `dist/gitea/plugins.json`。更新器讀取所選站台的正式發行附件。詳見[來源設定與發布步驟](./SOURCE_GUIDE.md#三發布與加入來源)及[清單規格](./MANIFEST.md)。
+如何設定來源及核對附件，請參閱[來源設定與發布步驟](./SOURCE_GUIDE.md#三發布與加入來源)與[清單規格](./MANIFEST.md)。
 
 JSON 來源須在同一正式發行版提供清單和全部對應的 ZIP，不接受預發行版或原始碼壓縮檔。內建的前綴發行與單一發行規則可直接讀取指定的上游附件。
 
@@ -117,7 +113,7 @@ JSON 來源須在同一正式發行版提供清單和全部對應的 ZIP，不�
 - 備份不是整個設定目錄的快照，不包含書庫或書檔；完整設定備份請使用 Plugin Backup。`state.json` 可能含自訂設定，請妥善保管。
 - 安裝在獨立 calibre 背景程序執行，保留啟用／停用狀態；不讓操作介面因網路請求卡住。中途關閉主程式、斷電或磁碟損壞不能保證自動回復，請使用保留的備份。
 - 不提供背景自動安裝、GitHub 私有倉庫認證、無清單庫的猜測配對、新外掛首次安裝或跨來源自動選版。
-- SHA 只能核對下載內容與來源清單一致，不是作者簽章。加入來源代表信任其可執行程式；僅允許 GitHub 或已設定的 Gitea 來源透過 HTTPS 下載並限制大小與重新導向。
+- SHA 只能核對下載內容與來源清單一致，不是作者簽章。加入來源代表信任其可執行程式；僅允許從已設定的來源透過 HTTPS 下載，並限制檔案大小和重新導向。
 - 快速檢查信任身分檔的內容 SHA，並非每次檢查都驗證本機所有程式是否遭修改；一般更新會核對舊包內容；明確勾選的強制安裝允許修復本機內容差異，依「自動備份」設定保留舊包，並完整驗證下載的新包。
 - 一般 JSON 來源的正式 Release 必須提供 `plugins.json`；kiwidude 前綴與 AZW6 單一發行模式例外。
 

@@ -1,6 +1,6 @@
-# GitHub 與 Gitea 來源設定及版本檢查指南
+# GitHub 來源設定及版本檢查指南
 
-適用於 Plugin Hub **0.4.9**。本工具支援公開的 GitHub 倉庫及 Gitea 倉庫。自建來源可使用本文的 JSON 清單。kiwidude68/calibre_plugins 可直接使用內建[前綴發行規則](./PREFIX_RULES.md)，不要求上游改動。AZW6 Image Merge 則使用[單庫單外掛規則](./SINGLE_RULES.md)。其他無清單來源可自動辨識唯一 ZIP 的固定名稱及版號宣告，詳見單庫單外掛規則。
+適用於 Plugin Hub **0.4.9**。本工具支援公開的 GitHub 倉庫。自建來源可使用本文的 JSON 清單。kiwidude68/calibre_plugins 可直接使用內建[前綴發行規則](./PREFIX_RULES.md)，不要求上游改動。AZW6 Image Merge 則使用[單庫單外掛規則](./SINGLE_RULES.md)。其他無清單來源可自動辨識唯一 ZIP 的固定名稱及版號宣告，詳見單庫單外掛規則。
 
 ## 一、建立來源庫
 
@@ -24,7 +24,7 @@ my-calibre-plugins/
 | 欄位 | 範例 | 規則 |
 | --- | --- | --- |
 | 外掛固定 ID | `example.my-plugin` | 同一維護分支內長期固定，不包含版號。 |
-| 來源 ID | `github:example/my-calibre-plugins` | `github:` 加小寫的 owner/repo，Gitea 備份站另以 `identity_source` 指定包內身分來源。 |
+| 來源 ID | `github:example/my-calibre-plugins` | `github:` 加小寫的 owner/repo。 |
 | calibre 名稱 | `My Plugin` | 與外掛類別的 `name` 完全一致，用來對應已安裝項目。 |
 
 外掛的 `version` 在 Python 中是數字元組，例如 `(1, 2, 3)`，在清單中為 `[1, 2, 3]`。更新器逐段比較數值，`1.10` 大於 `1.2`。同一來源的外掛改名時，保留原識別碼並提高版號，讓使用者確認改名升級。請勿把舊識別碼轉給其他外掛。
@@ -49,18 +49,17 @@ my-calibre-plugins/
 
 最外層必須有 `format: "calibre-github-plugins"`、`schema: 1`、`source` 及 `plugins` 陣列。完整 JSON 範例與內容 SHA 的確切算法見 [MANIFEST.md](./MANIFEST.md)。不能用名稱與版號文字的雜湊代替內容 SHA，也不能將完整 ZIP SHA 寫回 ZIP 自己的身分檔，否則會自我引用。
 
-在專案根目錄執行 `python -B build_release.py`。腳本先清空 `dist/`，再將 ZIP 放在該目錄的第一層，並產生兩站清單。請勿在此保存唯一副本。檔案順序、時間戳與屬性固定，來源相同即可重現相同的 ZIP。
+在專案根目錄執行 `python -B build_release.py`。腳本先清空 `dist/`，再將 ZIP 放在該目錄的第一層，並產生更新清單。請勿在此保存唯一副本。檔案順序、時間戳與屬性固定，來源相同即可重現相同的 ZIP。
 
 若將本倉庫打包腳本改用於其他庫，必須一併修改身分檔與清單的來源 ID、固定 ID 前綴，以及 `PROJECTS` 內的來源與產物對應。不能保留本倉庫的 `samlaio` 識別冒充原來源。
 
 ## 三、發布與加入來源
 
-1. 準備新一批時執行 `python -B build_release.py --next-version`。依 GitHub 最新正式版決定本批版號。從 `v1.3.55` 進到 `v1.4.0` 後，下一批為 `v1.4.1`。重建、草稿或重試不另進版。這個指令只查詢版號。
-2. 核對兩份清單的 `plugins` 完全相同，再檢查[來源與身分](./MANIFEST.md#兩站清單的差異)。GitHub 根目錄的 `plugins.json` 與發行附件都使用 `dist/plugins.json`。禁止將 Gitea 清單提交、推送或上傳至 GitHub。
-3. 在 Gitea 的獨立工作副本接續該站的 `main`，合併同批 GitHub 發行提交。用實際建置的 `dist/gitea/plugins.json` 覆蓋該副本根目錄的 `plugins.json`，核對兩檔 SHA-256 相同、兩站發行提交只差根目錄清單。執行 `python -B build_release.py --gitea-version v1.4.0` 得到 `v1.4.0.1`。下一批 `v1.4.1` 對應 `v1.4.1.1`。始終使用同批 GitHub 標籤，尾碼固定加一次。
-4. 提交、推送與發布須各自取得授權。每站僅上傳該站的 `plugins.json` 及清單列出的同批 ZIP，勿遞迴上傳整個 `dist/`。更新器讀取最新正式發行附件，忽略草稿及預發行版。只有標籤或根目錄快照無法提供更新。
-5. 在「管理來源」貼上 GitHub 或 Gitea 倉庫的完整 HTTPS 網址，儲存後按「檢查更新」。
-6. 點選外掛名稱後按「查看／切換來源」，可只追蹤或確認替換並追蹤。同一支外掛只能追蹤一個來源。
+1. 執行 `python -B build_release.py --next-version` 查詢下一個整合版號。重建或重試同一批發行時沿用原版號。
+2. 核對[來源與身分](./MANIFEST.md#來源與身分)、檔名、大小及兩種 SHA-256。根目錄的 `plugins.json` 與發行附件都使用 `dist/plugins.json`。
+3. 提交、推送與發布須分別取得授權。只上傳清單和清單列出的 ZIP。更新器讀取最新正式發行的附件，略過草稿和預發行版。只建立標籤或更新根目錄清單不會觸發更新。
+4. 在「管理來源」貼上 GitHub 倉庫的完整 HTTPS 網址，儲存後按「檢查更新」。
+5. 點選外掛名稱後按「查看／切換來源」，可只追蹤或確認替換並追蹤。同一支外掛只能追蹤一個來源。
 
 GitHub 會把附件檔名中的空白轉成句點。清單可保留本機原檔名，工具會配對 GitHub 名稱。下載網址使用附件 ID 區分同名重傳，避免舊快取。
 
@@ -103,6 +102,6 @@ AZW6 Image Merge 以最新正式發行標籤作外掛版號，固定配對唯一
 
 ## 存取權杖與查詢頻率
 
-可在「管理來源 → 設定 GitHub Token」保存選填的 Fine-grained PAT，公開庫唯讀即可。留空儲存即可清除。GitHub 權杖只傳至 `api.github.com`，不跟隨重新導向或附件下載，只支援公開的 GitHub 倉庫。Gitea 權杖須按主機分開設定。權杖以明文儲存在本機，請妥善保管設定檔與備份。
+可在「管理來源 → 設定 GitHub Token」保存選填的 Fine-grained PAT，公開庫唯讀即可。留空儲存即可清除。GitHub 權杖只傳至 `api.github.com`，不跟隨重新導向或附件下載，只支援公開的 GitHub 倉庫。權杖以明文儲存在本機，請妥善保管設定檔與備份。
 
 API JSON 快取 5 分鐘，身分／版號／下載後 SHA 驗證照常執行。ZIP 不快取。匿名額度由同一出口 IP 共用，Token 可提高額度但不能免除限流。收到限流時依 X-RateLimit-Reset、Retry-After 等待，缺少時間則至少 60 秒。不自動密集重試。快取和等待狀態依 Token 分開，來源失敗不視為沒有更新。
