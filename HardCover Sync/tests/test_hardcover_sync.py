@@ -1,3 +1,4 @@
+import os
 import sys
 import unittest
 from pathlib import Path
@@ -12,7 +13,8 @@ from calibre.customize.zipplugin import loader
 from calibre.gui2 import Application
 from qt.core import QApplication, QCheckBox, QLabel, QLineEdit
 
-plugin_class = loader.load(str(ROOT / 'dist/Hardcover Sync-zh_TW-release.zip'))
+ARCHIVE = os.environ.get('HC_TEST_ARCHIVE', str(ROOT / 'dist/Hardcover Sync-zh_TW-release.zip'))
+plugin_class = loader.load(ARCHIVE)
 from calibre_plugins.hardcover_sync import config as cfg
 
 
@@ -22,7 +24,7 @@ class HardcoverTests(unittest.TestCase):
         cls.app = QApplication.instance() or Application([])
 
     def setUp(self):
-        self.plugin = plugin_class(str(ROOT / 'dist/Hardcover Sync-zh_TW-release.zip'))
+        self.plugin = plugin_class(ARCHIVE)
         self.network = patch('socket.socket.connect', side_effect=AssertionError('禁止測試連網'))
         self.network.start()
         self.widget = self.plugin.config_widget()
@@ -32,7 +34,7 @@ class HardcoverTests(unittest.TestCase):
         self.network.stop()
 
     def test_identity_translation_and_no_auto_push(self):
-        self.assertEqual(self.plugin.version, (0, 4, 0, 4))
+        self.assertEqual(self.plugin.version, (0, 4, 0, 5))
         self.assertEqual(self.plugin.name, 'Hardcover Sync')
         texts = [x.text() for x in self.widget.findChildren(QLabel)]
         self.assertIn('Hardcover API 金鑰：', texts)

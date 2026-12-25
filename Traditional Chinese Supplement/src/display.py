@@ -3,6 +3,7 @@ from qt.core import (QAbstractButton, QAbstractItemView, QAction, QGroupBox, QLa
 from calibre_plugins.traditional_chinese_supplement.strings import COMMON, SCOPES
 from calibre_plugins.traditional_chinese_supplement.editor_strings import EDITOR_SCOPE, EDITOR_TEXT
 from calibre_plugins.traditional_chinese_supplement.official import OFFICIAL
+from calibre_plugins.traditional_chinese_supplement.shared_921 import TOOLTIP_HELP
 from pathlib import Path
 import re
 import sys
@@ -119,6 +120,8 @@ def translate_widget(widget):
     for getter, setter in (('toolTip', 'setToolTip'), ('statusTip', 'setStatusTip'), ('whatsThis', 'setWhatsThis')):
         old = getattr(widget, getter)()
         new = translated(old)
+        if new == old and scope.startswith('calibre.gui2'):
+            new = TOOLTIP_HELP.get(old, old)
         if new != old:
             getattr(widget, setter)(new)
     if scope.startswith('calibre.gui2'):
@@ -140,13 +143,21 @@ def translate_widget(widget):
             new = EDITOR_TEXT.get(old, OFFICIAL.get(old, old))
             if new != old:
                 widget.setTitle(new)
+    # 使用者的自訂欄名可能與介面原文相同，欄位標籤與群組標題一律保留。
+    if isinstance(widget, (QLabel, QGroupBox)):
+        node = widget
+        while node is not None:
+            if type(node).__module__.startswith((
+                'calibre.gui2.metadata.', 'calibre.gui2.dialogs.metadata_bulk', 'calibre.gui2.custom_column',
+                'calibre.gui2.preferences.create_custom_column', 'calibre.gui2.preferences.columns',
+            )):
+                return
+            node = node.parentWidget()
     # Combo/list/table values can be program identifiers; never change their models.
     if isinstance(widget, (QLabel, QAbstractButton)) and (
         not isinstance(widget, QToolButton) or scope.startswith('calibre.gui2')
     ):
         old = widget.text()
-        if isinstance(widget, QLabel) and old in OFFICIAL and scope.startswith('calibre.gui2.metadata'):
-            return
         new = translated(old)
         if scope.startswith('calibre.gui2') and isinstance(widget, QLabel):
             new = translate_save_help(new)

@@ -77,15 +77,15 @@ class LatePreferencesTests(unittest.TestCase):
             tags_view=SimpleNamespace(model=lambda: SimpleNamespace(icon_state_map=icons)),
         )
         panel.fill_tb_search_order_box()
-        before = [panel.tb_search_order.item(i).data(Qt.ItemDataRole.UserRole)
-                  for i in range(panel.tb_search_order.count())]
+
+        def entries():
+            return [(panel.tb_search_order.item(i).text(), panel.tb_search_order.item(i).data(Qt.ItemDataRole.UserRole))
+                    for i in range(panel.tb_search_order.count())]
+
+        before = entries()
+        self.assertTrue(before)
         translate_widget(panel)
-        for i in range(panel.tb_search_order.count()):
-            self.assertTrue(panel.tb_search_order.item(i).text().startswith('搜尋'))
-        self.assertEqual(before, [
-            panel.tb_search_order.item(i).data(Qt.ItemDataRole.UserRole)
-            for i in range(panel.tb_search_order.count())
-        ])
+        self.assertEqual(entries(), before)
         panel.close()
 
     def test_default_font_hint_preserves_font_value(self):

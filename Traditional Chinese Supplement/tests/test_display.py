@@ -8,7 +8,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from test_translation import TranslationTests, ROOT, plugin, ui
 from calibre_plugins.traditional_chinese_supplement import display
 from calibre_plugins.traditional_chinese_supplement.strings import COMMON, SCOPES
-from qt.core import (QAbstractButton, QAction, QApplication, QCheckBox, QComboBox, QEvent, QGroupBox,
+from qt.core import (QAction, QApplication, QCheckBox, QComboBox, QEvent, QGroupBox,
                      QLabel, QLineEdit, QMainWindow, QSpinBox, QTableWidget, QWidget)
 
 
@@ -39,12 +39,21 @@ class DisplayTests(unittest.TestCase):
             root = self.root(scope)
             for source, target in {**COMMON, **texts}.items():
                 with self.subTest(scope=scope, source=source):
-                    label = QLabel(source, root)
+                    label = QCheckBox(source, root)
                     display.translate_widget(label)
                     self.assertEqual(label.text(), target)
                     display.translate_widget(label)
                     self.assertEqual(label.text(), target)
                     label.deleteLater()
+
+    def test_metadata_field_labels_are_never_translated(self):
+        for scope in ('calibre.gui2.metadata.single', 'calibre.gui2.dialogs.metadata_bulk'):
+            root = self.root(scope)
+            for source in ('Data files', 'Clear the rules', '書本詳細資料', 'Rating', 'Status', 'Review'):
+                label, group = QLabel(source, root), QGroupBox(source, root)
+                display.translate_widget(label)
+                display.translate_widget(group)
+                self.assertEqual((label.text(), group.title()), (source, source))
 
     def test_native_messages_and_scope(self):
         from calibre_plugins.traditional_chinese_supplement.native_text import native_gettext
@@ -59,6 +68,30 @@ class DisplayTests(unittest.TestCase):
             gui['_'] = translate = native_gettext(lambda text: translated)
             self.assertIn(expected, eval('_(' + repr(source) + ')', gui))
             self.assertEqual(translate(source), translated)
+
+    def test_921_missing_translations_respect_context_and_scope(self):
+        from calibre_plugins.traditional_chinese_supplement.native_text import native_gettext, native_pgettext
+        pg = native_pgettext(lambda context, text: text)
+        gui = {'__name__': 'calibre.gui2.library.annotations', 'pg': pg}
+        for context, target in (
+            ('mark books matching search result instead of filtering them', '醒目標示'),
+            ('type of annotation', '劃記'),
+            ('unknown', 'Highlight'),
+        ):
+            gui['context'] = context
+            self.assertEqual(eval('pg(context, "Highlight")', gui), target)
+            self.assertEqual(pg(context, 'Highlight'), 'Highlight')
+        gui['context'] = 'book store in the Get books calibre feature'
+        gui['pg'] = native_pgettext(lambda context, text: '儲存')
+        self.assertEqual(eval('pg(context, "Store")', gui), '書店')
+        gui['pg'] = native_pgettext(lambda context, text: '線上書店')
+        self.assertEqual(eval('pg(context, "Store")', gui), '線上書店')
+        gui['tr'] = native_gettext(lambda one, many, n: one if n == 1 else many)
+        gui.update(one='One book deleted from library.', many='{} books deleted from library.')
+        self.assertEqual(eval('tr(one, many, 1)', gui), '已從書庫刪除 1 本書。')
+        self.assertEqual(eval('tr(one, many, 3).format(3)', gui), '已從書庫刪除 3 本書。')
+        gui['tr'] = native_gettext(lambda text: '官方新譯')
+        self.assertEqual(eval('tr(one)', gui), '官方新譯')
 
     def test_official_translations_are_exact_and_stable(self):
         from calibre_plugins.traditional_chinese_supplement.official import OFFICIAL
@@ -243,26 +276,63 @@ class DisplayTests(unittest.TestCase):
 
     def test_real_metadata_window_and_library_remain_unchanged(self):
         import tempfile
+        from contextlib import closing
+        from io import BytesIO
         from calibre.db.legacy import LibraryDatabase
         from calibre.ebooks.metadata.book.base import Metadata
+        from calibre.gui2.dialogs.data_files_manager import DataFilesManager
+        from calibre.gui2.metadata.basic_widgets import AuthorSortEdit
         from calibre.gui2.metadata.single import MetadataSingleDialog
-        with tempfile.TemporaryDirectory(dir=ROOT / 'dist') as folder:
-            db = LibraryDatabase(folder)
-            book_id = db.create_book_entry(Metadata('Data files', ['Test Author']))
-            before = db.get_metadata(book_id, index_is_id=True).title
-            dialog = MetadataSingleDialog(db)
-            self.windows.append(dialog)
-            labels = [x for x in dialog.findChildren(QWidget) if isinstance(x, (QLabel, QAbstractButton)) and x.text() == 'Data files']
-            self.assertTrue(labels, 'Expected the real metadata Data files button')
-            for child in [dialog] + dialog.findChildren(QWidget):
-                display.translate_widget(child)
-            for label in labels:
-                self.assertEqual(label.text(), '資料檔案')
-            self.assertEqual(db.get_metadata(book_id, index_is_id=True).title, before)
-            dialog.deleteLater()
-            self.windows.remove(dialog)
-            self.app.processEvents()
-            db.close()
+        folder = self.enterContext(tempfile.TemporaryDirectory(dir=ROOT / 'dist'))
+        with closing(LibraryDatabase(folder)) as db:
+            db.new_api.create_custom_column('test', 'Data files', 'comments', False)
+        with closing(LibraryDatabase(folder)) as db:
+            def columns():
+                return list(db.new_api.backend.execute('SELECT * FROM custom_columns ORDER BY id'))
+            schema_before = columns()
+            titles = ('Data files', '1 Data &files', '2 Data files')
+            ids = [db.create_book_entry(Metadata(title, ['Test Author'])) for title in titles]
+            for count, book_id in enumerate(ids[1:], 1):
+                db.new_api.add_extra_files(book_id, {f'data/{i}.txt': BytesIO(b'test') for i in range(count)})
+            db.new_api.set_field('#test', {ids[0]: 'No Hardcover identifier'})
+            original = AuthorSortEdit.TOOLTIP
+            translator = ui.TranslationFilter()
+            with patch.object(ui, 'get_lang', return_value='zh_TW'):
+                translator.start()
+            try:
+                dialog = MetadataSingleDialog(db, editing_multiple=True)
+                self.windows.append(dialog)
+                dialog.set_current_callback = None
+                dialog.id_list, dialog.current_row = ids, 0
+                button = dialog.data_files_button
+                icon = button.icon().cacheKey()
+                self.assertFalse(button.icon().isNull())
+                for delta, count in ((0, 0), (1, 1), (1, 2), (-1, 1)):
+                    dialog.do_one(delta=delta, apply_changes=False)
+                    dialog.show()
+                    self.app.processEvents()
+                    self.assertEqual(button.text(), f'{count} 個資料檔案(&F)')
+                    self.assertEqual(button.icon().cacheKey(), icon)
+                    self.assertEqual(button.shortcut().toString(), 'Alt+F')
+                    self.assertEqual(dialog.title.current_val, titles[count])
+                self.assertIn('管理這本書的附加資料檔案', button.toolTip())
+                self.assertIn('指定這本書的作者排序方式', dialog.author_sort.toolTip())
+                self.assertEqual(dialog.cover.download_cover_button.text(), '下載(&D)')
+                self.assertEqual(dialog.cover.generate_cover_button.text(), '產生(&G)')
+                if hasattr(dialog.cover, 'ai_generate_cover_button'):
+                    self.assertEqual(dialog.cover.ai_generate_cover_button.text(), 'AI 產生(&A)')
+                opened = []
+                with patch.object(DataFilesManager, 'exec', lambda manager: opened.append(manager.book_id)):
+                    button.click()
+                self.assertEqual(opened, [ids[1]])
+                self.assertEqual(button.text(), '1 個資料檔案(&F)')
+                self.assertEqual(tuple(db.new_api.field_for('title', i) for i in ids), titles)
+                self.assertFalse(translator.failures)
+            finally:
+                translator.stop()
+            self.assertEqual(AuthorSortEdit.TOOLTIP, original)
+            self.assertEqual(columns(), schema_before)
+            self.assertEqual(db.new_api.field_for('#test', ids[0]), 'No Hardcover identifier')
 
     def test_main_action_is_hidden_but_translation_starts(self):
         gui = QMainWindow()

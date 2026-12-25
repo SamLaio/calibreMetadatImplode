@@ -11,7 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from test_translation import plugin
 from calibre_plugins.traditional_chinese_supplement import ui
 from calibre_plugins.traditional_chinese_supplement.main import TranslationTool
-from calibre_plugins.traditional_chinese_supplement.diagnostic_strings import translate_css_message
+from calibre_plugins.traditional_chinese_supplement.diagnostic_strings import diagnostic_text, translate_css_message
 from calibre.gui2 import Application
 from calibre.ebooks.oeb.polish.check import css, parsing, images
 from calibre.utils import localization
@@ -25,6 +25,8 @@ class AllDiagnosticsTests(unittest.TestCase):
         cls.app = Application.instance() or Application([])
 
     def setUp(self):
+        self.original_gettext = localization._
+        self.original_css = getattr(css, 'message_to_error', None)
         with patch.object(ui, 'get_lang', return_value='zh_TW'):
             self.tool = TranslationTool()
 
@@ -37,7 +39,9 @@ class AllDiagnosticsTests(unittest.TestCase):
         namespace = {'__name__': 'calibre.ebooks.oeb.polish.check.translation_audit', '_': localization._}
         for source in messages:
             with self.subTest(source=source):
-                translated = eval('_(' + repr(source) + ')', namespace)
+                native = eval('_(' + repr(source) + ')', namespace)
+                self.assertEqual(native, self.original_gettext(source))
+                translated = diagnostic_text(native)
                 self.assertRegex(translated, '[\u4e00-\u9fff]')
 
     @unittest.skipUnless(hasattr(css, 'LINT_RULES'), '需要 kgcss 檢查器')
@@ -48,12 +52,15 @@ class AllDiagnosticsTests(unittest.TestCase):
                 with self.subTest(template=template):
                     args = tuple(f'ARG{i}' for i in range(5))
                     source = template.format(*args)
-                    result = css.translated_message(SimpleNamespace(template=template, args=args, message=source))
+                    native = css.translated_message(SimpleNamespace(template=template, args=args, message=source))
+                    self.assertEqual(native, self.original_gettext(template).format(*args))
+                    result = diagnostic_text(native)
                     self.assertRegex(result, '[一-鿿]')
                     self.assertCountEqual(re.findall('ARG.', source), re.findall('ARG.', result))
         code = 'p{what:red}'
         error = css.problem_to_error(css.lint_css(code).problems[0], css.Job('test.css', code, 10))
-        self.assertEqual(error.msg, '未知的屬性「what」')
+        self.assertEqual(error.msg, 'Unknown property "what"')
+        self.assertEqual(diagnostic_text(error.msg), '未知的屬性「what」')
         self.assertEqual((error.name, error.line, error.col), ('test.css', 11, 2))
         self.assertIn('property-no-unknown', error.HELP)
 
@@ -75,8 +82,9 @@ class AllDiagnosticsTests(unittest.TestCase):
                 original = deepcopy(message)
                 metadata = {sample['rule']: {'url': 'https://stylelint.io/user-guide/rules/' + sample['rule'], 'fixable': True}}
                 error = css.message_to_error(message, 'Styles/book.css', 10, metadata)
-                self.assertRegex(error.msg, '[\u4e00-\u9fff]')
-                self.assertRegex(error.HELP, '[\u4e00-\u9fff]')
+                self.assertIs(css.message_to_error, self.original_css)
+                self.assertRegex(diagnostic_text(error.msg), '[\u4e00-\u9fff]')
+                self.assertTrue(error.HELP.startswith(sample['text']))
                 self.assertIn(sample['rule'], error.HELP)
                 self.assertIn(metadata[sample['rule']]['url'], error.HELP)
                 for token in ('ARG1', 'ARG2'):
@@ -99,10 +107,12 @@ class AllDiagnosticsTests(unittest.TestCase):
         unknown = 'New future diagnostic with author text'
         self.assertEqual(translate_css_message(unknown), unknown)
         error = parsing.XMLParseError('Opening and ending tag mismatch: div line 2 and p, line 6', 'Text/test.xhtml', 6, 3)
-        self.assertTrue(error.msg.startswith('解析失敗：'))
+        self.assertTrue(error.msg.startswith('Parsing failed: '))
+        self.assertTrue(diagnostic_text(error.msg).startswith('解析失敗：'))
         self.assertEqual(error.all_locations, [('Text/test.xhtml', 2, None), ('Text/test.xhtml', 6, 3)])
         image = images.InvalidImage('raw decoder detail', 'Images/cover.jpg', 1, 2)
-        self.assertEqual(image.msg, '無效圖片：raw decoder detail')
+        self.assertEqual(image.msg, 'Invalid image: raw decoder detail')
+        self.assertEqual(diagnostic_text(image.msg), '無效圖片：raw decoder detail')
         self.assertEqual((image.name, image.line, image.col), ('Images/cover.jpg', 1, 2))
 
 

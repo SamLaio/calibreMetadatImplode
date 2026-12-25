@@ -1,5 +1,9 @@
 import re
 
+from calibre.ebooks.oeb.polish.check import css
+from calibre_plugins.traditional_chinese_supplement.editor_strings import EDITOR_TEXT
+from calibre_plugins.traditional_chinese_supplement.official import OFFICIAL
+
 # Stylelint bundled with calibre 9.19. Captures preserve CSS names and values.
 CSS_TEMPLATES = {
     'Unexpected unknown annotation "{0}"': '未知的註記「{0}」',
@@ -48,51 +52,47 @@ CSS_TEMPLATES = {
     'At-rule without name': '@ 規則缺少名稱',
 }
 
-CSS_PATTERNS = []
-for source, translated in CSS_TEMPLATES.items():
+# 直接比對檢查器已經產生的訊息，僅讀取已知範本，保留原始參數。
+DIAGNOSTIC_PATTERNS = []
+templates = CSS_TEMPLATES.copy()
+for rule in getattr(css, 'LINT_RULES', {}).values():
+    for source in rule.messages:
+        if source in EDITOR_TEXT:
+            templates[source] = EDITOR_TEXT[source]
+for source, translated in EDITOR_TEXT.items():
+    if source.startswith(('Accessibility metadata tells readers, reading systems and online stores about',
+                          'The accessibility summary is a short description of the accessibility of the book')):
+        templates[source.replace('{}', '{0}')] = translated
+for source, translated in templates.items():
     pattern = re.escape(source)
-    for index in (0, 1):
+    for index in range(5):
         pattern = pattern.replace(re.escape('{' + str(index) + '}'), '(?P<arg' + str(index) + '>.*?)')
-    CSS_PATTERNS.append((re.compile(pattern, re.S), translated))
+    DIAGNOSTIC_PATTERNS.append((re.compile(pattern, re.S), translated))
 
 
 def translate_css_message(text):
     suffix = re.search(r' \([A-Za-z][\w-]*\)$', text)
     source = text[:suffix.start()] if suffix else text
-    for pattern, translated in CSS_PATTERNS:
+    for pattern, translated in DIAGNOSTIC_PATTERNS:
         match = pattern.fullmatch(source)
         if match is not None:
-            values = [match.group('arg' + str(i)) for i in range(len(match.groups()))]
-            result = translated.format(*values) if values else translated
+            groups = match.groupdict()
+            values = [groups.get(f'arg{i}', '') for i in range(5)]
+            result = translated.format(*values) if groups else translated
             return result + (suffix.group() if suffix else '')
-    # shortcut: retain unknown engine messages; extend this catalog when bundled rules change.
     return text
 
 
-def install_diagnostic_translation():
-    from calibre.ebooks.oeb.polish.check import base, css
-    original_init = base.BaseError.__init__
-    original_css = getattr(css, 'message_to_error', None)
-
-    def initialize(error, msg, name, line=None, col=None):
-        if isinstance(msg, str):
-            for source, translated in (('Parsing failed: ', '解析失敗：'), ('Invalid image: ', '無效圖片：')):
-                if msg.startswith(source):
-                    msg = translated + msg[len(source):]
-                    break
-        original_init(error, msg, name, line, col)
-
-    def message_to_error(message, name, line_offset, rule_metadata):
-        # Suppression decisions must still see the original diagnostic and rule.
-        error = original_css(message, name, line_offset, rule_metadata)
-        if error is not None:
-            error.msg = translate_css_message(error.msg)
-            source = message.get('text') or ''
-            translated = translate_css_message(source)
-            if source and translated != source:
-                error.HELP = translated + error.HELP[len(source):]
-        return error
-
-    base.BaseError.__init__ = initialize
-    if original_css is not None:
-        css.message_to_error = message_to_error
+def diagnostic_text(text):
+    translated = OFFICIAL.get(text, EDITOR_TEXT.get(text))
+    if translated is not None:
+        return translated
+    for source, translated in (('Parsing failed: ', '解析失敗：'), ('Invalid image: ', '無效圖片：')):
+        if text.startswith(source):
+            return translated + text[len(source):]
+    count, _, description = text.partition(' ')
+    if count.isdecimal():
+        template = EDITOR_TEXT.get('{} ' + description)
+        if template and template.count('{') == 1 and '{}' in template:
+            return template.format(count)
+    return translate_css_message(text)

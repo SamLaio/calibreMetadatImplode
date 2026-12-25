@@ -31,16 +31,16 @@ DIALOG_TEXT = {'Used for searching the column. Must contain only digits, lower c
                                                                                                                                                                                                                                                                                                                                                                '轉為 '
                                                                                                                                                                                                                                                                                                                                                                'Lastname, '
                                                                                                                                                                                                                                                                                                                                                                'Firstname，並保留項目順序。',
- '&Show:': '顯示：',
- '&Icon': '圖示',
- '&Both': '兩者',
+ '&Show:': '顯示(&S)：',
+ '&Icon': '圖示(&I)',
+ '&Both': '兩者(&B)',
  'Choose whether an icon, text, or both is shown in the book list': '選擇在書籍清單顯示圖示、文字或兩者。',
- 'Decimals when &editing:': '編輯時的小數位數：',
+ 'Decimals when &editing:': '編輯時的小數位數(&E)：',
  'Control the number of decimal digits you can enter when editing this column': '設定編輯此欄位時可輸入的小數位數。',
  'Open the template editor': '開啟範本編輯器。',
  "<p>Choose whether or not the column heading is shown in the Book details panel and, if shown, where. Setting this to 'Show heading to the side of the text' moves the information from displayed with other comments to displayed with the non-comments columns.</p>": '設定書籍詳細資料是否顯示欄位標題及其位置。選擇「在文字側邊顯示標題」時，此欄位會與一般欄位一起顯示，而不放在評註區。',
  'Heading position:': '標題位置：',
- '&Values:': '數值：',
+ '&Values:': '數值(&V)：',
  '<p>If checked, this column will be displayed as HTML in Book details and the Content server. This can be used to construct links with the template language. For example, the template <pre>&lt;big&gt;&lt;b&gt;{title}&lt;/b&gt;&lt;/big&gt;{series:| [|}{series_index:| [|]]}</pre> will create a field displaying the title in bold large characters, along with the series, for example <br>"<big><b>An Oblique Approach</b></big> [Belisarius [1]]". The template <pre>&lt;a href="https://www.beam-ebooks.de/ebook/{identifiers:select(beam)}"&gt;Beam book&lt;/a&gt;</pre>  will generate a link to the book on the Beam e-books site.</p>': '將此欄位以 '
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       'HTML '
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       '顯示於書籍詳細資料與內容伺服器，可使用範本建立連結。例如 '
@@ -75,17 +75,17 @@ DIALOG_TEXT = {'Used for searching the column. Must contain only digits, lower c
  'Choosing icon with text will add an icon to the left of the column\ncontent, choosing icon with no text will hide the column content and\nleave only the icon. If you choose composed icons and multiple rules\nmatch, then all the matching icons will be combined, otherwise the\nicon from the first rule to match will be used.': '「圖示與文字」會在欄位內容左側加入圖示；「只有圖示」會隱藏欄位文字。選擇組合圖示時，符合多個規則的圖示會合併，其他選項則只使用第一個符合規則的圖示。',
  'Using icons in light/dark themes': '在淺色／深色主題使用圖示',
  '<p>Remove previously added icons. Note that removing an icon will cause rules that use it to stop working.</p>': '移除先前加入的圖示。使用該圖示的規則會因此失效。',
- '&Remove icons': '移除圖示',
+ '&Remove icons': '移除圖示(&R)',
  'Customize the colors used by calibre': '自訂 calibre 使用的顏色',
  'The style of colors to use, either light or dark. By default, the\nsystem setting for light/dark is used. This means that calibre will\nchange from light to dark and vice versa as the system changes colors.': '選擇淺色或深色配色。預設沿用系統設定，calibre '
                                                                                                                                                                                                                    '會隨系統切換淺色與深色模式。',
- 'Color &palette': '色盤',
+ 'Color &palette': '色盤(&P)',
  'These colors will be used for the calibre interface when calibre is in "dark" mode. You can adjust individual colors below by enabling the "Use a custom color scheme" setting.': '這些顏色用於 '
                                                                                                                                                                                     'calibre '
                                                                                                                                                                                     '深色模式。勾選「使用自訂配色」後，可調整下方各種顏色。',
- 'Use a &custom color scheme': '使用自訂配色',
+ 'Use a &custom color scheme': '使用自訂配色(&C)',
  'Set the custom colors to colors queried from the system. Note that\nthis will use colors from whatever the current system palette is, dark\nor light.': '從系統目前的色盤匯入自訂顏色，會採用系統當下的淺色或深色配色。',
- 'Import &system colors': '匯入系統顏色',
+ 'Import &system colors': '匯入系統顏色(&S)',
  'A general background color': '一般背景顏色',
  'The background color for text input widgets': '文字輸入元件的背景顏色',
  'The background color for buttons': '按鈕的背景顏色',
@@ -113,22 +113,22 @@ DIALOG_TEXT = {'Used for searching the column. Must contain only digits, lower c
  "<p>The template must return the name of the icon file\n                to display. If you wish to display multiple icons, separate the\n                individual icon file names with a ':' (colon). They will all be\n                displayed in the column</p>": '範本必須傳回要顯示的圖示檔名。若要顯示多個圖示，請使用半形冒號 '
                                                                                                                                                                                                                                                                          ': '
                                                                                                                                                                                                                                                                          '分隔各檔名，所有圖示都會顯示於欄位中。',
- 'Template &name:': '範本名稱：',
+ 'Template &name:': '範本名稱(&N)：',
  'The name of the callable template': '可呼叫範本的名稱',
  'The text of the template program goes into the box below': '在下方輸入範本程式內容。',
- 'T&emplate:': '範本：',
+ 'T&emplate:': '範本(&E)：',
  '<p>If checked then the template will be run (tested) after every\nkeystroke. If unchecked then the template will be run when the "Go" button is pushed.</p>': '勾選後，每次按鍵輸入都會執行範本測試。取消勾選時，按「執行」才會測試。',
- 'R&un as you type': '輸入時即時執行',
+ 'R&un as you type': '輸入時即時執行(&U)',
  "If 'Run as you type' is not checked then click this button to run your template": '未勾選「輸入時即時執行」時，可按此按鈕執行範本。',
  '<p>If checked, the template evaluator will stop when it\nevaluates an expression on a double-clicked line number, opening a dialog showing\nyou the value as well as all the local variables</p>': '勾選後，範本求值器會在雙擊行號所設的中斷點暫停，並開啟視窗顯示運算值與所有區域變數。',
- 'Enable &breakpoints': '啟用中斷點',
- '&Line:': '行號：',
+ 'Enable &breakpoints': '啟用中斷點(&B)',
+ '&Line:': '行號(&L)：',
  'Toggle the breakpoint on the line number in the box': '切換指定行號的中斷點。',
- '&Toggle': '切換',
+ '&Toggle': '切換(&T)',
  'Remove all breakpoints': '移除所有中斷點。',
- '&Remove all': '全部移除',
+ '&Remove all': '全部移除(&R)',
  'Set breakpoint on every line': '在每一行設定中斷點。',
- '&Set all': '全部設定',
+ '&Set all': '全部設定(&S)',
  '<p>The text of the template program goes in this box.\n            A General Program Mode template must begin with the word "program:".\n            A Python template must begin with the word "python:" followed by a\n            function definition line. There is a context menu item you can use\n            to enter the first lines of a Python template.</p>': '在此輸入範本程式。一般程式模式必須以 '
                                                                                                                                                                                                                                                                                                                                                                             'program: '
                                                                                                                                                                                                                                                                                                                                                                             '開頭。Python '
@@ -137,15 +137,15 @@ DIALOG_TEXT = {'Used for searching the column. Must contain only digits, lower c
                                                                                                                                                                                                                                                                                                                                                                             '開頭，接著定義函式。右鍵選單可協助插入 '
                                                                                                                                                                                                                                                                                                                                                                             'Python '
                                                                                                                                                                                                                                                                                                                                                                             '範本的起始程式。',
- 'D&ocumentation:': '說明：',
+ 'D&ocumentation:': '說明(&O)：',
  'Documentation for the function being defined or edited': '正在定義或編輯的函式說明',
  'The value of the template using the currently selected book(s)\nin the library view': '使用書庫目前選取書籍計算出的範本結果。',
  '<p>If checked then the template will be evaluated for all selected\nbooks. If not checked then the template will be evaluated for the first selected book. Unchecking this\nbox is useful if the template uses the selected books to generate a report.</p>': '勾選後會對所有選取的書籍計算範本；取消勾選時只計算第一本。範本使用選取書籍產生報告時，可取消勾選。',
  'Show template result for all selected books': '顯示所有選取書籍的範本結果',
  'Open Edit metadata on this book': '開啟此書的中繼資料編輯視窗。',
  "Click this button to open the documentation in a separate dialog.\nIf no function is selected above then show all functions.\nSelecting a function will show only that function's documentation": '在獨立視窗開啟說明。未選擇函式時顯示所有函式，選擇函式後只顯示該函式的說明。',
- '&Documentation': '說明',
+ '&Documentation': '說明(&D)',
  'Click this button to see general help about using template functions\n and how they are documented.': '顯示範本函式的使用方式與說明格式。',
- 'General &information': '一般說明',
+ 'General &information': '一般說明(&I)',
  '&Install type:': '安裝類型：',
  '&Category:': '分類：'}

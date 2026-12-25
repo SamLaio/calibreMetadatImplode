@@ -41,6 +41,7 @@ class ToolbarConversionTests(unittest.TestCase):
         panel.genesis(SimpleNamespace(iactions=actions))
         originals = {key: [[a.name for a in model._data] for model in pair]
                      for key, pair in panel.models.items()}
+        locations = [(panel.what.itemText(i), panel.what.itemData(i)) for i in range(panel.what.count())]
         specs = {name: action.action_spec for name, action in actions.items()}
         translator = ui.TranslationFilter()
         try:
@@ -52,7 +53,7 @@ class ToolbarConversionTests(unittest.TestCase):
                     key = panel.what.itemData(location)
                     panel.what.setCurrentIndex(location)
                     self.app.processEvents()
-                    self.assertRegex(panel.what.itemText(location), '[\u4e00-\u9fff]')
+                    self.assertEqual((panel.what.itemText(location), key), locations[location])
                     for model in panel.models[key]:
                         for row in range(model.rowCount()):
                             index = model.index(row, 0)

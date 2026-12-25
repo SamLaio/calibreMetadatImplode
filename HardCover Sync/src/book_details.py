@@ -1,10 +1,7 @@
 import re
 
-from calibre.utils.localization import get_lang
-
 COLUMN_KEY = "#hardcover_lists"
 BOOK_DETAILS_PREF = "book_display_fields"
-TRANSLATED_COLUMNS_PREF = "hardcover_sync_translated_columns"
 
 TEXT_DISPLAY = {"description": ""}
 
@@ -175,23 +172,6 @@ def _db(gui):
     return current
 
 
-def _existing_custom_column(db, label):
-    query = db.backend.execute(
-        "SELECT id, name, datatype, is_multiple "
-        "FROM custom_columns WHERE label=?",
-        (label,),
-    )
-    row = next(iter(query), None)
-    if row is None:
-        return None
-    return {
-        "num": row[0],
-        "name": row[1],
-        "datatype": row[2],
-        "is_multiple": bool(row[3]),
-    }
-
-
 def has_lists_column(db) -> bool:
     if db is None:
         return False
@@ -199,65 +179,41 @@ def has_lists_column(db) -> bool:
     return bool(field and field["datatype"] == "text" and field["is_multiple"])
 
 
-def _ensure_column(gui, key, default, translated, datatype, display) -> bool:
+def _ensure_column(gui, key, name, datatype, display) -> bool:
     db = _db(gui)
     label = key[1:]
-    multiple = key == COLUMN_KEY
-    existing = _existing_custom_column(db, label)
-    # calibre 延後到重啟才刪欄，同名重建會失敗並遺失原資料。
-    if existing and (
-        existing["datatype"] != datatype
-        or existing["is_multiple"] != multiple
-        or existing["name"] != default
-    ):
+    # 保留既有及待刪除的欄位，避免占用其他欄位的標題。
+    rows = db.backend.execute("SELECT 1 FROM custom_columns WHERE label=? OR name=?", (label, name))
+    if next(iter(rows), None):
         return False
-
-    name = default
-    if get_lang().lower().replace("-", "_") in ("zh_tw", "zh_hant", "zh_hant_tw"):
-        # 使用者可能已將翻譯過的標題改回英文。重建的欄位則有新編號。
-        done = db.pref(TRANSLATED_COLUMNS_PREF) or {}
-        if existing and done.get(key) == existing["num"]:
-            return False
-        conflict = db.backend.execute("SELECT 1 FROM custom_columns WHERE name=?", (translated,))
-        if not next(iter(conflict), None):
-            name = translated
-
-    if existing is None:
-        num = db.create_custom_column(label, name, datatype, multiple, display=dict(display))
-        _ensure_key_in_book_details(db, key)
-    elif name != default:
-        num = existing["num"]
-        db.set_custom_column_metadata(num, name=name)
-    else:
-        return False
-    if name == translated:
-        db.set_pref(TRANSLATED_COLUMNS_PREF, {**done, key: num})
+    db.create_custom_column(label, name, datatype, key == COLUMN_KEY, display=dict(display))
+    _ensure_key_in_book_details(db, key)
     gui.library_view.model().reset()
     return True
 
 
 def ensure_hardcover_lists_column(gui) -> bool:
-    return _ensure_column(gui, COLUMN_KEY, "Hardcover Lists", "Hardcover 書單", "text", TEXT_DISPLAY)
+    return _ensure_column(gui, COLUMN_KEY, "Hardcover Lists", "text", TEXT_DISPLAY)
 
 
 def ensure_hc_rating_column(gui) -> bool:
-    return _ensure_column(gui, RATING_COLUMN_KEY, "Rating", "Hardcover 評分", "rating", RATING_DISPLAY)
+    return _ensure_column(gui, RATING_COLUMN_KEY, "Rating", "rating", RATING_DISPLAY)
 
 
 def ensure_hc_review_column(gui) -> bool:
-    return _ensure_column(gui, REVIEW_COLUMN_KEY, "Review", "書評", "comments", REVIEW_DISPLAY)
+    return _ensure_column(gui, REVIEW_COLUMN_KEY, "Review", "comments", REVIEW_DISPLAY)
 
 
 def ensure_hc_status_column(gui) -> bool:
-    return _ensure_column(gui, STATUS_COLUMN_KEY, "Status", "閱讀狀態", "enumeration", STATUS_DISPLAY)
+    return _ensure_column(gui, STATUS_COLUMN_KEY, "Status", "enumeration", STATUS_DISPLAY)
 
 
 def ensure_hc_notes_column(gui) -> bool:
-    return _ensure_column(gui, NOTES_COLUMN_KEY, "Notes", "筆記", "comments", JOURNAL_DISPLAY)
+    return _ensure_column(gui, NOTES_COLUMN_KEY, "Notes", "comments", JOURNAL_DISPLAY)
 
 
 def ensure_hc_quotes_column(gui) -> bool:
-    return _ensure_column(gui, QUOTES_COLUMN_KEY, "Quotes", "摘錄", "comments", JOURNAL_DISPLAY)
+    return _ensure_column(gui, QUOTES_COLUMN_KEY, "Quotes", "comments", JOURNAL_DISPLAY)
 
 
 def _ensure_key_in_book_details(db, key) -> bool:

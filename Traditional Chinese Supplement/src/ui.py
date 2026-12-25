@@ -1,10 +1,17 @@
-from qt.core import QApplication, QCheckBox, QComboBox, QEvent, QGroupBox, QLabel, QMenu, QObject, QSignalBlocker, QTimer, QWidget
+from weakref import WeakSet
+
+from calibre.constants import numeric_version
+from qt.core import QApplication, QComboBox, QCheckBox, QEvent, QGroupBox, QLabel, QMenu, QObject, QTimer, QToolTip, QWidget
 from calibre.gui2.actions import InterfaceAction
 from calibre.gui2.actions.polish import Polish, Report
-from calibre_plugins.traditional_chinese_supplement.polish_text import OPTIONS, polish_help, translate_report
+from calibre_plugins.traditional_chinese_supplement import (
+    ai_display, book_display, choice_display, editor_display, kobo_display, library_display, template_display,
+)
+from calibre_plugins.traditional_chinese_supplement.polish_text import OPTIONS, polish_help, report_hint, translate_report
 from calibre.utils.localization import get_lang
 from calibre_plugins.traditional_chinese_supplement.display import translate_widget
 from calibre_plugins.traditional_chinese_supplement.official import OFFICIAL
+from calibre_plugins.traditional_chinese_supplement.catalog_921 import GUI_TEXT
 from calibre_plugins.traditional_chinese_supplement.native_text import install_native_text, restore_native_text
 from calibre_plugins.traditional_chinese_supplement.preferences import install_toolbar_translation, restore_toolbar_translation
 from calibre_plugins.traditional_chinese_supplement.preferences import TEXT
@@ -101,13 +108,6 @@ def translate_kfx(widget):
         tip = child.toolTip()
         if tip in KFX_TEXT:
             child.setToolTip(KFX_TEXT[tip])
-    combo = getattr(widget, 'ShowCompletionPopup', None)
-    if isinstance(combo, QComboBox):
-        with QSignalBlocker(combo):
-            for index in range(combo.count()):
-                text = combo.itemText(index)
-                if text in KFX_TEXT:
-                    combo.setItemText(index, KFX_TEXT[text])
 
 
 def translate_window(widget):
@@ -125,8 +125,11 @@ def translate_native_actions(gui):
     for owner in tuple(getattr(gui, 'iactions', {}).values()):
         if type(owner).__module__.startswith('calibre.gui2.actions.'):
             action = getattr(owner, 'qaction', None)
-            if action is not None and action.text() in OFFICIAL:
-                action.setText(OFFICIAL[action.text()])
+            if action is not None:
+                text = action.text()
+                translated = OFFICIAL.get(text, GUI_TEXT.get(text))
+                if translated:
+                    action.setText(translated)
 
 
 def translate_library_actions(gui):
@@ -143,13 +146,16 @@ def translate_library_actions(gui):
             actions.extend(menu.actions())
         for action in actions:
             text = action.text()
-            translated = TEXT.get(text, OFFICIAL.get(text, text))
+            translated = TEXT.get(text, OFFICIAL.get(text, GUI_TEXT.get(text, text)))
             if translated != text:
                 action.setText(translated)
 
 
 class TranslationFilter(QObject):
     def start(self, *, editor=False):
+        self.is_921 = numeric_version == (9, 21, 0)
+        self.display_921 = not editor and self.is_921
+        self.delegates = WeakSet()
         self.failures = set()
         self.pending_windows = set()
         self.refresh_timer = QTimer(self)
@@ -157,19 +163,38 @@ class TranslationFilter(QObject):
         self.refresh_timer.timeout.connect(self.refresh_shown_windows)
         self.active = get_lang().lower().replace('-', '_') in ('zh_tw', 'zh_hant', 'zh_hant_tw')
         if self.active:
-            self.native_hooks = [] if editor else install_native_text()
+            self.native_hooks = install_native_text(editor=editor)
             translate_native_actions(self.parent())
             translate_library_actions(self.parent())
             self.original_toolbar_data = install_toolbar_translation()
-            self.original_shortcuts = install_shortcut_translation(OFFICIAL | TEXT)
+            self.original_shortcuts = install_shortcut_translation(GUI_TEXT | OFFICIAL | TEXT)
             app = QApplication.instance()
             app.installEventFilter(self)
             for widget in app.allWidgets():
                 self.translate_safely(widget)
 
+    def draw_combo(self, widget, choices, delegate=choice_display.DisplayDelegate):
+        if widget is None or (isinstance(widget, QComboBox) and widget.isEditable()):
+            return
+        # 第三方自訂的繪製方式和編輯行為不可被覆蓋。
+        original = widget.itemDelegate()
+        if original is None or original.metaObject().className() not in (
+                'QStyledItemDelegate', 'QComboMenuDelegate', 'QComboBoxDelegate'):
+            return
+        self.delegates.add(delegate(widget, choices))
+
     def translate_safely(self, widget):
         try:
             translate_window(widget)
+            if self.is_921:
+                editor_display.translate_widget(widget, self.draw_combo)
+            if self.display_921:
+                choice_display.translate_widget(widget, self.draw_combo)
+                ai_display.translate_widget(widget, self.draw_combo, self.native_hooks)
+                book_display.translate_widget(widget, self.draw_combo)
+                template_display.translate_widget(widget, self.draw_combo)
+                kobo_display.translate_widget(widget, self.draw_combo)
+                library_display.translate_widget(widget, self.draw_combo)
         except Exception as error:
             failure = (type(widget).__name__, type(error).__name__)
             if failure not in self.failures:
@@ -179,6 +204,12 @@ class TranslationFilter(QObject):
 
     def stop(self):
         if getattr(self, 'active', False):
+            for delegate in tuple(self.delegates):
+                try:
+                    delegate.restore()
+                except RuntimeError:
+                    pass  # 所屬視窗已由 Qt 釋放。
+            self.delegates.clear()
             restore_native_text(self.native_hooks)
             restore_toolbar_translation(self.original_toolbar_data)
             restore_shortcut_translation(self.original_shortcuts)
@@ -190,7 +221,27 @@ class TranslationFilter(QObject):
         if app is not None:
             app.removeEventFilter(self)
 
+    def tooltip(self, watched, event):
+        hint = editor_display.hint(watched, event)
+        if hint or not self.display_921:
+            return hint
+        view = watched.parentWidget()
+        panel = view.parentWidget() if view is not None else None
+        if isinstance(panel, Report) and view is getattr(panel, 'view', None) and watched is view.viewport():
+            return report_hint(view, event.pos())
+        return (choice_display.search_hint(watched) or book_display.hint(watched, event)
+                or template_display.hint(watched, event) or ai_display.hint(watched, event))
+
     def eventFilter(self, watched, event):
+        if self.active and self.is_921 and event.type() == QEvent.Type.ToolTip and isinstance(watched, QWidget):
+            try:
+                hint = self.tooltip(watched, event)
+            except (AttributeError, RuntimeError):
+                # 視窗建立或關閉途中，交回 Qt 處理原有提示。
+                return False
+            if hint:
+                QToolTip.showText(event.globalPos(), hint, watched)
+                return True
         if self.active and event.type() in (QEvent.Type.Show, QEvent.Type.LayoutRequest):
             if isinstance(watched, QMenu) and event.type() == QEvent.Type.Show:
                 translate_library_actions(self.parent())

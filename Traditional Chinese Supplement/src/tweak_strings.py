@@ -1,5 +1,11 @@
 # calibre 9.19 調校設定說明；設定識別字、可填值與程式範例保留原文。
 TWEAK_DOCS = {
+    'categories_sort_authors_by_name': '''標籤瀏覽器與內容伺服器預設依作者排序值（通常是姓氏）排列作者及包含人名的自訂欄位，按首字母分組時也使用此值。設為 True 可改用顯示姓名。例如 John Smith 會歸在 J 而非 S。
+
+此設定也會影響 categories_collapsed_name_template 中的 first.sort 和 last.sort。若 categories_use_field_for_author_name 設為 'author_sort'，此設定不生效。
+
+    categories_sort_authors_by_name = False
+    categories_sort_authors_by_name = True''',
     'series_index_auto_increment': '''設定書籍加入既有系列時，如何指派系列編號。除非指定固定的非整數，否則新編號一律為整數。可用值如下。
 
     next：大於目前最大編號的第一個可用整數。

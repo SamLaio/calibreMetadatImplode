@@ -11,7 +11,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from test_translation import plugin
 from calibre_plugins.traditional_chinese_supplement import ui
 from calibre_plugins.traditional_chinese_supplement.display import translate_widget
-from calibre_plugins.traditional_chinese_supplement.preferences import TWEAKS
 from calibre_plugins.traditional_chinese_supplement.tweak_strings import TWEAK_DOCS
 from calibre.gui2 import Application
 from calibre.gui2.preferences.tweaks import ConfigWidget
@@ -28,10 +27,11 @@ class TweakHelpTests(unittest.TestCase):
         panel.genesis(SimpleNamespace())
         panel.initialize()
         model = panel.tweaks_view.model()
-        originals = deepcopy([(t.var_names, t.default_values, t.custom_values) for t in model.tweaks])
+        originals = deepcopy([(t.name, t.doc, t.var_names, t.default_values, t.custom_values) for t in model.tweaks])
         english_ids = {t.var_names[0] for t in model.tweaks if not re.search('[\u4e00-\u9fff]', t.doc)}
         self.assertTrue(english_ids.issubset(TWEAK_DOCS))
-        self.assertEqual(len(model.tweaks), 43)
+        from calibre.constants import numeric_version
+        self.assertEqual(len(model.tweaks), 44 if numeric_version >= (9, 21, 0) else 43)
         panel.set_edit_text('# 啟用翻譯前尚未儲存的編輯\n' + panel.edit_tweak.toPlainText())
         initial_edit = panel.edit_tweak.toPlainText()
         translator = ui.TranslationFilter()
@@ -48,11 +48,11 @@ class TweakHelpTests(unittest.TestCase):
                     displayed = panel.help.toPlainText()
                     self.assertTrue(displayed.startswith('此調校設定的說明'), tweak.var_names[0])
                     self.assertIn('ID: ' + tweak.var_names[0], displayed)
-                    self.assertRegex(tweak.doc.split('\n\n', 1)[1], '[\u4e00-\u9fff]')
+                    self.assertRegex(displayed.split('\n\n', 2)[2], '[\u4e00-\u9fff]')
                     if tweak.var_names[0] in TWEAK_DOCS:
-                        self.assertEqual(tweak.doc.split('\n\n', 1)[1], TWEAK_DOCS[tweak.var_names[0]].strip())
+                        self.assertEqual(displayed.split('\n\n', 2)[2], TWEAK_DOCS[tweak.var_names[0]].strip())
                     self.assertEqual(panel.edit_tweak.toPlainText(), tweak.edit_text)
-                self.assertEqual(originals, [(t.var_names, t.default_values, t.custom_values) for t in model.tweaks])
+                self.assertEqual(originals, [(t.name, t.doc, t.var_names, t.default_values, t.custom_values) for t in model.tweaks])
                 panel.edit_tweak.insertPlainText('# 尚未儲存的使用者編輯\n')
                 edited = panel.edit_tweak.toPlainText()
                 translate_widget(panel)

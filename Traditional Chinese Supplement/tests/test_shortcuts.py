@@ -31,6 +31,8 @@ class ShortcutTranslationTests(unittest.TestCase):
         config = keyboard.ShortcutConfig()
         config.initialize(manager)
         model = config._model
+        queries = ('批次產生', '主視窗版面', 'Bulk generate', 'Ctrl+Alt+G')
+        matches = [model.find(query) for query in queries]
         translator = ui.TranslationFilter()
         try:
             with patch.object(ui, 'get_lang', return_value='zh_TW'):
@@ -44,8 +46,8 @@ class ShortcutTranslationTests(unittest.TestCase):
                 rendered = config.delegate.to_doc(child).toPlainText()
                 self.assertIn('批次產生封面', rendered)
                 self.assertIn('Ctrl+Alt+G', rendered)
-                self.assertEqual(model.find('批次產生').internalPointer(), child.internalPointer())
-                self.assertTrue(model.find('主視窗版面').isValid())
+                self.assertIs(keyboard.ConfigModel.get_matches, original_methods[2])
+                self.assertEqual([model.find(query) for query in queries], matches)
                 self.assertTrue(model.find('Bulk generate').isValid())
                 self.assertTrue(model.find('Ctrl+Alt+G').isValid())
                 editor = keyboard.Editor(config)

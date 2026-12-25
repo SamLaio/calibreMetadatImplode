@@ -1,5 +1,6 @@
-from qt.core import QComboBox, QListWidget, QSpinBox, QDoubleSpinBox, QTabWidget, QTableWidget, QSignalBlocker
+from qt.core import QSpinBox, QDoubleSpinBox, QTabWidget, QSignalBlocker
 from calibre_plugins.traditional_chinese_supplement.official import OFFICIAL
+from calibre_plugins.traditional_chinese_supplement.catalog_921 import GUI_TEXT
 from calibre_plugins.traditional_chinese_supplement.hover_strings import HOVER_TEXT
 from calibre_plugins.traditional_chinese_supplement.dialog_strings import DIALOG_OPTIONS, DIALOG_TEXT
 from calibre_plugins.traditional_chinese_supplement.tweak_strings import TWEAK_DOCS
@@ -19,7 +20,7 @@ def install_toolbar_translation():
         from qt.core import Qt
         value = original(model, index, role)
         if role in (Qt.ItemDataRole.DisplayRole, Qt.ItemDataRole.ToolTipRole):
-            return TEXT.get(value, OFFICIAL.get(value, value))
+            return TEXT.get(value, OFFICIAL.get(value, GUI_TEXT.get(value, value)))
         return value
 
     BaseModel.data = translated_data
@@ -31,6 +32,7 @@ def restore_toolbar_translation(original):
     BaseModel.data = original
 
 TWEAKS = {
+    'categories_sort_authors_by_name': ('依作者姓名排序及分組', None),
     'categories_use_field_for_author_name': (
         '在標籤瀏覽器使用作者或系列的排序欄位名稱',
         "設定標籤瀏覽器與內容伺服器顯示作者、系列名稱時使用的欄位。作者可選 'author' 或 'author_sort'，系列可選 'series' 或 'series_sort'。排序欄位的值可能重複，因此清單可能顯示同名項目。工具提示仍會顯示原本名稱。"),
@@ -54,6 +56,7 @@ TWEAKS = {
         'Qt WebEngine 用於顯示 calibre 閱讀器與編輯器的內容。使用 GPU 可以提高效能，但某些舊系統可能當機或黑畫面，因此預設停用。一般使用時通常感覺不到效能差異。'),
 }
 
+SUFFIXES = {' milliseconds': ' 毫秒', ' chars': ' 字元'}
 TEXT = {
     'Help for this tweak': '此調校設定的說明',
     'Edit this tweak': '編輯此調校設定',
@@ -226,28 +229,10 @@ def translate_preferences(widget):
                     browser.setHtml(translated)
                     break
     if module == 'calibre.gui2.preferences.tweaks' and hasattr(widget, 'tweaks_view'):
-        model = widget.tweaks_view.model()
-        if model is not None:
-            changed = False
-            for tweak in model.tweaks:
-                entry = TWEAKS.get(tweak.var_names[0])
-                name = entry[0] if entry else tweak.name
-                doc = TWEAK_DOCS.get(tweak.var_names[0], entry[1] if entry else None)
-                if doc is not None:
-                    doc = 'ID: ' + tweak.var_names[0] + '\n\n' + doc.strip()
-                if doc is not None and (tweak.name != name or tweak.doc != doc):
-                    tweak.name = name
-                    tweak.doc = doc
-                    changed = True
-            if changed:
-                model.layoutChanged.emit()
-                current = widget.tweaks_view.currentIndex()
-                if current.isValid():
-                    widget.help.setPlainText('此調校設定的說明\n\n' + model.tweaks[current.row()].doc)
-            if not getattr(widget, '_chinese_help_connected', False):
-                widget.help.textChanged.connect(lambda: translate_tweak_heading(widget.help))
-                widget._chinese_help_connected = True
-            translate_tweak_heading(widget.help)
+        if not getattr(widget, '_chinese_help_connected', False):
+            widget.help.textChanged.connect(lambda: translate_tweak_help(widget.help))
+            widget._chinese_help_connected = True
+        translate_tweak_help(widget.help)
     if not (
         module.startswith('calibre.gui2.preferences.look_feel')
         or module == 'calibre.gui2.preferences.toolbar'
@@ -260,40 +245,30 @@ def translate_preferences(widget):
         for index in range(tab.count()):
             text = tab.tabText(index)
             tab.setTabText(index, TEXT.get(text.replace('&', ''), text))
-    for table in widget.findChildren(QTableWidget):
-        for index in range(table.columnCount()):
-            item = table.horizontalHeaderItem(index)
-            if item is not None:
-                item.setText(TEXT.get(item.text(), item.text()))
-    for child in [widget, *widget.findChildren(QListWidget), *widget.findChildren(QComboBox),
-                  *widget.findChildren(QSpinBox), *widget.findChildren(QDoubleSpinBox)]:
-        if isinstance(child, QListWidget):
-            with QSignalBlocker(child):
-                for index in range(child.count()):
-                    item = child.item(index)
-                    text = item.text()
-                    translated = TEXT.get(text.replace("&", ""), text)
-                    if translated != text:
-                        item.setText(translated)
-        elif isinstance(child, QComboBox) and not child.isEditable():
-            with QSignalBlocker(child):
-                for index in range(child.count()):
-                    text = child.itemText(index)
-                    translated = TEXT.get(text.replace("&", ""), text)
-                    if translated != text:
-                        child.setItemText(index, translated)
-        elif isinstance(child, (QSpinBox, QDoubleSpinBox)):
-            text = child.specialValueText()
-            child.setSpecialValueText(TEXT.get(text.replace("&", ""), text))
-            if child.suffix() in (' milliseconds', ' chars'):
-                child.setSuffix({' milliseconds': ' 毫秒', ' chars': ' 字元'}[child.suffix()])
+    # 欄名與選項文字可能直接用於存檔或查詢，不改寫表頭、清單及下拉選單。
+    for child in [*widget.findChildren(QSpinBox), *widget.findChildren(QDoubleSpinBox)]:
+        text = child.specialValueText()
+        child.setSpecialValueText(TEXT.get(text.replace("&", ""), text))
+        if child.suffix() in SUFFIXES:
+            child.setSuffix(SUFFIXES[child.suffix()])
 
 
-def translate_tweak_heading(editor):
+def translate_tweak_help(editor):
+    if not editor.isReadOnly():
+        return
     text = editor.toPlainText()
-    if text.startswith('Help for this tweak'):
+    heading, marker, body = text.partition('\n\nID: ')
+    if not marker or heading not in ('Help for this tweak', '此調校設定的說明'):
+        return
+    key = body.partition('\n\n')[0]
+    entry = TWEAKS.get(key)
+    doc = TWEAK_DOCS.get(key) or (entry and entry[1])
+    if doc:
+        body = key + '\n\n' + doc.strip()
+    translated = '此調校設定的說明' + marker + body
+    if translated != text:
         with QSignalBlocker(editor):
-            editor.setPlainText(text.replace('Help for this tweak', '此調校設定的說明', 1))
+            editor.setPlainText(translated)
 
 
 def translate_hover(widget):

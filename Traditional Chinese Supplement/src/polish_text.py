@@ -1,4 +1,5 @@
 import re
+from html import escape
 
 from qt.core import QTextCursor
 
@@ -106,6 +107,88 @@ def report_line(text):
     if match:
         return f'字型「{match[1]}」已精簡過，無須再處理'
     return REPORT.get(text, text)
+
+
+# 只對修整報告的完整訊息提供提示，不修改報告、剪貼簿或工作記錄。
+REPORT_HINTS = {
+    'No unused images found': '找不到未使用的圖片',
+    'Removed one unused image': '已移除 1 張未使用的圖片',
+    'Downloading one external resource': '正在下載 1 項外部資源',
+    'Successfully downloaded all resources': '已成功下載所有資源',
+    'Failed to download some resources, see details below:': '部分資源下載失敗，詳情如下：',
+    'Failed to download all resources, see details below:': '所有資源都下載失敗，詳情如下：',
+    'No external resources found in book': '書中找不到外部資源',
+    'No errors found': '找不到錯誤',
+    'Found one error': '找到 1 個錯誤',
+    'Fixed one error': '已修正 1 個錯誤',
+    'One error could not be fixed automatically:': '有 1 個錯誤無法自動修正：',
+    'Some checks are only run once there are no errors, so the book may have more problems than are listed above.': '部分檢查只會在沒有錯誤時執行，因此書中可能還有上述清單未列出的問題。',
+}
+COUNT_HINTS = {
+    'Removed {} unused images': '已移除 {} 張未使用的圖片',
+    'Downloading {} external resources': '正在下載 {} 項外部資源',
+    'Found {} errors': '找到 {} 個錯誤',
+    'Fixed {} errors': '已修正 {} 個錯誤',
+    '{} errors could not be fixed automatically:': '有 {} 個錯誤無法自動修正：',
+}
+
+
+SIZE = r'([0-9]+(?:\.[0-9]+)? [KMGTPEZY]?B)'
+REDUCTION = r'(?P<rate>-?[0-9]+\.[0-9]%) reduction'
+IMAGE_HINTS = (
+    (r'Skipping conversion of (.+) as (.+) already exists', '{1} 已存在，略過 {0} 的轉換'),
+    (rf'(.+) converted to (.+) \[{SIZE} → {SIZE}, {REDUCTION}\]',
+     '已將 {0} 轉換為 {1} [{2} → {3}，{4}]'),
+    (r'Skipping animated GIF (.+): converting it to (JPEG|WEBP|PNG|jpg|jpeg|webp|png) would lose the animation',
+     '略過 GIF 動畫 {0}，因為轉換為 {1} 會失去動畫效果'),
+    (rf'(.+) compressed from {SIZE} to {SIZE} \[{REDUCTION}\]',
+     '已將 {0} 從 {1} 壓縮至 {2} [{3}]'),
+    (rf'PNG conversion: ([0-9]+) files? converted, total size changed from {SIZE} to {SIZE} \[{REDUCTION}\]',
+     'PNG 轉換：已轉換 {0} 個檔案，總大小從 {1} 變為 {2} [{3}]'),
+    (r'PNG conversion: ([0-9]+) files? converted, no size change', 'PNG 轉換：已轉換 {0} 個檔案，大小不變'),
+    (rf'Total image filesize increased from {SIZE} to {SIZE} \[([0-9]+\.[0-9]%) increase, ([0-9]+) images changed\]',
+     '圖片檔案總大小從 {0} 增至 {1} [增加 {2}，已變更 {3} 張圖片]'),
+    (r'Failed to parse the SVG image (.+), not removing any images, as it might reference them',
+     '無法剖析 SVG 圖片 {}。該圖片可能參照其他圖片，因此不移除任何圖片'),
+    (r'Removing unused image: (.+)', '正在移除未使用的圖片：{}'),
+)
+
+
+def image_hint(text):
+    # 檔名可能包含分隔詞。無法辨識邊界時，保留原文。
+    if len(text) > 4096 or '\u2028' in text:
+        return
+    if text.startswith('Skipping conversion of ') and text.count(' as ') != 1:
+        return
+    if text.count(' converted to ') > 1 or text.count('Removing unused image: ') > 1:
+        return
+    for pattern, target in IMAGE_HINTS:
+        match = re.fullmatch(pattern, text)
+        if match:
+            values = list(match.groups())
+            if 'rate' in match.re.groupindex:
+                # 圖片轉檔後也可能變大。只在提示中改用正向的增幅。
+                rate = match['rate']
+                values[-1] = '增加 ' + rate[1:] if rate.startswith('-') else '減少 ' + rate
+            hint = target.format(*values)
+            return '<p>' + escape(hint) + '</p>' if '<' in hint or '&' in hint else hint
+
+
+def report_hint(view, pos):
+    block = view.cursorForPosition(pos).block()
+    if block.blockNumber() <= 0:
+        return  # 第一段是書名。
+    text = block.text()
+    if text in REPORT_HINTS:
+        return REPORT_HINTS[text]
+    if re.fullmatch(r'\[Info\] .+?: .+', text):
+        return '資訊'
+    for source, target in COUNT_HINTS.items():
+        left, right = source.split('{}')
+        match = re.fullmatch(re.escape(left) + '([0-9]+)' + re.escape(right), text)
+        if match:
+            return target.format(match[1])
+    return image_hint(text)
 
 
 def translate_report(dialog):

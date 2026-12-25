@@ -1,4 +1,5 @@
 import io
+import os
 import re
 import sys
 import unittest
@@ -9,7 +10,7 @@ from zipfile import ZipFile
 import gettext
 
 ROOT = Path(__file__).resolve().parents[2]
-ARCHIVE = ROOT / 'dist' / 'Hardcover Sync-zh_TW-release.zip'
+ARCHIVE = os.environ.get('HC_TEST_ARCHIVE', ROOT / 'dist' / 'Hardcover Sync-zh_TW-release.zip')
 
 
 def fields(text):

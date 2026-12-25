@@ -3408,6 +3408,38 @@ OFFICIAL.update({
     '還剩大約 {}': '約剩 {}',
 })
 
+# calibre 9.21 單本編輯視窗在填入檔案數、書名及快速鍵前使用的原文。
+OFFICIAL.update({
+    '{} Data &files': '{} 個資料檔案(&F)',
+    'Manage the extra data files associated with this book [{}]': '管理這本書的附加資料檔案 [{}]',
+    '&Download': '下載(&D)',
+    '&Generate': '產生(&G)',
+    '&AI Generate': 'AI 產生(&A)',
+    "Open the Manage Authors editor. Use to rename authors and correct individual author's sort values":
+        '開啟「管理作者」，可重新命名作者或修正個別作者的排序值。',
+    'Open the Tag editor. If Ctrl or Shift is pressed, open the Manage Tags editor':
+        '開啟標籤編輯器。按住 Ctrl 或 Shift 再按一下，即可開啟「管理標籤」。',
+    'Paste the contents of the clipboard into the identifiers prefixed with an auto-detected prefix such as isbn: or url:. Or right click, and choose a specific prefix to use.':
+        '將剪貼簿內容貼到識別碼欄位，自動加上 isbn: 或 url: 等前綴。也可以按右鍵自行選擇前綴。',
+    'Download metadata for this book [{}]\n\nMetadata includes title, authors, series, covers, etc.\nFor improved results, you can install more metadata sources,\nby clicking the configure button to the right.':
+        '下載這本書的中繼資料 [{}]\n\n中繼資料包括書名、作者、系列、封面等。\n按一下右側的設定按鈕可安裝更多中繼資料來源，改善下載結果。',
+    'Save changes and edit the metadata of {0} [{1}]': '儲存變更並編輯《{0}》的中繼資料 [{1}]',
+    'Exact time: {}': '確切時間：{}',
+    "Specify how the author(s) of this book should be sorted. For example Charles Dickens should be sorted as Dickens, Charles.\nIf the box has a tick mark, then text matches the individual author's sort strings. If it has a cross mark, then the authors and this text do not match.":
+        '指定這本書的作者排序方式。例如 Charles Dickens 可按 Dickens, Charles 排序。\n勾號表示欄位內容符合各作者的排序值，叉號表示不符。',
+    ' The ok icon indicates that the current title sort matches the current title': ' 勾號表示書名排序值符合目前的書名。',
+    ' The error icon warns that the current title sort does not match the current title. No action is required if this is what you want.':
+        ' 叉號表示書名排序值與目前的書名不符。若符合您的需求，就不必修改。',
+    ' The ok icon indicates that the current author sort matches the current author': ' 勾號表示作者排序值符合目前的作者。',
+    ' The error icon indicates that the current author sort does not match the current author. No action is required if this is what you want.':
+        ' 叉號表示作者排序值與目前的作者不符。若符合您的需求，就不必修改。',
+    'Find text': '尋找文字',
+    'Find previous [{}]': '尋找上一個 [{}]',
+    'Find next [{}]': '尋找下一個 [{}]',
+    'Case sensiti&ve': '區分大小寫(&V)',
+    'Close the find bar [Esc]': '關閉尋找列 [Esc]',
+})
+
 # calibre 9.21 批次編輯視窗在填入本數前使用的原文。
 OFFICIAL.update({
     'Editing metadata for one book': '正在編輯 1 本書籍的中繼資料',

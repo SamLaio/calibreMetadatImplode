@@ -82,12 +82,14 @@ class DialogTests(unittest.TestCase):
                         gui, initial_filter=FILTER_NOT_INSTALLED,
                         initial_category=Category.MetadataSource,
                     ))
+                headers = [template.template_value.horizontalHeaderItem(i).text()
+                           for i in range(template.template_value.columnCount())]
                 for window in windows:
                     with self.subTest(dialog=type(window).__name__):
                         widgets = [window, *window.findChildren(QWidget)]
                         combos = [
                             (combo, combo.currentIndex(),
-                             [combo.itemData(i) for i in range(combo.count())])
+                             [(combo.itemText(i), combo.itemData(i)) for i in range(combo.count())])
                             for combo in window.findChildren(QComboBox)
                         ]
                         inputs = [
@@ -105,7 +107,7 @@ class DialogTests(unittest.TestCase):
                         for combo, index, values in combos:
                             self.assertEqual(combo.currentIndex(), index)
                             self.assertEqual(
-                                [combo.itemData(i) for i in range(combo.count())], values,
+                                [(combo.itemText(i), combo.itemData(i)) for i in range(combo.count())], values,
                             )
                         for edit, value in inputs:
                             self.assertEqual(edit.text(), value)
@@ -115,7 +117,8 @@ class DialogTests(unittest.TestCase):
                             for getter in (widget.toolTip, widget.statusTip, widget.whatsThis):
                                 self.assertNotIn(getter(), DIALOG_TEXT)
                 self.assertEqual(template.template_value.cellWidget(0, 2).text(), 'Dialog Test - Author')
-                self.assertEqual(template.template_value.horizontalHeaderItem(2).text(), '範本結果')
+                self.assertEqual([template.template_value.horizontalHeaderItem(i).text()
+                                  for i in range(template.template_value.columnCount())], headers)
                 self.assertNotIn('only one template dialog allowed', template.windowTitle())
                 self.assertEqual(template.windowTitle().count('同時只能開啟一個範本視窗'), 1)
             finally:

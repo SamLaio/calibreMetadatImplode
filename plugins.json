@@ -384,7 +384,7 @@
         0,
         4,
         0,
-        4
+        5
       ],
       "minimum_calibre_version": [
         7,
@@ -398,9 +398,9 @@
       ],
       "id": "samlaio.hardcover-sync",
       "asset": "Hardcover Sync-zh_TW-release.zip",
-      "size": 82800,
-      "sha256": "5f79dea9f0efa148d056e364672f25a82c5e61e7125b4d08f93173f3761c624e",
-      "package_sha256": "c8a602536bd57a10e416d79ee4056b457fb9f889950febc0ea77bf877c88f338"
+      "size": 82340,
+      "sha256": "2522dc772fc16a775d2751ab1f87cc13894f5a02f85c1148effb3d136173d850",
+      "package_sha256": "b927784f7debd41ebe9a20dbddc26e7d0a100124c08b04291f4f9eec55a9b99d"
     },
     {
       "name": "Markdown Output",
@@ -431,7 +431,7 @@
       "version": [
         1,
         3,
-        1
+        2
       ],
       "minimum_calibre_version": [
         9,
@@ -445,9 +445,9 @@
       ],
       "id": "samlaio.traditional-chinese-supplement",
       "asset": "Traditional Chinese Supplement-zh_TW-release.zip",
-      "size": 255344,
-      "sha256": "0e39debefd55baf78363ad505f5b4a32f4864b929336b6f9cc3f0e5453fd3494",
-      "package_sha256": "5b413947cc63f9915b1acff954ad9d7d989067b10625118e2b491efaba997640"
+      "size": 502234,
+      "sha256": "04dd6e1b9793c929d5d4e4b0f5507193a31f19454f949846f899f3393e262d0d",
+      "package_sha256": "2109477121283a0199b29bd6621738fc823b91c91788904b5d27ffc8a96cda29"
     },
     {
       "name": "Enhanced Search and Replace",

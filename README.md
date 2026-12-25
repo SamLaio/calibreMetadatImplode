@@ -9,7 +9,7 @@
 | 項目 | 說明 |
 | --- | --- |
 | 專案來源 | [SamLaio/calibreMetadatImplode](https://github.com/SamLaio/calibreMetadatImplode) 整合上游程式、正體中文資源與本地修正。各外掛目錄保留原作者與授權資訊。 |
-| 整合發行版號 | [GitHub v1.4.1](https://github.com/SamLaio/calibreMetadatImplode/releases/tag/v1.4.1)。個別外掛版號見下表。 |
+| 整合發行版號 | [GitHub v1.4.2](https://github.com/SamLaio/calibreMetadatImplode/releases/tag/v1.4.2)。個別外掛版號見下表。 |
 | 專案層修改 | 各外掛原始碼置於各自的 `src/`。統一打包時排除隱藏檔、快取、`.po` 與自研外掛的 `messages.pot`，並將翻譯編譯為 `.mo`。 |
 
 ## 下載與安裝
@@ -37,7 +37,7 @@
 | [Skip ASCII Text Plugin](./Skip%20ASCII%20Text%20Plugin/README.md) | 保留檔名中的中文等原文字元，略過 ASCII 轉寫。 | 本倉庫獨立重寫，SamLiao & Codex；功能參考 [shiratori3/calibre-plugins v1.0.0](https://gitee.com/shiratori3/calibre-plugins/releases/tag/v1.0.0)，程式作者欄 Billy Zhou，原版採 BSD 3-Clause。 | **1.0.2** |
 | [Tag Cloud](./Tag%20Cloud/README.md) | 側欄／浮動書目詞雲，支援欄位勾選、點選篩書、已選詞置前與自訂配色。 | 本倉庫自行開發，SamLiao & Codex；無獨立上游。 | **0.1.8** |
 | [Toolbar Manager](./Toolbar%20Manager/README.md) | 單擊展開自訂外掛選單，右鍵管理工具列按鈕與外掛。 | 本倉庫自行開發；SamLiao & Codex。 | **1.1.0** |
-| [Traditional Chinese Supplement](./Traditional%20Chinese%20Supplement/README.md) | 以臺灣慣用的正體中文補譯與修訂 calibre 介面、修整報告及部分第三方外掛文字。 | 本倉庫自行開發；SamLiao & Codex。 | **1.3.1** |
+| [Traditional Chinese Supplement](./Traditional%20Chinese%20Supplement/README.md) | 以臺灣慣用的正體中文補譯與修訂 calibre 介面、修整報告及部分第三方外掛文字。 | 本倉庫自行開發；SamLiao & Codex。 | **1.3.2** |
 | [Virtual Library Builder](./Virtual%20Library%20Builder/README.md) | 建立、修改及刪除原生虛擬書庫，支援進階條件、整庫預覽與批次建立。 | 本倉庫自行開發，SamLiao & Codex；無獨立上游。 | **0.1.19** |
 ### 上游修訂外掛
 
@@ -60,7 +60,7 @@
 | [Generate Cover](./Generate%20Cover/README.md) | 用圖片與書目資料製作自訂封面。 | Grant Drake；[kiwidude68/calibre_plugins/generate_cover](https://github.com/kiwidude68/calibre_plugins/tree/cd41919f50ce650c45f652f05bbb4327f243a171/generate_cover)，基準 2.5.4。 | **2.5.4.2** |
 | [Goodreads](./Goodreads/README.md) | 從 Goodreads 下載書籍中繼資料與封面。 | Grant Drake；[上游](https://github.com/kiwidude68/calibre_plugins/tree/eebb28bb23bce7d57606ff2084ff1d5edd2bf37a/goodreads)，基準 **1.10.1**。 | **1.10.1.1** |
 | [Goodreads Sync](./Goodreads%20Sync/README.md) | 同步 Goodreads 書架、評分、書評與閱讀進度。 | Grant Drake；[上游](https://github.com/kiwidude68/calibre_plugins/tree/867f04ec02a02777c5d527222ca82f4f47ee9859/goodreads_sync)，基準 **1.17.7**。 | **1.17.7.1** |
-| [Hardcover Sync](./HardCover%20Sync/README.md) | 同步 Hardcover 清單與閱讀資料，擷取書籍 ISBN。 | Juan York；[jojuyo/calibre-hardcover-sync-plugin](https://github.com/jojuyo/calibre-hardcover-sync-plugin)，上游 GitHub 發行基準 **0.4.0**。 | **0.4.0.4** |
+| [Hardcover Sync](./HardCover%20Sync/README.md) | 同步 Hardcover 清單與閱讀資料，擷取書籍 ISBN。 | Juan York；[jojuyo/calibre-hardcover-sync-plugin](https://github.com/jojuyo/calibre-hardcover-sync-plugin)，上游 GitHub 發行基準 **0.4.0**。 | **0.4.0.5** |
 | [Manage Series](./Manage%20Series/README.md) | 集中調整系列名稱、順序、整數及小數編號，支援鎖定與自訂系列欄位。 | Grant Drake；[kiwidude68/calibre_plugins/manage_series，提交 `c01cf614`](https://github.com/kiwidude68/calibre_plugins/tree/c01cf614f0c6da3c996d7010a0fbba4a68623f66/manage_series)，基準 **1.5.5**。 | **1.5.5.1** |
 | [Markdown Output](./Markdown%20Output/README.md) | 將書籍轉為 Markdown，保留連結與圖片參照。 | The_book；[原始討論串](https://www.mobileread.com/forums/showthread.php?t=328999)，本機安裝包基準 **1.0.3**。 | **1.0.3.1** |
 | [Modify ePub](./Modify%20ePub/README.md) | 直接清理與修改 EPUB，免經轉檔流程。 | Grant Drake 等；[kiwidude68/calibre_plugins/modify_epub，提交 `9bb4e54`](https://github.com/kiwidude68/calibre_plugins/tree/9bb4e541aeb5dd97cebe9a69dc90eccc747e960d/modify_epub)，基準 **1.8.15**。 | **1.8.15.1** |
@@ -84,7 +84,7 @@
 | Skip ASCII Text Plugin | 保留 Unicode，支援即時切換並避免覆蓋其他外掛替換的函式。 |
 | Tag Cloud | 提供側欄與浮動視窗、獨立快捷鍵、交集篩選及詞雲配色。 |
 | Toolbar Manager | 單擊展開自訂選單，雙欄編輯可排序及加入分隔線。保留主功能、多層子選單與右鍵管理。 |
-| Traditional Chinese Supplement | 補譯批次編輯中繼資料、偏好設定提示與自動加入檔案的警告，修訂介面用語、修整報告及 CSS 檢查訊息。 |
+| Traditional Chinese Supplement | 補譯 calibre 9.21.0 的內建外掛、AI、互動故事、Kobo、轉換規則、微調及修整報告。加入閱讀器動作對照、裝置進度，以及範本、書庫、伺服器、文法檢查與朗讀提示，保留欄名、指令及運算結果。 |
 | Virtual Library Builder | 可直接編輯搜尋式，套用搜尋與建立書庫均依編輯內容執行，支援條件群組。 |
 
 ### 上游修訂外掛
@@ -104,13 +104,20 @@
 | Generate Cover | 支援自動縮字、背景切換、批次取消及設定匯入，修正旋轉文字處理。 |
 | Goodreads | 保留書名、作者及識別碼比對，新增受限回應辨識與逐次延長的重試間隔。 |
 | Goodreads Sync | 保留正體中文與語系別名，連結清單新增評分及書評統計。 |
-| Hardcover Sync | 修正更新時誤讀舊版號的問題。提供正體中文介面，翻譯六個預設英文欄名並保留自訂標題。 |
+| Hardcover Sync | 保留預設及自訂欄名、查詢名稱、書單內容與原有同步格式，介面語言不再觸發欄位改名。 |
 | Manage Series | 修正 Qt 6 相容性、自訂系列欄位選取與小數累加精度。 |
 | Markdown Output | 提供獨立中文設定頁，修正新版 calibre 相容性。 |
 | Modify ePub | 替換書籍簡介頁時保留原位置，新增時辨識書首封面，保留封面與 CSS 邊距修正。 |
 | Send to Kindle | 依書庫範本產生寄送檔名，保留 Unicode 字元並修正偏好格式設定。 |
 | Shortcuts Helper | 補齊正體中文，修正 Qt 6 色彩、排序、自訂標記與表頭重複連接。 |
 | ZIP-RAR to Comic Book | 改為只處理當前書籍，保留原格式與既有漫畫格式，提供正體中文說明。 |
+
+## calibre 9.21.0 相容性
+
+| 外掛 | 驗證範圍 |
+| --- | --- |
+| Hardcover Sync | 首次設定、既有欄位名稱與同步資料保留 |
+| Traditional Chinese Supplement | 主視窗、內建閱讀器、AI 與 Kobo 設定、微調及規則原值、修整報告與背景工作環境隔離 |
 
 ## calibre 9.19 相容性
 

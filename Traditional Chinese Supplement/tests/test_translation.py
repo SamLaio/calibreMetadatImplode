@@ -152,6 +152,7 @@ class TranslationTests(unittest.TestCase):
         self.assertTrue(ui.is_kfx_config(widget))
         combo = widget.ShowCompletionPopup
         combo.setCurrentIndex(2)
+        labels = [combo.itemText(i) for i in range(combo.count())]
         data = [combo.itemData(i) for i in range(combo.count())]
         widget.SplitLandscapeComicImages.setChecked(True)
         widget.DesaturateNotebooks.setChecked(True)
@@ -160,8 +161,7 @@ class TranslationTests(unittest.TestCase):
             self.app.processEvents()
             self.assertEqual(combo.currentIndex(), 2)
             self.assertEqual([combo.itemData(i) for i in range(combo.count())], data)
-            self.assertEqual([combo.itemText(i) for i in range(combo.count())],
-                             ['僅在轉換錯誤時', '一律顯示', '永不顯示'])
+            self.assertEqual([combo.itemText(i) for i in range(combo.count())], labels)
             self.assertIn('漫畫', widget.SplitLandscapeComicImages.text())
             self.assertIn('降低色彩', widget.DesaturateNotebooks.text())
             save.assert_not_called()
