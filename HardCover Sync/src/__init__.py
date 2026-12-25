@@ -1,6 +1,7 @@
 from calibre.customize import InterfaceActionBase
 
-from ._version import __version_tuple__
+# calibre 更新外掛時會重新載入入口，但可能沿用舊版的子模組。
+__version_tuple__ = (0, 4, 0, 4)
 
 
 class HardcoverSyncPlugin(InterfaceActionBase):

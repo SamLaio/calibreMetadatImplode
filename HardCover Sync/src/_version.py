@@ -1,2 +1,3 @@
-__version__ = "0.4.0.3"
-__version_tuple__ = (0, 4, 0, 3)
+from . import __version_tuple__
+
+__version__ = ".".join(map(str, __version_tuple__))

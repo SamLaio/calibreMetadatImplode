@@ -72,6 +72,12 @@
 | Manage Series 1.5.5.1 | 七項隔離測試及實際安裝包的原生 GUI 寫回、關閉重開驗證通過，涵蓋系列編號、自訂欄位、取消及資料保護。 |
 | Skip ASCII Text Plugin 1.0.1 | 10 項隔離測試通過，涵蓋 Unicode、切換與函式還原。 |
 
+## [v1.4.1](https://github.com/SamLaio/calibreMetadatImplode/releases/tag/v1.4.1) — 2026-12-25
+
+### Hardcover Sync 0.4.0.4
+
+- 修正從 Plugin Hub 或 GitHub Plugin Updater 更新時，因讀到舊版號而誤報「程式宣告的名稱或版號與清單不符」的問題。
+
 ## [v1.4.0](https://github.com/SamLaio/calibreMetadatImplode/releases/tag/v1.4.0) — 2026-12-25
 
 ### 正體中文補強 1.3.1

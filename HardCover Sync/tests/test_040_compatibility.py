@@ -20,9 +20,9 @@ from calibre.db.legacy import LibraryDatabase
 from calibre.ebooks.metadata.book.base import Metadata
 from qt.core import QApplication, QAction, QMainWindow
 ARCHIVE = Path(os.environ.get('HC_TEST_ARCHIVE', str(ROOT / 'dist/Hardcover Sync-zh_TW-release.zip')))
-EXPECTED = tuple(map(int, os.environ.get('HC_EXPECTED_VERSION', '0.4.0.3').split('.')))
+EXPECTED = tuple(map(int, os.environ.get('HC_EXPECTED_VERSION', '0.4.0.4').split('.')))
 plugin_class = loader.load(str(ARCHIVE))
-from calibre_plugins.hardcover_sync import book_details, config as cfg, ui
+from calibre_plugins.hardcover_sync import _version, book_details, config as cfg, ui
 from calibre_plugins.hardcover_sync.hcl_graphql import client
 from calibre_plugins.hardcover_sync.cull_isbn import isbn_lookup as lookup, isbn_select_dialog as select
 from calibre_plugins.hardcover_sync.cull_isbn.isbn_scan import FoundIsbn
@@ -126,6 +126,14 @@ class CompatibilityTests(unittest.TestCase):
         self.assertTrue(ui.ensure_hc_rating_column(gui))
         self.assertEqual(list(db.backend.execute('SELECT id, display FROM custom_columns')), before)
         self.assertEqual([list(v) for v in db.pref(book_details.BOOK_DETAILS_PREF)], [['authors', True]])
+
+    def test_update_ignores_cached_version_module(self):
+        from calibre.customize.ui import load_plugin
+
+        self.assertEqual(_version.__version_tuple__, EXPECTED)
+        self.assertEqual(_version.__version__, '.'.join(map(str, EXPECTED)))
+        with patch.object(_version, '__version_tuple__', (0, 4, 0, 2)):
+            self.assertEqual(load_plugin(str(ARCHIVE)).version, EXPECTED)
 
     def test_load_config_and_legacy_settings(self):
         self.assertEqual(self.plugin.version, EXPECTED)

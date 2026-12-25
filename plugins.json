@@ -384,7 +384,7 @@
         0,
         4,
         0,
-        3
+        4
       ],
       "minimum_calibre_version": [
         7,
@@ -398,9 +398,9 @@
       ],
       "id": "samlaio.hardcover-sync",
       "asset": "Hardcover Sync-zh_TW-release.zip",
-      "size": 82477,
-      "sha256": "2095edacc9ba00113930dfd426a1f788c3cbac4d7db314cc0c537983539f88ff",
-      "package_sha256": "545ae3a016ec38126b08625aa7e9c2c45b8453b6558859fb6fab4a76584c94bd"
+      "size": 82800,
+      "sha256": "5f79dea9f0efa148d056e364672f25a82c5e61e7125b4d08f93173f3761c624e",
+      "package_sha256": "c8a602536bd57a10e416d79ee4056b457fb9f889950febc0ea77bf877c88f338"
     },
     {
       "name": "Markdown Output",

@@ -1,6 +1,6 @@
 # Hardcover Sync
 
-版本：**0.4.0.3**；原作者：**Juan York**；授權：GPL v3；最低 calibre：**7.7.0**。基於上游 **0.4.0** 的第三次本倉庫修訂。
+版本：**0.4.0.4**；原作者：**Juan York**；授權：GPL v3；最低 calibre：**7.7.0**。基於上游 **0.4.0** 的第四次本倉庫修訂。
 
 ## 用途
 
@@ -13,6 +13,8 @@
 3. 在「偏好設定 → 外掛」搜尋 Hardcover Sync，按「設定外掛」，填入 Hardcover API 金鑰。若已在 Hardcover 書目外掛設定金鑰，可留空沿用。初次使用先保留每分鐘請求上限，取消勾選「自動將欄位變更上傳至 Hardcover」。
 4. 在「偏好設定 → 工具列與選單」加入 Hardcover Sync。首次使用時確認目前書庫的自訂欄位。若欄位尚未顯示，重新啟動 calibre。
 5. 選一本有 ISBN 的書，核對連結的書名及版本後，先從 Hardcover 下載資料，確認本機欄位符合預期。要由本機更新網站時再執行上傳。開啟自動上傳後，修改評分、書評、狀態、筆記或引文都可能更新遠端資料。
+
+從 0.4.0.2 或 0.4.0.3 升級時，直接安裝 0.4.0.4 即可，無須先移除舊版。重新啟動 calibre 後，在「偏好設定 → 外掛」搜尋 Hardcover Sync，確認版號為 0.4.0.4。
 
 若舊安裝出現兩個 Goodreads Sync，先核對並移除誤標為 HardCover 的 **Goodreads Sync 1.16.11**，再安裝真正的 Hardcover Sync。勿將兩個服務的帳號或 API 金鑰混用。
 
@@ -47,6 +49,7 @@ Hardcover Sync 設定。先填 API 金鑰，再決定請求上限與是否自動
 
 ## 本倉庫修改
 
+- 修正更新器檢查新安裝包時讀到舊版號，導致拒絕安裝的問題。
 - 採用上游 GitHub 0.4.0，保留 ISBN 版本連結與 API 錯誤提示；提供 178 個訊息目錄項目及三種正體中文語系名稱。
 - 維持上游 `hardcover_sync` 名稱空間、API 欄位與設定鍵，與 Goodreads Sync 可同時安裝。
 - 原本名為 `HardCover Sync.zip` 的檔案其實是 Goodreads Sync 1.16.11。本專案沒有把那包舊 Goodreads 程式當作 Hardcover 發行。

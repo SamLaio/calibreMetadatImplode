@@ -9,7 +9,7 @@
 | 項目 | 說明 |
 | --- | --- |
 | 專案來源 | [SamLaio/calibreMetadatImplode](https://github.com/SamLaio/calibreMetadatImplode) 整合上游程式、正體中文資源與本地修正。各外掛目錄保留原作者與授權資訊。 |
-| 整合發行版號 | [GitHub v1.4.0](https://github.com/SamLaio/calibreMetadatImplode/releases/tag/v1.4.0)。個別外掛版號見下表。 |
+| 整合發行版號 | [GitHub v1.4.1](https://github.com/SamLaio/calibreMetadatImplode/releases/tag/v1.4.1)。個別外掛版號見下表。 |
 | 專案層修改 | 各外掛原始碼置於各自的 `src/`。統一打包時排除隱藏檔、快取、`.po` 與自研外掛的 `messages.pot`，並將翻譯編譯為 `.mo`。 |
 
 ## 下載與安裝
@@ -60,7 +60,7 @@
 | [Generate Cover](./Generate%20Cover/README.md) | 用圖片與書目資料製作自訂封面。 | Grant Drake；[kiwidude68/calibre_plugins/generate_cover](https://github.com/kiwidude68/calibre_plugins/tree/cd41919f50ce650c45f652f05bbb4327f243a171/generate_cover)，基準 2.5.4。 | **2.5.4.2** |
 | [Goodreads](./Goodreads/README.md) | 從 Goodreads 下載書籍中繼資料與封面。 | Grant Drake；[上游](https://github.com/kiwidude68/calibre_plugins/tree/eebb28bb23bce7d57606ff2084ff1d5edd2bf37a/goodreads)，基準 **1.10.1**。 | **1.10.1.1** |
 | [Goodreads Sync](./Goodreads%20Sync/README.md) | 同步 Goodreads 書架、評分、書評與閱讀進度。 | Grant Drake；[上游](https://github.com/kiwidude68/calibre_plugins/tree/867f04ec02a02777c5d527222ca82f4f47ee9859/goodreads_sync)，基準 **1.17.7**。 | **1.17.7.1** |
-| [Hardcover Sync](./HardCover%20Sync/README.md) | 同步 Hardcover 清單與閱讀資料，擷取書籍 ISBN。 | Juan York；[jojuyo/calibre-hardcover-sync-plugin](https://github.com/jojuyo/calibre-hardcover-sync-plugin)，上游 GitHub 發行基準 **0.4.0**。 | **0.4.0.3** |
+| [Hardcover Sync](./HardCover%20Sync/README.md) | 同步 Hardcover 清單與閱讀資料，擷取書籍 ISBN。 | Juan York；[jojuyo/calibre-hardcover-sync-plugin](https://github.com/jojuyo/calibre-hardcover-sync-plugin)，上游 GitHub 發行基準 **0.4.0**。 | **0.4.0.4** |
 | [Manage Series](./Manage%20Series/README.md) | 集中調整系列名稱、順序、整數及小數編號，支援鎖定與自訂系列欄位。 | Grant Drake；[kiwidude68/calibre_plugins/manage_series，提交 `c01cf614`](https://github.com/kiwidude68/calibre_plugins/tree/c01cf614f0c6da3c996d7010a0fbba4a68623f66/manage_series)，基準 **1.5.5**。 | **1.5.5.1** |
 | [Markdown Output](./Markdown%20Output/README.md) | 將書籍轉為 Markdown，保留連結與圖片參照。 | The_book；[原始討論串](https://www.mobileread.com/forums/showthread.php?t=328999)，本機安裝包基準 **1.0.3**。 | **1.0.3.1** |
 | [Modify ePub](./Modify%20ePub/README.md) | 直接清理與修改 EPUB，免經轉檔流程。 | Grant Drake 等；[kiwidude68/calibre_plugins/modify_epub，提交 `9bb4e54`](https://github.com/kiwidude68/calibre_plugins/tree/9bb4e541aeb5dd97cebe9a69dc90eccc747e960d/modify_epub)，基準 **1.8.15**。 | **1.8.15.1** |
@@ -104,7 +104,7 @@
 | Generate Cover | 支援自動縮字、背景切換、批次取消及設定匯入，修正旋轉文字處理。 |
 | Goodreads | 保留書名、作者及識別碼比對，新增受限回應辨識與逐次延長的重試間隔。 |
 | Goodreads Sync | 保留正體中文與語系別名，連結清單新增評分及書評統計。 |
-| Hardcover Sync | 提供正體中文介面，將六個預設英文欄名改為中文，保留自訂標題及欄位設定。 |
+| Hardcover Sync | 修正更新時誤讀舊版號的問題。提供正體中文介面，翻譯六個預設英文欄名並保留自訂標題。 |
 | Manage Series | 修正 Qt 6 相容性、自訂系列欄位選取與小數累加精度。 |
 | Markdown Output | 提供獨立中文設定頁，修正新版 calibre 相容性。 |
 | Modify ePub | 替換書籍簡介頁時保留原位置，新增時辨識書首封面，保留封面與 CSS 邊距修正。 |
