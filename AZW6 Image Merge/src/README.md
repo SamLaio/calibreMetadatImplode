@@ -42,4 +42,4 @@
 
 ## 上游來源
 
-[HamsterExAstris/calibre-azw6-image-merge](https://github.com/HamsterExAstris/calibre-azw6-image-merge/tree/63f76d46e19de901536b9bc7c1a02998f26c439b)，固定基準提交 `63f76d46e19de901536b9bc7c1a02998f26c439b`，版本 1.0.0。整合紀錄見[根目錄 CHANGELOG](../../CHANGELOG.md)。
+[HamsterExAstris/calibre-azw6-image-merge](https://github.com/HamsterExAstris/calibre-azw6-image-merge/tree/63f76d46e19de901536b9bc7c1a02998f26c439b)，固定基準提交 `63f76d46e19de901536b9bc7c1a02998f26c439b`，版本 1.0.0。整合紀錄見[根目錄 CHANGELOG](https://github.com/SamLaio/calibreMetadatImplode/blob/main/CHANGELOG.md)。

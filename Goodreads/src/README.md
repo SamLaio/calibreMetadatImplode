@@ -4,7 +4,7 @@
 
 在「偏好設定 → 下載詮釋資料」啟用 Goodreads，再選書下載詮釋資料。保留本地書名、作者與識別碼比對。詳細頁請求逾時或遇到伺服器暫時錯誤時，分別等待一秒與兩秒再試，合計最多三次。受限回應可能寫入暫存 HTML，分享前請檢查內容。
 
-詳見[安裝與設定說明](https://github.com/SamLaio/calibreMetadatImplode/tree/v1.3.52/Goodreads)。以下保留上游原始說明。
+下載 [Goodreads.zip](https://github.com/SamLaio/calibreMetadatImplode/releases/latest/download/Goodreads.zip)，從 calibre 的「偏好設定 → 外掛 → 從檔案載入外掛」安裝並重新啟動。詳見[安裝與設定說明](https://github.com/SamLaio/calibreMetadatImplode/blob/main/Goodreads/README.md)。以下保留上游原始說明。
 
 [![MobileRead][mobileread-image]][mobileread-url]
 [![History][changelog-image]][changelog-url]
@@ -35,7 +35,7 @@ Please see the README.md and CONTRIBUTING.md at the above site for more informat
 [changelog-url]: CHANGELOG.md
 
 [license-image]: https://img.shields.io/badge/License-GPL-yellow.svg
-[license-url]: ../LICENSE.md
+[license-url]: https://www.gnu.org/licenses/gpl-3.0.html
 
 [calibre-image]: https://img.shields.io/badge/calibre-2.81.0-green
 [calibre-url]: https://www.calibre-ebook.com/

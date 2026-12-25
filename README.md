@@ -17,7 +17,7 @@
 1. 從 [GitHub 發行頁](https://github.com/SamLaio/calibreMetadatImplode/releases/latest) 下載所需外掛的 ZIP 安裝包，保留壓縮格式。
 2. 在 calibre 選擇「偏好設定 → 外掛 → 從檔案載入外掛」，選取下載的 ZIP，依提示完成安裝並重新啟動 calibre。
 
-**DeACSM 升級提醒**　新版顯示名稱為 ACSM Input，安裝包仍為 `DeACSM.zip`。建議先匯出帳號啟用資料。使用 Plugin Hub 0.4.9 或 GitHub Plugin Updater 0.3.7 以上可勾選 DeACSM 更新，自動複製預設設定與帳號目錄。手動安裝時請先移除舊版並重啟 calibre。詳見[升級與設定步驟](./DeACSM/README.md)。
+**DeACSM 升級提醒**　新版顯示名稱為 ACSM Input，安裝包仍為 `DeACSM.zip`。建議先匯出帳號啟用資料。使用 Plugin Hub 0.4.9 以上或 GitHub Plugin Updater 0.3.7 以上可勾選 DeACSM 更新，自動複製預設設定與帳號目錄。手動安裝時請先移除舊版並重啟 calibre。詳見[升級與設定步驟](./DeACSM/README.md)。
 
 ## 各外掛簡介、來源與版號
 
@@ -76,7 +76,7 @@
 | 外掛 | 修改摘要 |
 | --- | --- |
 | CBZ Output | 依閱讀順序封裝圖片，處理同名檔案並保留封面。 |
-| Custom Column Layout | 可拖曳排序、逐欄勾選折行。在單本編輯按「套用並重載」即可看到新排版，並保留未儲存的內容。 |
+| Custom Column Layout | 可拖曳排序、逐欄勾選折行。從單本編輯的「自訂中繼資料」分頁開啟「欄位排版」，按「套用並重載」即可看到新排版，並保留未儲存的內容。 |
 | Embed Metadata Safe | 嵌入前清理缺少 datatype 的自訂欄位資料，提供進度、取消及錯誤摘要。 |
 | Enhanced Search and Replace | 支援全書文字與 HTML 原始碼搜尋、正規表示式群組、即時預覽及批次取代復原。 |
 | Export Folder | 提供範本編輯器，依格式優先順序逐本匯出第一個可用格式。 |
@@ -118,14 +118,14 @@
 
 | 外掛 | 驗證範圍 |
 | --- | --- |
-| Custom Column Layout | 依書庫排序、單本及批次編輯、逐欄折行、還原與停用 |
+| Custom Column Layout | 依書庫排序、單本及批次編輯、逐欄折行、單本重載時保留未儲存內容、還原與停用 |
 | Hardcover Sync | 首次設定、既有欄位名稱與同步資料保留 |
 | Plugin Hub | 主清單排序後開啟外掛設定、儲存與取消、複製名稱及保留勾選狀態 |
 | Traditional Chinese Supplement | 主視窗、內建閱讀器、AI 與 Kobo 設定、微調及規則原值、修整報告與背景工作環境隔離 |
 
 ## calibre 9.19 相容性
 
-Custom Column Layout 需要 calibre 9.21.0 以上。其餘 33 支外掛所宣告的最低版本均不高於 9.19。若使用較舊的 calibre，請先查看 [plugins.json](./plugins.json) 中各外掛的 `minimum_calibre_version`。
+Custom Column Layout 需要 calibre 9.21.0 以上。本次發行的其餘 32 支外掛所宣告的最低版本均不高於 9.19。若使用較舊的 calibre，請先查看 [plugins.json](./plugins.json) 中各外掛的 `minimum_calibre_version`。
 
 下表列出各外掛在 calibre 9.19 的既有驗證範圍。受測版號與詳細結果見 [相容性與核對紀錄](./CHANGELOG.md#calibre-919-相容性與核對紀錄)。
 

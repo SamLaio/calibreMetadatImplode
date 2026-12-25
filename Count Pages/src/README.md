@@ -65,4 +65,4 @@ calibre-debug -e "Count Pages/tests/test_update.py"
 
 測試使用離線頁面驗證 Goodreads 網址、頁數解析及來源備援，並載入實際英文斷句模型，檢查三個正體中文語系的完整覆蓋率。
 
-可讀性指標與英文斷句模型主要面向西文，不代表中文閱讀難度；是否產生 APNX 頁碼仍取決於實際 Kindle 裝置與傳輸流程。完整版本紀錄見 [CHANGELOG](./src/CHANGELOG.md)。
+可讀性指標與英文斷句模型主要面向西文，不代表中文閱讀難度；是否產生 APNX 頁碼仍取決於實際 Kindle 裝置與傳輸流程。完整版本紀錄見 [CHANGELOG](./CHANGELOG.md)。

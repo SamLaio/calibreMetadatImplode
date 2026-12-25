@@ -1,12 +1,14 @@
 # 自訂欄位排版（Custom Column Layout）
 
+[查看操作步驟與介面截圖](https://github.com/SamLaio/calibreMetadatImplode/blob/main/Custom%20Column%20Layout/README.md)
+
 **0.1** · SamLiao & Codex · GPL v3 · calibre 9.21.0 以上
 
 在「編輯中繼資料」調整自訂欄位的顯示順序。每個欄位都可以分別決定欄名放在輸入列上方或左側。單本和批次編輯共用同一套設定，每個書庫可有不同的順序。
 
 ## 安裝與開啟
 
-1. 在 calibre 的「偏好設定 → 外掛 → 從檔案載入外掛」選取 `Custom Column Layout.zip`，安裝後重新啟動 calibre。
+1. 下載 [Custom Column Layout.zip](https://github.com/SamLaio/calibreMetadatImplode/releases/latest/download/Custom.Column.Layout.zip)，保留 ZIP 原樣。GitHub 下載的檔名為 `Custom.Column.Layout.zip`。在 calibre 的「偏好設定 → 外掛 → 從檔案載入外掛」選取下載的 ZIP，安裝後重新啟動 calibre。
 2. 選取一本書，按 E 開啟「編輯中繼資料」，切換至「自訂中繼資料」，按左下角「資料檔案」右邊的「欄位排版」。
 3. 也可從「偏好設定 → 外掛」搜尋 `Custom Column Layout`，選取後開啟自訂設定。使用外掛中心 0.4.10 以上時，也可在「偏好設定 → 進階 → 外掛中心」按兩下這個名稱。
 4. 第一次開啟時，外掛會依欄名寬度預先勾選「折行」。筆記、書評等原本就有上方標題的編輯框預設勾選。舊版的書庫排序會保留，原本的共用開關改為逐欄設定。

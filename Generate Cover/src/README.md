@@ -8,7 +8,7 @@
 
 ## 安裝與使用
 
-1. 從 [v1.3.21 發行頁](https://github.com/SamLaio/calibreMetadatImplode/releases/tag/v1.3.21) 下載安裝包，或執行 `python -B build_release.py` 自行打包。
+1. 下載 [Generate Cover-zh_TW-release.zip](https://github.com/SamLaio/calibreMetadatImplode/releases/latest/download/Generate.Cover-zh_TW-release.zip)，不必解壓縮。
 2. 在 calibre「偏好設定 → 外掛 → 從檔案載入外掛」安裝下載的 ZIP（自行打包時為 `dist/Generate Cover-zh_TW-release.zip`），重新啟動 calibre。
 3. 從「偏好設定 → 工具列與選單」加入「產生封面」，選取一本或多本書後執行。
 4. 選擇圖片與樣式，在「尺寸」「內容」調整排版，檢視預覽後確認產生。
@@ -47,4 +47,4 @@ $env:QT_QPA_PLATFORM = 'offscreen'
 calibre-debug -e "Generate Cover/tests/test_generate_cover.py"
 ```
 
-已通過 **20 組測試**，使用獨立設定目錄，涵蓋實際 JPEG 封面、背景圖片、旋轉與底色、取消與錯誤處理、舊樣式、路徑限制、匯入／匯出及正體中文；未對使用者書庫執行批次覆寫。另涵蓋字重轉換、五種字重輸出與圖片內距只遷移一次。完整版本紀錄見 [CHANGELOG](../CHANGELOG.md)。
+已通過 **20 組測試**，使用獨立設定目錄，涵蓋實際 JPEG 封面、背景圖片、旋轉與底色、取消與錯誤處理、舊樣式、路徑限制、匯入／匯出及正體中文；未對使用者書庫執行批次覆寫。另涵蓋字重轉換、五種字重輸出與圖片內距只遷移一次。完整版本紀錄見 [CHANGELOG](https://github.com/SamLaio/calibreMetadatImplode/blob/main/Generate%20Cover/CHANGELOG.md)。
