@@ -1,12 +1,10 @@
 # Goodreads Sync
 
-版本：**1.17.7.1**；原作者：**Grant Drake**；授權：GPL v3；最低 calibre：**5.0.0**。基於上游 **1.17.7**，本倉庫負責正體中文與下列修訂。
+本倉庫版 **1.17.8.1** 以 Grant Drake 的 [Goodreads Sync 1.17.8](https://github.com/kiwidude68/calibre_plugins/releases/tag/goodreads_sync-1.17.8) 為基準，採 GPL v3 授權，最低支援 calibre 5.0.0。
 
 ## 用途
 
-在 calibre 與 Goodreads 之間同步書架、標籤、評分、書評與閱讀日期。閱讀狀態可由書架對應；不提供正文閱讀位置或已讀百分比同步。
-
-本版收錄於[整合發行 v1.3.52](https://github.com/SamLaio/calibreMetadatImplode/releases/tag/v1.3.52)。
+在 calibre 與 Goodreads 之間同步書架、標籤、評分、書評與閱讀日期。也可從 calibre 的自訂欄位把頁碼或已讀百分比傳到 Goodreads。外掛不會自動讀取閱讀器中的位置。
 
 ## 安裝與使用
 
@@ -29,27 +27,37 @@
 
 Goodreads Sync 的使用者、書架和欄位設定。圖中為尚未連結書架的範例設定檔。
 
+### 新增書架
+
+在外掛設定按「新增書架」，輸入書架名稱，勾選需要的選項後按「確定」就會在 Goodreads 建立書架。一般分類可先全部留空。
+
+![建立 Goodreads 書架時的三個選項](./docs/images/add-shelf.png)
+
+「互斥」限制一本書只能放在一個互斥書架。「可排序」讓你自行排列書籍。「置頂」會將書架放在個人檔案頂端，限一個書架。
+
+### 上傳閱讀進度
+
+1. 在外掛設定的「可同步的自訂欄位」中，替「閱讀進度欄位」選取數值欄位。若記錄的是頁碼，請取消勾選「閱讀進度使用已讀百分比」，按「確定」儲存。
+2. 以讀到第 120 頁為例，在書籍的進度欄填入 120。選取已連結的書籍，開啟「Goodreads Sync → 更新閱讀進度」，核對進度及書架。頁碼達 100 頁不會被當成已讀完。
+3. 「備註」的內容會傳到 Goodreads，請勿填入私人筆記。按「更新進度」後，到 Goodreads 查看頁碼和備註。進度為 0 也可傳送。
+
 ## 本倉庫修改
 
-- 以本機原版 1.17.6 匯入，保留原作者、GPL v3 宣告、內部設定鍵與同步流程。
-- 直接加入 319 個訊息目錄項目，含正體中文與 `zh_Hant`、`zh_Hant_TW` 別名；ISBN、品牌與快捷鍵等識別文字保留。
-- 保留原有的自訂欄位建立 helper 與核心同步流程。
-- 驗證中文設定頁、使用者資料與設定儲存、欄位 helper，以及 ADD／REMOVE 內部選項值。
+- 整合上游的閱讀進度與備註修正，複製書架評分時保留半星。
+- 補齊正體中文書架選項，保留 `zh_Hant`、`zh_Hant_TW` 別名、內部設定鍵及書架動作值。
+- 保留空白評分與錯誤回應的處理。
 
 ## 來源
 
-[原始專案／討論串](https://github.com/kiwidude68/calibre_plugins/tree/867f04ec02a02777c5d527222ca82f4f47ee9859/goodreads_sync)。匯入日期：2026-11-09。
-
-本機原安裝包 SHA-256：`ba868d409f40f5682999c384d5ba70e05c32b82f084ff9615ae02a74176d2129`。
+[上游原始碼](https://github.com/kiwidude68/calibre_plugins/tree/a6275430d4908f4538b5bb61ac670ca5a9ed6a2d/goodreads_sync) · [MobileRead 討論串](https://www.mobileread.com/forums/showthread.php?t=123281)
 
 ## 測試與限制
-
-Windows、calibre 9.20.0 已通過設定頁、版本與相關功能測試；翻譯目錄另核對格式佔位符及三種語系別名。
 
 同步會變更書庫或遠端資料，請先備份並核對方向。測試使用獨立設定與測試書庫、封鎖網路，未以真實帳號驗收完整遠端同步。
 
 ```powershell
 $env:CALIBRE_CONFIG_DIRECTORY = Join-Path $PWD 'dist/standalone-qa/config'
+$env:CALIBRE_OVERRIDE_LANG = 'zh_TW'
 $env:QT_QPA_PLATFORM = 'offscreen'
 calibre-debug -e "Goodreads Sync/tests/test_goodreads_sync.py"
 python -B "Goodreads Sync/tests/test_catalog.py"

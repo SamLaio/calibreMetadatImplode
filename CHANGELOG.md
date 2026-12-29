@@ -73,6 +73,15 @@
 | Manage Series 1.5.5.1 | 七項隔離測試及實際安裝包的原生 GUI 寫回、關閉重開驗證通過，涵蓋系列編號、自訂欄位、取消及資料保護。 |
 | Skip ASCII Text Plugin 1.0.1 | 10 項隔離測試通過，涵蓋 Unicode、切換與函式還原。 |
 
+## [v1.4.4](https://github.com/SamLaio/calibreMetadatImplode/releases/tag/v1.4.4) — 2026-12-30
+
+### Goodreads Sync 1.17.8.1
+
+- 整合上游 1.17.8，修正閱讀進度的判斷。以頁碼記錄時，讀到第 100 頁或之後不會被當成已讀完。
+- 閱讀進度為 0 時也能傳送。在「更新閱讀進度」編輯的備註會隨進度傳到 Goodreads。
+- 複製或匯出書架評分時保留半星。
+- 「新增書架」的「互斥」、「可排序」和「置頂」選項改以正體中文顯示，保留原有設定值。
+
 ## [v1.4.3](https://github.com/SamLaio/calibreMetadatImplode/releases/tag/v1.4.3) — 2026-12-25
 
 ### Custom Column Layout 0.1

@@ -359,7 +359,7 @@
       "version": [
         1,
         17,
-        7,
+        8,
         1
       ],
       "minimum_calibre_version": [
@@ -374,9 +374,9 @@
       ],
       "id": "samlaio.goodreads-sync",
       "asset": "Goodreads Sync-zh_TW-release.zip",
-      "size": 383886,
-      "sha256": "fec32246a94035a6b4a9da43d62a0dd965ad40795aa98d94f39c6a79f42265a2",
-      "package_sha256": "31ecde5510e5de67281044347cf50608d9a67ee33d38adc8a1ba05dee9da59a7"
+      "size": 384818,
+      "sha256": "deab60072b5f238de82f97fe49b85f1ff750269c0465206ffa0a247ed5a12ddf",
+      "package_sha256": "b133f39b594a14de844ed68b6b1e9e344b680493f33a9fecfc5714209d628e04"
     },
     {
       "name": "Hardcover Sync",
@@ -515,9 +515,9 @@
       ],
       "id": "samlaio.generate-cover",
       "asset": "Generate Cover-zh_TW-release.zip",
-      "size": 188044,
-      "sha256": "48470229eba4845462b6a3de4bc97b173f462da934fa0358dd72a55544035fa1",
-      "package_sha256": "81d18a71545389cf28fc884228386c7fddcf3fb4d2a0466714bd0cfba5f6f4da"
+      "size": 188050,
+      "sha256": "85a56663a29b439209a72fb1a31625f67be9ef70fdd8ca0030816274df31a13d",
+      "package_sha256": "f6bae1fd6d63c29f45f7ab18653285b55654d3b5b595673a31307c1d419680a4"
     },
     {
       "name": "Skip ASCII Text Plugin",
@@ -538,9 +538,9 @@
       ],
       "id": "samlaio.skip-ascii-text-plugin",
       "asset": "Skip ASCII Text Plugin-zh_TW-release.zip",
-      "size": 22086,
-      "sha256": "6c8fecf92dfa4d0680b2a908e4c754692c9771e601f0215043419a7982bdb910",
-      "package_sha256": "a0f6efa36bbaf2c8c4a2839af3c66fbbf8472a9a0d043a225ed281ad3989b6be"
+      "size": 22101,
+      "sha256": "b64943a786c9eca5eff61c56f9efb77bdfe052fec54b4be62178cf684bda4add",
+      "package_sha256": "8a86704da298a0944378e16d1bb8f7648a9afef635d02b246899ba2371db769c"
     },
     {
       "name": "Extract ISBN",
@@ -586,9 +586,9 @@
       ],
       "id": "samlaio.goodreads",
       "asset": "Goodreads.zip",
-      "size": 98896,
-      "sha256": "f3c2ea7f61d718bed9bda7b6d1bb11d47eb9606fc8eec36cd7c62db6a3c5d4d3",
-      "package_sha256": "43864b6177c6e778b3fd6ec7465221ad69501083e747271c9851f01856bbef81"
+      "size": 98986,
+      "sha256": "def32e1b7145fd52c5e070aa99cfae3e7b718548268729924b56d41d4dc2e6f0",
+      "package_sha256": "b2ce8ad24ffcbe198e37e95c505db3168e91c1cfaa7a1d042a2e909d1fe6d1e2"
     },
     {
       "name": "AZW6 Image Merge",
@@ -610,9 +610,9 @@
       ],
       "id": "samlaio.azw6-image-merge",
       "asset": "AZW6 Image Merge-zh_TW-release.zip",
-      "size": 7395,
-      "sha256": "b6860b54ed6ffab8f281487d332273da0c2afbc3c98b674cb6d63b929fcf2133",
-      "package_sha256": "afe20c5b32daedf88069879fc6f1fa74c3bfee42302d3708ee06934c50a9665c"
+      "size": 7404,
+      "sha256": "3341a0fc798912f3f2f34c730385d968acff3e60790c14cdebda06629d552438",
+      "package_sha256": "d82d4acb4982569b9875ad35b84e8032e765427f9c0ef9e177688b7cd43e0f36"
     },
     {
       "name": "Embed Metadata Safe",
@@ -729,9 +729,9 @@
       ],
       "id": "samlaio.count-pages",
       "asset": "Count Pages-zh_TW-release.zip",
-      "size": 406322,
-      "sha256": "1c2779da8389876b60da3578e15fceb365a34a5ff81d55813a84b58b6fef142f",
-      "package_sha256": "278391c98c4c9f1bd8b2b932f1d48ede84f3af16dc6486bf6a65eca0c237df5c"
+      "size": 406319,
+      "sha256": "191ffb0292afacb6328758fc117d9b52110b534eb6542c46bbb4023ccde556d0",
+      "package_sha256": "d0d3597eb4d87fadbb27c8e5f8828439a74402b30dc5bf32e86896c769fd109c"
     },
     {
       "name": "Send to Kindle",
@@ -775,9 +775,9 @@
       ],
       "id": "samlaio.custom-column-layout",
       "asset": "Custom Column Layout.zip",
-      "size": 26275,
-      "sha256": "b828e13f7f2351e27be07b2f25af02c5a12da9fd6ec2ae940f51d0c5917aa930",
-      "package_sha256": "ca44c602135e4d3d2b4b9d514299303c08650e134147acdd87673d73dc85bda5"
+      "size": 26473,
+      "sha256": "2da55db3be0fa0d414ea4e3c0b3abc2ea783e3befd857226c912d9c9374c88cf",
+      "package_sha256": "6a58a8df57360b6bc6401ea5efd7ae9dfc0c8c089f09ea8571a570ec7d0bbe87"
     }
   ]
 }

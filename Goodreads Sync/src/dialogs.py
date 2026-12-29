@@ -20,18 +20,18 @@ try:
                           QIcon, QTableWidget, QPushButton, QCheckBox,
                           QAbstractItemView, QDialogButtonBox, QAction,
                           QGridLayout, pyqtSignal, QUrl, QListWidget, QListWidgetItem,
-                          QTextEdit, QSplitter, QWidget, QColor)
+                          QTextEdit, QSplitter, QWidget, QColor, QStyledItemDelegate)
 except ImportError:
     from PyQt5.Qt import (Qt, QVBoxLayout, QLabel, QLineEdit, QApplication,
                           QGroupBox, QHBoxLayout, QToolButton, QTableWidgetItem,
                           QIcon, QTableWidget, QPushButton, QCheckBox,
                           QAbstractItemView, QDialogButtonBox, QAction,
                           QGridLayout, pyqtSignal, QUrl, QListWidget, QListWidgetItem,
-                          QTextEdit, QSplitter, QWidget, QColor)
+                          QTextEdit, QSplitter, QWidget, QColor, QStyledItemDelegate)
 
 from calibre.ebooks.metadata import MetaInformation
 from calibre.gui2 import error_dialog, question_dialog, gprefs, open_url
-from calibre.gui2.library.delegates import RatingDelegate, TextDelegate
+from calibre.gui2.library.delegates import RatingDelegate
 from calibre.utils.date import qt_to_dt, UNDEFINED_DATE
 from calibre.devices.usbms.driver import debug_print
 
@@ -69,16 +69,13 @@ def get_urls_from_event(event):
         return [u for u in urls if u.startswith(SHOW_BOOK_URL_PREFIX) or u.startswith(SHOW_BOOK_URL_PREFIX2)]
 
 
-class TextWithLengthDelegate(TextDelegate):
-    '''
-    Override the calibre TextDelegate to set a maximum length.
-    '''
+class TextWithLengthDelegate(QStyledItemDelegate):
     def __init__(self, parent, text_length=None):
         super(TextWithLengthDelegate, self).__init__(parent)
         self.text_length = text_length
 
     def createEditor(self, parent, option, index):
-        editor = super(TextWithLengthDelegate, self).createEditor(parent, option, index)
+        editor = QLineEdit(parent)
         if self.text_length:
             editor.setMaxLength(self.text_length)
         return editor
@@ -437,6 +434,7 @@ class UpdateReadingProgressTableWidget(QTableWidget):
         QTableWidget.__init__(self, parent)
         self.pin_view = None
         self.reading_progress_column = reading_progress_column
+        self.progress_is_percent = parent.progress_is_percent
         self.rating_column = rating_column
         self.allow_half_star_rating = False
         self.date_read_column = date_read_column
@@ -514,7 +512,7 @@ class UpdateReadingProgressTableWidget(QTableWidget):
         progress = calibre_book['calibre_reading_progress'] if calibre_book['calibre_reading_progress'] >= 0 else -1
         self.setItem(row, 4, NumericTableWidgetItem(progress, is_read_only=False))
         self.setItem(row, 5, QTableWidgetItem(''))
-        if progress >= 100:
+        if self.progress_is_percent and progress >= 100:
             self.setItem(row, 6, RatingTableWidgetItem(calibre_book['calibre_rating'], is_read_only=False))
             self.setItem(row, 7, DateTableWidgetItem(calibre_book['calibre_date_read'],
                                                      is_read_only=False, default_to_today=True))
@@ -753,7 +751,14 @@ class UpdateReadingProgressDialog(SizePersistedDialog):
     def action_button_clicked(self):
         self.save_preferences()
         self.action_button.setEnabled(False)
+        try:
+            self._update_progress()
+        finally:
+            self.plugin_action.progressbar_hide()
+            self.action_button.setEnabled(True)
+        self.accept()
 
+    def _update_progress(self):
         # Grab latest values for rating and date read columns
         self.summary_table.update_books(self.calibre_books)
 
@@ -771,19 +776,21 @@ class UpdateReadingProgressDialog(SizePersistedDialog):
             self.plugin_action.progressbar_increment()
             if calibre_book['status'] == ActionStatus.VALID:
                 goodreads_id = calibre_book['goodreads_id']
-                progress = int(calibre_book['calibre_reading_progress']) if calibre_book['calibre_reading_progress'] else None
+                progress = calibre_book.get('calibre_reading_progress')
+                progress = int(progress) if progress is not None else -1
                 progress = progress if progress >=0 else None
-                review_text = None
-                calibre_book['status_comment_text'] if len(calibre_book.get('status_comment_text','')) > 0 else None 
-                self.grhttp.update_status(client, goodreads_id, progress, self.progress_is_percent, review_text)
+                comment = calibre_book.get('status_comment_text') or None
+                self.grhttp.update_status(client, goodreads_id, progress, self.progress_is_percent, comment)
                 if (upload_progress and progress):
                     calibre_book['goodreads_reading_progress'] = progress
 
-                    if self.put_reading_on_currently_reading_shelf_checked and progress < 100:
+                    # A page number alone cannot tell us whether the book is finished.
+                    finished = self.progress_is_percent and progress >= 100
+                    if self.put_reading_on_currently_reading_shelf_checked and not finished:
                         currently_reading_books.append(calibre_book)
                         review_id = self.grhttp.add_remove_book_to_shelf(client, CURRENTLY_READING_SHELF, goodreads_id, 'add')
 
-                    if self.put_finished_on_read_shelf_checked and progress >= 100:
+                    if self.put_finished_on_read_shelf_checked and finished:
                         read_books.append(calibre_book)
                         review_id = self.grhttp.add_remove_book_to_shelf(client, READ_SHELF, goodreads_id, 'add')
                         # If adding books and rating/date read columns update the Goodreads review
@@ -811,9 +818,6 @@ class UpdateReadingProgressDialog(SizePersistedDialog):
         if len(read_books) > 0:
             self._apply_add_actions_for_books(read_books, READ_SHELF, upload_progress, upload_rating, upload_date_read, upload_review_text)
 
-        self.accept()
-        self.plugin_action.progressbar_hide()
-    
     def _apply_add_actions_for_books(self, added_books, shelf_name, upload_progress, upload_rating=None, upload_date_read=None, upload_review_text=None):
         add_actions = []
         # Include some actions for setting our rating/date read/review text if appropriate
@@ -2195,7 +2199,7 @@ class DoShelfSyncTableWidget(QTableWidget):
             val = item.data(Qt.DisplayRole)
             if val is None or val == 0:
                 return ''
-            return str(val // 2)
+            return format(val / 2, 'g')
         return item.text()
 
     def _copy_rows_to_clipboard(self, rows):

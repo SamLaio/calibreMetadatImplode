@@ -1,8 +1,10 @@
 # Goodreads Sync Plugin
 
-本倉庫版本 **1.17.7.1**，上游基準 **1.17.7**，原作者 Grant Drake，授權 GPL v3，最低支援 calibre 5.0.0。
+本倉庫版本 **1.17.8.1**，[上游基準 1.17.8](https://github.com/kiwidude68/calibre_plugins/releases/tag/goodreads_sync-1.17.8)，原作者 Grant Drake，授權 GPL v3，最低支援 calibre 5.0.0。
 
 先在外掛設定新增使用者並授權，再選取書籍執行「連結至 Goodreads」。比對清單顯示平均評分、評分數與書評數。網站限制自動讀取版本頁，暫時隱藏切換版本按鈕，可拖放正確的書籍網址到清單。同步前請確認方向。
+
+按「新增書架」可設定「互斥」、「可排序」和「置頂」。傳送進度前，先選擇「閱讀進度欄位」。若記錄頁碼，取消勾選「閱讀進度使用已讀百分比」。在「更新閱讀進度」輸入的備註會隨進度傳到 Goodreads。
 
 下載 [Goodreads Sync-zh_TW-release.zip](https://github.com/SamLaio/calibreMetadatImplode/releases/latest/download/Goodreads.Sync-zh_TW-release.zip)，從 calibre 的「偏好設定 → 外掛 → 從檔案載入外掛」安裝並重新啟動。詳見[安裝與設定說明](https://github.com/SamLaio/calibreMetadatImplode/blob/main/Goodreads%20Sync/README.md)。以下保留上游原始說明。
 

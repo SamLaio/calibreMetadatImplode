@@ -1,5 +1,18 @@
 # Goodreads Sync Change Log
 
+## 1.17.8.1 — 2026-12-30
+
+- 整合上游 1.17.8，區分頁碼與已讀百分比，修正零進度和進度備註的傳送，複製書架評分時保留半星。
+- 「新增書架」的「互斥」、「可排序」與「置頂」提供正體中文顯示，保留原有選項值。
+
+## [1.17.8] - 2026-12-28
+### Fixed
+- Make the shelf options translatable (NickWick13)
+- Preserve half stars when copying/exporting shelf ratings (NickWick13)
+- Handle zeror eading progress without a TypeError (NickWick13)
+- Fix editing and sending reading progress comments (NickWick13)
+- Distinguish page numbers from completion percentages (NickWick13)
+
 ## 1.17.7.1 — 2026-12-20
 
 - Goodreads Sync 1.17.7.1 在連結清單顯示平均評分、評分數與書評數，處理空白回應，暫時隱藏切換版本按鈕。

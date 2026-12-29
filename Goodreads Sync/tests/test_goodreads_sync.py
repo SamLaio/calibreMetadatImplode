@@ -2,6 +2,7 @@ import sys
 import unittest
 from pathlib import Path
 from unittest.mock import Mock, patch
+from urllib.parse import parse_qs
 
 sys.dont_write_bytecode = True
 ROOT = Path(__file__).resolve().parents[2]
@@ -41,6 +42,8 @@ class GoodreadsSyncTests(unittest.TestCase):
         action = self.plugin.load_actual_plugin(self.gui)
         action.interface_action_base_plugin = self.plugin
         action.qaction = QAction('Goodreads Sync', self.gui)
+        action.plugin_path = self.plugin.plugin_path
+        action.genesis()
         self.plugin.actual_plugin_ = action
         cfg.plugin_prefs[cfg.STORE_USERS] = {'測試使用者': {
             cfg.KEY_USER_ID: 'qa', cfg.KEY_USER_TOKEN: '', cfg.KEY_USER_SECRET: '', cfg.KEY_SHELVES: []}}
@@ -72,7 +75,7 @@ class GoodreadsSyncTests(unittest.TestCase):
             error.assert_called_once()
 
     def test_version_and_direct_translation(self):
-        self.assertEqual(self.plugin.version, (1, 17, 7, 1))
+        self.assertEqual(self.plugin.version, (1, 17, 8, 1))
         self.assertEqual(cfg._('Select Goodreads user:'), '選擇 Goodreads 使用者：')
         labels = [x.text() for x in self.widget.findChildren(QLabel)]
         self.assertIn('選擇 Goodreads 使用者：', labels)
@@ -98,6 +101,64 @@ class GoodreadsSyncTests(unittest.TestCase):
         before = isbn.selected_value()
         self.assertEqual(isbn.selected_value(), before)
         self.assertEqual(cfg._('Add to shelf'), '加入書架')
+
+    def test_shelf_option_labels_and_values(self):
+        dialog = cfg.AddShelfDialog(self.gui)
+        for key, label in [('exclusive', '互斥'), ('sortable', '可排序'), ('featured', '置頂')]:
+            option = getattr(dialog, '_option_' + key)
+            self.assertEqual(option.text(), label)
+            self.assertFalse(getattr(dialog, 'is_' + key))
+            option.click()
+            self.assertTrue(getattr(dialog, 'is_' + key))
+
+    def test_copy_shelf_ratings(self):
+        from calibre_plugins.goodreads_sync.dialogs import DoShelfSyncTableWidget, RatingTableWidgetItem
+        table = DoShelfSyncTableWidget(self.gui)
+        table.setRowCount(1)
+        table.setColumnCount(6)
+        for col, rating, expected in [(4, 7, '3.5'), (5, 8, '4'), (5, 0, '')]:
+            table.setItem(0, col, RatingTableWidgetItem(rating))
+            self.assertEqual(table._get_cell_text(0, col), expected)
+
+    def test_progress_units_zero_and_comment(self):
+        from calibre_plugins.goodreads_sync.core import CalibreSearcher, HttpHelper
+        from calibre_plugins.goodreads_sync.dialogs import UpdateReadingProgressDialog
+        http = HttpHelper()
+        http.create_oauth_client = Mock()
+        http._oauth_request_post = Mock(return_value=(True, b''))
+        http.add_remove_book_to_shelf = Mock()
+        cfg.plugin_prefs[cfg.STORE_USERS]['測試使用者'][cfg.KEY_SHELVES] = [
+            {'name': 'read'}, {'name': 'currently-reading'}]
+        settings = dict(cfg.plugin_prefs[cfg.STORE_PLUGIN])
+        settings[cfg.KEY_READING_PROGRESS_COLUMN] = '#progress'
+        for progress, percent, shelf in [(120, False, 'currently-reading'), (100, True, 'read'), (0, True, None)]:
+            settings[cfg.KEY_PROGRESS_IS_PERCENT] = percent
+            book = dict(calibre_id=1, goodreads_id='42', calibre_isbn='', calibre_title='A',
+                        calibre_title_sort='A', calibre_author='B', calibre_author_sort='B', calibre_series='')
+            with patch.dict(cfg.plugin_prefs, {cfg.STORE_PLUGIN: settings}):
+                CalibreSearcher(Mock()).get_uploadable_columns(self.db, {'#progress': progress}, book)
+                dialog = UpdateReadingProgressDialog(self.gui, Mock(), http, Mock(), '測試使用者', 'progress', [book])
+            dialog._apply_add_actions_for_books = Mock()
+            table = dialog.summary_table
+            expected = {'user_status[book_id]': ['42'],
+                        'user_status[percent]' if percent else 'user_status[page]': [str(progress)]}
+            if progress:
+                delegate = table.itemDelegateForColumn(5)
+                index = table.model().index(0, 5)
+                editor = delegate.createEditor(table, None, index)
+                self.assertEqual(editor.maxLength(), 420)
+                editor.setText('測試 & 備註')
+                delegate.setModelData(editor, table.model(), index)
+                expected['user_status[body]'] = ['測試 & 備註']
+            http.add_remove_book_to_shelf.reset_mock()
+            http._oauth_request_post.reset_mock()
+            dialog.action_button_clicked()
+            http._oauth_request_post.assert_called_once()
+            self.assertEqual(parse_qs(http._oauth_request_post.call_args.args[2]), expected)
+            if shelf:
+                self.assertEqual(http.add_remove_book_to_shelf.call_args.args[1], shelf)
+            else:
+                http.add_remove_book_to_shelf.assert_not_called()
 
     def test_real_hardcover_has_independent_identity(self):
         other_class = loader.load(str(ROOT / 'dist/Hardcover Sync-zh_TW-release.zip'))

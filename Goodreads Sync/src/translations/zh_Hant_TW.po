@@ -310,8 +310,14 @@ msgstr "版本"
 msgid "Exclude selected from Sync"
 msgstr "將選取項目排除同步"
 
+msgid "Exclusive"
+msgstr "互斥"
+
 msgid "Exclusive Shelf Warning"
 msgstr "互斥書架警告"
+
+msgid "Featured"
+msgstr "置頂"
 
 msgid "For books on the <b>{0}</b> shelf:<br>"
 msgstr "對 <b>{0}</b> 書架中的書籍：<br>"
@@ -693,6 +699,9 @@ msgstr "略過"
 
 msgid "Skip this book and move to the next:\n'{0}'"
 msgstr "略過這本書並移至下一本：\n「{0}」"
+
+msgid "Sortable"
+msgstr "可排序"
 
 msgid "Status"
 msgstr "狀態"
